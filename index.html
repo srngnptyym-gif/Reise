@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Türkische Riviera – All Inclusive Hotels</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4f8;
+      color: #1a1a2e;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0d6e6e, #1a8fa0);
+      color: white;
+      padding: 2rem 1.5rem 1.5rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      opacity: 0.88;
+      font-size: 1rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      justify-content: center;
+      background: #fff;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid #dde3e9;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .tag {
+      background: #e6f7f7;
+      color: #0d6e6e;
+      border: 1px solid #b0dede;
+      border-radius: 999px;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+      padding: 2rem 1.5rem;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.09);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.14);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 1.1rem 1.2rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .card-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .stars {
+      color: #f5a623;
+      white-space: nowrap;
+      font-size: 0.9rem;
+    }
+
+    .location {
+      font-size: 0.82rem;
+      color: #666;
+    }
+
+    .location::before { content: '📍 '; }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .badge-ai   { background: #fff3cd; color: #856404; }
+    .badge-beach{ background: #d1f0ff; color: #0a5c82; }
+    .badge-pool { background: #e4f9e4; color: #2e7d32; }
+    .badge-spa  { background: #f3e8ff; color: #6b21a8; }
+    .badge-kids { background: #ffe0f0; color: #9c0c5c; }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 0.6rem;
+      border-top: 1px solid #eee;
+    }
+
+    .price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0d6e6e;
+    }
+
+    .price span {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: #888;
+    }
+
+    .btn-book {
+      display: inline-block;
+      background: linear-gradient(135deg, #0d6e6e, #1a8fa0);
+      color: white;
+      text-decoration: none;
+      padding: 0.5rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: opacity 0.2s;
+    }
+
+    .btn-book:hover { opacity: 0.88; }
+
+    .description {
+      font-size: 0.83rem;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #888;
+      font-size: 0.8rem;
+      border-top: 1px solid #dde3e9;
+      margin-top: 1rem;
+    }
+
+    footer a { color: #0d6e6e; }
+
+    @media (max-width: 500px) {
+      header h1 { font-size: 1.4rem; }
+      .grid { padding: 1rem; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌊 Türkische Riviera – All Inclusive Hotels</h1>
+  <p>Strandulaub vom 26. September bis 3. Oktober · Flug ab Frankfurt</p>
+</header>
+
+<div class="filter-bar">
+  <span class="tag">✈️ Frankfurt → Türkei</span>
+  <span class="tag">📅 26.09 – 03.10</span>
+  <span class="tag">💶 500 – 800 € / Person</span>
+  <span class="tag">🍽️ All Inclusive</span>
+  <span class="tag">🏖️ Direkt am Strand</span>
+</div>
+
+<div class="grid" id="hotel-grid"></div>
+
+<footer>
+  Preise sind Schätzwerte inkl. Flug & Hotel (pro Person, Doppelzimmer) und können variieren.<br/>
+  Buchung direkt beim Anbieter – kein Aufpreis, keine versteckten Gebühren.<br/>
+  Powered by <a href="#">Türkische Riviera Reiseübersicht</a>
+</footer>
+
+<script>
+const hotels = [
+  {
+    name: "Rixos Premium Belek",
+    stars: 5,
+    location: "Belek, Antalya",
+    price: "ab 720 €",
+    description: "Ultra-All-Inclusive-Resort direkt am feinen Sandstrand mit 11 Pools, Wasserpark, Privatstrand und umfangreichem Entertainment-Programm.",
+    badges: ["ai","beach","pool","spa","kids"],
+    img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600&q=80",
+    bookUrl: "https://www.rixos.com/de/hotel/rixos-premium-belek"
+  },
+  {
+    name: "Calista Luxury Resort",
+    stars: 5,
+    location: "Belek, Antalya",
+    price: "ab 680 €",
+    description: "Elegantes 5-Sterne-Resort mit direktem Zugang zum Sandstrand, mehreren Restaurants, Wellness-Bereich und vielfältigen Wassersportmöglichkeiten.",
+    badges: ["ai","beach","pool","spa"],
+    img: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600&q=80",
+    bookUrl: "https://www.calista.com.tr"
+  },
+  {
+    name: "Regnum Carya Golf & Spa",
+    stars: 5,
+    location: "Belek, Antalya",
+    price: "ab 750 €",
+    description: "Luxuriöses Strandresort mit preisgekröntem All-Inclusive-Konzept, mehreren Pools, Privatstrand und exklusivem Wellnessbereich.",
+    badges: ["ai","beach","pool","spa","kids"],
+    img: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&q=80",
+    bookUrl: "https://www.regnumcarya.com"
+  },
+  {
+    name: "Papillon Ayscha Resort & Spa",
+    stars: 5,
+    location: "Belek, Antalya",
+    price: "ab 620 €",
+    description: "Beliebtes All-Inclusive-Hotel direkt am Strand mit riesigem Poolbereich, Kinderwasserpark und abwechslungsreichem Abendprogramm.",
+    badges: ["ai","beach","pool","kids"],
+    img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80",
+    bookUrl: "https://www.papillonhotels.com/ayscha"
+  },
+  {
+    name: "TUI BLUE Barut Andız",
+    stars: 5,
+    location: "Side, Antalya",
+    price: "ab 590 €",
+    description: "Modernes Strandhotel in Side mit Adults-only-Bereich, unverbauten Meerblick, Infinity-Pool und gehobener All-Inclusive-Gastronomie.",
+    badges: ["ai","beach","pool","spa"],
+    img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600&q=80",
+    bookUrl: "https://www.tui.com/hotels/tui-blue-barut-andiz"
+  },
+  {
+    name: "Crystal Tat Beach & Golf Resort",
+    stars: 5,
+    location: "Belek, Antalya",
+    price: "ab 640 €",
+    description: "Weitläufiges Resort an einem langen Privatstrand mit All-Inclusive, mehreren Spezialitätenrestaurants und eigenem Golfplatz.",
+    badges: ["ai","beach","pool","spa","kids"],
+    img: "https://images.unsplash.com/photo-1551882547-ff40c4a49f5a?w=600&q=80",
+    bookUrl: "https://www.crystalhotels.com/crystal-tat-beach"
+  },
+  {
+    name: "Sueno Hotels Deluxe Belek",
+    stars: 5,
+    location: "Belek, Antalya",
+    price: "ab 610 €",
+    description: "Strandhotel mit gepflegtem Privatstrand, ultragrosser Poollandschaft, Wasserpark für Familien und umfangreichem All-Inclusive-Angebot.",
+    badges: ["ai","beach","pool","kids"],
+    img: "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=600&q=80",
+    bookUrl: "https://www.suenohotels.com/deluxe-belek"
+  },
+  {
+    name: "Selectum Luxury Resort Side",
+    stars: 5,
+    location: "Side, Antalya",
+    price: "ab 660 €",
+    description: "Exklusives Resort mit direktem Strandzugang, mehreren Pools, Aquapark, diversen Restaurants und einem umfangreichen Entertainmentprogramm.",
+    badges: ["ai","beach","pool","spa","kids"],
+    img: "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=600&q=80",
+    bookUrl: "https://www.selectumhotels.com/luxury-resort-side"
+  },
+  {
+    name: "Barut Hemera Resort & Spa",
+    stars: 5,
+    location: "Side, Antalya",
+    price: "ab 580 €",
+    description: "Komfortables Strandresort mit umfassendem All-Inclusive-Konzept, sechs Pools, eigenem Sandstrand und modernem Spa.",
+    badges: ["ai","beach","pool","spa"],
+    img: "https://images.unsplash.com/photo-1568084680786-a84f91d1153c?w=600&q=80",
+    bookUrl: "https://www.baruthemera.com"
+  },
+  {
+    name: "Maxx Royal Kemer Resort",
+    stars: 5,
+    location: "Kemer, Antalya",
+    price: "ab 790 €",
+    description: "Preisgekröntes Luxusresort in malerischer Bucht, mit privatem Sandstrand, Superyacht-Hafen, fünf Pools und erstklassiger Gastronomie.",
+    badges: ["ai","beach","pool","spa"],
+    img: "https://images.unsplash.com/photo-1615880484746-a134be9a6ecf?w=600&q=80",
+    bookUrl: "https://www.maxxroyal.com/kemer"
+  },
+  {
+    name: "Club Med Palmiye",
+    stars: 4,
+    location: "Kemer, Antalya",
+    price: "ab 540 €",
+    description: "Club Med All-Inclusive-Resort direkt am Privatstrand mit Aktivitätsprogramm, Wassersport inklusive und familiärer Atmosphäre inmitten von Pinien.",
+    badges: ["ai","beach","pool","kids"],
+    img: "https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=600&q=80",
+    bookUrl: "https://www.clubmed.de/r/palmiye/y"
+  },
+  {
+    name: "Sentido Zeynep Resort",
+    stars: 5,
+    location: "Belek, Antalya",
+    price: "ab 630 €",
+    description: "Modernes All-Inclusive-Resort mit breitem Privatstrand, fünf Pools, vielfältigem Sportangebot und gepflegtem Spa-Bereich.",
+    badges: ["ai","beach","pool","spa"],
+    img: "https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=600&q=80",
+    bookUrl: "https://www.sentidohotels.com/zeynep-resort"
+  }
+];
+
+const badgeLabels = {
+  ai:    ["ai",    "All Inclusive"],
+  beach: ["beach", "Privatstrand"],
+  pool:  ["pool",  "Pool"],
+  spa:   ["spa",   "Spa"],
+  kids:  ["kids",  "Kinderfreundlich"]
+};
+
+const grid = document.getElementById('hotel-grid');
+
+hotels.forEach(h => {
+  const badgesHtml = h.badges.map(b =>
+    `<span class="badge badge-${b}">${badgeLabels[b][1]}</span>`
+  ).join('');
+
+  const starsHtml = '★'.repeat(h.stars) + '☆'.repeat(5 - h.stars);
+
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <img class="card-img" src="${h.img}" alt="${h.name}" loading="lazy" />
+    <div class="card-body">
+      <div class="card-header">
+        <span class="card-name">${h.name}</span>
+        <span class="stars">${starsHtml}</span>
+      </div>
+      <div class="location">${h.location}</div>
+      <div class="badges">${badgesHtml}</div>
+      <p class="description">${h.description}</p>
+      <div class="price-row">
+        <div class="price">${h.price} <span>/ Person inkl. Flug</span></div>
+        <a class="btn-book" href="${h.bookUrl}" target="_blank" rel="noopener">Jetzt buchen →</a>
+      </div>
+    </div>
+  `;
+  grid.appendChild(card);
+});
+</script>
+</body>
+</html>

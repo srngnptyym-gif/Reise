@@ -34,6 +34,9 @@ skript: |
 # Der Song kommt erst in TikTok dazu. bpm und takt_start auf den Song einstellen, dann wechseln die Farben im Takt
 ton: {tiktok_song: Matryoshka, bpm: 143, takt_start: 0.0, atmo: wind}
 
+# Titelbild für TikTok
+cover: {bild: bilder/02_gasse.jpg, text: "DIE|*TANZWUT*", zeile: "Sie konnten nicht aufhören", fokus: [0.47, 0.37], zoom: 1.15}
+
 szenen:
   - {ab: Diese Menschen, typ: bild, bild: bilder/01_taenzer.jpg, text: "SIE KONNTEN NICHT|*AUFHÖREN*", wetter: [nebel, staub], fokus: [[0.45, 0.45], [0.45, 0.4]], farbe: 0.35}
   - {ab: Tagelang, typ: bild, bild: bilder/04_fuesse.jpg, wetter: [nebel, staub], fokus: [[0.4, 0.5], [0.6, 0.5]], farbe: 0.35}

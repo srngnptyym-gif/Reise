@@ -9,6 +9,7 @@ Bilder + Voiceover + `video.yaml` ergeben ein fertiges TikTok.
 4. **Voiceover** mit der festen ElevenLabs-Stimme „Schattenfakten“ aufnehmen: normales Tempo, Text aus `sprechtext.txt`, als `stimme.mp3` ablegen. Beschleunigt wird automatisch. Ein Testsatz am Anfang wird entfernt.
 5. **Rendern:** `python sf.py render 002`. Ergebnis und Prüfbericht liegen in `ausgabe/`.
 6. **Prüfbögen ansehen** (`ausgabe/pruefung/`), erst danach posten.
+7. **Titelbild:** `cover.jpg` entsteht beim Rendern aus dem Block `cover` in `video.yaml`, einzeln mit `python sf.py cover 002`. `ausgabe/cover_vorschau.png` zeigt, wie TikTok es im Profil zuschneidet.
 
 Mit Claude reicht: Bilder schicken. Themen stehen in `THEMENPLAN.md`, den Rest macht Claude nach `CLAUDE.md`.
 

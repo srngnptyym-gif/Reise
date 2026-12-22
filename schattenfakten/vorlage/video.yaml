@@ -32,6 +32,13 @@ ton:
 farbe:
   wechsel_beats: 2        # alle 2 Schläge neue Farbe (1 = hektischer, 4 = ruhiger)
 
+# Titelbild für TikTok: entsteht bei render als cover.jpg, einzeln mit "python sf.py cover <nr>"
+#   text    das Thema in 1-2 Wörtern, höchstens zwei Zeilen (| trennt), *Wort* = rot
+#   zeile   das Unheimliche in 3-5 Wörtern, steht auf dem roten Streifen
+#   fokus   Punkt im Bild (0-1 von links/oben), der über dem Titel stehen soll: Gesicht, Kopf oder Gegenstand
+#   zoom    1 = ganzes Bild, größer = näher ran · farbe: Anteil der Originalfarben · hell: 1.35 = normal
+cover: {bild: bilder/01.png, text: "DAS|*THEMA*", zeile: "Das Unheimliche daran", fokus: [0.5, 0.35], zoom: 1.15}
+
 # Muster mit rund 30 Szenen: videos/001_radium_girls/video.yaml
 # ab = die ersten Wörter, bei denen die Szene beginnt (genau wie im Skript)
 szenen:

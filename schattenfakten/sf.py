@@ -5,6 +5,7 @@
   python sf.py pruefe-text 007        Skript zählen und Konfiguration prüfen (ohne Voiceover)
   python sf.py render 007             Video rendern und Qualitätskontrolle ausführen
   python sf.py ton 007                nur den Ton neu mischen (Bilder bleiben) und prüfen
+  python sf.py cover 007              Titelbild für TikTok bauen (entsteht auch bei render)
   python sf.py standbild 007 12.5     ein Einzelbild ansehen (Sekunde 12,5)
 """
 import shutil
@@ -43,6 +44,11 @@ def pruefe_text(pfad):
             pos = i + 1
         if sz.get("bild") and not (pfad / sz["bild"]).exists():
             print(f"  Szene {n}: Bild fehlt noch: {sz['bild']}")
+    c = k.get("cover")
+    if not c:
+        print("  Der Block 'cover' für das TikTok-Titelbild fehlt noch.")
+    elif not (pfad / str(c.get("bild"))).exists():
+        print(f"  Cover: Bild fehlt noch: {c.get('bild')}")
     if not (pfad / k["stimme"]).exists():
         print(f"  Voiceover fehlt noch: {k['stimme']}")
     print("Szenen passen zum Skript." if ok else "Bitte die Szenen anpassen.")
@@ -64,10 +70,16 @@ def main():
     if befehl == "pruefe-text":
         pruefe_text(pfad)
         return
+    if befehl == "cover":
+        from schnitt import cover
+        cover.baue(pfad)
+        return
     from schnitt import konfig, rendern
     k = konfig.lade(pfad)
     if befehl in ("render", "ton"):
-        from schnitt import pruefen
+        from schnitt import cover, pruefen
+        if k.get("cover"):  # zuerst, damit ein Fehler sofort auffällt
+            cover.baue(pfad)
         video, film, info = rendern.rendern(k, nur_ton=befehl == "ton")
         gut = pruefen.pruefen(k, film.zeiten, info, video, film.dauer)
         print("Qualitätskontrolle bestanden." if gut else "Qualitätskontrolle NICHT bestanden.")

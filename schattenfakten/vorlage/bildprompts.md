@@ -7,7 +7,7 @@ Erzeuge jetzt sofort Bild 1. Keine geplante Aufgabe, keine Rückfrage, keine Rec
 
 STIL: Hochformat 2:3 (1024x1536). Düsteres, realistisches Filmbild, [Ort und Zeit, Kleidung der Zeit]. Leichtes Filmkorn, kalte blaugraue Farben, wenig Licht, Nebel, starke Schatten. Hauptmotiv in der Mitte, unteres Drittel ruhig und dunkel. Gesichter im Schatten oder von hinten. Kein Blut, kein Text, keine Buchstaben, keine Zahlen, kein Logo, kein Rot.
 
-1. [Hook-Bild: das Unheimliche auf einen Blick]
+1. [Hook-Bild, zugleich Titelbild: ein einziges großes Motiv, das das Thema auf einen Blick zeigt, in der oberen Bildhälfte. Links oben ruhiger, dunkler Hintergrund.]
 2. [Hauptperson oder Ort, weite Einstellung]
 3. [Bild zum stärksten Fakt]
 4. [Detail, Nahaufnahme]

@@ -38,6 +38,9 @@ skript: |
 ton: {tiktok_song: Matryoshka, bpm: 143, takt_start: 0.0, atmo: fabrik}
 
 # farbe: 0.5 lässt das grünliche Leuchten der Bilder durch, der Rest bleibt kalt eingefärbt
+# Titelbild für TikTok
+cover: {bild: bilder/04_lippen.jpg, text: "GEISTER-|*MÄDCHEN*", zeile: "Sie leuchteten im Dunkeln", fokus: [0.52, 0.22], zoom: 1.0, farbe: 0.85}
+
 szenen:
   - {ab: Diese Frauen, typ: bild, bild: bilder/01_geistermaedchen.jpg, text: "SIE *LEUCHTETEN*|IM DUNKELN", wetter: [nebel, staub], fokus: [[0.5, 0.45], [0.5, 0.35]], farbe: 0.55}
   - {ab: Einer zerbrach, typ: bild, bild: bilder/02_zahnarzt.jpg, wetter: [nebel, staub], fokus: [[0.5, 0.5]], farbe: 0.35}

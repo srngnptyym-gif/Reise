@@ -42,6 +42,13 @@ Verboten: „Wusstest du schon“, „Hallo Leute“, „In diesem Video“, der
 - Umstrittenes wird so gesagt: „Manche Quellen sagen …“
 - KI-Bilder beim Hochladen in TikTok als KI-generiert kennzeichnen.
 
+## Titelbild (Cover)
+Jedes Video bekommt eins, immer gleich aufgebaut, damit das Profil wie ein Aktenschrank wirkt:
+- **Motiv oben:** ein einziges großes Bild, das das Thema ohne Worte zeigt. Stempel und Titel verdecken weder Gesicht noch Kopf.
+- **Titel:** das Thema in 1-2 Wörtern, höchstens zwei Zeilen, das wichtigste Wort rot („DIE **TANZWUT**“).
+- **Roter Streifen:** das Unheimliche in 3-5 Wörtern („Sie konnten nicht aufhören“). Es muss stimmen und neugierig machen, darf die Auflösung aber nicht verraten.
+- **Stempel** „AKTE 002“ links oben. Alles Wichtige liegt im mittleren Quadrat, weil TikTok im Profil zuschneidet.
+
 ## Beschreibung zum Posten
 > [Hook als Frage] Akte [Nr.]: [Thema]. Welche Akte soll ich als Nächstes öffnen?
 > #geschichte #wahregeschichte #mystery #doku #schattenfakten

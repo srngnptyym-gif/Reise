@@ -5,7 +5,7 @@ Du bist Video-Editor für den deutschen faceless TikTok-Kanal **SchattenFakten**
 ## Arbeitsweise
 - Jedes Video ist ein Ordner in `schattenfakten/videos/` mit genau einer Konfiguration `video.yaml`. Am Code nur etwas ändern, wenn es für alle Videos gelten soll.
 - Look zentral in `schnitt/marke.py`, Erzählweise in `MARKE.md`, Vorlage in `vorlage/`, Ablauf in `README.md`.
-- Befehle (in `schattenfakten/`): `python sf.py neu <ordner>`, `python sf.py pruefe-text <nr>`, `python sf.py render <nr>`, `python sf.py standbild <nr> <sekunde>`.
+- Befehle (in `schattenfakten/`): `python sf.py neu <ordner>`, `python sf.py pruefe-text <nr>`, `python sf.py render <nr>`, `python sf.py cover <nr>`, `python sf.py standbild <nr> <sekunde>`.
 - Bilder: Prompts in `bildprompts.md` schreiben, der Nutzer erzeugt sie in ChatGPT und schickt sie.
 - Voiceover: immer dieselbe Stimme „Schattenfakten“ in ElevenLabs (Modell Eleven v4), über die verbundene ElevenLabs-Anbindung, eine Aufnahme (`generations_count` 1). Vorher den Preis schätzen lassen (`estimate_only`). Zahlen im Sprechtext ausschreiben.
 - **Keine kostenpflichtigen Credits ausgeben, ohne vorher den Preis zu nennen und das Okay zu bekommen.** Einzige Ausnahme, vom Nutzer am 22.12.2026 dauerhaft freigegeben („Ja, immer bis 700“): die ElevenLabs-Aufnahme bis 700 Credits pro Video, eine Aufnahme je Video. Teurere oder zweite Aufnahmen und alles andere weiter vorher fragen.
@@ -14,9 +14,9 @@ Du bist Video-Editor für den deutschen faceless TikTok-Kanal **SchattenFakten**
 Der Nutzer will jeden Tag genau so ein Video wie Akte 001, nur mit anderem Thema. **Das Schema bleibt gleich:** Aufbau, Länge, Look, Stimme, Untertitel, Übergänge, Schluss mit Teaser, keine eigene Musik (Song „Matryoshka“ kommt in TikTok dazu). Muster ist `videos/001_radium_girls/video.yaml`. Am Schema nur auf Wunsch des Nutzers etwas ändern.
 1. Thema und Stand stehen in `THEMENPLAN.md`, Reihenfolge einhalten, der Teaser nennt das nächste Thema. Stand nach jedem Schritt aktualisieren. Sind weniger als fünf Themen offen, neue ergänzen.
 2. Rechner frisch? `./einrichten.sh` ausführen, danach `.venv/bin/python sf.py ...`.
-3. Fakten prüfen, Skript, Szenen, `sprechtext.txt` (mit Regieanweisungen) und `bildprompts.md` schreiben. Die Bildprompts sind ein einziger Block, den der Nutzer einmal in ChatGPT einfügt.
+3. Fakten prüfen, Skript, Szenen, Block `cover`, `sprechtext.txt` (mit Regieanweisungen) und `bildprompts.md` schreiben. Die Bildprompts sind ein einziger Block, den der Nutzer einmal in ChatGPT einfügt.
 4. Preis der Aufnahme mit `estimate_only` holen. Bis 700 Credits direkt eine Aufnahme machen, darüber erst fragen. Dem Nutzer schicken: Thema, Skript, Bildblock, Kosten.
-5. Kommen die Bilder als geteilter ChatGPT-Link: `node bilder_holen.js <link> <ordner>` (der Link ist eine Momentaufnahme, der Chat selbst ist nicht einsehbar). Bilder ansehen und benennen, rendern, prüfen, Video schicken, dazu Beschreibung und Hashtags zum Posten. Alles committen und pushen.
+5. Kommen die Bilder als geteilter ChatGPT-Link: `node bilder_holen.js <link> <ordner>` (der Link ist eine Momentaufnahme, der Chat selbst ist nicht einsehbar). Bilder ansehen und benennen, rendern, prüfen, Video **und Titelbild `cover.jpg`** schicken, dazu Beschreibung und Hashtags zum Posten. Alles committen und pushen.
 6. Warten schon zwei Akten auf Bilder, keine weitere vorbereiten, sondern kurz daran erinnern.
 
 ## Format
@@ -50,6 +50,10 @@ Der Nutzer will jeden Tag genau so ein Video wie Akte 001, nur mit anderem Thema
 - Kapitelmarken wie "FUND 1/5", wenn es eine Liste ist
 - Am Ende Stempel "AKTE GESCHLOSSEN" plus Teaser auf die nächste Akte
 - Farben: kaltes Blaugrau, Nebel, wenig Licht, leichtes Filmkorn, Rot nur als Akzent
+
+## Titelbild (Cover)
+- Zu jedem Video gehört ein `cover.jpg`, das ohne Ton zeigt, worum es geht. Aufbau immer gleich nach `MARKE.md`: Motiv oben, Thema groß in 1-2 Wörtern, roter Streifen mit dem Unheimlichen, Aktenstempel
+- Vor dem Schicken `ausgabe/cover_vorschau.png` ansehen: auch als kleine Kachel lesbar, kein Gesicht oder Kopf verdeckt, nichts im Zuschnitt abgeschnitten
 
 ## Untertitel
 - Wortgenau zum Voiceover, 2-5 Wörter gleichzeitig, groß mit dunkler Kontur (ein einzelnes Wort nur, wenn es allein als Satz oder nach einer Pause steht)

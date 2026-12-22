@@ -33,7 +33,14 @@ Werkzeuge einmal je Rechner: `animation/einrichten.sh <scratchpad>/werkzeug` (gi
 
 ## Erzählweise
 - **Erster Satz und erstes Bild = Thema.** Der Aufmacher (`aufmacher(...)`) steht ab Bild 0: zwei kurze Zeilen mit Fall und Jahr. Der gesprochene erste Satz sagt dasselbe in anderen Worten.
-- Danach sofort der stärkste Fakt, dann Ort und Zeit, dann kippt es, dann die Auflösung, eine Frage an die Zuschauer, „Akte geschlossen.“
+- **Der Anfang läuft immer wie im Mona-Lisa-Film** (vom Nutzer ausdrücklich gelobt: „behalte das bei“):
+  1. **Opener**, 0 bis 3 s: Hauptfigur oder Hauptgegenstand groß im Bild, mitten in der Tat, dazu der Aufmacher. Ein kurzer Satz: „Dieser Mann klaut die Mona Lisa.“
+  2. **Stärkster Fakt**, 3 bis 5,5 s: der Satz, bei dem man hängen bleibt. „Und einen ganzen Tag merkt es keiner.“
+  3. **Titelkarte** (`titelkarte(...)`), rund 1,7 s in einer Sprechpause: die Wörter schlagen einzeln ein.
+  4. **Ort und Zeit**, 2 bis 3 schnelle Bilder: „Paris, 1911. Ein Montag im August. Der Louvre ist zu.“ Stadtbild, Kalenderblatt, Gebäude.
+  5. **Hauptfigur vorstellen** mit `namensschild(...)` und einem Satz, der neugierig macht: „Vincenzo Peruggia ist trotzdem drin.“
+  Danach geht es direkt in die Handlung. Gibt es keine einzelne Hauptfigur, übernimmt der Gegenstand diese Rolle (das Schiff, die Stadt).
+- Nach dem Einstieg: Es kippt, dann die Auflösung, eine Frage an die Zuschauer, „Akte geschlossen.“
 - Höchstens zehn Wörter pro Satz, Gegenwart, konkret statt groß. Alle zehn Sekunden ein „Doch“ oder eine Frage.
 - **„Was wäre, wenn“:** Marke `{ art: 'WAS WÄRE, WENN' }` statt „WAHRE GESCHICHTE“, Aufmacher zum Beispiel „WAS WÄRE, WENN / DER STURM VON 1859 HEUTE KÄME“. Immer von einem echten, belegten Ereignis ausgehen. Was wirklich war und was gedacht ist, muss man beim Zuschauen unterscheiden können.
 - Düster, aber mit Respekt: keine Witze über Opfer, kein Blut, keine gezeigten Verletzungen. Lustig sind Behörden, Täter und Zufälle, nicht die Toten. Selbsttötung ist kein Thema.

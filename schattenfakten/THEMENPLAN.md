@@ -7,7 +7,7 @@ Stand: `fertig`, `wartet auf Bilder`, `offen`. Fakten werden erst geprüft, wenn
 | Akte | Thema | Kern | Stand |
 |---|---|---|---|
 | 001 | Die Geistermädchen | Radium in Leuchtfarbe, New Jersey ab 1917 | fertig |
-| 002 | Die Tanzwut | Straßburg 1518 | wartet auf Bilder |
+| 002 | Die Tanzwut | Straßburg 1518 | fertig |
 | 003 | Die Welle aus Sirup | Melasseflut in Boston, 1919 | offen |
 | 004 | Der tödliche Farbton | Arsen in grünen Kleidern und Tapeten, 19. Jahrhundert | offen |
 | 005 | Der Hof ohne Zeugen | Hinterkaifeck, Bayern 1922, bis heute ungeklärt | offen |

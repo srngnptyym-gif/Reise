@@ -49,28 +49,47 @@ def _stille(x):
     return [(a / SR, b / SR) for a, b in zip(k[::2], k[1::2]) if b - a > 0.03 * SR]
 
 
-def _schnittliste(x, woerter, zeiten, pause=0.25, pause_max=0.42):
-    """Setzt Pausen vor Schlüsselwörter (Zeichen …) und kürzt zu lange Lücken. Werte gelten im fertigen Video."""
-    pause, pause_max = pause * marke.TEMPO, pause_max * marke.TEMPO
-    still, aend = _stille(x), []
-    vergeben = set()
-    for w, (t, _) in zip(woerter, zeiten):
+def _schnittliste(x, woerter, zeiten, ziel=None, pause_max=0.42):
+    """Setzt die Pausen aus dem Skript, kürzt zu lange Lücken und streckt Satzpausen, falls das Video
+    sonst kürzer als `ziel` wäre. Alle Werte in Sekunden im fertigen Video."""
+    T = marke.TEMPO
+    still, soll, extra = _stille(x), {}, []
+
+    def luecke(n):
+        """Stille direkt vor Wort n, also nach dem Ende des Wortes davor (nicht mitten in einem Wort)."""
+        t, davor = zeiten[n][0], zeiten[n - 1][1] if n else 0.0
+        nah = [(abs((a + b) / 2 - t), i) for i, (a, b) in enumerate(still)
+               if min(davor, t) - 0.07 < (a + b) / 2 < t + 0.12 or a <= t <= b]
+        return min(nah)[1] if nah else None
+
+    for n, w in enumerate(woerter):
         if not w["pause"]:
             continue
-        nah = [(abs((a + b) / 2 - t), i) for i, (a, b) in enumerate(still) if a - 0.25 < t < b + 0.35]
-        if nah:
-            i = min(nah)[1]
-            a, b = still[i]
-            vergeben.add(i)
-            aend.append(((a + b) / 2, pause - (b - a)))
+        t, i = zeiten[n][0], luecke(n)
+        if i is not None:
+            soll[i] = w["pause"]
         else:
-            i0, i1 = max(0, int((t - 0.12) * SR)), int((t + 0.06) * SR)
+            i0, i1 = max(0, int((t - 0.07) * SR)), int((t + 0.06) * SR)
             e = uniform_filter1d(x[i0:i1].astype(np.float64) ** 2, int(0.012 * SR))
-            aend.append(((i0 + int(np.argmin(e))) / SR, pause))
+            extra.append(((i0 + int(np.argmin(e))) / SR, w["pause"] * T))
+    fest = set(soll)
     for i, (a, b) in enumerate(still):
-        if i not in vergeben and b - a > pause_max and a > 0.05 and b < len(x) / SR - 0.05:
-            aend.append(((a + b) / 2, pause_max - (b - a)))
-    return sorted(aend)
+        if i not in fest and (b - a) / T > pause_max and a > 0.05 and b < len(x) / SR - 0.05:
+            soll[i] = pause_max
+    if ziel:
+        dehnbar = {}
+        for n in range(1, len(woerter)):
+            if woerter[n - 1]["text"][-1] in ".!?" and not woerter[n]["pause"]:
+                i = luecke(n)
+                if i is not None and i not in fest:
+                    ist = soll.get(i, (still[i][1] - still[i][0]) / T)
+                    dehnbar[i] = (ist, max(ist, marke.ABSATZPAUSE_MAX if woerter[n]["absatz"] else marke.SATZPAUSE_MAX))
+        laenge = len(x) / SR / T + sum(d for _, d in extra) / T + sum(v - (still[i][1] - still[i][0]) / T for i, v in soll.items())
+        spiel = sum(m - ist for ist, m in dehnbar.values())
+        if laenge < ziel and spiel > 0:
+            q = min(1.0, (ziel - laenge) / spiel)
+            soll.update({i: ist + q * (m - ist) for i, (ist, m) in dehnbar.items()})
+    return sorted(extra + [((still[i][0] + still[i][1]) / 2, v * T - (still[i][1] - still[i][0])) for i, v in soll.items()])
 
 
 def _anwenden(x, aend):
@@ -108,7 +127,7 @@ def stimme(k):
     x = roh[int(anf * SR):int(min(len(roh) / SR, end + 0.12) * SR)].copy()
     zeiten = [(max(0, a - anf), max(0.05, b - anf)) for a, b in zeiten]
     vorher = [g[0] for g in gehoert if g[2] < anf]
-    x, karte = _anwenden(x, _schnittliste(x, k["woerter"], zeiten))
+    x, karte = _anwenden(x, _schnittliste(x, k["woerter"], zeiten, None if k.get("testclip") else marke.LAENGE_ZIEL[0] + 0.3))
 
     def neu(t):
         return t + next((v for p, v in reversed(karte) if t >= p - 0.02), 0.0)
@@ -120,10 +139,17 @@ def stimme(k):
         zeiten2 = [(neu(a) / marke.TEMPO, neu(b) / marke.TEMPO) for a, b in zeiten]
     # Wortanfänge an echte Einsätze nach Stille anpassen (die Erkennung rastert in 0,08 s)
     for a, b in _stille(x):
-        for i, (s, e) in enumerate(zeiten2):
-            if a - 0.05 < s < b or abs(s - b) < 0.09:
-                zeiten2[i] = (b, max(e, b + 0.05))
-                break
+        # Welches Wort folgt der Stille? Zuerst das mit Pause im Skript, dann ein Satzanfang, sonst das nächste
+        w = k["woerter"]
+        nah = [(0 if w[i]["pause"] else 1 if i and w[i - 1]["text"][-1] in ".!?:,;" else 2, abs(s - b), i)
+               for i, (s, _) in enumerate(zeiten2) if a - 0.05 < s < b + 0.12]
+        if nah and (b - a > 0.08 or min(nah)[1] < 0.09):
+            i = min(nah)[2]
+            zeiten2[i] = (b, max(zeiten2[i][1], b + 0.05))
+            for j in range(i - 1, -1, -1):  # Wörter davor enden spätestens mit Beginn der Stille
+                if zeiten2[j][1] <= a:
+                    break
+                zeiten2[j] = (min(zeiten2[j][0], a - 0.08 * (i - j)), a)
     zeiten2 = [(s, max(e, s + 0.05)) for s, e in zeiten2]
     for i in range(1, len(zeiten2)):
         if zeiten2[i][0] <= zeiten2[i - 1][0]:
@@ -135,8 +161,8 @@ def _db(d):
     return 10 ** (d / 20)
 
 
-def mische(k, st, dauer, effekte, ziel):
-    """effekte: [(zeit, name, lautstärke-faktor)]. Schreibt die fertige Tonspur."""
+def mische(k, st, dauer, effekte, ziel, pausen=()):
+    """effekte: [(zeit, name, lautstärke-faktor)], pausen: [(von, bis)] mit Musikstopp. Schreibt die fertige Tonspur."""
     rng = np.random.default_rng(int(k["akte"]) if str(k["akte"]).isdigit() else 7)
     n = int(dauer * SR)
     t = k["ton"]
@@ -156,7 +182,12 @@ def mische(k, st, dauer, effekte, ziel):
     # Musik weicht der Stimme aus
     h = np.sqrt(uniform_filter1d(s ** 2, int(0.12 * SR)) + 1e-12)
     duck = 1 - 0.55 * np.clip(h / (np.percentile(h, 90) + 1e-9), 0, 1)
-    bett = (m + a) * uniform_filter1d(duck, int(0.08 * SR))[:, None]
+    huelle = uniform_filter1d(duck, int(0.08 * SR))
+    stopp = np.ones(n)
+    for von, bis in pausen:
+        stopp[int(von * SR):int(bis * SR)] = 0.07
+    huelle = huelle * uniform_filter1d(stopp, int(0.03 * SR))
+    bett = (m + a) * huelle[:, None]
     fx = np.zeros((n, 2))
     for zeit, name, g in effekte:
         kl = klang.effekt(name, rng) * _db(t["sfx_db"]) * g

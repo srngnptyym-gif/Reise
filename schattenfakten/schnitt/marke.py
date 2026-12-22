@@ -19,7 +19,9 @@ SCHRIFT_AKTE = SCHRIFTEN / "SpecialElite-Regular.ttf"
 B, H, FPS = 1080, 1920, 30
 TEMPO = 1.25
 LAENGE_ZIEL = (65.0, 75.0)
-LAENGE_MIN = 62.0
+LAENGE_MIN = 62
+SPANNUNGSPAUSE = 0.5   # ab dieser Länge setzt die Musik aus und das Bild wird dunkler
+SATZPAUSE_MAX, ABSATZPAUSE_MAX = 0.65, 1.2   # so weit dürfen Pausen wachsen, wenn das Video sonst zu kurz wäre.0
 LAUTHEIT = -14.0  # LUFS, üblicher Zielwert für Social Media
 SPITZE = -1.0     # dBTP
 

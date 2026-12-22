@@ -17,6 +17,7 @@ Geprüft am 22.12.2026 per Websuche. Grundlage waren die Zusammenfassungen der S
 | Radium verhält sich wie Kalzium, Halbwertszeit 1600 Jahre | belegt | [Wikipedia: Radium-226](https://en.wikipedia.org/wiki/Radium-226) |
 | Fünf Klägerinnen, Vergleich 1928, 10.000 $ plus 600 $ im Jahr | belegt | [Environmental History](https://environmentalhistory.org/?p=308), [Wikipedia](https://en.wikipedia.org/wiki/Radium_Girls) |
 | Fall stärkte Arbeitnehmerrechte | belegt | [Wikipedia](https://en.wikipedia.org/wiki/Radium_Girls) |
+| Zähne wurden locker oder mussten gezogen werden, die Wunden heilten nicht | belegt | [Philadelphia Inquirer](https://www.inquirer.com/philly/health/medical-mystery-dental-pain-that-grew-agonizing-then-deadly-20180223.html), [EBSCO](https://www.ebsco.com/research-starters/womens-studies-and-feminism/radium-girls) |
 
 ## Bewusst weggelassen
 - „Die Gräber strahlen bis heute messbar“: Messungen am Grab zeigten nichts Auffälliges.

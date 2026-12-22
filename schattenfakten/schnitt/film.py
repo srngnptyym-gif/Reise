@@ -28,6 +28,8 @@ class Film:
         self.beat = 60 / k["ton"]["bpm"]
         self.luts = {n: g.lut(n) for n in marke.THEMEN}
         self.schlaege = [zeiten[i][0] for i, w in enumerate(k["woerter"]) if w["schlag"]]
+        self.pausen = [(zeiten[i - 1][1], zeiten[i][0] - 0.05) for i, w in enumerate(k["woerter"])
+                       if i and w["pause"] and w["pause"] >= marke.SPANNUNGSPAUSE and zeiten[i][0] - zeiten[i - 1][1] > 0.3]
         self.quellen = {}
         self._baue_szenen()
         self._baue_untertitel()
@@ -122,6 +124,8 @@ class Film:
             if s["typ"] == "ende":
                 aus.append((s["von"] + 0.2, "stempel", 1.25))
         aus += [(t, "punch", 0.9) for t in self.schlaege]
+        for a, b in self.pausen:
+            aus += [(a + 0.06, "herz", 1.0), (b - 0.45, "sog", 0.5), (b, "wucht", 1.0)]
         return sorted(aus)
 
     # ---------- Farbe ----------
@@ -471,6 +475,9 @@ class Film:
         t = n / FPS
         s = self.szene(t)
         f = self._uebergang(self._grund(s, t, n), s, t, n)
+        for a, b in self.pausen:  # Spannungspause: Licht geht runter, beim Wort schlagartig wieder an
+            if a <= t < b:
+                f = cv2.convertScaleAbs(f, alpha=1 - 0.55 * weich(min(1, (t - a) / 0.3)))
         f = self._oberflaeche(f, s, t, n)
         thema = self._thema(s, t)
         self._kopf(f, s, t, thema)

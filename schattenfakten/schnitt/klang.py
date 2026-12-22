@@ -96,6 +96,17 @@ def effekt(name, rng):
         tuck = _filter(rng.standard_normal(len(t)), "lowpass", 1700) * np.exp(-t * 48)
         tief = np.sin(2 * np.pi * np.cumsum(58 + 130 * np.exp(-t * 38)) / SR) * np.exp(-t * 10)
         return _norm(tuck * 1.6 + tief)
+    if name == "herz":  # doppelter Herzschlag für Spannungspausen
+        t = _t(0.5)
+        schlag = lambda v: np.where(t >= v, np.sin(2 * np.pi * 52 * (t - v)) * np.exp(-np.maximum(0, t - v) * 20), 0)
+        return _norm(schlag(0.0) + 0.75 * schlag(0.19))
+    if name == "sog":  # anschwellendes Rauschen, reißt beim Schlüsselwort ab
+        t = _t(0.45)
+        return _norm(_filter(rng.standard_normal(len(t)), "bandpass", (500, 5000)) * (t / t[-1]) ** 3)
+    if name == "wucht":  # tiefer Einschlag auf dem Schlüsselwort
+        t = _t(1.1)
+        tief = np.sin(2 * np.pi * np.cumsum(38 + 110 * np.exp(-t * 20)) / SR) * np.exp(-t * 4)
+        return _norm(tief + 0.35 * _filter(rng.standard_normal(len(t)), "lowpass", 900) * np.exp(-t * 22))
     if name == "tick":
         t = _t(0.03)
         return _norm(_filter(rng.standard_normal(len(t)), "highpass", 1800) * np.exp(-t * 180))

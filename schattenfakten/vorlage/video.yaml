@@ -4,6 +4,7 @@ stimme: stimme.mp3        # Voiceover in diesen Ordner legen (mp3, wav oder m4a)
 # fund_gesamt: 5          # nur bei Listen, dann in den Szenen "fund: 1" usw.
 
 # *Wort* = rot im Untertitel · **Wort** = rot + roter Farbschlag · … = kurze Pause davor
+# [0.8] = Spannungspause in Sekunden: Musik stoppt, Bild wird dunkler, das Wort schlägt ein. Kostet keine Stimm-Credits.
 # Ziel: 200-230 Wörter. Prüfen mit: python sf.py pruefe-text <nr>
 skript: |
   [Hook: ein Satz, der sofort das Thema und das *Unheimliche* zeigt.]

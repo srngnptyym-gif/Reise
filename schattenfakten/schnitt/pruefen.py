@@ -77,6 +77,9 @@ def pruefen(k, zeiten, info, video, dauer):
         if xs.max() - xs.min() > marke.B - 2 * marke.RAND_RECHTS + 30 or unten > marke.H - marke.RAND_UNTEN:
             breit.append(" ".join(u["zeilen"]))
     pruefe("Untertitel im sicheren Bereich", not breit, "; ".join(breit) or "alle")
+    falsch = [w["text"] for i, w in enumerate(film.k["woerter"])
+              if i and w["pause"] and film.zeiten[i][0] - film.zeiten[i - 1][1] < 0.55 * w["pause"]]
+    pruefe("Pausen sitzen vor dem richtigen Wort", not falsch, "fehlt vor: " + ", ".join(falsch) if falsch else "alle")
     lang = []
     for s in film.k["szenen"]:
         gr = s["schuesse"] + [s["bis"]]

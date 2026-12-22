@@ -73,7 +73,7 @@ def rendern(k):
             print(f"ACHTUNG: Endlänge {dauer:.1f} s liegt außerhalb von {lo:.0f}-{hi:.0f} s.")
     film = Film(k, zeiten, dauer)
     aus = k["ausgabe"]
-    mix = ton.mische(k, st, dauer, film.ereignisse(), aus / "ton.wav")
+    mix = ton.mische(k, st, dauer, film.ereignisse(), aus / "ton.wav", film.pausen)
     n, kerne = film.bilder_n, max(1, os.cpu_count() or 1)
     grenzen = np.linspace(0, n, min(kerne, max(1, n // 30)) + 1).astype(int)
     k2 = {**k, "szenen": k["szenen"]}

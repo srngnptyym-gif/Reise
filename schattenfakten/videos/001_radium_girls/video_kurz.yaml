@@ -1,0 +1,73 @@
+# AKTE 001: Die Geistermädchen, kurze Fassung mit Spannungspausen
+akte: 1
+stimme: stimme.mp3
+
+# *Wort* = rot · **Wort** = rot + Farbschlag · … = kurze Pause · [0.8] = Spannungspause in Sekunden (Musik stoppt)
+skript: |
+  Diese Frauen leuchteten im *Dunkeln*. Und genau das hat viele von ihnen [0.6] *umgebracht*.
+  Einer zerbrach der *Kiefer*. In der Hand ihres Zahnarztes.
+  Wie ist das möglich?
+
+  New Jersey, ab 1917. Junge Frauen bemalen Zifferblätter. Die Farbe leuchtet von allein.
+  Den Pinsel spitzen sie an. … Mit den *Lippen*.
+  Strich. Schlucken. Strich. Schlucken.
+  Gefährlich? Die Chefs sagen: [0.6] *Harmlos*.
+
+  Manche bemalen sich die Nägel. Sogar die *Zähne*. Zum Spaß.
+  Nachts leuchten Haut und Haare. Man nennt sie: [0.7] *Geistermädchen*.
+
+  Doch in der Farbe steckt [1.0] **Radium**.
+  Erst verlieren sie Zähne. Dann heilen die Wunden nicht.
+  1922. Mollie Maggia stirbt. Mit *24*.
+  Offizielle Todesursache: … Syphilis. [0.5] *Falsch*.
+
+  Ein Harvard-Forscher warnt die Firma. Und der Chef? [0.8] Er *fälscht* den Bericht.
+  Jedes Mädchen ist in perfektem Zustand.
+
+  Dann wird Mollies Grab geöffnet. Ihre Knochen sind [1.0] **radioaktiv**.
+  Der Körper hält Radium für Kalzium. Er baut es in die Knochen ein.
+  Nach *1600* Jahren ist erst die Hälfte zerfallen.
+
+  Fünf kranke Frauen klagen. Die Firma zahlt. *10.000* Dollar für jede.
+  Gesund werden sie nicht mehr.
+  Hättest du der Firma *geglaubt*?
+
+  Akte geschlossen. Nächste Akte: Eine Stadt, die nicht aufhören konnte zu *tanzen*.
+
+ton: {bpm: 143, beat: true, atmo: fabrik}
+
+# farbe: 0.5 lässt das grünliche Leuchten der Bilder durch, der Rest bleibt kalt eingefärbt
+szenen:
+  - {ab: Diese Frauen, typ: bild, bild: bilder/01_geistermaedchen.jpg, text: "SIE *LEUCHTETEN*|IM DUNKELN", wetter: [nebel, staub], fokus: [[0.5, 0.45], [0.5, 0.35]], farbe: 0.55}
+  - {ab: Einer zerbrach, typ: bild, bild: bilder/02_zahnarzt.jpg, wetter: [nebel, staub], fokus: [[0.5, 0.5]], farbe: 0.35}
+  - {ab: In der Hand, typ: bild, bild: bilder/02_zahnarzt.jpg, wetter: [staub], kamera: rein, zoom: 1.45, fokus: [[0.75, 0.6]], farbe: 0.35, uebergang: punch}
+  - {ab: Wie ist, typ: wort, text: "WIE?"}
+  - {ab: New Jersey, typ: wort, text: "NEW|JERSEY", zusatz: "USA, ab 1917"}
+  - {ab: Junge Frauen, typ: bild, bild: bilder/03_fabriksaal.jpg, fokus: [[0.5, 0.45], [0.8, 0.78], [0.4, 0.75]], farbe: 0.4}
+  - {ab: Den Pinsel, typ: bild, bild: bilder/04_lippen.jpg, fokus: [[0.4, 0.45], [0.55, 0.28]], farbe: 0.55}
+  - {ab: Strich Schlucken, typ: bild, bild: bilder/04_lippen.jpg, kamera: rein, zoom: 1.5, fokus: [[0.6, 0.29]], farbe: 0.55, uebergang: punch}
+  - {ab: Gefährlich, typ: bild, bild: bilder/07_zifferblatt.jpg, fokus: [[0.85, 0.35]], zoom: 1.3, farbe: 0.5}
+  - {ab: Harmlos, typ: wort, text: "*HARMLOS*?", zusatz: "So hieß es damals"}
+  - {ab: Manche bemalen, typ: bild, bild: bilder/05_naegel.jpg, fokus: [[0.5, 0.5], [0.6, 0.55]], farbe: 0.55}
+  - {ab: Sogar die, typ: bild, bild: bilder/04_lippen.jpg, kamera: raus, zoom: 1.5, fokus: [[0.6, 0.29]], farbe: 0.55, uebergang: punch}
+  - {ab: Nachts leuchten, typ: bild, bild: bilder/06_heimweg.jpg, wetter: [nebel, regen], fokus: [[0.5, 0.45], [0.5, 0.35]], farbe: 0.45}
+  - {ab: Man nennt, typ: bild, bild: bilder/01_geistermaedchen.jpg, kamera: runter, zoom: 1.4, fokus: [[0.5, 0.5]], farbe: 0.55}
+  - {ab: Geistermädchen, typ: wort, text: "GEISTER-|MÄDCHEN", thema: eis}
+  - {ab: Doch in, typ: bild, bild: bilder/07_zifferblatt.jpg, wetter: [nebel, funken], fokus: [[0.65, 0.5], [0.85, 0.4]], farbe: 0.55}
+  - {ab: Radium, typ: wort, text: RADIUM, uebergang: blitz}
+  - {ab: Erst verlieren, typ: bild, bild: bilder/02b_zahnarzt.jpg, kamera: rein, fokus: [[0.4, 0.5], [0.8, 0.48]], wetter: [flackern, staub], farbe: 0.35}
+  - {ab: 1922 Mollie, typ: figur, bild: bilder/08_mollie.png, thema: eis, text: "MOLLIE MAGGIA", zusatz: "Symbolbild · gestorben 1922"}
+  - {ab: Offizielle, typ: dokument, kopf: Todesursache, zitat: "Syphilis", text_ab: Syphilis}
+  - {ab: Falsch, typ: wort, text: FALSCH, thema: signal, uebergang: glitch}
+  - {ab: Ein Harvard-Forscher, typ: bild, bild: bilder/03_fabriksaal.jpg, kamera: links, fokus: [[0.6, 0.35], [0.3, 0.5]], farbe: 0.3}
+  - {ab: Und der Chef, typ: bild, bild: bilder/09_chef.jpg, fokus: [[0.5, 0.5], [0.7, 0.6]], farbe: 0.3}
+  - {ab: Jedes Mädchen, typ: dokument, kopf: "Bericht an das Amt", zitat: "Jedes Mädchen in perfektem Zustand", text_ab: Mädchen}
+  - {ab: Dann wird, typ: bild, bild: bilder/10_grab.jpg, wetter: [nebel, regen], fokus: [[0.5, 0.55], [0.4, 0.68]], farbe: 0.35}
+  - {ab: radioaktiv, typ: wort, text: "RADIO-|AKTIV", uebergang: blitz}
+  - {ab: Der Körper, typ: bild, bild: bilder/11_knochen.jpg, fokus: [[0.5, 0.4], [0.5, 0.62], [0.5, 0.24]], farbe: 0.5}
+  - {ab: Nach 1600, typ: zahl, zahl: 1600, einheit: Jahre, zusatz: "bis die Hälfte zerfallen ist"}
+  - {ab: Fünf kranke, typ: bild, bild: bilder/12_gericht.jpg, kamera: raus, zoom: 0.88, fokus: [[0.5, 0.5], [0.5, 0.55]], farbe: 0.3}
+  - {ab: 10.000 Dollar, typ: zahl, zahl: 10000, einheit: Dollar, zusatz: "pro Frau, 1928, dazu eine Rente"}
+  - {ab: Gesund werden, typ: bild, bild: bilder/01b_geistermaedchen.jpg, kamera: raus, fokus: [[0.5, 0.45], [0.5, 0.35]], farbe: 0.5}
+  - {ab: Hättest du, typ: wort, text: "UND *DU*?", zusatz: "Schreib es in die Kommentare", thema: tiefe}
+  - {ab: Akte geschlossen, typ: ende, teaser: "DIE STADT, DIE *TANZTE*", teaser_ab: Nächste Akte}

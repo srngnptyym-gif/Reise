@@ -27,7 +27,8 @@ def norm(wort):
 
 
 def skript_woerter(text):
-    """Zerlegt das Skript. *Wort* = rot im Untertitel, **Wort** = rot + Farbschlag, … = kurze Pause davor."""
+    """Zerlegt das Skript. *Wort* = rot im Untertitel, **Wort** = rot + Farbschlag.
+    … = kurze Pause vor dem nächsten Wort, [0.8] = Spannungspause in Sekunden (im fertigen Video)."""
     aus, pause, absatz = [], False, True
     for zeile in text.splitlines():
         zeile = zeile.split("#")[0].strip()
@@ -36,7 +37,11 @@ def skript_woerter(text):
         absatz = True
         for roh in zeile.split():
             if roh in ("…", "..."):
-                pause = True
+                pause = 0.25
+                continue
+            lang = re.fullmatch(r"\[(\d+(?:[.,]\d+)?)\]", roh)
+            if lang:
+                pause = min(2.0, float(lang[1].replace(",", ".")))
                 continue
             stark = roh.startswith("**")
             rot = roh.startswith("*")

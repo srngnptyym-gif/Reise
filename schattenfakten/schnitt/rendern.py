@@ -56,7 +56,8 @@ def dauer_von(k, st):
     return round((len(st) / ton.SR + NACHLAUF) * marke.FPS) / marke.FPS
 
 
-def rendern(k):
+def rendern(k, nur_ton=False):
+    """nur_ton: Bilder des letzten Renderns behalten und nur die Tonspur neu mischen."""
     t0 = time.time()
     st, zeiten, info = vorbereiten(k)
     dauer = dauer_von(k, st)
@@ -74,6 +75,16 @@ def rendern(k):
     film = Film(k, zeiten, dauer)
     aus = k["ausgabe"]
     mix = ton.mische(k, st, dauer, film.ereignisse(), aus / "ton.wav", film.pausen)
+    ziel = aus / f"akte_{film.nummer()}.mp4"
+    if nur_ton:
+        if not ziel.exists():
+            raise SystemExit("Es gibt noch kein Video, dessen Ton getauscht werden kann. Bitte zuerst rendern.")
+        alt = ziel.replace(aus / "alt.mp4")
+        subprocess.run([marke.ffmpeg(), "-v", "error", "-y", "-i", str(alt), "-i", str(aus / "ton.wav"), "-map", "0:v", "-map", "1:a",
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", "-shortest", str(ziel)], check=True)
+        alt.unlink()
+        print(f"Ton neu gemischt in {time.time() - t0:.0f} s: {ziel}")
+        return ziel, film, dict(info, **mix)
     n, kerne = film.bilder_n, max(1, os.cpu_count() or 1)
     grenzen = np.linspace(0, n, min(kerne, max(1, n // 30)) + 1).astype(int)
     k2 = {**k, "szenen": k["szenen"]}
@@ -83,7 +94,6 @@ def rendern(k):
         teile = pool.map(_teil, auftraege)
     liste = aus / "teile.txt"
     liste.write_text("".join(f"file '{t.name}'\n" for t in teile), encoding="utf-8")
-    ziel = aus / f"akte_{film.nummer()}.mp4"
     subprocess.run([marke.ffmpeg(), "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(liste), "-i", str(aus / "ton.wav"),
                     "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
                     "-video_track_timescale", "15360", "-movflags", "+faststart", "-shortest", str(ziel)], check=True)

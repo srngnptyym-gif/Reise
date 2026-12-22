@@ -26,6 +26,7 @@ class Film:
         self.k, self.zeiten, self.dauer = k, zeiten, dauer
         self.bilder_n = int(round(dauer * FPS))
         self.beat = 60 / k["ton"]["bpm"]
+        self.takt_start = float(k["ton"]["takt_start"])
         self.luts = {n: g.lut(n) for n in marke.THEMEN}
         self.schlaege = [zeiten[i][0] for i, w in enumerate(k["woerter"]) if w["schlag"]]
         self.pausen = [(zeiten[i - 1][1], zeiten[i][0] - 0.05) for i, w in enumerate(k["woerter"])
@@ -129,6 +130,10 @@ class Film:
         return sorted(aus)
 
     # ---------- Farbe ----------
+    def _takt(self, t):
+        """Zeit in Schlägen des Songs; ganze Zahlen liegen genau auf dem Beat."""
+        return (t - self.takt_start) / self.beat + 1e-6
+
     def _thema(self, s, t):
         if any(a - 0.07 <= t < a + self.beat * 1.5 for a in self.schlaege) and s["typ"] != "ende":
             return "signal"
@@ -137,7 +142,7 @@ class Film:
         if s["typ"] == "ende":
             return "tiefe"
         l = self.k["farbe"]["themen"]
-        return l[int(t / (self.beat * self.k["farbe"]["wechsel_beats"])) % len(l)]
+        return l[int(np.floor(self._takt(t) / self.k["farbe"]["wechsel_beats"])) % len(l)]
 
     def _tabelle(self, s, t):
         # kurzer weicher Wechsel über 3 Bilder statt hartem Flackern
@@ -162,7 +167,7 @@ class Film:
         return self.quellen[pfad]
 
     def _puls(self, t):
-        return float(np.exp(-((t / self.beat) % 1) * 5))
+        return float(np.exp(-(self._takt(t) % 1) * 5))
 
     def _bild(self, s, t, tab):
         q, _ = self._quelle(s["bild"])
@@ -206,7 +211,7 @@ class Film:
 
     def _karte(self, s, t, tab, dunkler=1.0):
         gr = g.karte_grund()
-        beat = int(t / self.beat)
+        beat = int(np.floor(self._takt(t)))
         geist = g.geistertext(s["text"].upper()) if s.get("text") else None
         art = MUSTER[(beat + s["nr"]) % (4 if geist is not None else 3)]
         m = g.muster(art, t - s["von"], geist)

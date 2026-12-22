@@ -4,6 +4,7 @@
   python sf.py neu 007_mein_thema     neues Video aus der Vorlage anlegen
   python sf.py pruefe-text 007        Skript zählen und Konfiguration prüfen (ohne Voiceover)
   python sf.py render 007             Video rendern und Qualitätskontrolle ausführen
+  python sf.py ton 007                nur den Ton neu mischen (Bilder bleiben) und prüfen
   python sf.py standbild 007 12.5     ein Einzelbild ansehen (Sekunde 12,5)
 """
 import shutil
@@ -29,9 +30,9 @@ def pruefe_text(pfad):
     from schnitt import konfig, marke
     k = yaml.safe_load((pfad / "video.yaml").read_text(encoding="utf-8"))
     w = konfig.skript_woerter(k["skript"])
-    # Erfahrungswert: rund 2,5 gesprochene Wörter pro Sekunde vor dem Beschleunigen
-    s = len(w) / 2.5 / marke.TEMPO + sum(x["pause"] for x in w) * 0.2 + 0.9
-    print(f"{len(w)} Wörter, geschätzte Endlänge {s:.0f} s (Ziel 65-75 s, das sind etwa 200-230 Wörter)")
+    # Erfahrungswert der Stimme „Schattenfakten“: 2,3 Wörter pro Sekunde vor dem Beschleunigen, dazu die Pausen aus dem Skript
+    s = len(w) / 2.3 / marke.TEMPO + sum(x["pause"] or 0 for x in w) + 0.9
+    print(f"{len(w)} Wörter, geschätzte Endlänge {s:.0f} s (Ziel 65-75 s, das sind etwa 170-200 Wörter mit Spannungspausen)")
     pos, ok = 0, True
     for n, sz in enumerate(k["szenen"], 1):
         i = konfig.finde(w, str(sz.get("ab", "")), pos)
@@ -65,9 +66,9 @@ def main():
         return
     from schnitt import konfig, rendern
     k = konfig.lade(pfad)
-    if befehl == "render":
+    if befehl in ("render", "ton"):
         from schnitt import pruefen
-        video, film, info = rendern.rendern(k)
+        video, film, info = rendern.rendern(k, nur_ton=befehl == "ton")
         gut = pruefen.pruefen(k, film.zeiten, info, video, film.dauer)
         print("Qualitätskontrolle bestanden." if gut else "Qualitätskontrolle NICHT bestanden.")
         print(f"Einzelbilder zum Ansehen: {k['ausgabe'] / 'pruefung'}")

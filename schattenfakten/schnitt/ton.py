@@ -168,7 +168,9 @@ def mische(k, st, dauer, effekte, ziel, pausen=()):
     t = k["ton"]
     s = np.zeros(n, np.float64)
     s[:min(n, len(st))] = st[:n]
-    if t["musik"]:
+    if t["tiktok_song"]:  # der Song kommt erst in TikTok dazu, hier bleibt nur Stimme, Effekte und Atmosphäre
+        m = np.zeros((n, 2))
+    elif t["musik"]:
         pfad = k["ordner"] / t["musik"]
         if not pfad.exists():
             raise SystemExit(f"Musikdatei fehlt: {t['musik']}")

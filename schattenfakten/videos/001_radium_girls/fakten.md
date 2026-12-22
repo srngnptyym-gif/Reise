@@ -18,6 +18,7 @@ Geprüft am 22.12.2026 per Websuche. Grundlage waren die Zusammenfassungen der S
 | Fünf Klägerinnen, Vergleich 1928, 10.000 $ plus 600 $ im Jahr | belegt | [Environmental History](https://environmentalhistory.org/?p=308), [Wikipedia](https://en.wikipedia.org/wiki/Radium_Girls) |
 | Fall stärkte Arbeitnehmerrechte | belegt | [Wikipedia](https://en.wikipedia.org/wiki/Radium_Girls) |
 | Zähne wurden locker oder mussten gezogen werden, die Wunden heilten nicht | belegt | [Philadelphia Inquirer](https://www.inquirer.com/philly/health/medical-mystery-dental-pain-that-grew-agonizing-then-deadly-20180223.html), [EBSCO](https://www.ebsco.com/research-starters/womens-studies-and-feminism/radium-girls) |
+| Teaser: 1518 tanzten in Straßburg Menschen tagelang (50 bis 400, Zahl und Todesfälle umstritten) | belegt, Details umstritten | [National Geographic](https://www.nationalgeographic.com/history/article/dancing-plague-of-1518-strasbourg-choreomania), [Public Domain Review](https://publicdomainreview.org/essay/the-dancing-plague-of-1518/) |
 
 ## Bewusst weggelassen
 - „Die Gräber strahlen bis heute messbar“: Messungen am Grab zeigten nichts Auffälliges.
@@ -25,4 +26,4 @@ Geprüft am 22.12.2026 per Websuche. Grundlage waren die Zusammenfassungen der S
 - „Die Chemiker schützten sich mit Bleischirmen“: in der Suche nicht bestätigt.
 
 ## Noch offen
-- Teaser zur nächsten Akte (Tanzwut, Straßburg 1518) wird geprüft, sobald die Akte dran ist.
+- Akte 002 (Tanzwut, Straßburg 1518): Einzelheiten prüfen, sobald das Skript entsteht.

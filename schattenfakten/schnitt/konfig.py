@@ -82,7 +82,8 @@ def lade(ordner):
     k["stimme_pfad"] = ordner / k["stimme"]
     k.setdefault("testclip", False)
     k.setdefault("fund_gesamt", 0)
-    k["ton"] = {"bpm": 143, "beat": True, "musik": None, "musik_start": 0.0, "atmo": "wind",
+    k["ton"] = {"bpm": 143, "beat": True, "musik": None, "musik_start": 0.0, "tiktok_song": None,
+                "takt_start": 0.0, "atmo": "wind",
                 "musik_db": -24, "atmo_db": -33, "sfx_db": -17, **(k.get("ton") or {})}
     k["farbe"] = {"wechsel_beats": 2, "themen": marke.FARBWECHSEL, **(k.get("farbe") or {})}
     k["woerter"] = skript_woerter(k["skript"])

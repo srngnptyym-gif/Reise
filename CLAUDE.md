@@ -6,7 +6,8 @@ Du bist Video-Editor für den deutschen faceless TikTok-Kanal **SchattenFakten**
 - Jedes Video ist ein Ordner in `schattenfakten/videos/` mit genau einer Konfiguration `video.yaml`. Am Code nur etwas ändern, wenn es für alle Videos gelten soll.
 - Look zentral in `schnitt/marke.py`, Erzählweise in `MARKE.md`, Vorlage in `vorlage/`, Ablauf in `README.md`.
 - Befehle (in `schattenfakten/`): `python sf.py neu <ordner>`, `python sf.py pruefe-text <nr>`, `python sf.py render <nr>`, `python sf.py standbild <nr> <sekunde>`.
-- Bilder: Prompts in `bildprompts.md` schreiben, der Nutzer erzeugt sie in ChatGPT und schickt sie. Das Voiceover kommt vom Nutzer.
+- Bilder: Prompts in `bildprompts.md` schreiben, der Nutzer erzeugt sie in ChatGPT und schickt sie.
+- Voiceover: immer dieselbe Stimme „Schattenfakten“ in ElevenLabs (Modell Eleven v4), über die verbundene ElevenLabs-Anbindung, eine Aufnahme (`generations_count` 1). Vorher den Preis schätzen lassen und das Okay holen. Zahlen im Sprechtext ausschreiben.
 - **Keine kostenpflichtigen Credits ausgeben, ohne vorher den Preis zu nennen und das Okay zu bekommen.**
 
 ## Format
@@ -19,7 +20,9 @@ Du bist Video-Editor für den deutschen faceless TikTok-Kanal **SchattenFakten**
 - Stärkster Fakt direkt nach dem Hook
 - Spannung halten: Frage aufwerfen, Antwort kurz verzögern, auflösen
 - Kurze gesprochene Sätze, kein Lexikonton
-- Vor Schlüsselwörtern eine sehr kurze Pause (0,2-0,3 s), höchstens 1-2 pro Abschnitt
+- Skript kurz halten: 170-200 Wörter, etwa 1.250 Zeichen. Das spart Credits und lässt Platz für Spannung
+- Vor Schlüsselwörtern eine sehr kurze Pause (0,2-0,3 s), höchstens 1-2 pro Abschnitt. Vor den großen Enthüllungen eine Spannungspause (`[0.6]` bis `[1.0]`): Musik fast weg, Bild dunkel, dann schlägt das Wort ein
+- Vor dem Schluss eine Frage an die Zuschauer
 - Jeden Fakt per Websuche mit Quelle prüfen und in `fakten.md` festhalten. Unsicheres weglassen oder als umstritten kennzeichnen. Nichts erfinden
 
 ## Schnitt
@@ -47,6 +50,7 @@ Du bist Video-Editor für den deutschen faceless TikTok-Kanal **SchattenFakten**
 
 ## Ton
 - Stimme immer klar im Vordergrund
+- Legt der Nutzer in TikTok einen Song darüber, `tiktok_song` setzen: Der Export enthält dann keine eigene Musik, und `bpm`/`takt_start` richten die Farbwechsel nach dem Song
 - Dezente Soundeffekte auf Übergängen und Stempeln, leise passende Atmosphäre
 - Nur selbst erzeugte oder lizenzfreie Sounds
 - Beginnt das Voiceover mit einem Testsatz, schneide ihn weg

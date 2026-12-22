@@ -2,19 +2,19 @@
 
 **Versprechen:** Wahre Geschichte, die sich wie ein Horrorfilm anfühlt. Jede Folge ist eine Akte, die geöffnet und wieder geschlossen wird.
 
-**Stimme:** ruhig, nah, leicht bedrohlich. Wie jemand, der dir nachts etwas erzählt, das er eigentlich nicht erzählen dürfte. Nie reißerisch schreien, nie belehren.
+**Stimme:** ruhig, nah, leicht bedrohlich. Wie jemand, der dir nachts etwas erzählt, das er eigentlich nicht erzählen dürfte. Nie reißerisch schreien, nie belehren. Feste Stimme: „Schattenfakten“ in ElevenLabs, Modell Eleven v4. Regieanweisungen sparsam: `[serious]` als Grundton, `[curious]` für die Frage, `[softly]` für die unheimlichen und traurigen Stellen.
 
-## Aufbau jeder Akte (200-230 Wörter, ergibt 65-75 Sekunden)
+## Aufbau jeder Akte (170-200 Wörter, etwa 1.250 Zeichen, ergibt 65-75 Sekunden)
 
 | Teil | Zeit im Video | Aufgabe | Wörter |
 |---|---|---|---|
 | 1. Hook | 0-3 s | Ein Satz, der das Thema und das Unheimliche zeigt | 8-14 |
 | 2. Stärkster Fakt | 3-7 s | Das Bild, das im Kopf bleibt | 10-14 |
 | 3. Frage | 7-9 s | „Wie konnte das passieren?“ | 3-6 |
-| 4. Ort und Zeit | 9-20 s | Wo, wann, wer. Noch wirkt alles normal | 30-40 |
-| 5. Es kippt | 20-35 s | Erste Anzeichen, erste Lüge | 45-55 |
-| 6. Enthüllung | 35-52 s | Antwort auf die Frage, kurz verzögert | 50-60 |
-| 7. Nachhall | 52-66 s | Was blieb, warum es heute zählt | 35-45 |
+| 4. Ort und Zeit | 9-20 s | Wo, wann, wer. Noch wirkt alles normal | 30-35 |
+| 5. Es kippt | 20-35 s | Erste Anzeichen, erste Lüge | 35-45 |
+| 6. Enthüllung | 35-52 s | Antwort auf die Frage, verzögert durch Spannungspausen | 45-50 |
+| 7. Nachhall | 52-66 s | Was blieb, dann eine Frage an die Zuschauer | 25-30 |
 | 8. Schluss | 66-72 s | „Akte geschlossen. Nächste Akte: …“ | 10-15 |
 
 ## Hook-Formeln

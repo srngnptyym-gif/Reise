@@ -5,7 +5,7 @@ stimme: stimme.mp3        # Voiceover in diesen Ordner legen (mp3, wav oder m4a)
 
 # *Wort* = rot im Untertitel · **Wort** = rot + roter Farbschlag · … = kurze Pause davor
 # [0.8] = Spannungspause in Sekunden: Musik stoppt, Bild wird dunkler, das Wort schlägt ein. Kostet keine Stimm-Credits.
-# Ziel: 200-230 Wörter. Prüfen mit: python sf.py pruefe-text <nr>
+# Ziel: 170-200 Wörter. Prüfen mit: python sf.py pruefe-text <nr>
 skript: |
   [Hook: ein Satz, der sofort das Thema und das *Unheimliche* zeigt.]
   [Stärkster Fakt.]
@@ -25,6 +25,8 @@ ton:
   bpm: 143                # Tempo für Beat und Farbwechsel
   beat: true              # false = nur dunkle Fläche ohne Schlagzeug
   atmo: wind              # wind, regen, fabrik, raum
+  # tiktok_song: Name     # Song kommt erst in TikTok dazu: Video ohne eigene Musik, bpm auf den Song einstellen
+  takt_start: 0.0         # Sekunde, in der der erste Schlag des Songs fällt
   # musik: musik.mp3      # eigene lizenzfreie Musik statt des erzeugten Beats
 
 farbe:

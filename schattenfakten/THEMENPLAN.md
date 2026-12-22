@@ -2,7 +2,7 @@
 
 Jeden Tag eine Akte, immer im Schema von Akte 001. Der Teaser am Ende nennt immer das nächste Thema, deshalb steht die Reihenfolge fest. Tauschen geht, solange die Akte davor noch nicht aufgenommen ist.
 
-Stand: `fertig`, `wartet auf Bilder`, `wartet auf Okay für die Stimme`, `offen`. Fakten werden erst geprüft, wenn die Akte dran ist. Hält ein Thema der Prüfung nicht stand, rückt das nächste nach.
+Stand: `fertig`, `wartet auf Bilder`, `offen`. Fakten werden erst geprüft, wenn die Akte dran ist. Hält ein Thema der Prüfung nicht stand, rückt das nächste nach.
 
 | Akte | Thema | Kern | Stand |
 |---|---|---|---|

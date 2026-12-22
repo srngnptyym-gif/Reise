@@ -10,7 +10,7 @@ Bilder + Voiceover + `video.yaml` ergeben ein fertiges TikTok.
 5. **Rendern:** `python sf.py render 002`. Ergebnis und Prüfbericht liegen in `ausgabe/`.
 6. **Prüfbögen ansehen** (`ausgabe/pruefung/`), erst danach posten.
 
-Mit Claude reicht: Bilder schicken und die Aufnahme freigeben. Themen stehen in `THEMENPLAN.md`, den Rest macht Claude nach `CLAUDE.md`.
+Mit Claude reicht: Bilder schicken. Themen stehen in `THEMENPLAN.md`, den Rest macht Claude nach `CLAUDE.md`.
 
 ## Einrichten auf dem eigenen Rechner
 1. Python 3.12 oder neuer und FFmpeg installieren (Windows: `winget install Gyan.FFmpeg`, Mac: `brew install ffmpeg`).

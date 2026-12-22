@@ -361,9 +361,13 @@ class Film:
         if typ == "dokument":
             fertig = g.papier(s.get("kopf", "Akte"), s.get("zitat", "").upper(), saat=s["nr"] + 2)
             leer = g.papier(s.get("kopf", "Akte"), s.get("zitat", "").upper(), fertig=False, saat=s["nr"] + 2)
+            # Zitat bleibt geschwärzt, bis die Stimme es sagt (text_ab), dann wird es aufgedeckt
+            zu = g.papier(s.get("kopf", "Akte"), s.get("zitat", "").upper(), saat=s["nr"] + 2, offen=False)
+            x = int(fertig[0].shape[1] * np.clip(tt / 0.2, 0, 1))
+            voll = np.concatenate([fertig[0][:, :x], zu[0][:, x:]], axis=1)
             h = fertig[1].shape[0]
             y = int(h * (0.12 + 0.88 * np.clip(d / 0.9, 0, 1)))
-            p = np.concatenate([fertig[0][:y], leer[0][y:]])
+            p = np.concatenate([voll[:y], leer[0][y:]])
             wi = -4 + 1.6 * d / max(.5, s["bis"] - s["von"])
             M = cv2.getRotationMatrix2D((320, 430), wi, 1)
             M[:, 2] += 60

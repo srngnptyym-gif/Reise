@@ -55,11 +55,11 @@ szenen:
   - {ab: Radium, typ: wort, text: RADIUM, uebergang: blitz}
   - {ab: Dann lockern, typ: bild, bild: bilder/02b_zahnarzt.jpg, kamera: rein, fokus: [[0.4, 0.5], [0.8, 0.48]], wetter: [flackern, staub], farbe: 0.35}
   - {ab: 1922 stirbt, typ: figur, bild: bilder/08_mollie.png, thema: eis, text: "MOLLIE MAGGIA", zusatz: "Symbolbild · gestorben 1922"}
-  - {ab: Offizielle, typ: dokument, kopf: Todesursache, zitat: "Syphilis"}
+  - {ab: Offizielle, typ: dokument, kopf: Todesursache, zitat: "Syphilis", text_ab: Syphilis}
   - {ab: Das war falsch, typ: wort, text: FALSCH, thema: signal, uebergang: glitch}
   - {ab: Ein Harvard-Forscher, typ: bild, bild: bilder/03_fabriksaal.jpg, kamera: links, fokus: [[0.6, 0.35], [0.3, 0.5]], farbe: 0.3}
   - {ab: Und was, typ: bild, bild: bilder/09_chef.jpg, fokus: [[0.5, 0.5], [0.7, 0.6]], farbe: 0.3}
-  - {ab: Beim Amt, typ: dokument, kopf: "Bericht an das Amt", zitat: "Jedes Mädchen in perfektem Zustand"}
+  - {ab: Beim Amt, typ: dokument, kopf: "Bericht an das Amt", zitat: "Jedes Mädchen in perfektem Zustand", text_ab: Jedes}
   - {ab: 1927 wird, typ: bild, bild: bilder/10_grab.jpg, wetter: [nebel, regen], fokus: [[0.5, 0.55], [0.4, 0.68]], farbe: 0.35}
   - {ab: radioaktiv, typ: wort, text: "RADIO-|AKTIV", uebergang: blitz}
   - {ab: Denn der Körper, typ: bild, bild: bilder/11_knochen.jpg, fokus: [[0.5, 0.4], [0.5, 0.62], [0.5, 0.24]], farbe: 0.5}

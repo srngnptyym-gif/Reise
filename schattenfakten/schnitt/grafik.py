@@ -139,8 +139,8 @@ def stempel(txt, groesse, farbe, winkel, unter=None):
 
 
 @lru_cache(8)
-def papier(kopf, zitat, breite=640, hoehe=860, fertig=True, saat=3):
-    """Akte mit geschwärzten Zeilen und einem rot markierten Zitat."""
+def papier(kopf, zitat, breite=640, hoehe=860, fertig=True, saat=3, offen=True):
+    """Akte mit geschwärzten Zeilen und einem rot markierten Zitat (offen=False: Zitat noch geschwärzt)."""
     r = np.random.default_rng(saat)
     img = Image.new("RGBA", (breite, hoehe), (214, 222, 226, 255))
     d = ImageDraw.Draw(img)
@@ -169,8 +169,9 @@ def papier(kopf, zitat, breite=640, hoehe=860, fertig=True, saat=3):
             y += 34
     if fertig and zz:
         for i, z in enumerate(zz):
-            d.rectangle((44, zy + i * zh, 64 + zf.getlength(z) + 18, zy + (i + 1) * zh - 5), fill=(*marke.ROT, 255))
-            d.text((58, zy + i * zh + (zh - 5) / 2), z, font=zf, fill=(8, 6, 8, 255), anchor="lm")
+            d.rectangle((44, zy + i * zh, 64 + zf.getlength(z) + 18, zy + (i + 1) * zh - 5), fill=(*marke.ROT, 255) if offen else (18, 22, 28, 255))
+            if offen:
+                d.text((58, zy + i * zh + (zh - 5) / 2), z, font=zf, fill=(8, 6, 8, 255), anchor="lm")
     return aus_pil(img)
 
 

@@ -40,7 +40,7 @@ szenen:
 #   figur     freigestelltes PNG mit transparentem Hintergrund auf Farbkarte
 #   wort      großes Schlagwort auf Farbkarte
 #   zahl      hochzählende Zahl (zahl: 1600, einheit: Jahre)
-#   dokument  geschwärzte Akte mit rotem Zitat (kopf: ..., zitat: ...)
+#   dokument  geschwärzte Akte mit rotem Zitat (kopf: ..., zitat: ..., text_ab: Wort, bei dem es aufgedeckt wird)
 #   ende      Stempel AKTE GESCHLOSSEN + Teaser
 # Optional je Szene
 #   text, text_ab (Wort, bei dem der Text kommt), zusatz (kleine Zeile), fund

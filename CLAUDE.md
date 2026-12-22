@@ -41,6 +41,7 @@ Der Nutzer will jeden Tag genau so ein Video wie Akte 001, nur mit anderem Thema
 - Bilder zeigen immer das, worüber gerade gesprochen wird
 - Standbilder leben lassen: Parallax, Kamerafahrt, Nebel, Staub, Regen, Funken, Lichtflackern, passend zur Szene
 - Übergänge abwechseln: Whip-Zoom, Lichtblitz, Punch-in, Überblendung. Nicht überladen
+- **Alles folgt dem Beat** (Wunsch des Nutzers vom 22.12.2026, ab Akte 003): Die Buchstaben schlagen wie ein Herz auf jedem Schlag, Bilder, Licht, Kamera, Muster und Stempel springen mit. Schnitte und wichtige Wörter liegen genau auf einem Schlag, dafür passt das Schnittsystem die Sprechpausen um höchstens einen halben Schlag an. Stärke zentral in `schnitt/marke.py` (`HERZ_...`)
 - Farben wechseln auf den Beat, innerhalb der kalten Töne. Rot blitzt nur bei Schlüsselwörtern auf
 - Vorbild für den Stil: große Schlagworte auf einfarbigen Karten, freigestellte Figuren, Muster im Takt, Glitch beim Schnitt
 
@@ -63,12 +64,12 @@ Der Nutzer will jeden Tag genau so ein Video wie Akte 001, nur mit anderem Thema
 
 ## Ton
 - Stimme immer klar im Vordergrund
-- Legt der Nutzer in TikTok einen Song darüber, `tiktok_song` setzen: Der Export enthält dann keine eigene Musik, und `bpm`/`takt_start` richten die Farbwechsel nach dem Song
+- Legt der Nutzer in TikTok einen Song darüber, `tiktok_song` setzen: Der Export enthält dann keine eigene Musik, und `bpm`/`takt_start` richten Herzschlag, Schnitte und Farbwechsel nach dem Song. Der Song ist „Matryoshka – Extended“ (Techno, 145 BPM, https://www.tiktok.com/music/Matryoshka-Extended-7584564559949940737)
 - Dezente Soundeffekte auf Übergängen und Stempeln, leise passende Atmosphäre
 - Nur selbst erzeugte oder lizenzfreie Sounds
 - Beginnt das Voiceover mit einem Testsatz, schneide ihn weg
 
 ## Qualitätskontrolle vor jeder Abgabe
 - Einzelbilder vom Anfang, von jedem Übergang und vom Ende exportieren und selbst ansehen (`ausgabe/pruefung/`)
-- Prüfen: Schwarzbilder, Ruckler, abgeschnittener Text, falsches Bild zum Text, Untertitel-Versatz, Lautstärke, Endlänge
+- Prüfen: Schwarzbilder, Ruckler, abgeschnittener Text, falsches Bild zum Text, Untertitel-Versatz, Schnitte und Wörter auf dem Beat, Lautstärke, Endlänge
 - Fehler beheben und neu rendern, erst dann abgeben

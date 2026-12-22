@@ -21,7 +21,8 @@ def vorbereiten(k):
     aus = k["ausgabe"]
     aus.mkdir(exist_ok=True)
     quelle = "".join(p.read_text(encoding="utf-8") for p in (marke.WURZEL / "schnitt").glob("[tsk]*.py"))
-    h = hashlib.sha1(k["stimme_pfad"].read_bytes() + k["skript"].encode() + quelle.encode()).hexdigest()
+    h = hashlib.sha1(k["stimme_pfad"].read_bytes() + k["skript"].encode() + quelle.encode()
+                     + repr((k["ton"]["bpm"], k["ton"]["takt_start"], ton.beat_ziele(k))).encode()).hexdigest()
     zf, wf = aus / "zeiten.json", aus / "stimme.wav"
     if zf.exists() and wf.exists():
         z = json.loads(zf.read_text(encoding="utf-8"))

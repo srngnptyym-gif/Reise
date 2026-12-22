@@ -9,7 +9,7 @@ from .marke import B, FPS, H
 KAMERAS = ["rein", "links", "raus", "rechts", "hoch", "rein", "runter"]
 FOKUS = [(.5, .44), (.4, .32), (.6, .52), (.5, .64), (.36, .5)]
 MUSTER = ["ringe", "streifen", "linien", "geist"]
-SCHUSS_MAX = 3.0
+SCHUSS = (4, 7)   # Bildausschnitte dauern 4 bis 7 Schläge
 
 
 def weich(p):
@@ -43,6 +43,41 @@ class Film:
         self.regen = r.random((170, 4))
         self.funken = r.random((46, 5))
 
+    # ---------- Beat ----------
+    def _schlag(self, nr):
+        """Zeitpunkt eines Schlags in Sekunden."""
+        return self.takt_start + nr * self.beat
+
+    def _nr(self, t, auf=False):
+        """Nummer des nächstgelegenen Schlags, mit auf=True des nächsten ab t."""
+        q = (t - self.takt_start) / self.beat
+        return int(np.ceil(q - 1e-6)) if auf else int(round(q))
+
+    def _schnitt(self, wort_t, davor):
+        """Schnitt auf den Schlag, der am besten zum Wort passt: lieber etwas früher als später."""
+        nr = self._nr(wort_t)
+        for q in sorted((nr - 1, nr, nr + 1), key=lambda q: abs(self._schlag(q) - wort_t)):
+            t = self._schlag(q)
+            if wort_t - 0.31 <= t <= wort_t + 0.11 and t > davor + 0.35:
+                return self._raster(t)
+        return self._raster(max(0, wort_t - 0.05))
+
+    def _phase(self, t):
+        """(Nummer des Schlags, Anteil bis zum nächsten). Rastet auf ganze Bilder ein, damit jeder Schlag gleich stark ist."""
+        nr = int(np.floor(self._takt(t)))
+        return nr, max(0.0, (t * FPS - round(self._schlag(nr) * FPS)) / (self.beat * FPS))
+
+    def _herz(self, t):
+        """Herzschlag im Takt: starker Schlag auf dem Beat, kleiner Nachschlag. 0 = Ruhe, 1 = voll."""
+        nr, x = self._phase(t)
+        kraft = 1.0 if nr % 4 == 0 else 0.88 if nr % 2 == 0 else 0.76   # die Eins im Takt am stärksten
+        return kraft * float(min(1.0, np.exp(-4.4 * x) + (0.42 * np.exp(-6 * (x - 0.4)) if x >= 0.4 else 0)))
+
+    def _ruck(self, t):
+        """Zeit in Schlägen, die auf jedem Beat vorspringt und dann ausläuft. Für Kamera und Muster."""
+        nr, x = self._phase(t)
+        return nr + 0.35 * x + 0.65 * float(aus(1.5 * x))
+
     # ---------- Zeitplan ----------
     def _raster(self, t):
         return round(t * FPS) / FPS
@@ -52,7 +87,7 @@ class Film:
         n_ue = 0
         for i, s in enumerate(sz):
             s["nr"] = i
-            s["von"] = 0.0 if i == 0 else self._raster(max(0, z[s["wort"]][0] - 0.05))
+            s["von"] = 0.0 if i == 0 else self._schnitt(z[s["wort"]][0], sz[i - 1]["von"])
         for i, s in enumerate(sz):
             s["bis"] = sz[i + 1]["von"] if i + 1 < len(sz) else self.dauer
             s["letztes_wort"] = (sz[i + 1]["wort"] if i + 1 < len(sz) else len(w)) - 1
@@ -67,12 +102,15 @@ class Film:
                 kand = [z[j][0] - 0.03 for j in range(s["wort"] + 1, s["letztes_wort"] + 1)
                         if w[j]["rot"] or w[j]["absatz"] or w[j - 1]["text"][-1] in ".!?:,"]
                 alle = [z[j][0] - 0.03 for j in range(s["wort"] + 1, s["letztes_wort"] + 1)]
-                while s["bis"] - s["schuesse"][-1] > SCHUSS_MAX + 0.6:
-                    a = s["schuesse"][-1]
-                    gut = [t for t in kand if a + 1.2 <= t <= a + SCHUSS_MAX and s["bis"] - t > 1.0]
-                    gut = gut or [t for t in alle if a + 1.6 <= t <= a + SCHUSS_MAX and s["bis"] - t > 1.0]
-                    s["schuesse"].append(self._raster(gut[-1] if gut else a + SCHUSS_MAX * 0.8))
+                while s["bis"] - s["schuesse"][-1] > (SCHUSS[1] + 0.3) * self.beat:
+                    # immer genau auf einen Schlag, am liebsten auf den, der einem Satzanfang oder Schlüsselwort am nächsten ist
+                    k0 = self._nr(s["schuesse"][-1])
+                    wahl = [self._schlag(k0 + j) for j in range(SCHUSS[0], SCHUSS[1] + 1)]
+                    wahl = [t for t in wahl if s["bis"] - t > 2.5 * self.beat] or wahl[:1]
+                    weit = lambda t, l: min((abs(t - q) for q in l), default=9)
+                    s["schuesse"].append(self._raster(min(wahl, key=lambda t: (weit(t, kand) > 0.17, weit(t, alle) if weit(t, kand) > 0.17 else weit(t, kand)))))
             s["text_t"] = s["von"] if s.get("text_ab_wort") is None else z[s["text_ab_wort"]][0] - 0.03
+            s["stempel_t"] = self._schlag(self._nr(s["von"] + 0.25, auf=True))  # der Stempel landet auf dem Schlag
             s["teaser_t"] = s["von"] + 0.9 if s.get("teaser_ab_wort") is None else z[s["teaser_ab_wort"]][0] - 0.05
 
     def _baue_untertitel(self):
@@ -93,7 +131,7 @@ class Film:
             else:
                 fertig.append(q)
         self.untertitel = []
-        schnitt = {s["wort"]: s["von"] for s in self.k["szenen"]}
+        schnitt = {s["wort"]: s["von"] for i, s in enumerate(self.k["szenen"]) if i == 0 or abs(s["von"] - self.zeiten[s["wort"]][0]) < 0.1}
         for n, q in enumerate(fertig):
             # Untertitel wechselt im selben Bild wie der Schnitt
             a = schnitt.get(q[0], self.zeiten[q[0]][0])
@@ -111,7 +149,7 @@ class Film:
 
     def ereignisse(self):
         """Soundeffekte passend zum Bild: [(Zeit, Name, Faktor)]"""
-        aus = [(0.12, "stempel", 1.0)]
+        aus = [(self.k["szenen"][0]["stempel_t"] - 0.01, "stempel", 1.0)]
         for s in self.k["szenen"]:
             u = s["uebergang"]
             if u in ("whip", "zoom", "blende"):
@@ -121,21 +159,22 @@ class Film:
             for t in s["schuesse"][1:]:
                 aus.append((t, "punch", 0.4))
             if s["typ"] == "zahl":
-                aus += [(s["text_t"] + i * 0.06, "tick", 0.35) for i in range(12)]
+                aus += [(s["text_t"] + i * self.beat / 6, "tick", 0.35) for i in range(12)]
             if s["typ"] == "ende":
-                aus.append((s["von"] + 0.2, "stempel", 1.25))
+                aus.append((s["stempel_t"] - 0.01, "stempel", 1.25))
         aus += [(t, "punch", 0.9) for t in self.schlaege]
         for a, b in self.pausen:
-            aus += [(a + 0.06, "herz", 1.0), (b - 0.45, "sog", 0.5), (b, "wucht", 1.0)]
+            h = self._schlag(self._nr(a + 0.02, auf=True))
+            aus += [(h if h < b - 0.3 else a + 0.06, "herz", 1.0), (b - 0.45, "sog", 0.5), (b, "wucht", 1.0)]
         return sorted(aus)
 
     # ---------- Farbe ----------
     def _takt(self, t):
         """Zeit in Schlägen des Songs; ganze Zahlen liegen genau auf dem Beat."""
-        return (t - self.takt_start) / self.beat + 1e-6
+        return (t + 0.5 / FPS - self.takt_start) / self.beat + 1e-6
 
     def _thema(self, s, t):
-        if any(a - 0.07 <= t < a + self.beat * 1.5 for a in self.schlaege) and s["typ"] != "ende":
+        if any(a - 0.6 / FPS <= t < a + self.beat * 2 - 0.02 for a in self.schlaege) and s["typ"] != "ende":
             return "signal"
         if s.get("thema"):
             return s["thema"]
@@ -166,9 +205,6 @@ class Film:
             self.quellen[pfad] = (b, a)
         return self.quellen[pfad]
 
-    def _puls(self, t):
-        return float(np.exp(-(self._takt(t) % 1) * 5))
-
     def _bild(self, s, t, tab):
         q, _ = self._quelle(s["bild"])
         n = max(i for i, a in enumerate(s["schuesse"]) if t >= a - 1e-6)
@@ -179,7 +215,10 @@ class Film:
         fx, fy = fok[n % len(fok)]
         kam = s.get("kamera") if n == 0 and s.get("kamera") else KAMERAS[(s["nr"] * 2 + n) % len(KAMERAS)]
         z = [1.12, 1.42, 1.24, 1.55][n % 4] * float(s.get("zoom", 1))
-        weg = weich(p) * 0.5 + p * 0.5
+        # Kamerafahrt schiebt auf jedem Schlag nach
+        ra, re = self._ruck(a), self._ruck(e)
+        weg = 0.4 * p + 0.6 * float(np.clip((self._ruck(t) - ra) / max(0.5, re - ra), 0, 1.2))
+        herz = self._herz(t)
         dx = dy = 0.0
         if kam == "rein":
             z *= 1 + 0.15 * weg
@@ -194,7 +233,7 @@ class Film:
             z *= 1 + 0.16 * (1 - aus(t / 0.6))  # sofort Bewegung ab dem ersten Bild
         if n and t - a < 0.2:
             z *= 1 + 0.09 * (1 - aus((t - a) / 0.2))  # Punch-in bei jedem neuen Ausschnitt
-        z *= 1 + 0.012 * self._puls(t)
+        z *= 1 + marke.HERZ_BILD * herz
         dx += 5 * np.sin(t * 1.7) + 3 * np.sin(t * 3.1 + 1)
         dy += 5 * np.sin(t * 1.3 + 2) + 3 * np.sin(t * 2.7)
         hh, ww = q.shape[:2]
@@ -205,6 +244,7 @@ class Film:
         f = (1 / (s0 * z)) * (1 - 0.05 * self.tiefe * (0.3 + weg))
         mx, my = (cx + self.gx * f).astype(np.float32), (cy + self.gy * f).astype(np.float32)
         b = cv2.remap(q, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        b = cv2.convertScaleAbs(b, alpha=0.97 + marke.HERZ_LICHT * herz)
         d = g.faerbe(cv2.cvtColor(b, cv2.COLOR_BGR2GRAY), tab)
         eigen = float(s.get("farbe", 0.18))
         return cv2.addWeighted(d, 1 - eigen, b, eigen, 0) if eigen else d
@@ -214,8 +254,8 @@ class Film:
         beat = int(np.floor(self._takt(t)))
         geist = g.geistertext(s["text"].upper()) if s.get("text") else None
         art = MUSTER[(beat + s["nr"]) % (4 if geist is not None else 3)]
-        m = g.muster(art, t - s["von"], geist)
-        hell = (0.93 + 0.12 * self._puls(t)) * dunkler
+        m = g.muster(art, (self._ruck(t) - self._ruck(s["von"])) * self.beat * 1.3, geist)
+        hell = (0.90 + 0.20 * self._herz(t)) * dunkler
         gr = cv2.multiply(gr, cv2.addWeighted(m, -0.42, m, 0, 255), scale=hell / 255)
         return g.faerbe(gr, tab)
 
@@ -229,7 +269,7 @@ class Film:
         oben = 430
         if s.get("text"):  # Platz für die Schrift über der Figur
             oben = 285 + self._figurtext(s, (0, 0, 0), marke.ROT)[1].shape[0] + (75 if s.get("zusatz") else 20)
-        sk = max(0.4, (H + 30 - oben) / hh) * (1 + 0.07 * p + 0.010 * self._puls(t))
+        sk = max(0.4, (H + 30 - oben) / hh) * (1 + 0.07 * p + 0.032 * self._herz(t))
         seite = {"links": -1, "rechts": 1}.get(s.get("seite"), 0)
         x = B / 2 + seite * 150 + (p - .5) * 46
         y = H + 30 - hh * sk / 2 + 0.06 * hh * sk * p
@@ -270,7 +310,7 @@ class Film:
                 py = (H * (1.02 - leb * (.45 + .5 * l))) / 2
                 h = (1 - leb) ** 1.4
                 cv2.circle(kl, (int(px * 8), int(py * 8)), int((.8 + 1.6 * l) * 8), (int(40 * h), int(80 * h), int(255 * h)), -1, cv2.LINE_AA, 3)
-        kl = cv2.GaussianBlur(kl, (0, 0), 1.1)
+        kl = cv2.convertScaleAbs(cv2.GaussianBlur(kl, (0, 0), 1.1), alpha=0.9 + 0.7 * self._herz(t))
         return cv2.add(f, cv2.resize(kl, (B, H), interpolation=cv2.INTER_LINEAR))
 
     def _oberflaeche(self, f, s, t, n):
@@ -343,7 +383,7 @@ class Film:
                 st = 1 - r / 0.167
                 f = self._zoom(f, 1 + 0.4 * st * st)
         # Erschütterung, wenn ein Stempel aufschlägt
-        for ts in ([0.2] if s["nr"] == 0 else []) + ([s["von"] + 0.27] if s["typ"] == "ende" else []):
+        for ts in [s["stempel_t"]] if s["nr"] == 0 or s["typ"] == "ende" else []:
             if 0 <= t - ts < 0.25:
                 a = 16 * (1 - (t - ts) / 0.25)
                 f = cv2.warpAffine(f, np.float32([[1.02, 0, a * np.sin(n * 2.4) - 11], [0, 1.02, a * np.cos(n * 3.1) - 19]]), (B, H), borderMode=cv2.BORDER_REFLECT)
@@ -382,28 +422,29 @@ class Film:
             M[:, 2] += 60
             rot = cv2.warpAffine(p, M, (760, 980), flags=cv2.INTER_LINEAR)
             al = cv2.warpAffine(np.full(p.shape[:2], 255, np.uint8), M, (760, 980), flags=cv2.INTER_LINEAR)
-            z = 0.90 + 0.07 * d / max(.5, s["bis"] - s["von"]) + 0.06 * (1 - aus(d / 0.25))
+            z = 0.90 + 0.07 * d / max(.5, s["bis"] - s["von"]) + 0.06 * (1 - aus(d / 0.25)) + 0.022 * self._herz(t)
             g.lege(f, (np.zeros_like(rot), cv2.GaussianBlur(al, (0, 0), 14)), B / 2 + 18, 742 + 26, .7, z)
             g.lege(f, (rot, al), B / 2, 742, 1, z)
         elif typ == "ende":
             p = g.papier(f"Akte {self.nummer()}", "", 640, 560, saat=9)
-            z = 1.0 + 0.03 * d
+            z = 1.0 + 0.03 * d + 0.016 * self._herz(t)
             g.lege(f, (np.zeros_like(p[0]), cv2.GaussianBlur(p[1], (0, 0), 3)), B / 2 + 16, 546, .6, z)
             # Zeilen aufgehellt, damit der Stempel gut lesbar bleibt
             g.lege(f, (cv2.convertScaleAbs(p[0], alpha=.34, beta=88), p[1]), B / 2, 530, 1, z)
-            if d > 0.2:
-                q = 1 + 0.9 * (1 - aus((d - 0.2) / 0.13))
-                g.lege(f, g.stempel("AKTE GESCHLOSSEN", 86, marke.ROT, 8, f"NR. {self.nummer()}"), B / 2, 535, min(1, (d - .2) / .07), z * q)
+            ds = t - s["stempel_t"] + 0.13
+            if ds > 0:
+                q = 1 + 0.9 * (1 - aus(ds / 0.13)) + (0.03 * self._herz(t) if ds > 0.4 else 0)
+                g.lege(f, g.stempel("AKTE GESCHLOSSEN", 86, marke.ROT, 8, f"NR. {self.nummer()}"), B / 2, 535, min(1, ds / .07), z * q)
             tz = t - s["teaser_t"]
             if s.get("teaser") and tz > 0:
                 g.lege(f, g.text(("NÄCHSTE AKTE:",), 52, marke.ROT, pfad=marke.SCHRIFT_AKTE, rand=6), B / 2, 882, min(1, tz / .12))
-                self._schriftzug(f, g.text(g.zeilen(s["teaser"].upper(), 18), 118, marke.WEISS, rand=9, breite=800), B / 2, 1064, tz)
+                self._schriftzug(f, g.text(g.zeilen(s["teaser"].upper(), 18), 118, marke.WEISS, rand=9, breite=800), B / 2, 1064, tz, t)
         elif typ == "zahl" and tt >= 0:
-            v = int(float(s["zahl"]) * aus(tt / 0.75))
+            v = int(float(s["zahl"]) * aus(tt / (2 * self.beat)))  # hochzählen dauert zwei Schläge
             txt = str(v) if s["zahl"] < 10000 and s.get("einheit", "").lower() in ("jahr", "jahre", "") else f"{v:,}".replace(",", ".")
-            self._schriftzug(f, g.text((txt,), 340, tinte, breite=900), B / 2, 760, tt)
+            self._schriftzug(f, g.text((txt,), 340, tinte, breite=860), B / 2, 760, tt, t, welle=True)
             if s.get("einheit"):
-                g.lege(f, g.text((s["einheit"].upper(),), 120, tinte, breite=860), B / 2, 960, min(1, tt / .15))
+                g.lege(f, g.text((s["einheit"].upper(),), 120, tinte, breite=860), B / 2, 960, min(1, tt / .15), 1 + 0.04 * self._herz(t))
             self._zusatz(f, s, tinte, 1060, tt)
         elif s.get("text") and tt >= 0:
             zl = g.zeilen(s["text"].upper(), 12 if typ != "bild" else 14)
@@ -416,7 +457,7 @@ class Film:
             else:
                 e = g.text(zl, 178, marke.WEISS, rand=10, breite=880)
                 y = 800
-            self._schriftzug(f, e, B / 2, y, tt, erstes=s["nr"] == 0)
+            self._schriftzug(f, e, B / 2, y, tt, t, erstes=s["nr"] == 0, welle=typ != "bild")
             self._zusatz(f, s, tinte if typ != "bild" else marke.WEISS, y + e[1].shape[0] / 2 + 34, tt, typ == "bild")
 
     @staticmethod
@@ -428,9 +469,23 @@ class Film:
         if s.get("zusatz"):
             g.lege(f, g.text((s["zusatz"],), 40, farbe, pfad=marke.SCHRIFT_KLEIN, rand=5 if rand else 0, breite=820), B / 2, y, min(1, max(0, tt - .1) / .15))
 
-    def _schriftzug(self, f, e, x, y, tt, erstes=False):
-        """Schrift erscheint mit kurzem Glitch und wächst dann langsam weiter."""
-        z = 1 + 0.022 * tt + 0.014 * self._puls(tt) + 0.13 * (1 - aus(tt / 0.17))
+    def _herzschrift(self, e, t, staerke):
+        """Die Buchstaben schlagen wie ein Herz: Auf dem Beat bläht sich die Schrift auf, in der Mitte am stärksten."""
+        c, a = e
+        h, w = a.shape
+        p = int(h * marke.HERZ_BUCHSTABE * 0.5) + 3
+        u = np.linspace(-1, 1, w, dtype=np.float32)
+        s = 1 + marke.HERZ_BUCHSTABE * staerke * self._herz(t) * (0.35 + 0.65 * np.cos(u * np.pi / 2))
+        y = ((np.arange(h + 2 * p, dtype=np.float32)[:, None] - p - h / 2) / s[None, :] + h / 2).astype(np.float32)
+        x = np.broadcast_to(np.arange(w, dtype=np.float32), y.shape).copy()
+        return (cv2.remap(c, x, y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE),
+                cv2.remap(a, x, y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT))
+
+    def _schriftzug(self, f, e, x, y, tt, t, erstes=False, welle=False):
+        """Schrift erscheint mit kurzem Glitch, wächst langsam weiter und pumpt auf jedem Beat.
+        welle: auf jedem zweiten Schlag löst sich zusätzlich ein Echo der Schrift wie eine Druckwelle."""
+        da = float(np.clip((tt - 0.1) / 0.2, 0, 1))
+        z = 0.985 + 0.022 * tt + marke.HERZ_SCHRIFT * da * self._herz(t) + 0.13 * (1 - aus(tt / 0.17))
         if tt < 0.17 and not erstes:
             r = np.random.default_rng(int(tt * 97))
             c, a = e[0].copy(), e[1].copy()
@@ -438,6 +493,11 @@ class Film:
                 v = int(r.normal(0, 60) * (1 - tt / 0.17))
                 a[q:q + 34], c[q:q + 34] = np.roll(a[q:q + 34], v, 1), np.roll(c[q:q + 34], v, 1)
             e = (c, a)
+        else:
+            e = self._herzschrift(e, t, da)
+        nr, ph = self._phase(t)
+        if welle and tt > 0.17 and nr % 2 == 0:
+            g.lege(f, e, x, y, 0.30 * (1 - min(1, ph)) ** 1.5, z * (1 + 0.24 * float(aus(ph))))
         g.lege(f, e, x, y, 1, z)
 
     def nummer(self):
@@ -445,16 +505,18 @@ class Film:
         return f"{int(a):03d}" if str(a).isdigit() else str(a)
 
     def _kopf(self, f, s, t, thema):
-        g.lege(f, g.ecken(), B / 2, H / 2, 0.8)
+        herz = self._herz(t)
+        g.lege(f, g.ecken(), B / 2, H / 2, min(1, 0.65 + 0.5 * herz), 1 - 0.014 * herz)
         rot = (22, 4, 6) if thema == "signal" else marke.ROT
         nr = f"AKTE {self.nummer()}"
         if s["nr"] == 0:
             # Eröffnung: großer Stempel schlägt unter dem Titel ein
-            if t >= 0.1:
-                q = 1 + 1.0 * (1 - aus((t - 0.1) / 0.12))
-                g.lege(f, g.stempel(nr, 92, rot, 7), B / 2 + 120, 1135, min(1, (t - .1) / .06), q)
+            ds = t - s["stempel_t"] + 0.12
+            if ds >= 0:
+                q = 1 + 1.0 * (1 - aus(ds / 0.12)) + (0.05 * herz if ds > 0.4 else 0)
+                g.lege(f, g.stempel(nr, 92, rot, 7), B / 2 + 120, 1135, min(1, ds / .06), q)
         elif s["typ"] != "ende":
-            g.lege(f, g.stempel(nr, 40, rot, 5), 178, 226, 0.92)
+            g.lege(f, g.stempel(nr, 40, rot, 5), 178, 226, 0.92, 1 + 0.07 * herz)
         if s.get("fund"):
             ges = self.k["fund_gesamt"]
             e = g.text((f"FUND {s['fund']}" + (f"/{ges}" if ges else ""),), 64, marke.WEISS, rand=6)
@@ -467,7 +529,7 @@ class Film:
                 hell = (255, 255, 255) if thema == "signal" else (255, 52, 48)
                 e = g.text(u["zeilen"], marke.UNTERTITEL_GROESSE, marke.WEISS, rot=hell, rand=11,
                            breite=marke.UNTERTITEL_BREITE, blass=max(1, gesagt))
-                z = 0.9 + 0.1 * aus((t - u["von"]) / 0.1)
+                z = (0.9 + 0.1 * aus((t - u["von"]) / 0.1)) * (1 - marke.HERZ_UNTERTITEL * (1 - min(1, self._herz(t))))
                 if thema == "signal" and any("*" in q for q in u["zeilen"]):
                     z *= 1.04
                 g.lege(f, e, B / 2, marke.UNTERTITEL_Y, 1, z)
@@ -482,7 +544,7 @@ class Film:
         f = self._uebergang(self._grund(s, t, n), s, t, n)
         for a, b in self.pausen:  # Spannungspause: Licht geht runter, beim Wort schlagartig wieder an
             if a <= t < b:
-                f = cv2.convertScaleAbs(f, alpha=1 - 0.55 * weich(min(1, (t - a) / 0.3)))
+                f = cv2.convertScaleAbs(f, alpha=1 - (0.60 - 0.24 * self._herz(t)) * weich(min(1, (t - a) / 0.3)))
         f = self._oberflaeche(f, s, t, n)
         thema = self._thema(s, t)
         self._kopf(f, s, t, thema)

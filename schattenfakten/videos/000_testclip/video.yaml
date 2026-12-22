@@ -9,7 +9,7 @@ skript: |
   Die Farbe sei harmlos, hieß es. Doch darin steckte: … **Radium**.
   Akte geschlossen.
 
-ton: {bpm: 143, beat: true, atmo: fabrik}
+ton: {bpm: 145, beat: true, atmo: fabrik}
 
 szenen:
   - ab: Diese Frauen

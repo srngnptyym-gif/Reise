@@ -87,6 +87,15 @@ def pruefen(k, zeiten, info, video, dauer):
             lang += [f"{x:.1f} s" for x, y in zip(gr, gr[1:]) if y - x > 4.0 and s["typ"] != "figur"]
     pruefe("Neuer Reiz alle 2-4 s", not lang, "zu lang ab: " + ", ".join(lang) if lang else "ja")
 
+    # Beat: Schnitte und wichtige Wörter müssen auf den Schlägen des Songs liegen
+    auf = lambda t: abs(t - film._schlag(film._nr(t)))
+    sch = [t for s in film.k["szenen"] for t in s["schuesse"]][1:]
+    ok = [t for t in sch if auf(t) <= 0.6 / FPS]
+    pruefe("Schnitte auf dem Beat", len(ok) >= 0.9 * len(sch), f"{len(ok)} von {len(sch)} bei {k['ton']['bpm']:g} BPM")
+    zi = ton.beat_ziele(film.k)
+    ok = [i for i in zi if auf(film.zeiten[i][0]) <= 0.06]
+    pruefe("Wichtige Wörter auf dem Beat", len(ok) >= 0.7 * len(zi), f"{len(ok)} von {len(zi)}")
+
     # Einzelbilder aus dem fertigen Video
     c = cv2.VideoCapture(str(video))
 

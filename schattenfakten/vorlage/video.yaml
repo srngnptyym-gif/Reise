@@ -23,7 +23,7 @@ skript: |
   Akte geschlossen. Nächste Akte: [Teaser].
 
 ton:
-  bpm: 143                # Tempo für Beat und Farbwechsel
+  bpm: 145                # Tempo des Songs: Herzschlag der Schrift, Schnitte und Farbwechsel richten sich danach
   atmo: wind              # wind, regen, fabrik, raum
   tiktok_song: Matryoshka # Song kommt erst in TikTok dazu: Video ohne eigene Musik, bpm auf den Song einstellen
   takt_start: 0.0         # Sekunde, in der der erste Schlag des Songs fällt

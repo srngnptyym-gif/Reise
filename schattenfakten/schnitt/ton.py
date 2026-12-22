@@ -114,6 +114,47 @@ def _anwenden(x, aend):
     return np.concatenate(teile), karte
 
 
+def beat_ziele(k):
+    """Wörter, die genau auf einen Schlag fallen sollen: Szenenanfänge, Schlüsselwörter, Wörter nach einer Pause."""
+    z = {i for i, w in enumerate(k["woerter"]) if w["pause"] or w["schlag"]}
+    for s in k["szenen"]:
+        z |= {s.get(f) for f in ("wort", "text_ab_wort", "teaser_ab_wort")}
+    return sorted(i for i in z if i)
+
+
+def _auf_beat(x, k, zeiten):
+    """Verlängert oder kürzt die Pause vor wichtigen Wörtern um höchstens einen halben Schlag, damit das Wort,
+    der Schnitt und der Schlag des Songs zusammenfallen. Die Stimme selbst bleibt unverändert."""
+    beat, start = 60 / k["ton"]["bpm"], float(k["ton"]["takt_start"])
+    still = _stille(x)
+
+    def plan(kuerzen):
+        aend, schub = [], 0.0
+        for i in beat_ziele(k):
+            t = zeiten[i][0]
+            nah = [(b - a, a, b) for a, b in still if a < t + 0.02 and t - 0.07 <= b <= t + 0.1 and b - a >= 0.06]
+            if not nah:
+                continue
+            p, a, b = max(nah)
+            jetzt = t + schub
+            weg = min(p * 0.4, p - 0.1) if kuerzen else 0.0   # so viel Pause darf höchstens wegfallen
+            n = round((jetzt - start) / beat)
+            while start + n * beat < jetzt - max(0.0, weg):
+                n += 1
+            d = start + n * beat - jetzt
+            aend.append(((a + b) / 2, d))
+            schub += d
+        return aend, schub
+    aend, schub = plan(True)
+    if not k.get("testclip") and len(x) / SR + schub + 0.9 < marke.LAENGE_ZIEL[0] + 0.1:
+        aend, schub = plan(False)
+    y, _ = _anwenden(x, aend)
+
+    def neu(t):
+        return t + sum(d for m, d in aend if m <= t)
+    return y, [(neu(a), max(neu(a) + 0.05, min(neu(b), neu(a) + (b - a) + 0.02))) for a, b in zeiten]
+
+
 def stimme(k):
     """Liest, schneidet und beschleunigt die Stimme. Rückgabe: Ton in Endgeschwindigkeit, Wortzeiten, Infos."""
     roh = lies(k["stimme_pfad"])
@@ -154,6 +195,7 @@ def stimme(k):
     for i in range(1, len(zeiten2)):
         if zeiten2[i][0] <= zeiten2[i - 1][0]:
             zeiten2[i] = (zeiten2[i - 1][0] + 0.04, max(zeiten2[i][1], zeiten2[i - 1][0] + 0.09))
+    x, zeiten2 = _auf_beat(x, k, zeiten2)
     return x, zeiten2, dict(treffer=max(quote, quote2), weggeschnitten=" ".join(vorher), rohlaenge=len(roh) / SR)
 
 

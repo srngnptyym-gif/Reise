@@ -34,6 +34,7 @@ Verboten: „Wusstest du schon“, „Hallo Leute“, „In diesem Video“, der
 ## Feste Elemente
 - Schlusssatz immer: **„Akte geschlossen. Nächste Akte: …“**
 - Stempel „AKTE 001“, fortlaufend. Listen mit „FUND 1/5“.
+- Alles pulsiert wie ein Herzschlag auf dem Beat: Schrift, Bilder, Licht, Schnitte, Stempel.
 - Rot gehört dem wichtigsten Wort. Wer alles rot macht, betont nichts.
 
 ## Respekt

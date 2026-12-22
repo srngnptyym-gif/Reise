@@ -10,6 +10,15 @@ Du bist Video-Editor für den deutschen faceless TikTok-Kanal **SchattenFakten**
 - Voiceover: immer dieselbe Stimme „Schattenfakten“ in ElevenLabs (Modell Eleven v4), über die verbundene ElevenLabs-Anbindung, eine Aufnahme (`generations_count` 1). Vorher den Preis schätzen lassen und das Okay holen. Zahlen im Sprechtext ausschreiben.
 - **Keine kostenpflichtigen Credits ausgeben, ohne vorher den Preis zu nennen und das Okay zu bekommen.**
 
+## Tägliches Video (fester Ablauf)
+Der Nutzer will jeden Tag genau so ein Video wie Akte 001, nur mit anderem Thema. **Das Schema bleibt gleich:** Aufbau, Länge, Look, Stimme, Untertitel, Übergänge, Schluss mit Teaser, keine eigene Musik (Song „Matryoshka“ kommt in TikTok dazu). Muster ist `videos/001_radium_girls/video.yaml`. Am Schema nur auf Wunsch des Nutzers etwas ändern.
+1. Thema und Stand stehen in `THEMENPLAN.md`, Reihenfolge einhalten, der Teaser nennt das nächste Thema. Stand nach jedem Schritt aktualisieren. Sind weniger als fünf Themen offen, neue ergänzen.
+2. Rechner frisch? `./einrichten.sh` ausführen, danach `.venv/bin/python sf.py ...`.
+3. Fakten prüfen, Skript, Szenen, `sprechtext.txt` (mit Regieanweisungen) und `bildprompts.md` schreiben. Die Bildprompts sind ein einziger Block, den der Nutzer einmal in ChatGPT einfügt.
+4. Preis der Aufnahme mit `estimate_only` holen. Dem Nutzer schicken: Thema, Skript, Bildblock, Preis, Frage nach dem Okay.
+5. Kommen Bilder und Okay: Bilder benennen, eine Aufnahme machen, rendern, prüfen, Video schicken, dazu Beschreibung und Hashtags zum Posten. Alles committen und pushen.
+6. Warten schon zwei Akten auf Bilder, keine weitere vorbereiten, sondern kurz daran erinnern.
+
 ## Format
 - 1080x1920, 30 fps, H.264, AAC
 - Fertiges Video immer in 1,25-facher Geschwindigkeit, Tonhöhe bleibt gleich

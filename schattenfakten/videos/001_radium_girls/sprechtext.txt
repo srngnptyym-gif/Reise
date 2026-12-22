@@ -1,16 +1,16 @@
-Diese Frauen leuchteten im Dunkeln. Und genau das hat viele von ihnen … umgebracht.
+[serious] Diese Frauen leuchteten im Dunkeln. Und genau das hat viele von ihnen … umgebracht.
 Einer zerbrach der Kiefer. In der Hand ihres Zahnarztes.
-Wie ist das möglich?
+[curious] Wie ist das möglich?
 
-New Jersey, ab neunzehnhundertsiebzehn. Junge Frauen bemalen Zifferblätter. Die Farbe leuchtet von allein.
+[serious] New Jersey, ab neunzehnhundertsiebzehn. Junge Frauen bemalen Zifferblätter. Die Farbe leuchtet von allein.
 Den Pinsel spitzen sie an. … Mit den Lippen.
 Strich. Schlucken. Strich. Schlucken.
 Gefährlich? Die Chefs sagen: … Harmlos.
 
 Manche bemalen sich die Nägel. Sogar die Zähne. Zum Spaß.
-Nachts leuchten Haut und Haare. Man nennt sie: … Geistermädchen.
+[softly] Nachts leuchten Haut und Haare. Man nennt sie: … Geistermädchen.
 
-Doch in der Farbe steckt … Radium.
+[serious] Doch in der Farbe steckt … Radium.
 Erst verlieren sie Zähne. Dann heilen die Wunden nicht.
 Neunzehnhundertzweiundzwanzig. Mollie Maggia stirbt. Mit vierundzwanzig.
 Offizielle Todesursache: … Syphilis. … Falsch.
@@ -23,7 +23,7 @@ Der Körper hält Radium für Kalzium. Er baut es in die Knochen ein.
 Nach sechzehnhundert Jahren ist erst die Hälfte zerfallen.
 
 Fünf kranke Frauen klagen. Die Firma zahlt. Zehntausend Dollar für jede.
-Gesund werden sie nicht mehr.
-Hättest du der Firma geglaubt?
+[softly] Gesund werden sie nicht mehr.
+[serious] Hättest du der Firma geglaubt?
 
 Akte geschlossen. Nächste Akte: Eine Stadt, die nicht aufhören konnte zu tanzen.

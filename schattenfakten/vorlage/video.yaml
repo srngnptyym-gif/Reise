@@ -18,24 +18,26 @@ skript: |
   [Enthüllung: … **Schlüsselwort**.]
 
   [Nachhall: was blieb.]
+  [Frage an die Zuschauer: Hättest du ...?]
 
   Akte geschlossen. Nächste Akte: [Teaser].
 
 ton:
   bpm: 143                # Tempo für Beat und Farbwechsel
-  beat: true              # false = nur dunkle Fläche ohne Schlagzeug
   atmo: wind              # wind, regen, fabrik, raum
-  # tiktok_song: Name     # Song kommt erst in TikTok dazu: Video ohne eigene Musik, bpm auf den Song einstellen
+  tiktok_song: Matryoshka # Song kommt erst in TikTok dazu: Video ohne eigene Musik, bpm auf den Song einstellen
   takt_start: 0.0         # Sekunde, in der der erste Schlag des Songs fällt
-  # musik: musik.mp3      # eigene lizenzfreie Musik statt des erzeugten Beats
+  # Ohne TikTok-Song: tiktok_song löschen, dann läuft der eigene Beat (beat: false = nur dunkle Fläche, musik: musik.mp3 = eigene Musik)
 
 farbe:
   wechsel_beats: 2        # alle 2 Schläge neue Farbe (1 = hektischer, 4 = ruhiger)
 
+# Muster mit rund 30 Szenen: videos/001_radium_girls/video.yaml
 # ab = die ersten Wörter, bei denen die Szene beginnt (genau wie im Skript)
 szenen:
   - {ab: "[Hook", typ: bild, bild: bilder/01.png, text: "TITEL|MIT *ROT*", wetter: [nebel, staub]}
   - {ab: Wie konnte, typ: wort, text: "WIE?"}
+  - {ab: "[Frage", typ: wort, text: "UND *DU*?", zusatz: "Schreib es in die Kommentare", thema: tiefe}
   - {ab: Akte geschlossen, typ: ende, teaser: "NÄCHSTES *THEMA*", teaser_ab: Nächste Akte}
 
 # Szenentypen

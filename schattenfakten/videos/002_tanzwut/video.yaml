@@ -1,0 +1,68 @@
+# AKTE 002: Die Tanzwut von Straßburg
+akte: 2
+stimme: stimme.mp3
+
+# *Wort* = rot · **Wort** = rot + Farbschlag · … = kurze Pause · [0.8] = Spannungspause in Sekunden (Musik stoppt)
+skript: |
+  Diese Menschen *tanzen*. Und sie können nicht mehr [0.6] *aufhören*.
+  Tagelang. Bis sie *zusammenbrechen*.
+  Wie ist das möglich?
+
+  Straßburg, Juli 1518. Frau Troffea geht auf die Straße. Und tanzt. Ganz allein.
+  Bis sie vor Erschöpfung umfällt. Sie ruht sich aus. Und dann? [0.7] Tanzt sie *weiter*.
+  Nach einer Woche tanzen *34* andere mit.
+
+  Der Stadtrat fragt die Ärzte. Ihre Diagnose: … Zu heißes Blut.
+  Und das Rezept? [0.8] *Weitertanzen*.
+  Die Stadt öffnet Säle für die Tänzer. Sie baut eine Bühne. Sie bezahlt sogar *Musiker*.
+  Starke Männer halten die Erschöpften aufrecht.
+
+  Doch es hilft nicht. Es wird [1.0] **schlimmer**.
+  Eine Chronik zählt *400* Tänzer. In einem Monat.
+  Spätere Berichte sprechen von [0.6] *Toten*. Wie viele? Das weiß bis heute niemand.
+
+  Im August merkt der Rat seinen Fehler. Tanzen ist jetzt [0.5] *verboten*.
+  Die Kranken kommen auf Wagen zu einem Schrein. Dort bekommen sie … *rote* Schuhe.
+  Danach hört es langsam auf.
+
+  War es Gift im Brot? Viele Forscher glauben etwas anderes.
+  Jahre voller Hunger. Seuchen. Der Glaube an einen Fluch. Ihr Verdacht? [1.0] **Angst**.
+  Hättest du *mitgetanzt*?
+
+  Akte geschlossen. Nächste Akte: Eine tödliche Welle. Aus *Sirup*.
+
+# Der Song kommt erst in TikTok dazu. bpm und takt_start auf den Song einstellen, dann wechseln die Farben im Takt
+ton: {tiktok_song: Matryoshka, bpm: 143, takt_start: 0.0, atmo: wind}
+
+szenen:
+  - {ab: Diese Menschen, typ: bild, bild: bilder/01_taenzer.jpg, text: "SIE KONNTEN NICHT|*AUFHÖREN*", wetter: [nebel, staub], fokus: [[0.5, 0.45], [0.5, 0.35]], farbe: 0.35}
+  - {ab: Tagelang, typ: bild, bild: bilder/04_fuesse.jpg, wetter: [nebel, staub], fokus: [[0.5, 0.55], [0.5, 0.45]], farbe: 0.35}
+  - {ab: Wie ist, typ: wort, text: "WIE?"}
+  - {ab: Straßburg Juli, typ: wort, text: "STRASS-|BURG", zusatz: "Juli 1518"}
+  - {ab: Frau Troffea, typ: figur, bild: bilder/08_troffea.png, thema: eis, text: "FRAU TROFFEA", zusatz: "Symbolbild · Straßburg 1518"}
+  - {ab: Und tanzt, typ: bild, bild: bilder/02_gasse.jpg, wetter: [nebel, staub], fokus: [[0.5, 0.5], [0.5, 0.4]], farbe: 0.35}
+  - {ab: Bis sie vor, typ: bild, bild: bilder/03_zusammenbruch.jpg, wetter: [nebel], fokus: [[0.5, 0.5], [0.5, 0.6]], farbe: 0.3}
+  - {ab: Tanzt sie weiter, typ: bild, bild: bilder/02_gasse.jpg, kamera: rein, zoom: 1.4, fokus: [[0.5, 0.45]], farbe: 0.35, uebergang: punch}
+  - {ab: Nach einer, typ: zahl, zahl: 34, einheit: Tänzer, zusatz: "nach nur einer Woche"}
+  - {ab: Der Stadtrat, typ: bild, bild: bilder/05_aerzte.jpg, wetter: [staub, flackern], fokus: [[0.5, 0.45], [0.55, 0.6]], farbe: 0.35}
+  - {ab: Ihre Diagnose, typ: dokument, kopf: "Diagnose der Ärzte", zitat: "Zu heißes Blut", text_ab: heißes}
+  - {ab: Und das Rezept, typ: bild, bild: bilder/05_aerzte.jpg, kamera: rein, zoom: 1.4, wetter: [flackern], fokus: [[0.5, 0.45]], farbe: 0.3}
+  - {ab: Weitertanzen, typ: wort, text: "WEITER-|*TANZEN*", uebergang: glitch}
+  - {ab: Die Stadt öffnet, typ: bild, bild: bilder/06_buehne.jpg, fokus: [[0.5, 0.5], [0.5, 0.4]], farbe: 0.35}
+  - {ab: Sie bezahlt, typ: bild, bild: bilder/07_musiker.jpg, fokus: [[0.5, 0.45], [0.45, 0.55]], farbe: 0.35}
+  - {ab: Starke Männer, typ: bild, bild: bilder/09_halten.jpg, fokus: [[0.5, 0.45], [0.5, 0.35]], farbe: 0.3}
+  - {ab: Doch es hilft, typ: bild, bild: bilder/01_taenzer.jpg, kamera: raus, zoom: 1.4, wetter: [nebel, funken], fokus: [[0.5, 0.4]], farbe: 0.35}
+  - {ab: schlimmer, typ: wort, text: SCHLIMMER, uebergang: blitz}
+  - {ab: Eine Chronik, typ: zahl, zahl: 400, einheit: Tänzer, zusatz: "laut einer Chronik, andere Quellen nennen weniger"}
+  - {ab: Spätere Berichte, typ: bild, bild: bilder/03_zusammenbruch.jpg, kamera: rein, zoom: 1.3, wetter: [nebel, regen], fokus: [[0.5, 0.6]], farbe: 0.25}
+  - {ab: Wie viele, typ: wort, text: "WIE|VIELE?", zusatz: "In den Akten der Stadt fehlt die Zahl", thema: tiefe}
+  - {ab: Im August, typ: dokument, kopf: "Verordnung, August 1518", zitat: "Tanzen verboten", text_ab: verboten}
+  - {ab: Die Kranken, typ: bild, bild: bilder/10_wagen.jpg, wetter: [nebel, regen], fokus: [[0.5, 0.55], [0.5, 0.4]], farbe: 0.3}
+  - {ab: Dort bekommen, typ: bild, bild: bilder/11_schuhe.jpg, wetter: [nebel, staub], fokus: [[0.5, 0.55], [0.5, 0.5]], farbe: 0.75}
+  - {ab: Danach hört, typ: bild, bild: bilder/02_gasse.jpg, kamera: raus, zoom: 1.2, fokus: [[0.5, 0.3]], farbe: 0.25, uebergang: blende}
+  - {ab: War es Gift, typ: bild, bild: bilder/12_brot.jpg, wetter: [staub, flackern], fokus: [[0.5, 0.5], [0.5, 0.6]], farbe: 0.35}
+  - {ab: Jahre voller, typ: bild, bild: bilder/12_brot.jpg, kamera: rein, zoom: 1.4, wetter: [nebel, flackern], fokus: [[0.5, 0.45]], farbe: 0.25, uebergang: punch}
+  - {ab: Ihr Verdacht, typ: bild, bild: bilder/01_taenzer.jpg, kamera: rein, zoom: 1.3, fokus: [[0.5, 0.4]], farbe: 0.3}
+  - {ab: Angst, typ: wort, text: ANGST, uebergang: blitz}
+  - {ab: Hättest du, typ: wort, text: "UND *DU*?", zusatz: "Schreib es in die Kommentare", thema: tiefe}
+  - {ab: Akte geschlossen, typ: ende, teaser: "DIE WELLE AUS *SIRUP*", teaser_ab: Nächste Akte}

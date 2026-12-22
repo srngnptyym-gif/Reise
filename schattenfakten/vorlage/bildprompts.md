@@ -1,16 +1,18 @@
 # Bildprompts Akte XXX für ChatGPT
 
-Pro Bild den **Stil-Block** und den **Motiv-Text** zusammen einfügen. Bild genau so benennen wie angegeben.
+Den ganzen Block einmal in ChatGPT einfügen, danach immer „weiter“ schreiben. Am Ende den Chat teilen und Claude den Link schicken. Umbenennen ist nicht nötig, die Reihenfolge reicht.
 
-## Stil-Block (immer gleich, sorgt für den Wiedererkennungswert)
+```text
+Erstelle 12 Bilder nacheinander, genau ein Bild pro Antwort. Schreib ich „weiter“, kommt das nächste. Der Stil gilt für alle Bilder.
 
-> Hochformat 2:3 (1024x1536). Dokumentarisches Foto im Stil von [Epoche], analoger Film, leichtes Korn. Kalte blaugraue Farben, wenig Licht, Nebel oder Dunst in der Luft, starke Schatten. Hauptmotiv in der Mitte, das untere Drittel ruhig und dunkel. Kein Text, keine Buchstaben, keine Zahlen, keine Logos, kein Wasserzeichen, kein Rot. Keine echten Personen nachbilden, Gesichter im Schatten oder von hinten.
+STIL: Hochformat 2:3 (1024x1536). Düsteres, realistisches Filmbild, [Ort und Zeit, Kleidung der Zeit]. Leichtes Filmkorn, kalte blaugraue Farben, wenig Licht, Nebel, starke Schatten. Hauptmotiv in der Mitte, unteres Drittel ruhig und dunkel. Gesichter im Schatten oder von hinten. Kein Blut, kein Text, keine Buchstaben, keine Zahlen, kein Logo, kein Rot.
 
-## Motive (10-12 Stück reichen für ein Video)
+1. [Hook-Bild: das Unheimliche auf einen Blick]
+2. [Hauptperson oder Ort, weite Einstellung]
+3. [Bild zum stärksten Fakt]
+4. [Detail, Nahaufnahme]
+8. [Hauptperson von hinten]. Freigestellt, transparenter Hintergrund, PNG, ohne Nebel.
+```
 
-1. `01.png`: [Hook-Bild: das Unheimliche auf einen Blick]
-2. `02.png`: [Bild zum stärksten Fakt]
-3. `03.png`: [Ort der Geschichte, weite Einstellung]
-4. `04.png`: [Detail, Nahaufnahme]
-
-Für `typ: figur` im Motiv ergänzen: **Freigestellt, transparenter Hintergrund, PNG.** und den Nebel weglassen.
+## Dateinamen (macht Claude)
+1 `01_name.jpg` · 8 `08_figur.png`

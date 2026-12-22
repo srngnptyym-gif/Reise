@@ -10,12 +10,12 @@ Bilder + Voiceover + `video.yaml` ergeben ein fertiges TikTok.
 5. **Rendern:** `python sf.py render 002`. Ergebnis und Prüfbericht liegen in `ausgabe/`.
 6. **Prüfbögen ansehen** (`ausgabe/pruefung/`), erst danach posten.
 
-Mit Claude reicht: Thema nennen, Bilder und Stimme schicken. Den Rest macht Claude nach `CLAUDE.md`.
+Mit Claude reicht: Bilder schicken und die Aufnahme freigeben. Themen stehen in `THEMENPLAN.md`, den Rest macht Claude nach `CLAUDE.md`.
 
 ## Einrichten auf dem eigenen Rechner
 1. Python 3.12 oder neuer und FFmpeg installieren (Windows: `winget install Gyan.FFmpeg`, Mac: `brew install ffmpeg`).
-2. In diesem Ordner: `pip install -r requirements.txt`
-3. Test: `python sf.py render 000`. Beim ersten Mal wird die Spracherkennung geladen (rund 490 MB), sie läuft danach ohne Internet.
+2. In diesem Ordner: `pip install -r requirements.txt` (Mac und Linux: `./einrichten.sh` erledigt das samt Spracherkennung)
+3. Test: `python sf.py render 000`. Die Spracherkennung (rund 490 MB) wird einmal geladen, sie läuft danach ohne Internet.
 
 Die Schriften liegen in `schriften/`, es muss nichts installiert werden. Liegt FFmpeg an einem besonderen Ort, die Umgebungsvariablen `FFMPEG` und `FFPROBE` auf die Dateien setzen.
 

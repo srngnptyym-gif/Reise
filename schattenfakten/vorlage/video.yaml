@@ -49,4 +49,5 @@ szenen:
 #   kamera: rein, raus, links, rechts, hoch, runter
 #   wetter: [nebel, staub, regen, funken, flackern]
 #   fokus: [[0.5, 0.4], [0.3, 0.6]]             Bildpunkte für die Ausschnitte (0-1 von links/oben)
+#   zoom: 1.4                                   näher ran (kleiner als 1 = mehr vom Bild)
 #   farbe: 0.18                                 Anteil der Originalfarben (0 = nur Themenfarbe)

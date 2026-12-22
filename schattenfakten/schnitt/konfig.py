@@ -11,7 +11,7 @@ KAMERA = {"rein", "raus", "links", "rechts", "hoch", "runter"}
 WETTER = {"nebel", "staub", "regen", "funken", "flackern"}
 SZENEN_FELDER = {
     "ab", "typ", "bild", "text", "text_ab", "zusatz", "zahl", "einheit", "zitat", "kopf", "thema",
-    "uebergang", "kamera", "wetter", "fokus", "fund", "farbe", "teaser", "teaser_ab", "seite",
+    "uebergang", "kamera", "wetter", "fokus", "zoom", "fund", "farbe", "teaser", "teaser_ab", "seite",
 }
 
 

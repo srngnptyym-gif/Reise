@@ -169,7 +169,7 @@ class Film:
         fok = s.get("fokus") or FOKUS
         fx, fy = fok[n % len(fok)]
         kam = s.get("kamera") if n == 0 and s.get("kamera") else KAMERAS[(s["nr"] * 2 + n) % len(KAMERAS)]
-        z = [1.12, 1.42, 1.24, 1.55][n % 4]
+        z = [1.12, 1.42, 1.24, 1.55][n % 4] * float(s.get("zoom", 1))
         weg = weich(p) * 0.5 + p * 0.5
         dx = dy = 0.0
         if kam == "rein":

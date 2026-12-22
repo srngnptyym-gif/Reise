@@ -36,31 +36,35 @@ skript: |
 
 ton: {bpm: 143, beat: true, atmo: fabrik}
 
+# farbe: 0.5 lässt das grünliche Leuchten der Bilder durch, der Rest bleibt kalt eingefärbt
 szenen:
-  - {ab: Diese Frauen, typ: bild, bild: bilder/01_geistermaedchen.png, text: "SIE *LEUCHTETEN*|IM DUNKELN", wetter: [nebel, staub]}
-  - {ab: Einer von ihnen, typ: bild, bild: bilder/02_zahnarzt.png, wetter: [staub, flackern]}
+  - {ab: Diese Frauen, typ: bild, bild: bilder/01_geistermaedchen.jpg, text: "SIE *LEUCHTETEN*|IM DUNKELN", wetter: [nebel, staub], fokus: [[0.5, 0.45], [0.5, 0.35]], farbe: 0.55}
+  - {ab: Einer von ihnen, typ: bild, bild: bilder/02_zahnarzt.jpg, wetter: [nebel, staub], fokus: [[0.5, 0.5]], farbe: 0.35}
+  - {ab: In der Hand, typ: bild, bild: bilder/02_zahnarzt.jpg, wetter: [staub], kamera: rein, zoom: 1.45, fokus: [[0.75, 0.6]], farbe: 0.35, uebergang: punch}
   - {ab: Wie konnte, typ: wort, text: "WIE?"}
   - {ab: New Jersey, typ: wort, text: "NEW|JERSEY", zusatz: "USA, ab 1917"}
-  - {ab: Junge Frauen, typ: bild, bild: bilder/03_fabriksaal.png}
-  - {ab: Damit die, typ: bild, bild: bilder/04_lippen.png, fokus: [[0.5, 0.45], [0.5, 0.38], [0.45, 0.55]]}
+  - {ab: Junge Frauen, typ: bild, bild: bilder/03_fabriksaal.jpg, fokus: [[0.5, 0.45], [0.8, 0.78], [0.4, 0.75]], farbe: 0.4}
+  - {ab: Damit die, typ: bild, bild: bilder/04_lippen.jpg, fokus: [[0.4, 0.45], [0.55, 0.28], [0.68, 0.85]], farbe: 0.55}
   - {ab: Ist das gefährlich, typ: wort, text: "*HARMLOS*?", zusatz: "So hieß es damals"}
-  - {ab: Also bemalen, typ: bild, bild: bilder/05_naegel.png}
-  - {ab: Nach der Schicht, typ: bild, bild: bilder/06_heimweg.png, wetter: [nebel, regen]}
+  - {ab: Also bemalen, typ: bild, bild: bilder/05_naegel.jpg, fokus: [[0.5, 0.5], [0.6, 0.55]], farbe: 0.55}
+  - {ab: Sogar die, typ: bild, bild: bilder/04_lippen.jpg, kamera: rein, zoom: 1.5, fokus: [[0.6, 0.29]], farbe: 0.55, uebergang: punch}
+  - {ab: Nach der Schicht, typ: bild, bild: bilder/06_heimweg.jpg, wetter: [nebel, regen], fokus: [[0.5, 0.45], [0.5, 0.35]], farbe: 0.45}
+  - {ab: Ihre Haut, typ: bild, bild: bilder/01_geistermaedchen.jpg, kamera: runter, zoom: 1.4, fokus: [[0.5, 0.5]], farbe: 0.55}
   - {ab: Geistermädchen, typ: wort, text: "GEISTER-|MÄDCHEN", thema: eis}
-  - {ab: Doch was, typ: bild, bild: bilder/07_zifferblatt.png, wetter: [nebel, funken]}
+  - {ab: Doch was, typ: bild, bild: bilder/07_zifferblatt.jpg, wetter: [nebel, funken], fokus: [[0.65, 0.5], [0.85, 0.4]], farbe: 0.55}
   - {ab: Radium, typ: wort, text: RADIUM, uebergang: blitz}
-  - {ab: Dann lockern, typ: bild, bild: bilder/02_zahnarzt.png, kamera: rein, fokus: [[0.4, 0.6], [0.6, 0.4]], wetter: [flackern, staub]}
-  - {ab: 1922 stirbt, typ: figur, bild: bilder/08_mollie.png, text: "MOLLIE MAGGIA", zusatz: "Symbolbild · gestorben 1922"}
+  - {ab: Dann lockern, typ: bild, bild: bilder/02b_zahnarzt.jpg, kamera: rein, fokus: [[0.4, 0.5], [0.8, 0.48]], wetter: [flackern, staub], farbe: 0.35}
+  - {ab: 1922 stirbt, typ: figur, bild: bilder/08_mollie.png, thema: eis, text: "MOLLIE MAGGIA", zusatz: "Symbolbild · gestorben 1922"}
   - {ab: Offizielle, typ: dokument, kopf: Todesursache, zitat: "Syphilis"}
   - {ab: Das war falsch, typ: wort, text: FALSCH, thema: signal, uebergang: glitch}
-  - {ab: Ein Harvard-Forscher, typ: bild, bild: bilder/03_fabriksaal.png, kamera: links, fokus: [[0.3, 0.5], [0.7, 0.45]]}
-  - {ab: Und was, typ: bild, bild: bilder/09_chef.png}
+  - {ab: Ein Harvard-Forscher, typ: bild, bild: bilder/03_fabriksaal.jpg, kamera: links, fokus: [[0.6, 0.35], [0.3, 0.5]], farbe: 0.3}
+  - {ab: Und was, typ: bild, bild: bilder/09_chef.jpg, fokus: [[0.5, 0.5], [0.7, 0.6]], farbe: 0.3}
   - {ab: Beim Amt, typ: dokument, kopf: "Bericht an das Amt", zitat: "Jedes Mädchen in perfektem Zustand"}
-  - {ab: 1927 wird, typ: bild, bild: bilder/10_grab.png, wetter: [nebel, regen]}
+  - {ab: 1927 wird, typ: bild, bild: bilder/10_grab.jpg, wetter: [nebel, regen], fokus: [[0.5, 0.55], [0.4, 0.68]], farbe: 0.35}
   - {ab: radioaktiv, typ: wort, text: "RADIO-|AKTIV", uebergang: blitz}
-  - {ab: Denn der Körper, typ: bild, bild: bilder/11_knochen.png}
+  - {ab: Denn der Körper, typ: bild, bild: bilder/11_knochen.jpg, fokus: [[0.5, 0.4], [0.5, 0.62], [0.5, 0.24]], farbe: 0.5}
   - {ab: Nach 1600, typ: zahl, zahl: 1600, einheit: Jahre, zusatz: "bis die Hälfte zerfallen ist"}
-  - {ab: Fünf schwer, typ: bild, bild: bilder/12_gericht.png}
+  - {ab: Fünf schwer, typ: bild, bild: bilder/12_gericht.jpg, kamera: raus, zoom: 0.88, fokus: [[0.5, 0.5], [0.5, 0.55]], farbe: 0.3}
   - {ab: 10.000 Dollar, typ: zahl, zahl: 10000, einheit: Dollar, zusatz: "pro Frau, dazu eine jährliche Rente"}
-  - {ab: Gesund werden, typ: bild, bild: bilder/01_geistermaedchen.png, kamera: raus}
+  - {ab: Gesund werden, typ: bild, bild: bilder/01b_geistermaedchen.jpg, kamera: raus, fokus: [[0.5, 0.45], [0.5, 0.35]], farbe: 0.5}
   - {ab: Akte geschlossen, typ: ende, teaser: "DIE STADT, DIE *TANZTE*", teaser_ab: Nächste Akte}

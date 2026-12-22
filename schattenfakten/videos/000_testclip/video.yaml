@@ -1,0 +1,40 @@
+# Technischer Testclip mit Platzhalterbildern und Computerstimme
+akte: 0
+testclip: true
+stimme: stimme.mp3
+
+skript: |
+  Diese Frauen leuchteten im *Dunkeln*. Und genau das hat sie umgebracht.
+  Einer von ihnen zerbrach der *Kiefer*. In der Hand ihres Zahnarztes.
+  Die Farbe sei harmlos, hieß es. Doch darin steckte: … **Radium**.
+  Akte geschlossen.
+
+ton: {bpm: 145, beat: true, atmo: fabrik}
+
+szenen:
+  - ab: Diese Frauen
+    typ: bild
+    bild: bilder/01_frauen.jpg
+    text: "SIE *LEUCHTETEN*|IM DUNKELN"
+    wetter: [nebel, staub]
+  - ab: Einer von ihnen
+    typ: figur
+    bild: bilder/03_figur.png
+    text: "DER *KIEFER*"
+    text_ab: zerbrach
+    zusatz: zerbrach beim Zahnarzt
+    uebergang: glitch
+  - ab: Die Farbe
+    typ: bild
+    bild: bilder/02_zifferblatt.jpg
+    uebergang: whip
+    wetter: [nebel, funken]
+  - ab: Radium
+    typ: wort
+    text: RADIUM
+    zusatz: Das Leuchten war radioaktiv
+    uebergang: blitz
+  - ab: Akte geschlossen
+    typ: ende
+    uebergang: punch
+    teaser: "DIE STADT, DIE *TANZTE*"

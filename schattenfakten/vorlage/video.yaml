@@ -1,0 +1,66 @@
+# AKTE XXX: [Titel]
+akte: 2                   # laufende Nummer
+stimme: stimme.mp3        # Voiceover in diesen Ordner legen (mp3, wav oder m4a)
+# fund_gesamt: 5          # nur bei Listen, dann in den Szenen "fund: 1" usw.
+
+# *Wort* = rot im Untertitel · **Wort** = rot + roter Farbschlag · … = kurze Pause davor
+# [0.8] = Spannungspause in Sekunden: Musik stoppt, Bild wird dunkler, das Wort schlägt ein. Kostet keine Stimm-Credits.
+# Ziel: 170-200 Wörter. Prüfen mit: python sf.py pruefe-text <nr>
+skript: |
+  [Hook: ein Satz, der sofort das Thema und das *Unheimliche* zeigt.]
+  [Stärkster Fakt.]
+  Wie konnte das passieren?
+
+  [Ort, Zeit, Menschen. Alles wirkt normal.]
+
+  [Es kippt. Erste Anzeichen.]
+
+  [Enthüllung: … **Schlüsselwort**.]
+
+  [Nachhall: was blieb.]
+  [Frage an die Zuschauer: Hättest du ...?]
+
+  Akte geschlossen. Nächste Akte: [Teaser].
+
+ton:
+  bpm: 145                # Tempo des Songs: Herzschlag der Schrift, Schnitte und Farbwechsel richten sich danach
+  atmo: wind              # wind, regen, fabrik, raum
+  tiktok_song: Matryoshka # Song kommt erst in TikTok dazu: Video ohne eigene Musik, bpm auf den Song einstellen
+  takt_start: 0.0         # Sekunde, in der der erste Schlag des Songs fällt (bei Matryoshka gemessen: 0,0)
+  # song_ende: 60         # so lang ist der TikTok-Sound, danach läuft ein eigener leiser Herzschlag weiter (0 = aus)
+  # Ohne TikTok-Song: tiktok_song löschen, dann läuft der eigene Beat (beat: false = nur dunkle Fläche, musik: musik.mp3 = eigene Musik)
+
+farbe:
+  wechsel_beats: 2        # alle 2 Schläge neue Farbe (1 = hektischer, 4 = ruhiger)
+
+# Titelbild für TikTok: entsteht bei render als cover.jpg, einzeln mit "python sf.py cover <nr>"
+#   text    das Thema in 1-2 Wörtern, höchstens zwei Zeilen (| trennt), *Wort* = rot
+#   zeile   das Unheimliche in 3-5 Wörtern, steht auf dem roten Streifen
+#   fokus   Punkt im Bild (0-1 von links/oben), der über dem Titel stehen soll: Gesicht, Kopf oder Gegenstand
+#   zoom    1 = ganzes Bild, größer = näher ran · farbe: Anteil der Originalfarben · hell: 1.35 = normal
+cover: {bild: bilder/01.png, text: "DAS|*THEMA*", zeile: "Das Unheimliche daran", fokus: [0.5, 0.35], zoom: 1.15}
+
+# Muster mit rund 30 Szenen: videos/001_radium_girls/video.yaml
+# ab = die ersten Wörter, bei denen die Szene beginnt (genau wie im Skript)
+szenen:
+  - {ab: "[Hook", typ: bild, bild: bilder/01.png, text: "TITEL|MIT *ROT*", wetter: [nebel, staub]}
+  - {ab: Wie konnte, typ: wort, text: "WIE?"}
+  - {ab: "[Frage", typ: wort, text: "UND *DU*?", zusatz: "Schreib es in die Kommentare", thema: tiefe}
+  - {ab: Akte geschlossen, typ: ende, teaser: "NÄCHSTES *THEMA*", teaser_ab: Nächste Akte}
+
+# Szenentypen
+#   bild      Bild füllt alles, Kamerafahrt, wird automatisch in Ausschnitte von 2-3 s geteilt
+#   figur     freigestelltes PNG mit transparentem Hintergrund auf Farbkarte
+#   wort      großes Schlagwort auf Farbkarte
+#   zahl      hochzählende Zahl (zahl: 1600, einheit: Jahre)
+#   dokument  geschwärzte Akte mit rotem Zitat (kopf: ..., zitat: ..., text_ab: Wort, bei dem es aufgedeckt wird)
+#   ende      Stempel AKTE GESCHLOSSEN + Teaser
+# Optional je Szene
+#   text, text_ab (Wort, bei dem der Text kommt), zusatz (kleine Zeile), fund
+#   thema: nebel, stahl, eis, tiefe, signal     feste Farbe statt Beat-Wechsel
+#   uebergang: glitch, punch, whip, blitz, zoom, blende, schnitt
+#   kamera: rein, raus, links, rechts, hoch, runter
+#   wetter: [nebel, staub, regen, funken, flackern]
+#   fokus: [[0.5, 0.4], [0.3, 0.6]]             Bildpunkte für die Ausschnitte (0-1 von links/oben)
+#   zoom: 1.4                                   näher ran (kleiner als 1 = mehr vom Bild)
+#   farbe: 0.18                                 Anteil der Originalfarben (0 = nur Themenfarbe)

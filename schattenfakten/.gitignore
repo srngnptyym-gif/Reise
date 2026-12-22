@@ -1,0 +1,4 @@
+modelle/
+videos/*/ausgabe/
+__pycache__/
+.venv/

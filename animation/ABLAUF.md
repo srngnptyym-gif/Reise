@@ -33,13 +33,15 @@ Werkzeuge einmal je Rechner: `animation/einrichten.sh <scratchpad>/werkzeug` (gi
 
 ## Erzählweise
 - **Erster Satz und erstes Bild = Thema.** Der Aufmacher (`aufmacher(...)`) steht ab Bild 0: zwei kurze Zeilen mit Fall und Jahr. Der gesprochene erste Satz sagt dasselbe in anderen Worten.
-- **Der Anfang läuft immer wie im Mona-Lisa-Film** (vom Nutzer ausdrücklich gelobt: „behalte das bei“):
-  1. **Opener**, 0 bis 3 s: Hauptfigur oder Hauptgegenstand groß im Bild, mitten in der Tat, dazu der Aufmacher. Ein kurzer Satz: „Dieser Mann klaut die Mona Lisa.“
-  2. **Stärkster Fakt**, 3 bis 5,5 s: der Satz, bei dem man hängen bleibt. „Und einen ganzen Tag merkt es keiner.“
-  3. **Titelkarte** (`titelkarte(...)`), rund 1,7 s in einer Sprechpause: die Wörter schlagen einzeln ein.
-  4. **Ort und Zeit**, 2 bis 3 schnelle Bilder: „Paris, 1911. Ein Montag im August. Der Louvre ist zu.“ Stadtbild, Kalenderblatt, Gebäude.
-  5. **Hauptfigur vorstellen** mit `namensschild(...)` und einem Satz, der neugierig macht: „Vincenzo Peruggia ist trotzdem drin.“
-  Danach geht es direkt in die Handlung. Gibt es keine einzelne Hauptfigur, übernimmt der Gegenstand diese Rolle (das Schiff, die Stadt).
+- **Der Anfang läuft wie im Mona-Lisa-Film, nur schneller.** Der Nutzer hat ihn gelobt („behalte das bei“), wollte ihn danach aber kürzer und spannender, „dass man nicht abschaltet“. Dort begann der erste Satz nach der Vorstellung bei 15,6 Sekunden, jetzt **Ziel 8 bis 9, spätestens 10**. Das sind höchstens 20 gesprochene Wörter bis dahin:
+  1. **Opener**, 0 bis 2 s: Hauptfigur oder Hauptgegenstand groß im Bild, mitten in der Tat, dazu der Aufmacher. **Höchstens sechs Wörter**, erstes Wort nach 0,15 s: „Dieser Mann klaut die Mona Lisa.“
+  2. **Stärkster Fakt**, 2 bis 4 s, höchstens sieben Wörter. Er stellt eine Frage in den Kopf oder klingt unmöglich: „Und einen ganzen Tag merkt es keiner.“
+  3. **Titelkarte** (`titelkarte(...)`), rund 1,1 s in der Sprechpause: die Wörter schlagen einzeln ein.
+  4. **Ort und Zeit**, höchstens 2 s und ein bis zwei Bilder: „Paris. Der Louvre ist zu.“ Das Jahr steht schon im Aufmacher und in der Marke, gesprochen kostet es über eine Sekunde. Kein Wetter, keine Wochentage, wenn sie nichts bedeuten.
+  5. **Hauptfigur** mit `namensschild(...)`, höchstens fünf Wörter mit Spannung: „Vincenzo Peruggia ist trotzdem drin.“
+  Dann sofort Handlung. Gibt es keine einzelne Hauptfigur, übernimmt der Gegenstand diese Rolle (das Schiff, die Stadt).
+  Die ersten zwei Sätze laufen mit `tempo` 1.1 in `pausen.json` (Tonhöhe bleibt), Regie dazu im Sprechtext: `[urgently]`. Als `handlung` steht dort der erste Satz nach der Vorstellung; `zeit.py` bricht ab, wenn er später als 10 Sekunden kommt.
+  Vor der Aufnahme drei Opener schreiben und den nehmen, bei dem man am dringendsten wissen will, wie es weitergeht.
 - Nach dem Einstieg: Es kippt, dann die Auflösung, eine Frage an die Zuschauer, „Akte geschlossen.“
 - Höchstens zehn Wörter pro Satz, Gegenwart, konkret statt groß. Alle zehn Sekunden ein „Doch“ oder eine Frage.
 - **„Was wäre, wenn“:** Marke `{ art: 'WAS WÄRE, WENN' }` statt „WAHRE GESCHICHTE“, Aufmacher zum Beispiel „WAS WÄRE, WENN / DER STURM VON 1859 HEUTE KÄME“. Immer von einem echten, belegten Ereignis ausgehen. Was wirklich war und was gedacht ist, muss man beim Zuschauen unterscheiden können.
@@ -49,7 +51,7 @@ Werkzeuge einmal je Rechner: `animation/einrichten.sh <scratchpad>/werkzeug` (gi
 
 ## Bildregeln
 - Marken oben bei y 208, Aufmacher bei y 350 bis 500, Untertitel bei y 1462. Dort darf kein Gesicht liegen. Rechts unten und ganz unten liegen TikTok-Knöpfe.
-- Der Aufmacher läuft höchstens 2,6 Sekunden. In dieser Zeit steht sonst kein Text im Bild außer den Untertiteln.
+- Der Aufmacher läuft höchstens 2,2 Sekunden. In dieser Zeit steht sonst kein Text im Bild außer den Untertiteln.
 - Titelbild mit `cover(...)`: Thema in ein bis zwei Wörtern, roter Streifen, der neugierig macht und stimmt, Motiv ohne verdecktes Gesicht, unten der Kanalname. Zwischen y 1540 und 1660 liegt das Namensband.
 - Schluss immer mit `akteZu(...)`: Akte klappt zu, Stempel, die Hauptfigur schaut noch einmal heraus. Bei Themen mit vielen Toten schaut niemand heraus, dort liegt ein stiller Gegenstand in der Akte.
 

@@ -3,19 +3,25 @@
 Regel des Kanals: 60 bis 80 Sekunden. Liegt der Film daneben, endet das Skript mit Fehler; dann die Pausen in pausen.json anpassen.
 """
 import json, sys
-P = json.load(open("pausen.json"))          # {"vor": .3, "ende": 3.2, "nach": {"satz-id": Sekunden}}
+# pausen.json: {"vor": .15, "ende": 3.2, "nach": {"satz-id": Sekunden}, "tempo": {"satz-id": 1.1}, "handlung": "satz-id"}
+# tempo: Satz schneller sprechen lassen (Tonhöhe bleibt), höchstens 1.15. handlung: erster Satz der eigentlichen Geschichte, spätestens bei HANDLUNG_BIS
+HANDLUNG_BIS = 10.0
+P = json.load(open("pausen.json")); TEMPO = P.get("tempo", {})
 saetze = json.load(open("ton/woerter.json")); ids = [z["id"] for z in saetze]
-fremd = [k for k in P["nach"] if k not in ids]
+fremd = [k for k in [*P["nach"], *TEMPO, P["handlung"]] if k not in ids]
 if fremd: sys.exit(f"pausen.json nennt unbekannte Sätze: {fremd}")
 t, aus = P["vor"], []
 for z in saetze:
-    d = t - z["von"]
-    aus.append(dict(id=z["id"], t=z["t"], k=z["k"], von=z["von"], bis=z["bis"], film=round(t, 3), a=round(z["a"] + d, 3), b=round(z["b"] + d, 3),
-                    w=[[w, round(a + d, 3), round(b + d, 3)] for w, a, b in z["w"]]))
-    t += z["bis"] - z["von"] + P["nach"].get(z["id"], 0)
+    f = TEMPO.get(z["id"], 1); um = lambda x: round(t + (x - z["von"]) / f, 3)      # Aufnahmezeit -> Filmzeit
+    aus.append(dict(id=z["id"], t=z["t"], k=z["k"], von=z["von"], bis=z["bis"], film=round(t, 3), tempo=f, a=um(z["a"]), b=um(z["b"]),
+                    w=[[w, um(a), um(b)] for w, a, b in z["w"]]))
+    t += (z["bis"] - z["von"]) / f + P["nach"].get(z["id"], 0)
 dauer = round(aus[-1]["b"] + P["ende"], 2)
 json.dump(dict(dauer=dauer, saetze=aus), open("ton/zeit.json", "w"), ensure_ascii=False, indent=0)
 open("js/zeit.js", "w").write("const ZEIT=" + json.dumps(dict(dauer=dauer, saetze=aus), ensure_ascii=False) + ";\n")
 for z in aus: print(f'{z["a"]:6.2f}-{z["b"]:6.2f} {z["id"]:12} {z["t"]}')
 print(f"Filmlänge {dauer} s, davon Pausen {sum(P['nach'].values()):.1f} s")
+los = next(z["a"] for z in aus if z["id"] == P["handlung"]); print(f"Die Geschichte beginnt bei {los:.1f} s")
+if max(TEMPO.values(), default=1) > 1.15: sys.exit("ACHTUNG: tempo über 1.15 klingt gehetzt.")
+if los > HANDLUNG_BIS: sys.exit(f"ACHTUNG: Einstieg zu lang, die Geschichte muss bis {HANDLUNG_BIS:.0f} s losgehen.")
 if not 60 <= dauer <= 80: sys.exit("ACHTUNG: erlaubt sind 60 bis 80 Sekunden.")

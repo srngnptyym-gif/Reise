@@ -3,7 +3,9 @@
 roh = subprocess.run(["ffmpeg", "-v", "error", "-i", "ton/stimme.mp3", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
 q = np.frombuffer(roh, np.float32).astype(float); V = np.zeros(N + SR * 6)
 for s in Z["saetze"]:
-    x = q[int(s["von"] * SR):int(s["bis"] * SR)].copy(); r = int(.006 * SR); x[:r] *= np.linspace(0, 1, r); x[-r:] *= np.linspace(1, 0, r); i = int(s["film"] * SR); V[i:i+len(x)] += x
+    x = q[int(s["von"] * SR):int(s["bis"] * SR)].copy()
+    if s.get("tempo", 1) != 1: x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", f"atempo={s['tempo']}", "-f", "f32le", "-"], input=x.astype(np.float32).tobytes(), capture_output=True, check=True).stdout, np.float32).astype(float)
+    r = int(.006 * SR); x[:r] *= np.linspace(0, 1, r); x[-r:] *= np.linspace(1, 0, r); i = int(s["film"] * SR); V[i:i+len(x)] += x
 V = hp(V, 75); h = np.sqrt(np.convolve(V ** 2, np.ones(4800) / 4800, "same")); ziel = np.percentile(h[h > 1e-3], 85)
 gain = np.clip((ziel / np.maximum(h, 1e-4)) ** .42, .7, 2.0); gain = tp(np.where(h > ziel * .05, gain, 1.0), 6, 1); V = V * gain; V += bp(V, 2400, 5200) * .22; V *= .16 / np.sqrt(np.mean(V[h > ziel * .3] ** 2))
 # ---------- Hall, Absenken unter der Stimme, Summe ----------

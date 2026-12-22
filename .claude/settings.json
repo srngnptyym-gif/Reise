@@ -1,0 +1,35 @@
+{
+  "enabledPlugins": {
+    "playwright@claude-plugins-official": true,
+    "hyperframes@claude-plugins-official": true,
+    "impeccable@impeccable": true,
+    "claudex-loop@claudex-loop": true,
+    "last30days@last30days-skill": true
+  },
+  "extraKnownMarketplaces": {
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    },
+    "impeccable": {
+      "source": {
+        "source": "github",
+        "repo": "pbakaus/impeccable"
+      }
+    },
+    "claudex-loop": {
+      "source": {
+        "source": "github",
+        "repo": "chaseai-yt/claudex-loop"
+      }
+    },
+    "last30days-skill": {
+      "source": {
+        "source": "github",
+        "repo": "mvanhorn/last30days-skill"
+      }
+    }
+  }
+}

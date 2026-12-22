@@ -1,0 +1,47 @@
+# Markenskript SchattenFakten
+
+**Versprechen:** Wahre Geschichte, die sich wie ein Horrorfilm anfühlt. Jede Folge ist eine Akte, die geöffnet und wieder geschlossen wird.
+
+**Stimme:** ruhig, nah, leicht bedrohlich. Wie jemand, der dir nachts etwas erzählt, das er eigentlich nicht erzählen dürfte. Nie reißerisch schreien, nie belehren.
+
+## Aufbau jeder Akte (200-230 Wörter, ergibt 65-75 Sekunden)
+
+| Teil | Zeit im Video | Aufgabe | Wörter |
+|---|---|---|---|
+| 1. Hook | 0-3 s | Ein Satz, der das Thema und das Unheimliche zeigt | 8-14 |
+| 2. Stärkster Fakt | 3-7 s | Das Bild, das im Kopf bleibt | 10-14 |
+| 3. Frage | 7-9 s | „Wie konnte das passieren?“ | 3-6 |
+| 4. Ort und Zeit | 9-20 s | Wo, wann, wer. Noch wirkt alles normal | 30-40 |
+| 5. Es kippt | 20-35 s | Erste Anzeichen, erste Lüge | 45-55 |
+| 6. Enthüllung | 35-52 s | Antwort auf die Frage, kurz verzögert | 50-60 |
+| 7. Nachhall | 52-66 s | Was blieb, warum es heute zählt | 35-45 |
+| 8. Schluss | 66-72 s | „Akte geschlossen. Nächste Akte: …“ | 10-15 |
+
+## Hook-Formeln
+- **Paradox:** „Diese Frauen leuchteten im Dunkeln. Und genau das hat viele von ihnen umgebracht.“
+- **Unmögliches Detail:** „In dieser Stadt [passiert etwas Unmögliches]. Tagelang.“
+- **Verbotenes Wissen:** „Dieser Bericht sollte nie gefunden werden.“ (nur, wenn es stimmt)
+- **Du-Frage:** „Würdest du [normale Handlung], wenn du wüsstest, was drin ist?“
+
+Verboten: „Wusstest du schon“, „Hallo Leute“, „In diesem Video“, der Kanalname, die Aktennummer.
+
+## Satzbau
+- Höchstens 10 Wörter pro Satz. Ein Gedanke pro Satz.
+- Gegenwart statt Vergangenheit: „1922 stirbt Mollie“, nicht „starb“.
+- Konkretes statt Großes: „Der Kiefer zerbrach“, nicht „schreckliche Gesundheitsschäden“.
+- Alle 10-15 Sekunden eine kleine Frage oder ein „Doch“, das weiterzieht.
+
+## Feste Elemente
+- Schlusssatz immer: **„Akte geschlossen. Nächste Akte: …“**
+- Stempel „AKTE 001“, fortlaufend. Listen mit „FUND 1/5“.
+- Rot gehört dem wichtigsten Wort. Wer alles rot macht, betont nichts.
+
+## Respekt
+- Es geht um echte Opfer. Keine Witze über sie, kein Blut als Effekt.
+- Keine erfundenen Gesichter echter Personen: Silhouette, Rückenansicht oder ein echtes, frei nutzbares Archivfoto. Nachgestellte Personen als „Symbolbild“ kennzeichnen.
+- Umstrittenes wird so gesagt: „Manche Quellen sagen …“
+- KI-Bilder beim Hochladen in TikTok als KI-generiert kennzeichnen.
+
+## Beschreibung zum Posten
+> [Hook als Frage] Akte [Nr.]: [Thema]. Welche Akte soll ich als Nächstes öffnen?
+> #geschichte #wahregeschichte #mystery #doku #schattenfakten

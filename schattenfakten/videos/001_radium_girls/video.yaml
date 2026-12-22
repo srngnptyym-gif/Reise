@@ -1,0 +1,66 @@
+# AKTE 001: Die Geistermädchen (Radium Girls)
+akte: 1
+stimme: stimme.mp3        # dein Voiceover, einfach in diesen Ordner legen
+
+# *Wort* = rot im Untertitel · **Wort** = rot + roter Farbschlag · … = kurze Pause davor
+skript: |
+  Diese Frauen leuchteten im *Dunkeln*. Und genau das hat viele von ihnen umgebracht.
+  Einer von ihnen zerbrach der *Kiefer*. In der Hand ihres Zahnarztes.
+  Wie konnte das passieren?
+
+  New Jersey, ab 1917. Junge Frauen bemalen Zifferblätter. Mit einer Farbe, die von allein leuchtet.
+  Damit die Striche fein werden, spitzen sie den Pinsel an. Mit den *Lippen*.
+  Und jedes Mal schlucken sie ein bisschen davon.
+  Ist das gefährlich? Nein, sagen die Chefs. Völlig *harmlos*.
+
+  Also bemalen sich manche zum Spaß die Nägel. Sogar die *Zähne*.
+  Nach der Schicht leuchten ihre Haare. Ihre Haut. Ihre Kleider.
+  Man nennt sie: … *Geistermädchen*.
+
+  Doch was steckt in dieser Farbe? … **Radium**.
+  Dann lockern sich die ersten Zähne. Wunden heilen nicht mehr.
+  1922 stirbt Mollie Maggia. Sie ist erst *24*. Offizielle Todesursache: Syphilis.
+  Das war *falsch*.
+
+  Ein Harvard-Forscher untersucht die Fabrik. Er warnt. Und was macht der Firmenchef? … Er *fälscht* den Bericht.
+  Beim Amt kommt an: Jedes Mädchen ist in perfektem Zustand.
+
+  1927 wird Mollies Grab geöffnet. Und ihre Knochen sind … **radioaktiv**.
+  Denn der Körper verwechselt Radium mit Kalzium. Er baut es in die Knochen ein.
+  Nach *1600* Jahren ist erst die Hälfte davon zerfallen.
+
+  Fünf schwer kranke Frauen verklagen die Firma. 1928 zahlt sie. *10.000* Dollar für jede.
+  Gesund werden sie nicht mehr. Aber ihr Fall stärkt die Rechte von Arbeitern. Bis *heute*.
+
+  Akte geschlossen. Nächste Akte: Eine Stadt, die nicht aufhören konnte zu *tanzen*.
+
+ton: {bpm: 143, beat: true, atmo: fabrik}
+
+szenen:
+  - {ab: Diese Frauen, typ: bild, bild: bilder/01_geistermaedchen.png, text: "SIE *LEUCHTETEN*|IM DUNKELN", wetter: [nebel, staub]}
+  - {ab: Einer von ihnen, typ: bild, bild: bilder/02_zahnarzt.png, wetter: [staub, flackern]}
+  - {ab: Wie konnte, typ: wort, text: "WIE?"}
+  - {ab: New Jersey, typ: wort, text: "NEW|JERSEY", zusatz: "USA, ab 1917"}
+  - {ab: Junge Frauen, typ: bild, bild: bilder/03_fabriksaal.png}
+  - {ab: Damit die, typ: bild, bild: bilder/04_lippen.png, fokus: [[0.5, 0.45], [0.5, 0.38], [0.45, 0.55]]}
+  - {ab: Ist das gefährlich, typ: wort, text: "*HARMLOS*?", zusatz: "So hieß es damals"}
+  - {ab: Also bemalen, typ: bild, bild: bilder/05_naegel.png}
+  - {ab: Nach der Schicht, typ: bild, bild: bilder/06_heimweg.png, wetter: [nebel, regen]}
+  - {ab: Geistermädchen, typ: wort, text: "GEISTER-|MÄDCHEN", thema: eis}
+  - {ab: Doch was, typ: bild, bild: bilder/07_zifferblatt.png, wetter: [nebel, funken]}
+  - {ab: Radium, typ: wort, text: RADIUM, uebergang: blitz}
+  - {ab: Dann lockern, typ: bild, bild: bilder/02_zahnarzt.png, kamera: rein, fokus: [[0.4, 0.6], [0.6, 0.4]], wetter: [flackern, staub]}
+  - {ab: 1922 stirbt, typ: figur, bild: bilder/08_mollie.png, text: "MOLLIE MAGGIA", zusatz: "Symbolbild · gestorben 1922"}
+  - {ab: Offizielle, typ: dokument, kopf: Todesursache, zitat: "Syphilis"}
+  - {ab: Das war falsch, typ: wort, text: FALSCH, thema: signal, uebergang: glitch}
+  - {ab: Ein Harvard-Forscher, typ: bild, bild: bilder/03_fabriksaal.png, kamera: links, fokus: [[0.3, 0.5], [0.7, 0.45]]}
+  - {ab: Und was, typ: bild, bild: bilder/09_chef.png}
+  - {ab: Beim Amt, typ: dokument, kopf: "Bericht an das Amt", zitat: "Jedes Mädchen in perfektem Zustand"}
+  - {ab: 1927 wird, typ: bild, bild: bilder/10_grab.png, wetter: [nebel, regen]}
+  - {ab: radioaktiv, typ: wort, text: "RADIO-|AKTIV", uebergang: blitz}
+  - {ab: Denn der Körper, typ: bild, bild: bilder/11_knochen.png}
+  - {ab: Nach 1600, typ: zahl, zahl: 1600, einheit: Jahre, zusatz: "bis die Hälfte zerfallen ist"}
+  - {ab: Fünf schwer, typ: bild, bild: bilder/12_gericht.png}
+  - {ab: 10.000 Dollar, typ: zahl, zahl: 10000, einheit: Dollar, zusatz: "pro Frau, dazu eine jährliche Rente"}
+  - {ab: Gesund werden, typ: bild, bild: bilder/01_geistermaedchen.png, kamera: raus}
+  - {ab: Akte geschlossen, typ: ende, teaser: "DIE STADT, DIE *TANZTE*", teaser_ab: Nächste Akte}

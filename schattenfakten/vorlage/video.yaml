@@ -1,0 +1,52 @@
+# AKTE XXX: [Titel]
+akte: 2                   # laufende Nummer
+stimme: stimme.mp3        # Voiceover in diesen Ordner legen (mp3, wav oder m4a)
+# fund_gesamt: 5          # nur bei Listen, dann in den Szenen "fund: 1" usw.
+
+# *Wort* = rot im Untertitel · **Wort** = rot + roter Farbschlag · … = kurze Pause davor
+# Ziel: 200-230 Wörter. Prüfen mit: python sf.py pruefe-text <nr>
+skript: |
+  [Hook: ein Satz, der sofort das Thema und das *Unheimliche* zeigt.]
+  [Stärkster Fakt.]
+  Wie konnte das passieren?
+
+  [Ort, Zeit, Menschen. Alles wirkt normal.]
+
+  [Es kippt. Erste Anzeichen.]
+
+  [Enthüllung: … **Schlüsselwort**.]
+
+  [Nachhall: was blieb.]
+
+  Akte geschlossen. Nächste Akte: [Teaser].
+
+ton:
+  bpm: 143                # Tempo für Beat und Farbwechsel
+  beat: true              # false = nur dunkle Fläche ohne Schlagzeug
+  atmo: wind              # wind, regen, fabrik, raum
+  # musik: musik.mp3      # eigene lizenzfreie Musik statt des erzeugten Beats
+
+farbe:
+  wechsel_beats: 2        # alle 2 Schläge neue Farbe (1 = hektischer, 4 = ruhiger)
+
+# ab = die ersten Wörter, bei denen die Szene beginnt (genau wie im Skript)
+szenen:
+  - {ab: "[Hook", typ: bild, bild: bilder/01.png, text: "TITEL|MIT *ROT*", wetter: [nebel, staub]}
+  - {ab: Wie konnte, typ: wort, text: "WIE?"}
+  - {ab: Akte geschlossen, typ: ende, teaser: "NÄCHSTES *THEMA*", teaser_ab: Nächste Akte}
+
+# Szenentypen
+#   bild      Bild füllt alles, Kamerafahrt, wird automatisch in Ausschnitte von 2-3 s geteilt
+#   figur     freigestelltes PNG mit transparentem Hintergrund auf Farbkarte
+#   wort      großes Schlagwort auf Farbkarte
+#   zahl      hochzählende Zahl (zahl: 1600, einheit: Jahre)
+#   dokument  geschwärzte Akte mit rotem Zitat (kopf: ..., zitat: ...)
+#   ende      Stempel AKTE GESCHLOSSEN + Teaser
+# Optional je Szene
+#   text, text_ab (Wort, bei dem der Text kommt), zusatz (kleine Zeile), fund
+#   thema: nebel, stahl, eis, tiefe, signal     feste Farbe statt Beat-Wechsel
+#   uebergang: glitch, punch, whip, blitz, zoom, blende, schnitt
+#   kamera: rein, raus, links, rechts, hoch, runter
+#   wetter: [nebel, staub, regen, funken, flackern]
+#   fokus: [[0.5, 0.4], [0.3, 0.6]]             Bildpunkte für die Ausschnitte (0-1 von links/oben)
+#   farbe: 0.18                                 Anteil der Originalfarben (0 = nur Themenfarbe)

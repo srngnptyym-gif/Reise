@@ -23,3 +23,11 @@ Geprüft am 22.12.2026 per Websuche. Grundlage waren die Zusammenfassungen der S
 - Ob er sich über Nacht im Louvre versteckte oder morgens mit den Arbeitern kam: Die Quellen widersprechen sich.
 - „Unter dem Kittel hinausgetragen“: laut Wikipedia passte das Bild dort gar nicht hin.
 - Der fehlende Türknauf: nur in einem Blog und dort als unsicher bezeichnet.
+
+## Nur im Bild, nicht im Sprechtext
+
+| Detail im Bild | Stand | Quelle |
+|---|---|---|
+| Peruggia ist beim Diebstahl 29 (geboren am 8. Oktober 1881) | belegt | [Wikipedia: Peruggia](https://en.wikipedia.org/wiki/Vincenzo_Peruggia) |
+| Der Brief an Geri ist mit „Leonardo“ unterschrieben | belegt; einige Quellen schreiben „Leonardo V.“ oder „Léonard V.“ | [TheCollector](https://www.thecollector.com/man-who-stole-mona-lisa-vincenzo-peruggia/), [Artdaily](https://artdaily.com/news/150729/Happy-birthday-to-the-man-who-stole-the-Mona-Lisa-and-took-it-to-Italy) |
+| Gesichter, Kleidung, Zeitungen, Karteikarte, Schilder, schlafender Beamter | frei gezeichnet, keine Vorlage | – |

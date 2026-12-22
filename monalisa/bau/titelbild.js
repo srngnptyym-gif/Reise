@@ -1,0 +1,3 @@
+// node bau/titelbild.js <ziel.png>
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
+(async () => { const b = await chromium.launch(), p = await b.newPage(); p.on('pageerror', e => { console.error('FEHLER', e.message); process.exit(1); }); await p.goto('file://' + path.resolve(__dirname, '../film.html')); await p.evaluate(() => Promise.all([...document.fonts].map(f => f.load()))); const d = await p.evaluate(() => { G.setTransform(1, 0, 0, 1, 0, 0); titelbild(G); return leinwand.toDataURL('image/png'); }); fs.writeFileSync(process.argv[2], Buffer.from(d.split(',')[1], 'base64')); await b.close(); })();

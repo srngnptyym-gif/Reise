@@ -4,7 +4,8 @@
     "hyperframes@claude-plugins-official": true,
     "impeccable@impeccable": true,
     "claudex-loop@claudex-loop": true,
-    "last30days@last30days-skill": true
+    "last30days@last30days-skill": true,
+    "elevenlabs@elevenlabs": true
   },
   "extraKnownMarketplaces": {
     "claude-plugins-official": {
@@ -29,6 +30,12 @@
       "source": {
         "source": "github",
         "repo": "mvanhorn/last30days-skill"
+      }
+    },
+    "elevenlabs": {
+      "source": {
+        "source": "github",
+        "repo": "elevenlabs/plugin"
       }
     }
   }

@@ -1,0 +1,328 @@
+{
+ "turm_unten": {
+  "id": "2e11a21ab0a7a09e",
+  "titel": "Torre Eiffel",
+  "autor": "Mario Carvajal",
+  "seite": "https://www.flickr.com/photos/mario_carvajal/2162505233",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "seiten",
+  "kontrast": 1.7,
+  "plus": 0.08
+ },
+ "turm_bein": {
+  "id": "e16978f7877b8fec",
+  "titel": "latoureiffel1",
+  "autor": "Arend",
+  "seite": "https://www.flickr.com/photos/vermazeren/5692569879",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "voll",
+  "aus": [
+   0,
+   0.03,
+   1,
+   1
+  ],
+  "kontrast": 1.5,
+  "breit": 1400
+ },
+ "turm_bein2": {
+  "id": "b54c3a17d03a662f",
+  "titel": "Eiffel Tower leg",
+  "autor": "Jessica Spengler",
+  "seite": "https://www.flickr.com/photos/wordridden/499745709",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "voll",
+  "kontrast": 1.6,
+  "plus": 0.05,
+  "breit": 1400
+ },
+ "turm_fuss": {
+  "id": "25359477e9581c56",
+  "titel": "Eiffel Tower",
+  "autor": "karlnorling",
+  "seite": "https://www.flickr.com/photos/karlnorling/4206676460",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "voll",
+  "kontrast": 1.5,
+  "breit": 1400
+ },
+ "turm_ganz": {
+  "id": "91b5db5001930d08",
+  "titel": "The Eiffel Tower, Paris",
+  "autor": "Aditya Karnad",
+  "seite": "https://www.flickr.com/photos/karnad/6525951909",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "voll",
+  "kontrast": 1.9,
+  "plus": 0.16,
+  "breit": 1300
+ },
+ "turm_ganz2": {
+  "id": "c134679e70848380",
+  "titel": "Black and White Eiffel Tower, Paris",
+  "autor": "Oh Paris",
+  "seite": "https://www.flickr.com/photos/oh-paris/5953934943",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "voll",
+  "kontrast": 1.5,
+  "plus": 0.12,
+  "breit": 1300
+ },
+ "turm_flach": {
+  "id": "1d64d11322bb29c7",
+  "titel": "The Eiffel Tower, Paris, France",
+  "autor": "Richard Allaway",
+  "seite": "https://www.flickr.com/photos/geographyalltheway_photos/8180332322",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "seiten",
+  "kontrast": 1.7,
+  "plus": 0.12
+ },
+ "turm_himmel": {
+  "id": "4f2eeb55b0cd535d",
+  "titel": "Eiffel Tower",
+  "autor": "Sean MacEntee",
+  "seite": "https://www.flickr.com/photos/smemon/5982083953",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "unten",
+  "kontrast": 1.7,
+  "plus": 0.1,
+  "breit": 1300
+ },
+ "turm_pan": {
+  "id": "796e376c5f0e09f2",
+  "titel": "Eiffel tower & Exposition Universelle, Paris, 1889",
+  "autor": "trialsanderrors",
+  "seite": "https://www.flickr.com/photos/trialsanderrors/2923256124",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "oval",
+  "kontrast": 1.45,
+  "aus": [
+   0.03,
+   0.02,
+   0.97,
+   0.97
+  ],
+  "breit": 1300
+ },
+ "gasse": {
+  "id": "6c41b5e54c6926f3",
+  "titel": "Eiffel Tower Alley",
+  "autor": "Ray Pilla",
+  "seite": "https://www.flickr.com/photos/58308412@N00/74499068/",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "voll",
+  "kontrast": 1.5,
+  "breit": 1300
+ },
+ "crillon": {
+  "id": "7e13b67985006b4b",
+  "titel": "Place de la Concorde",
+  "autor": "David Stanley",
+  "seite": "https://www.flickr.com/photos/davidstanleytravel/10217968596",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "oval",
+  "kontrast": 1.5,
+  "plus": -0.05,
+  "aus": [
+   0,
+   0.25,
+   0.75,
+   1
+  ],
+  "breit": 1200
+ },
+ "rost": {
+  "id": "cba93c516c2b2c60",
+  "titel": "Rusted Metal Patterns",
+  "autor": "Heath Alseike",
+  "seite": "https://www.flickr.com/photos/99624358@N00/4746391656",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "voll",
+  "kontrast": 1.8,
+  "aus": [
+   0.2,
+   0,
+   0.8,
+   1
+  ],
+  "breit": 1300
+ },
+ "traeger": {
+  "id": "70001a17a6e59c82",
+  "titel": "Scrap yard",
+  "autor": "Börkur Sigurbjörnsson",
+  "seite": "https://www.flickr.com/photos/borkurdotnet/4493622456",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "oval",
+  "kontrast": 1.6,
+  "breit": 1200
+ },
+ "nieten": {
+  "id": "552dcf9973db93bb",
+  "titel": "Rusted Bolts On A Sligo Creek Bridge (Silver Spring, MD)",
+  "autor": "takomabibelot",
+  "seite": "https://www.flickr.com/photos/takomabibelot/357648697",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "oval",
+  "kontrast": 1.7,
+  "breit": 1200
+ },
+ "handschellen": {
+  "id": "416594b5aa81eab2",
+  "titel": "Handcuffs",
+  "autor": "Victor",
+  "seite": "https://www.flickr.com/photos/v1ctor/7606416730",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "oval",
+  "kontrast": 1.4,
+  "breit": 1200
+ },
+ "handschellen2": {
+  "id": "697f7755c93ff1f8",
+  "titel": "Handcuffs",
+  "autor": "Victor",
+  "seite": "https://www.flickr.com/photos/v1ctor/6711234961",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "oval",
+  "kontrast": 1.3,
+  "breit": 1200
+ },
+ "lok": {
+  "id": "ce1c18fdc21c6687",
+  "titel": "Steam Train in Netherlands",
+  "autor": "Mobilus In Mobili",
+  "seite": "https://www.flickr.com/photos/mobili/2427963484",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "oval",
+  "kontrast": 1.5,
+  "plus": 0.05,
+  "breit": 1250
+ },
+ "dom": {
+  "id": "4d3d67f7545f8e9e",
+  "titel": "Stephansdom",
+  "autor": "Thomas Quine",
+  "seite": "https://www.flickr.com/photos/quinet/11885119764",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "unten",
+  "kontrast": 1.5,
+  "breit": 1200
+ },
+ "schreibm": {
+  "id": "ca7c0574bcfaf0ac",
+  "titel": "Antique German Continental Typewriter",
+  "autor": "Valeriana Solaris",
+  "seite": "https://www.flickr.com/photos/valerianasolaris/3626032099",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "oval",
+  "kontrast": 1.5,
+  "breit": 1150,
+  "weich": 0.18
+ },
+ "schreibm2": {
+  "id": "c4d2f706e4c315e0",
+  "titel": "Vintage Underwood Number 5 Manual Typewriter",
+  "autor": "emilydickinsonridesabmx",
+  "seite": "https://www.flickr.com/photos/emilyrides/4600347736",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "voll",
+  "kontrast": 1.5,
+  "aus": [
+   0.15,
+   0,
+   0.85,
+   1
+  ],
+  "breit": 1300
+ },
+ "chrysler": {
+  "id": "7661851622ed8f69",
+  "titel": "&quot;Chrysler Building 2&quot;",
+  "autor": "thenails",
+  "seite": "https://www.flickr.com/photos/thenails1/3407072564",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "oval",
+  "kontrast": 1.5,
+  "breit": 1300
+ },
+ "nebel": {
+  "id": "82d2f1ac1d7f17d8",
+  "titel": "Chrysler Building, New York",
+  "autor": "Delaney Turner",
+  "seite": "https://www.flickr.com/photos/claydevoute/3980702348/",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "voll",
+  "kontrast": 1.4,
+  "breit": 1300
+ },
+ "zellfenster": {
+  "id": "9776e83a7bfa9115",
+  "titel": "Prison cell",
+  "autor": "Aapo Haapanen",
+  "seite": "https://www.flickr.com/photos/decade_null/1397903264",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "voll",
+  "kontrast": 1.3,
+  "aus": [
+   0,
+   0,
+   0.55,
+   1
+  ],
+  "breit": 1300
+ },
+ "alca_schatten": {
+  "id": "98f5ec4b31f9bfd4",
+  "titel": "View from inside D Block cell, Alcatraz",
+  "autor": "Danny Bradury",
+  "seite": "https://www.flickr.com/photos/24151087@N00/3195870018",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "voll",
+  "kontrast": 1.3,
+  "gamma": 0.75,
+  "breit": 1300
+ },
+ "alca_gang": {
+  "id": "84770128a78cdf30",
+  "titel": "Alcatraz skid row",
+  "autor": "Chris Amelung",
+  "seite": "https://www.flickr.com/photos/amelungc/3383533277",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "voll",
+  "kontrast": 1.4,
+  "breit": 1300
+ },
+ "alca_zelle": {
+  "id": "670b26a1213b7ef5",
+  "titel": "Alcatraz - Prison Cell",
+  "autor": "Olivier Dionne",
+  "seite": "https://www.flickr.com/photos/odionne/17072731192",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "voll",
+  "kontrast": 1.5,
+  "breit": 1300
+ },
+ "alca_insel": {
+  "id": "f3930e87768f75f1",
+  "titel": "alcatraz.jpg",
+  "autor": "Christopher Michel",
+  "seite": "https://www.flickr.com/photos/cmichel67/40158870",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "oval",
+  "kontrast": 1.5,
+  "plus": 0.1,
+  "breit": 1300
+ },
+ "alca_wache": {
+  "id": "7e3c547a19399429",
+  "titel": "Alcatraz",
+  "autor": "William Warby",
+  "seite": "https://www.flickr.com/photos/wwarby/9638265997",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "voll",
+  "kontrast": 1.7,
+  "plus": 0.15,
+  "breit": 1300
+ }
+}

@@ -25,7 +25,7 @@ Akten 001 (Radium Girls) und 002 (Tanzwut) sind im alten Stil erschienen, der Mo
 | 015 | Weltall | Mondlandung: die Rede für den Fall, dass sie sterben | WAS NIXON 1969 / NIE VORLESEN MUSSTE | offen |
 | 016 | Katastrophe | Pompeji: die letzten Stunden | WIE POMPEJI / AN EINEM TAG VERSCHWAND | offen |
 | 017 | Was wäre, wenn | Fehlalarm 1983: beinahe Atomkrieg | WAS WÄRE, WENN 1983 / EIN MANN GEHORCHT HÄTTE | offen |
-| 018 | Täter | Victor Lustig verkauft den Eiffelturm | WIE EIN MANN 1925 / DEN EIFFELTURM VERKAUFTE | offen |
+| 018 | Täter | Victor Lustig verkauft den Eiffelturm | WIE EIN MANN 1925 / DEN EIFFELTURM VERKAUFTE | fertig, Einzelfilm im rot-schwarzen Stil in `eiffelturm/` |
 | 019 | Düsterer Fakt | Die Pest in Europa | WIE DIE PEST 1348 / EUROPA LEERTE | offen |
 | 020 | Zweiter Weltkrieg | Die Enigma wird geknackt | WIE EIN RÄTSEL / DEN KRIEG VERKÜRZTE | offen |
 | 021 | Rätsel | Bermudadreieck: Flug 19 | WIE 1945 FÜNF FLUGZEUGE / IM BERMUDADREIECK VERSCHWANDEN | offen |

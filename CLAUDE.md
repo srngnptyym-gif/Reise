@@ -16,7 +16,7 @@ Der Nutzer will jeden Tag genau so ein Video wie Akte 001, nur mit anderem Thema
 2. Rechner frisch? `./einrichten.sh` ausführen, danach `.venv/bin/python sf.py ...`.
 3. Fakten prüfen, Skript, Szenen, `sprechtext.txt` (mit Regieanweisungen) und `bildprompts.md` schreiben. Die Bildprompts sind ein einziger Block, den der Nutzer einmal in ChatGPT einfügt.
 4. Preis der Aufnahme mit `estimate_only` holen. Bis 700 Credits direkt eine Aufnahme machen, darüber erst fragen. Dem Nutzer schicken: Thema, Skript, Bildblock, Kosten.
-5. Kommen die Bilder: Bilder benennen, rendern, prüfen, Video schicken, dazu Beschreibung und Hashtags zum Posten. Alles committen und pushen.
+5. Kommen die Bilder als geteilter ChatGPT-Link: `node bilder_holen.js <link> <ordner>` (der Link ist eine Momentaufnahme, der Chat selbst ist nicht einsehbar). Bilder ansehen und benennen, rendern, prüfen, Video schicken, dazu Beschreibung und Hashtags zum Posten. Alles committen und pushen.
 6. Warten schon zwei Akten auf Bilder, keine weitere vorbereiten, sondern kurz daran erinnern.
 
 ## Format

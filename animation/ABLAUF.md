@@ -4,6 +4,7 @@ Der TikTok-Kanal heißt **Schattenfakten**. Seit dem 22.12.2026 ist der ganze Ka
 
 ## Wünsche des Nutzers
 - Jeden Tag um 8 Uhr ein Film. Die Themen sucht Claude aus: düstere, finstere, spannende Fakten der Geschichte, auch „Was wäre, wenn …“ und Geschichten wie die vom Mann, der die Mona Lisa gestohlen hat.
+- **Themen, die jeder kennt** und über die viele mehr wissen wollen, wie die Mona Lisa oder die Weltkriege. Nichts Nischiges. Prüffrage und Liste: `THEMENPLAN.md`.
 - Länge **60 bis 80 Sekunden**.
 - Der Text am Anfang sagt sofort, worum es geht und dass es echt ist: „Wie die Mona Lisa 1911 geklaut wurde“.
 - Zu jedem Film gehören **Titelbild und Caption**.
@@ -36,6 +37,7 @@ Werkzeuge einmal je Rechner: `animation/einrichten.sh <scratchpad>/werkzeug` (gi
 - Höchstens zehn Wörter pro Satz, Gegenwart, konkret statt groß. Alle zehn Sekunden ein „Doch“ oder eine Frage.
 - **„Was wäre, wenn“:** Marke `{ art: 'WAS WÄRE, WENN' }` statt „WAHRE GESCHICHTE“, Aufmacher zum Beispiel „WAS WÄRE, WENN / DER STURM VON 1859 HEUTE KÄME“. Immer von einem echten, belegten Ereignis ausgehen. Was wirklich war und was gedacht ist, muss man beim Zuschauen unterscheiden können.
 - Düster, aber mit Respekt: keine Witze über Opfer, kein Blut, keine gezeigten Verletzungen. Lustig sind Behörden, Täter und Zufälle, nicht die Toten. Selbsttötung ist kein Thema.
+- **Weltkriege und Diktatur:** keine Hakenkreuze, SS-Runen oder andere verbotene Zeichen, auch nicht angedeutet; Uniformen ohne Abzeichen. Hitler nur als Schatten oder von hinten. Nichts verherrlichen, nichts verharmlosen, Opfer nie als Pointe. Zahlen zu Toten nur mit guter Quelle.
 - Echte Personen sind gezeichnete Figuren, keine Karikaturen nach Foto. Keine Logos und keine echten Zeitungsnamen.
 
 ## Bildregeln

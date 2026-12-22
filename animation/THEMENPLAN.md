@@ -1,29 +1,37 @@
 # Themenplan
 
-Jeden Tag das nächste offene Thema. Die Fakten werden erst geprüft, wenn das Thema dran ist: Was hier steht, ist eine Idee und noch kein geprüfter Fakt. Hält ein Thema nicht, rückt das nächste nach. Die Arten wechseln sich ab, damit nie zwei gleiche hintereinander kommen.
+**Regel des Nutzers (22.12.2026):** spannende Themen, die viele ansprechen. Nichts Nischiges, sondern Dinge, die jeder kennt und über die jeder mehr wissen will, wie die Mona Lisa oder der Erste und Zweite Weltkrieg.
 
-Akten 001 (Radium Girls) und 002 (Tanzwut) sind im alten Stil erschienen. Der Mona-Lisa-Raub liegt in `monalisa/` und zählt nicht mit. Akte 002 kündigt am Ende „Eine tödliche Welle. Aus Sirup.“ an, deshalb kommt das zuerst.
+Prüffrage für jedes neue Thema: **Kennt ein 16-Jähriger den Namen schon?** Wenn nein, kommt es nicht auf die Liste. Das Bekannte steht im Aufmacher und auf dem Titelbild, das Unbekannte ist die Geschichte dahinter.
+
+Jeden Tag das nächste offene Thema. Die Fakten werden erst geprüft, wenn das Thema dran ist: Was hier steht, auch der Aufmacher, ist ein Entwurf und noch kein geprüfter Fakt. Hält ein Thema nicht, rückt das nächste nach. Ein fester Tag geht vor. Die Arten wechseln sich ab.
+
+Akten 001 (Radium Girls) und 002 (Tanzwut) sind im alten Stil erschienen, der Mona-Lisa-Raub liegt in `monalisa/`.
 
 | Nr. | Art | Thema | Aufmacher (Entwurf) | Stand |
 |---|---|---|---|---|
-| 003 | Katastrophe | Melasseflut in Boston, 1919 | WIE EINE WELLE AUS SIRUP / 1919 EINE STADT TRAF | offen |
-| 004 | Täter | Victor Lustig verkauft den Eiffelturm, 1925 | WIE EIN MANN 1925 / DEN EIFFELTURM VERKAUFTE | offen |
-| 005 | Was wäre, wenn | Sonnensturm von 1859 trifft die Welt von heute | WAS WÄRE, WENN DER STURM / VON 1859 HEUTE KÄME | offen |
-| 006 | Rätsel | Drei Leuchtturmwärter verschwinden, Flannan Isles 1900 | WIE DREI MÄNNER 1900 / SPURLOS VERSCHWANDEN | offen |
-| 007 | Düsterer Fakt | Arsen in grünen Kleidern und Tapeten, 19. Jahrhundert | WIE EINE FARBE / DIE MENSCHEN VERGIFTETE | offen |
-| 008 | Täter | Flucht aus Alcatraz, 1962 | WIE DREI MÄNNER 1962 / AUS ALCATRAZ FLOHEN | offen |
-| 009 | Was wäre, wenn | Fehlalarm 1983: Stanislaw Petrow meldet keinen Angriff | WAS WÄRE, WENN 1983 / EIN MANN GEHORCHT HÄTTE | offen |
-| 010 | Katastrophe | Nyos-See, Kamerun 1986 | WIE EIN SEE 1986 / EIN TAL ERSTICKTE | offen |
-| 011 | Rätsel | Kaspar Hauser, Nürnberg 1828 | WIE 1828 EIN JUNGE / AUS DEM NICHTS KAM | offen |
-| 012 | Täter | Flugzeugentführer „D. B. Cooper“, 1971 | WIE EIN MANN 1971 / MIT DEM GELD ABSPRANG | offen |
-| 013 | Düsterer Fakt | Vulkan Tambora und das Jahr ohne Sommer, 1816 | WIE 1816 / DER SOMMER AUSFIEL | offen |
-| 014 | Was wäre, wenn | Tunguska 1908 trifft eine Großstadt | WAS WÄRE, WENN TUNGUSKA / EINE STADT GETROFFEN HÄTTE | offen |
-| 015 | Rätsel | Geisterschiff Mary Celeste, 1872 | WIE EIN SCHIFF 1872 / OHNE MENSCHEN AUFTAUCHTE | offen |
-| 016 | Täter | Thomas Blood und die Kronjuwelen, 1671 | WIE 1671 DIE KRONE / AUS DEM TOWER VERSCHWAND | offen |
-| 017 | Düsterer Fakt | Centralia, die Stadt über dem Feuer, seit 1962 | WIE EINE STADT / SEIT 1962 BRENNT | offen |
-| 018 | Rätsel | Hinterkaifeck, Bayern 1922 (echte Opfer, sehr zurückhaltend) | WIE EIN HOF 1922 / ZUM RÄTSEL WURDE | offen |
-| 019 | Was wäre, wenn | Der Supervulkan Yellowstone bricht aus | WAS WÄRE, WENN / YELLOWSTONE AUSBRICHT | offen |
-| 020 | Düsterer Fakt | Europäische Schlafkrankheit, ab 1916 | WIE MENSCHEN AB 1916 / NICHT MEHR AUFWACHTEN | offen |
-| 021 | Katastrophe | Strahlenunfall in Goiânia, 1987 | WIE EIN BLAUES LEUCHTEN / 1987 ZUR GEFAHR WURDE | offen |
-| 022 | Düsterer Fakt | Das Pestdorf Eyam, 1665 (Freiwilligkeit umstritten) | WIE EIN DORF 1665 / SICH SELBST EINSPERRTE | offen |
-| 023 | Rätsel | Massenvergiftung in Pont-Saint-Esprit, 1951 | WIE EIN BROT 1951 / EINE STADT VERWIRRTE | offen |
+| 003 | Katastrophe | Titanic: die Warnungen in der letzten Nacht | WIE DIE TITANIC 1912 / ALLE WARNUNGEN ÜBERHÖRTE | offen |
+| 004 | Erster Weltkrieg | Weihnachtsfrieden an der Front (**am 24.12. bringen**) | WIE WEIHNACHTEN 1914 / DEN KRIEG ANHIELT | offen |
+| 005 | Rätsel | Tutanchamun und der angebliche Fluch | WIE EIN GRAB 1922 / ZUM FLUCH WURDE | offen |
+| 006 | Zweiter Weltkrieg | Tsutomu Yamaguchi: in Hiroshima und in Nagasaki | WIE EIN MANN 1945 / ZWEI ATOMBOMBEN ÜBERLEBTE | offen |
+| 007 | Was wäre, wenn | Das Attentat vom 20. Juli 1944 | WAS WÄRE, WENN HITLER / 1944 GESTORBEN WÄRE | offen |
+| 008 | Täter | Flucht aus Alcatraz | WIE DREI MÄNNER 1962 / AUS ALCATRAZ FLOHEN | offen |
+| 009 | Katastrophe | Tschernobyl: die Nacht im Kontrollraum | WIE EIN TEST 1986 / TSCHERNOBYL ZERSTÖRTE | offen |
+| 010 | Erster Weltkrieg | Sarajevo: das falsch abgebogene Auto | WIE EIN FALSCHER WEG 1914 / ZUM WELTKRIEG FÜHRTE | offen |
+| 011 | Was wäre, wenn | Der Asteroid verfehlt die Dinosaurier | WAS WÄRE, WENN / DIE DINOS ÜBERLEBT HÄTTEN | offen |
+| 012 | DDR | Flucht im selbst genähten Heißluftballon | WIE ZWEI FAMILIEN 1979 / AUS DER DDR FLOGEN | offen |
+| 013 | Zweiter Weltkrieg | Eine Leiche mit falschen Papieren täuscht die Wehrmacht | WIE EIN TOTER 1943 / HITLER REINLEGTE | offen |
+| 014 | Rätsel | Jack the Ripper (echte Opfer, sehr zurückhaltend) | WARUM JACK THE RIPPER / NIE GEFASST WURDE | offen |
+| 015 | Weltall | Mondlandung: die Rede für den Fall, dass sie sterben | WAS NIXON 1969 / NIE VORLESEN MUSSTE | offen |
+| 016 | Katastrophe | Pompeji: die letzten Stunden | WIE POMPEJI / AN EINEM TAG VERSCHWAND | offen |
+| 017 | Was wäre, wenn | Fehlalarm 1983: beinahe Atomkrieg | WAS WÄRE, WENN 1983 / EIN MANN GEHORCHT HÄTTE | offen |
+| 018 | Täter | Victor Lustig verkauft den Eiffelturm | WIE EIN MANN 1925 / DEN EIFFELTURM VERKAUFTE | offen |
+| 019 | Düsterer Fakt | Die Pest in Europa | WIE DIE PEST 1348 / EUROPA LEERTE | offen |
+| 020 | Zweiter Weltkrieg | Die Enigma wird geknackt | WIE EIN RÄTSEL / DEN KRIEG VERKÜRZTE | offen |
+| 021 | Rätsel | Bermudadreieck: Flug 19 | WIE 1945 FÜNF FLUGZEUGE / IM BERMUDADREIECK VERSCHWANDEN | offen |
+| 022 | Täter | Al Capone fällt über seine Steuern | WIE AL CAPONE 1931 / WIRKLICH GEFASST WURDE | offen |
+| 023 | Was wäre, wenn | Der Supervulkan Yellowstone bricht aus | WAS WÄRE, WENN / YELLOWSTONE AUSBRICHT | offen |
+| 024 | Düsterer Fakt | Napoleons Marsch nach Moskau | WIE NAPOLEON 1812 / SEINE ARMEE VERLOR | offen |
+
+## Zurückgestellt, weil zu unbekannt
+Melasseflut in Boston (Akte 002 hatte sie als Nächstes angekündigt), Sonnensturm 1859, Flannan Isles, Arsen-Grün, Nyos-See, Kaspar Hauser, D. B. Cooper, Tambora, Tunguska, Mary Celeste, Thomas Blood, Centralia, Hinterkaifeck, Schlafkrankheit, Goiânia, Eyam, Pont-Saint-Esprit. Nur auf Wunsch des Nutzers.

@@ -64,7 +64,7 @@ Der Nutzer will jeden Tag genau so ein Video wie Akte 001, nur mit anderem Thema
 
 ## Ton
 - Stimme immer klar im Vordergrund
-- Legt der Nutzer in TikTok einen Song darüber, `tiktok_song` setzen: Der Export enthält dann keine eigene Musik, und `bpm`/`takt_start` richten Herzschlag, Schnitte und Farbwechsel nach dem Song. Der Song ist „Matryoshka – Extended“ (Techno, 145 BPM, https://www.tiktok.com/music/Matryoshka-Extended-7584564559949940737)
+- Legt der Nutzer in TikTok einen Song darüber, `tiktok_song` setzen: Der Export enthält dann keine eigene Musik, und `bpm`/`takt_start` richten Herzschlag, Schnitte und Farbwechsel nach dem Song. Der Song ist „Matryoshka – Extended“ (Techno, 145 BPM, https://www.tiktok.com/music/Matryoshka-Extended-7584564559949940737). An einem Export des Nutzers gemessen: erster Schlag bei 0,0 s, der Sound endet bei genau 60,0 s. Danach läuft automatisch ein eigener leiser Herzschlag im Takt weiter (`song_ende`). Das Skript so bauen, dass um Sekunde 60 die Spannung vor der letzten Enthüllung oder der Schluss liegt
 - Dezente Soundeffekte auf Übergängen und Stempeln, leise passende Atmosphäre
 - Nur selbst erzeugte oder lizenzfreie Sounds
 - Beginnt das Voiceover mit einem Testsatz, schneide ihn weg

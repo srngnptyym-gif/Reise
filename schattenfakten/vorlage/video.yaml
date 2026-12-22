@@ -26,7 +26,8 @@ ton:
   bpm: 145                # Tempo des Songs: Herzschlag der Schrift, Schnitte und Farbwechsel richten sich danach
   atmo: wind              # wind, regen, fabrik, raum
   tiktok_song: Matryoshka # Song kommt erst in TikTok dazu: Video ohne eigene Musik, bpm auf den Song einstellen
-  takt_start: 0.0         # Sekunde, in der der erste Schlag des Songs fällt
+  takt_start: 0.0         # Sekunde, in der der erste Schlag des Songs fällt (bei Matryoshka gemessen: 0,0)
+  # song_ende: 60         # so lang ist der TikTok-Sound, danach läuft ein eigener leiser Herzschlag weiter (0 = aus)
   # Ohne TikTok-Song: tiktok_song löschen, dann läuft der eigene Beat (beat: false = nur dunkle Fläche, musik: musik.mp3 = eigene Musik)
 
 farbe:

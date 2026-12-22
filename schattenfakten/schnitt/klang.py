@@ -53,6 +53,26 @@ def bett(dauer, bpm, beat, rng):
     return aus
 
 
+def herzbett(dauer, bpm, takt_start, ab, rng):
+    """Leiser Herzschlag mit dunkler Fläche ab Sekunde `ab`, im Takt des Songs. Füllt die Zeit, wenn der TikTok-Sound zu Ende ist."""
+    n = int(dauer * SR)
+    aus = bett(dauer, bpm, False, rng)[:n] * 1.6
+    t = _t(0.3)
+    pochen = _norm(kick()[:len(t)] + 0.5 * np.sin(2 * np.pi * 150 * t) * np.exp(-t * 34)
+                   + 0.25 * _filter(rng.standard_normal(len(t)), "lowpass", 900) * np.exp(-t * 60))
+    schlag, spur = 60 / bpm, np.zeros(n)
+    nr = int(np.ceil((ab - takt_start) / schlag - 1e-3))
+    while takt_start + nr * schlag < dauer:
+        for versatz, g in (((0, 1.0), (0.4, 0.55)) if nr % 2 == 0 else ()):
+            a = int((takt_start + (nr + versatz) * schlag) * SR)
+            e = min(n, a + len(pochen))
+            if 0 <= a < n:
+                spur[a:e] += pochen[:e - a] * g
+        nr += 1
+    aus = aus * np.clip((np.arange(n) / SR - ab + 0.4) / 0.4, 0, 1)[:, None]   # Fläche blendet ein, während der Song endet
+    return aus + spur[:, None] * 0.7
+
+
 def atmo(art, dauer, rng):
     n = int(dauer * SR)
     r = rng.standard_normal((n, 2))

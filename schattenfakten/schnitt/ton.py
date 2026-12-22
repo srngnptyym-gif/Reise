@@ -212,6 +212,10 @@ def mische(k, st, dauer, effekte, ziel, pausen=()):
     s[:min(n, len(st))] = st[:n]
     if t["tiktok_song"]:  # der Song kommt erst in TikTok dazu, hier bleibt nur Stimme, Effekte und Atmosphäre
         m = np.zeros((n, 2))
+        ab = float(t["song_ende"] or 0)
+        if 0 < ab < dauer - 1:
+            m = klang.herzbett(dauer, t["bpm"], float(t["takt_start"]), ab, rng)[:n]
+            m *= _db(t["musik_db"] + 1) / (np.sqrt((m[int(ab * SR):] ** 2).mean()) + 1e-9)
     elif t["musik"]:
         pfad = k["ordner"] / t["musik"]
         if not pfad.exists():
@@ -220,7 +224,8 @@ def mische(k, st, dauer, effekte, ziel, pausen=()):
         m = np.tile(m, (n // max(1, len(m)) + 1, 1))[:n].astype(np.float64)
     else:
         m = klang.bett(dauer, t["bpm"], t["beat"], rng)[:n]
-    m *= _db(t["musik_db"]) / (np.sqrt((m ** 2).mean()) + 1e-9)
+    if not t["tiktok_song"]:
+        m *= _db(t["musik_db"]) / (np.sqrt((m ** 2).mean()) + 1e-9)
     a = klang.atmo(t["atmo"], dauer, rng)[:n]
     a *= _db(t["atmo_db"]) / (np.sqrt((a ** 2).mean()) + 1e-9)
     # Musik weicht der Stimme aus

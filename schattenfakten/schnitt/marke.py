@@ -24,6 +24,7 @@ SPANNUNGSPAUSE = 0.5   # ab dieser Länge setzt die Musik aus und das Bild wird 
 SATZPAUSE_MAX, ABSATZPAUSE_MAX = 0.65, 1.2   # so weit dürfen Pausen wachsen, wenn das Video sonst zu kurz wäre.0
 # Beat: Der Song in TikTok ist „Matryoshka“ (Techno). Alles pulsiert wie ein Herzschlag auf diesem Tempo.
 SONG_BPM = 145
+SONG_ENDE = 60.0       # so lang ist der Sound in TikTok, danach übernimmt ein eigener leiser Herzschlag
 HERZ_SCHRIFT = 0.055   # so weit pumpen große Schlagworte (Anteil der Größe)
 HERZ_BUCHSTABE = 0.17  # so weit blähen sich die Buchstaben auf, in der Mitte am stärksten
 HERZ_BILD = 0.045      # so weit springen die Bilder auf jeden Schlag

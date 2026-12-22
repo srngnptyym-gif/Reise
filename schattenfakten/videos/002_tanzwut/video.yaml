@@ -35,34 +35,35 @@ skript: |
 ton: {tiktok_song: Matryoshka, bpm: 143, takt_start: 0.0, atmo: wind}
 
 szenen:
-  - {ab: Diese Menschen, typ: bild, bild: bilder/01_taenzer.jpg, text: "SIE KONNTEN NICHT|*AUFHÖREN*", wetter: [nebel, staub], fokus: [[0.5, 0.45], [0.5, 0.35]], farbe: 0.35}
-  - {ab: Tagelang, typ: bild, bild: bilder/04_fuesse.jpg, wetter: [nebel, staub], fokus: [[0.5, 0.55], [0.5, 0.45]], farbe: 0.35}
+  - {ab: Diese Menschen, typ: bild, bild: bilder/01_taenzer.jpg, text: "SIE KONNTEN NICHT|*AUFHÖREN*", wetter: [nebel, staub], fokus: [[0.45, 0.45], [0.45, 0.4]], farbe: 0.35}
+  - {ab: Tagelang, typ: bild, bild: bilder/04_fuesse.jpg, wetter: [nebel, staub], fokus: [[0.4, 0.5], [0.6, 0.5]], farbe: 0.35}
   - {ab: Wie ist, typ: wort, text: "WIE?"}
   - {ab: Straßburg Juli, typ: wort, text: "STRASS-|BURG", zusatz: "Juli 1518"}
   - {ab: Frau Troffea, typ: figur, bild: bilder/08_troffea.png, thema: eis, text: "FRAU TROFFEA", zusatz: "Symbolbild · Straßburg 1518"}
   - {ab: Und tanzt, typ: bild, bild: bilder/02_gasse.jpg, wetter: [nebel, staub], fokus: [[0.5, 0.5], [0.5, 0.4]], farbe: 0.35}
-  - {ab: Bis sie vor, typ: bild, bild: bilder/03_zusammenbruch.jpg, wetter: [nebel], fokus: [[0.5, 0.5], [0.5, 0.6]], farbe: 0.3}
+  - {ab: Bis sie vor, typ: bild, bild: bilder/03_zusammenbruch.jpg, wetter: [nebel], fokus: [[0.45, 0.45], [0.42, 0.55]], farbe: 0.3}
   - {ab: Tanzt sie weiter, typ: bild, bild: bilder/02_gasse.jpg, kamera: rein, zoom: 1.4, fokus: [[0.5, 0.45]], farbe: 0.35, uebergang: punch}
   - {ab: Nach einer, typ: zahl, zahl: 34, einheit: Tänzer, zusatz: "nach nur einer Woche"}
-  - {ab: Der Stadtrat, typ: bild, bild: bilder/05_aerzte.jpg, wetter: [staub, flackern], fokus: [[0.5, 0.45], [0.55, 0.6]], farbe: 0.35}
+  - {ab: Der Stadtrat, typ: bild, bild: bilder/05_aerzte.jpg, wetter: [staub, flackern], fokus: [[0.5, 0.42], [0.72, 0.5]], farbe: 0.35}
   - {ab: Ihre Diagnose, typ: dokument, kopf: "Diagnose der Ärzte", zitat: "Zu heißes Blut", text_ab: heißes}
-  - {ab: Und das Rezept, typ: bild, bild: bilder/05_aerzte.jpg, kamera: rein, zoom: 1.4, wetter: [flackern], fokus: [[0.5, 0.45]], farbe: 0.3}
+  - {ab: Und das Rezept, typ: bild, bild: bilder/05_aerzte.jpg, kamera: rein, zoom: 1.4, wetter: [flackern], fokus: [[0.7, 0.45]], farbe: 0.3}
   - {ab: Weitertanzen, typ: wort, text: "WEITER-|*TANZEN*", uebergang: glitch}
-  - {ab: Die Stadt öffnet, typ: bild, bild: bilder/06_buehne.jpg, fokus: [[0.5, 0.5], [0.5, 0.4]], farbe: 0.35}
-  - {ab: Sie bezahlt, typ: bild, bild: bilder/07_musiker.jpg, fokus: [[0.5, 0.45], [0.45, 0.55]], farbe: 0.35}
+  - {ab: Die Stadt öffnet, typ: bild, bild: bilder/06_buehne.jpg, fokus: [[0.5, 0.42], [0.5, 0.5]], farbe: 0.35}
+  - {ab: Sie bezahlt, typ: bild, bild: bilder/07_musiker.jpg, fokus: [[0.45, 0.5], [0.55, 0.4]], farbe: 0.35}
   - {ab: Starke Männer, typ: bild, bild: bilder/09_halten.jpg, fokus: [[0.5, 0.45], [0.5, 0.35]], farbe: 0.3}
-  - {ab: Doch es hilft, typ: bild, bild: bilder/01_taenzer.jpg, kamera: raus, zoom: 1.4, wetter: [nebel, funken], fokus: [[0.5, 0.4]], farbe: 0.35}
+  - {ab: Doch es hilft, typ: bild, bild: bilder/04b_fuesse.jpg, kamera: raus, zoom: 1.4, wetter: [nebel, funken], fokus: [[0.45, 0.5]], farbe: 0.35}
   - {ab: schlimmer, typ: wort, text: SCHLIMMER, uebergang: blitz}
-  - {ab: Eine Chronik, typ: zahl, zahl: 400, einheit: Tänzer, zusatz: "laut einer Chronik, andere Quellen nennen weniger"}
+  - {ab: Eine Chronik, typ: zahl, zahl: 400, einheit: Tänzer, zusatz: "laut einer Chronik, Zahl umstritten"}
   - {ab: Spätere Berichte, typ: bild, bild: bilder/03_zusammenbruch.jpg, kamera: rein, zoom: 1.3, wetter: [nebel, regen], fokus: [[0.5, 0.6]], farbe: 0.25}
   - {ab: Wie viele, typ: wort, text: "WIE|VIELE?", zusatz: "In den Akten der Stadt fehlt die Zahl", thema: tiefe}
-  - {ab: Im August, typ: dokument, kopf: "Verordnung, August 1518", zitat: "Tanzen verboten", text_ab: verboten}
-  - {ab: Die Kranken, typ: bild, bild: bilder/10_wagen.jpg, wetter: [nebel, regen], fokus: [[0.5, 0.55], [0.5, 0.4]], farbe: 0.3}
-  - {ab: Dort bekommen, typ: bild, bild: bilder/11_schuhe.jpg, wetter: [nebel, staub], fokus: [[0.5, 0.55], [0.5, 0.5]], farbe: 0.75}
-  - {ab: Danach hört, typ: bild, bild: bilder/02_gasse.jpg, kamera: raus, zoom: 1.2, fokus: [[0.5, 0.3]], farbe: 0.25, uebergang: blende}
-  - {ab: War es Gift, typ: bild, bild: bilder/12_brot.jpg, wetter: [staub, flackern], fokus: [[0.5, 0.5], [0.5, 0.6]], farbe: 0.35}
-  - {ab: Jahre voller, typ: bild, bild: bilder/12_brot.jpg, kamera: rein, zoom: 1.4, wetter: [nebel, flackern], fokus: [[0.5, 0.45]], farbe: 0.25, uebergang: punch}
-  - {ab: Ihr Verdacht, typ: bild, bild: bilder/01_taenzer.jpg, kamera: rein, zoom: 1.3, fokus: [[0.5, 0.4]], farbe: 0.3}
+  - {ab: Im August, typ: bild, bild: bilder/06_buehne.jpg, kamera: rein, zoom: 1.35, wetter: [nebel, regen], fokus: [[0.5, 0.55]], farbe: 0.25}
+  - {ab: Tanzen ist, typ: dokument, kopf: "Verordnung, August 1518", zitat: "Tanzen verboten", text_ab: verboten}
+  - {ab: Die Kranken, typ: bild, bild: bilder/10_wagen.jpg, kamera: raus, zoom: 0.88, wetter: [nebel, regen], fokus: [[0.5, 0.45]], farbe: 0.3}
+  - {ab: Dort bekommen, typ: bild, bild: bilder/11_schuhe.jpg, wetter: [nebel, staub], fokus: [[0.5, 0.62], [0.48, 0.66]], farbe: 0.75}
+  - {ab: Danach hört, typ: bild, bild: bilder/10_wagen.jpg, kamera: rein, zoom: 1.5, wetter: [nebel], fokus: [[0.82, 0.24]], farbe: 0.4, uebergang: blende}
+  - {ab: War es Gift, typ: bild, bild: bilder/12_brot.jpg, wetter: [staub, flackern], fokus: [[0.6, 0.55], [0.4, 0.55]], farbe: 0.35}
+  - {ab: Jahre voller, typ: bild, bild: bilder/12_brot.jpg, kamera: rein, zoom: 1.4, wetter: [nebel, flackern], fokus: [[0.3, 0.5]], farbe: 0.25, uebergang: punch}
+  - {ab: Ihr Verdacht, typ: bild, bild: bilder/01_taenzer.jpg, kamera: rein, zoom: 1.3, fokus: [[0.45, 0.4]], farbe: 0.3}
   - {ab: Angst, typ: wort, text: ANGST, uebergang: blitz}
   - {ab: Hättest du, typ: wort, text: "UND *DU*?", zusatz: "Schreib es in die Kommentare", thema: tiefe}
   - {ab: Akte geschlossen, typ: ende, teaser: "DIE WELLE AUS *SIRUP*", teaser_ab: Nächste Akte}

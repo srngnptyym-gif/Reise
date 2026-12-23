@@ -1,5 +1,6 @@
 // Szenen dieses Films. Neue Figuren und Schauplätze kommen oben hin; was ein zweiter Film braucht, wandert nach gemeinsam/.
-// szene(beginn, { ein: 'schlag'|'wisch'|'blitz'|'dunkel'|'stoer'|'keiner' }, (g, t, T, d) => ...)   A/E(id) = Satzanfang/-ende, WT(id, n) = Beginn des n-ten Worts
+// szene(beginn, { ein: 'schlag'|'wisch'|'blitz'|'dunkel'|'stoer'|'keiner', tanz: 0 bis 1 }, (g, t, T, d) => ...)   A/E(id) = Satzanfang/-ende, WT(id, n) = Beginn des n-ten Worts
+// Techno: Köpfe, Untertitel, Aufmacher und Titelkarte tanzen von selbst. Dazu: person(g, { ...tanzt('pump'|'seit'|'hoch') }), tanztext(...) statt text(...), hopp(), wiege(), kickt(), pegel(g), laser(g). Bei Tod und Trauer immer tanz: 0
 
 // 1 Aufmacher: Thema und Jahr stehen ab dem ersten Bild da
 szene(0, { ein: 'keiner' }, (g, t) => {

@@ -72,7 +72,7 @@ function person(g, o = {}) {
     if (kleid === 'uniform') { rr(g, -U - 6, -472, 2 * U + 12, 34, 8); form(g, '#15172a', 6); if (!hinten) { rr(g, -20, -478, 40, 46, 6); form(g, '#d5a63f', 5); } }
     if (!o.armHinten) { arm(-1, l); arm(1, r); }
     if (o.inHand) o.inHand(g, l, r);
-    mit(g, o.kx ?? 0, -790 + ky, 1, o.kr ?? 0, () => { kopf(g, { ...o.kopf, hinten: hinten || o.kopf?.hinten }); });
+    const kt = kopfTanz(o); mit(g, (o.kx ?? 0) + kt.x, -790 + ky + kt.y, 1, (o.kr ?? 0) + kt.r, () => { kopf(g, { ...o.kopf, hinten: hinten || o.kopf?.hinten }); if (o.aufKopf) o.aufKopf(g); });
   });
 }
 // ---------- Besetzung ----------

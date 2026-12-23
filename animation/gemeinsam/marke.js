@@ -10,16 +10,16 @@ function band(g, x, y, s = 1, o = {}) { // Namensband mit Augen
 function aufmacher(g, t, zeilen, o = {}) {
   const steht = o.steht ?? 2.2; if (t > steht + .25) return; const weg = ss(steht, steht + .25, t), y0 = o.y ?? 350, gr = o.gr ?? 150;
   g.save(); g.globalAlpha = 1 - weg; g.translate(0, -weg * 90);
-  zeilen.forEach((z, i) => { g.font = `900 ${gr}px ${SCHRIFT}`; const s = Math.min(1, 960 / g.measureText(z).width) * (1 + .05 * Math.exp(-t * 7)); mit(g, W / 2, y0 + i * gr * .98, s, -.012, () => text(g, z, 0, 0, gr, i % 2 ? F.gelb : '#fff', { fett: 900, rand: 34 })); });
+  zeilen.forEach((z, i) => { g.font = `900 ${gr}px ${SCHRIFT}`; const s = Math.min(1, 960 / g.measureText(z).width) * (1 + .05 * Math.exp(-t * 7)); mit(g, W / 2, y0 + i * gr * .98, s, -.012, () => tanztext(g, z, 0, 0, gr, i % 2 ? F.gelb : '#fff', { fett: 900, rand: 34 })); });
   g.restore(); schild(g, o.art ?? 'WAHRE GESCHICHTE', o.zeit, 1, o.farbe ?? F.gelb);
 }
 // Titelkarte nach dem Einstieg: Wörter schlagen nacheinander in den Rahmen. o: zeilen ['DER', 'MONA', 'LISA', 'RAUB'], gelb [1, 2], unter, c1, c2. Dauer rund 1,1 s
-const titelschlag = i => .02 + i * .145;      // Einschlag des i-ten Worts, auch für den Ton
+const titelschlag = i => BPM ? i * 15 / BPM : .02 + i * .145;      // Einschlag des i-ten Worts, auch für den Ton
 function titelkarte(g, t, o) {
   sonne(g, 540, 860, o.c1 ?? '#5a1428', o.c2 ?? '#701c34', t); glut(g, 540, 860, 900, '#ff9a5a', .35);
   mit(g, 540, 850, [2.05, 1.95], Math.exp(-t * 5) * Math.sin(t * 24) * .05, () => { rr(g, -160, -230, 320, 460, 4); fuell(g, '#241026'); leerrahmen(g); });
   const gr = o.zeilen.map((z, i) => { const m = (o.gelb ?? []).includes(i) ? 290 : z.length <= 3 ? 130 : 210; g.font = `900 ${m}px ${SCHRIFT}`; g.letterSpacing = '4px'; const b = g.measureText(z).width; g.letterSpacing = '0px'; return m * Math.min(1, 570 / b); }), k0 = Math.min(1, 790 / gr.reduce((a, b) => a + b * .86, 0)); let y = 862 - gr.reduce((a, b) => a + b * .86 * k0, 0) / 2;
-  o.zeilen.forEach((z, i) => { const h = gr[i] * k0, m = y + h * .43, k = clamp((t - titelschlag(i)) / .13); y += h * .86; if (k > 0) mit(g, 540, m, lerp(2.4, 1, k), 0, () => { g.globalAlpha = k; text(g, z, 0, 0, h, (o.gelb ?? []).includes(i) ? F.gelb : '#fff', { fett: 900, rand: 20, sperr: 4 }); g.globalAlpha = 1; }); });
+  o.zeilen.forEach((z, i) => { const h = gr[i] * k0, m = y + h * .43, k = clamp((t - titelschlag(i)) / .13); y += h * .86; if (k > 0) mit(g, 540, m, lerp(2.4, 1, k), 0, () => { g.globalAlpha = k; tanztext(g, z, 0, 0, h, (o.gelb ?? []).includes(i) ? F.gelb : '#fff', { fett: 900, rand: 20, sperr: 4 }); g.globalAlpha = 1; }); });
   const q = ss(.5, .7, t); if (q > 0) { g.globalAlpha = q; text(g, o.unter ?? 'EINE WAHRE GESCHICHTE', 540, 1560, 76, '#fff', { sperr: 6, rand: 16 }); g.globalAlpha = 1; }
 }
 // Namensschild, das bei der Vorstellung der Hauptfigur hereinfährt; t = Sekunden seit Beginn

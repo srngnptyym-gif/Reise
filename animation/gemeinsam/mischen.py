@@ -15,7 +15,7 @@ def huelle(x, an=.05, ab=.35):
     b = 240; k = np.sqrt(np.mean(x[:len(x)//b*b].reshape(-1, b) ** 2, 1)); o = np.zeros_like(k); y = 0
     for i, v in enumerate(k): c = np.exp(-b / SR / (an if v > y else ab)); y = c * y + (1 - c) * v; o[i] = y
     return np.interp(np.arange(len(x)), np.arange(len(o)) * b, o)
-hv = np.clip(huelle(V) / .10, 0, 1); mg, gg = 1 - .58 * hv, 1 - .42 * hv
+hv = np.clip(huelle(V) / .10, 0, 1); mg, gg = 1 - (.66 if BPM else .58) * hv, 1 - .42 * hv
 teile = {"stimme": (V, V), "musik": (M.l * mg * .42, M.r * mg * .42), "effekte": (G.l * gg * .40, G.r * gg * .40)}
 rms = lambda p: 20 * np.log10(np.sqrt(np.mean((p[0][:N] ** 2 + p[1][:N] ** 2) / 2)) + 1e-9)
 print({k: round(rms(v), 1) for k, v in teile.items()}); sp = hv > .6

@@ -10,15 +10,20 @@ P = json.load(open("pausen.json")); TEMPO = P.get("tempo", {})
 saetze = json.load(open("ton/woerter.json")); ids = [z["id"] for z in saetze]
 fremd = [k for k in [*P["nach"], *TEMPO, P["handlung"]] if k not in ids]
 if fremd: sys.exit(f"pausen.json nennt unbekannte Sätze: {fremd}")
+BPM = P.get("bpm", 0); RASTER = 30 / BPM if BPM else 0       # bpm gesetzt: jeder Satz beginnt genau auf einem halben Schlag
 t, aus = P["vor"], []
 for z in saetze:
-    f = TEMPO.get(z["id"], 1); um = lambda x: round(t + (x - z["von"]) / f, 3)      # Aufnahmezeit -> Filmzeit
+    f = TEMPO.get(z["id"], 1)
+    if RASTER:
+        an = t + (z["a"] - z["von"]) / f; k = round(an / RASTER); t += k * RASTER - an
+        if t < 0 or aus and k * RASTER < aus[-1]["b"] + .05: t += RASTER
+    um = lambda x: round(t + (x - z["von"]) / f, 3)      # Aufnahmezeit -> Filmzeit
     aus.append(dict(id=z["id"], t=z["t"], k=z["k"], von=z["von"], bis=z["bis"], film=round(t, 3), tempo=f, a=um(z["a"]), b=um(z["b"]),
                     w=[[w, um(a), um(b)] for w, a, b in z["w"]]))
     t += (z["bis"] - z["von"]) / f + P["nach"].get(z["id"], 0)
-dauer = round(aus[-1]["b"] + P["ende"], 2)
-json.dump(dict(dauer=dauer, saetze=aus), open("ton/zeit.json", "w"), ensure_ascii=False, indent=0)
-open("js/zeit.js", "w").write("const ZEIT=" + json.dumps(dict(dauer=dauer, saetze=aus), ensure_ascii=False) + ";\n")
+dauer = round(aus[-1]["b"] + P["ende"], 2); KOPF = dict(dauer=dauer, **({"bpm": BPM} if BPM else {}))
+json.dump(dict(**KOPF, saetze=aus), open("ton/zeit.json", "w"), ensure_ascii=False, indent=0)
+open("js/zeit.js", "w").write("const ZEIT=" + json.dumps(dict(**KOPF, saetze=aus), ensure_ascii=False) + ";\n")
 for z in aus: print(f'{z["a"]:6.2f}-{z["b"]:6.2f} {z["id"]:12} {z["t"]}')
 print(f"Filmlänge {dauer} s, davon Pausen {sum(P['nach'].values()):.1f} s")
 los = next(z["a"] for z in aus if z["id"] == P["handlung"]); print(f"Die Geschichte beginnt bei {los:.1f} s")

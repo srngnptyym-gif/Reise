@@ -69,3 +69,30 @@ function text(g, s, x, y, gr, c, o = {}) {
 function tempo(g, t, n, c = '#ffffff', a = .8, v = 2600, y0 = 0, y1 = H, lw = 4, s = 1) { // Tempolinien
   for (let i = 0; i < n; i++) { const L = 120 + hash(i + s * 9) * 340, y = lerp(y0, y1, hash(i * 3.3 + s)), sp = v * (.6 + hash(i * 7 + s) * .8), x = W + 400 - ((t * sp + hash(i * 5 + s) * 3000) % (W + 1200)); linie(g, [[x, y], [x + L, y]], lw * (.5 + hash(i) * .8), rgba(c, a * (.35 + .65 * hash(i * 2)))); }
 }
+// ---------- Tanzen im Takt. Nur Filme mit "bpm" in pausen.json; ohne bpm bleibt alles wie früher ----------
+const BPM = typeof ZEIT === 'undefined' ? 0 : ZEIT.bpm ?? 0, TANZ = { k: 0, T: 0 };       // k: Stärke in der laufenden Szene (0 = still), setzt film.js aus szene(..., { tanz })
+const takt = (T = TANZ.T) => T * BPM / 60, kickt = (T = TANZ.T, v = 5) => BPM ? Math.exp(-(takt(T) % 1) * v) : 0, wiege = (T = TANZ.T) => BPM ? Math.sin(takt(T) * Math.PI) : 0;       // Schlagzahl; 1 genau auf der Bassdrum; links und rechts im Wechsel
+const hopp = (T = TANZ.T, versatz = 0) => BPM ? Math.abs(Math.sin((takt(T) - versatz) * Math.PI)) : 0;       // 0 auf dem Schlag (unten), 1 dazwischen (oben)
+const kopfTanz = (o = {}) => { const k = TANZ.k * (o.tanz ?? 1), s = o.gegen ? -1 : 1; return k ? { x: s * wiege() * 11 * k, y: (kickt() * 17 - 5) * k, r: s * wiege() * .085 * k } : { x: 0, y: 0, r: 0 }; };
+// Haltung für tanzende Figuren: person(g, { ...tanzt('pump'), ... }). Stile: pump (Fäuste abwechselnd hoch), seit (Arme schwingen), hoch (beide Hände oben)
+function tanzt(stil = 'pump', o = {}) {
+  const k = TANZ.k * (o.k ?? 1), s = (o.gegen ? -1 : 1) * wiege(), h = hopp(); if (!k) return {}; const a = (1 + s) / 2, b = (1 - s) / 2, basis = { neig: s * .045 * k, geh: .32 * k, ph: takt() * Math.PI };
+  if (stil === 'seit') return { ...basis, l: [-150 + s * 70, -440 - h * 60], r: [150 + s * 70, -440 - h * 60] };
+  if (stil === 'hoch') return { ...basis, l: [-185, -850 - h * 70], r: [185, -850 - h * 70] };
+  return { ...basis, l: [-190, lerp(-470, -900, a)], r: [190, lerp(-470, -900, b)] };
+}
+// Text, dessen Buchstaben im Takt hüpfen. Gleiche Angaben wie text(), dazu o.hub (Höhe, Anteil der Schriftgröße), o.dreh, o.welle (Versatz je Buchstabe in Schlägen)
+function tanztext(g, s, x, y, gr, c, o = {}) {
+  const k = TANZ.k * (o.tanz ?? 1); if (!k) return text(g, s, x, y, gr, c, o);
+  g.save(); g.font = `${o.fett ?? 800} ${gr}px ${o.schrift ?? SCHRIFT}`; if (o.sperr) g.letterSpacing = o.sperr + 'px'; const B = q => g.measureText(q).width, ges = B(s), L = [...s].map((z, i) => { const w = B(z); return [z, x - ges / 2 + B(s.slice(0, i + 1)) - w / 2, i]; }); g.letterSpacing = '0px'; g.restore();
+  for (const lage of o.rand ? [0, 1] : [1]) for (const [z, m, i] of L) { if (z === ' ') continue; const p = (((takt() - i * (o.welle ?? .06)) % 1) + 1) % 1, h = Math.exp(-p * 4.2); mit(g, m, y - h * gr * (o.hub ?? .13) * k, 1 + h * .07 * k, (i % 2 ? 1 : -1) * h * (o.dreh ?? .07) * k, () => text(g, z, 0, 0, gr, lage ? c : 'transparent', { ...o, sperr: 0, rand: lage ? 0 : o.rand })); }
+  return ges;
+}
+// Klangpegel hinter der Szene: Balken springen auf die Bassdrum
+function pegel(g, o = {}) {
+  const n = o.n ?? 15, y = o.y ?? 1960, h = o.h ?? 800, b = (W + 40) / n, k = TANZ.k * (o.k ?? 1); if (!k) return; g.save(); g.globalAlpha *= o.a ?? .2; g.fillStyle = o.c ?? '#ffffff';
+  for (let i = 0; i < n; i++) { const m = Math.abs(i - (n - 1) / 2) / n * 2, q = takt() * (i % 3 === 1 ? 2 : 1) + i * .11, u = Math.exp(-(q % 1) * 3.4), v = (.3 + .7 * u) * (1 - m * .5) * (.55 + .45 * hash(i * 7 + Math.floor(q))); const z = Math.max(1, Math.round(v * h * k / 46)); for (let j = 0; j < z; j++) g.fillRect(-20 + i * b + 5, y - (j + 1) * 46, b - 10, 37); }
+  g.restore();
+}
+// Lichtstrahlen wie im Club, von oben. Sparsam und nur an fröhlichen Stellen
+function laser(g, farben = ['#4fd8ff', '#ff4fa0', '#ffcf3a'], a = .3) { if (!TANZ.k) return; g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 6; i++) { const w = Math.PI / 2 + Math.sin(takt() * Math.PI / 2 + i * 1.1) * .55 + (i - 2.5) * .16; g.globalAlpha = a * TANZ.k * (.45 + .55 * kickt(TANZ.T + i * .02, 3)); const x = 90 + i * 180; poly(g, [[x - 5, -30], [x + 5, -30], [x + Math.cos(w) * 2200 + 46, 2200], [x + Math.cos(w) * 2200 - 46, 2200]]); const v = g.createLinearGradient(0, 0, 0, 1700); v.addColorStop(0, farben[i % farben.length]); v.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = v; g.fill(); } g.restore(); }

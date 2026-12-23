@@ -143,3 +143,42 @@ def finster(t0, t1, grund=33, bpm=76, v=1.0):       # für die dunklen Stellen: 
         if k % 4 == 2: M.an(vibes(grund + (48, 47, 51, 48)[k // 4 % 4], 2.4), t0 + k * a + a / 2, .4 * v, (-1) ** (k // 4) * .4, .5)
         k += 1
 def schreck(t, v=1.0): M.an(blech([44, 45, 50, 51, 56], 1.1, 1.3), t, .95 * v, 0, .45); G.an(boom(1.0), t, .8 * v, 0, .3)       # harter Akkord mit tiefem Schlag
+# ---------- Techno (Musik aller Filme seit dem 23.12.2026). Braucht "bpm" in pausen.json; Raster ab 0,0 s, Schnitte und Sätze liegen darauf ----------
+BPM = Z.get("bpm", 0); TB = 60 / BPM if BPM else 0; GRUND = 38; _vorrat = {}       # TB: Sekunden je Schlag, GRUND: Grundton (38 = D, 40 = E, 33 = A)
+hart = lambda x, k: np.tanh(x * k) / np.tanh(k)
+def fest(name, bau):       # jeden Klang nur einmal berechnen
+    if name not in _vorrat: _vorrat[name] = bau()
+    return _vorrat[name]
+def tkick(v=1): t = zt(.34); return aus(hart(np.sin(2*np.pi*(47*t + 6.4*(1-np.exp(-t*40))/1.5)) * np.exp(-t*8.5) + bp(rau(.34), 1200, 5500) * np.exp(-t*210) * .6, 2.8), .05) * .76 * v
+def tgroll(f=36.7): d = TB * .78; t = zt(d); return aus(tp(hart(np.sin(2*np.pi*f*t) * 1.2 + tp(rau(d), 150) * 1.1, 1.7), 150) * np.sin(np.pi*np.minimum(1, t/d)) ** .8, .02) * .6
+def tklatsch(v=1): t = zt(.2); return bp(rau(.2), 1000, 5200) * (np.exp(-t*28) + .7*np.exp(-np.abs(t-.011)*300) + .6*np.exp(-np.abs(t-.022)*300)) * .32 * v
+def tbass(m, d=.14, v=1): t = zt(d); x = tp(saege(midi(m), t, 18), 1000); return aus(hart(x * np.exp(-t*11), 1.6), .02) * np.minimum(1, t/.003) * .34 * v
+def tsaeure(m, filt=900, d=.12, v=1): t = zt(d); x = saege(midi(m), t, 22); return aus(hart((bp(x, filt * .7, filt * 1.35, 1) * 1.8 + tp(x, filt * .5) * .6) * np.exp(-t*15), 2.0), .02) * .26 * v
+def tstab(ms, v=1, hell=2400): t = zt(.4); x = sum(saege(midi(m) * q, t, 16) for m in ms for q in (.994, 1.006)) / len(ms); return aus(hart(tp(x, hell) * np.exp(-t*9.5), 1.6), .05) * .34 * v
+def tton(m, d=.22, v=1): t = zt(d + .18); f = midi(m); x = np.sin(2*np.pi*f*t + 1.1*np.exp(-t*9)*np.sin(2*np.pi*f*2*t)) + .35*np.sin(2*np.pi*f*2.005*t); return aus(x * np.exp(-t*(1.6/d)) * np.minimum(1, t/.003), .05) * .2 * v       # klare Melodiestimme
+TFIG = [0, 0, 12, 0, 1, 0, 0, 7, 0, 0, 12, 3, 1, 0, -2, 0]; TAKK = [(12, 19, 24, 27), (13, 20, 25, 29), (12, 19, 24, 27), (10, 17, 22, 26)]
+schlag_ = lambda t: int(round(t / TB))       # Zeit -> Schlagnummer
+def techno(t0, t1, v=1.0, kick_=1.0, groll=1.0, hats=1.0, klatsch=1.0, bass_=1.0, saeure=0.0, stab=1.0, grund=None):       # Groove von t0 bis t1, jede Stimme einzeln regelbar (0 = aus)
+    v *= .74; g = GRUND if grund is None else grund; q0, q1 = int(np.ceil(t0 / TB * 4 - .05)), int(np.ceil(t1 / TB * 4 - .05))
+    for q in range(q0, q1):
+        t = q * TB / 4; b, r = q // 4, q % 4
+        if r == 0:
+            if kick_: M.an(fest("kick", tkick), t, .86 * v * kick_)
+            if groll: M.an(fest(("groll", g), lambda: tgroll(midi(g - 12))), t + TB * .22, .5 * v * groll)
+            if klatsch and b % 2: M.an(fest("klatsch", tklatsch), t, 1.35 * v * klatsch, 0, .2)
+        if hats: M.an(fest("hc", lambda: hat(1.1, .03)), t, (.45, .7, 0, .7)[r] * v * hats, -.35); r == 2 and M.an(fest("ho", lambda: hat(1.4, .09)), t, 2.1 * v * hats, .25)
+        if bass_ and r: M.an(fest(("bass", g + TFIG[q % 16]), lambda: tbass(g + TFIG[q % 16])), t, .8 * v * bass_, 0)
+        if saeure and r: h = 420 + 850 * (.5 + .5*np.sin(b * .19)) + 150 * r; M.an(tsaeure(g + 12 + TFIG[q % 16], h), t, 1.5 * v * saeure, .15, .08)
+        if stab and q % 32 in (0, 14, 22): a = TAKK[q // 32 % 4]; M.an(fest(("stab", g, a), lambda: tstab([g + x for x in a])), t, (1.7 if q % 32 == 0 else 1.15) * v * stab, (0, .3, -.3)[(0, 14, 22).index(q % 32)], .45)
+def still(t0, t1, v=1.0, grund=None, akk=(0, 7, 12, 15), herzen=True):       # Trauer, Tod, Schweigen: kein Beat, nur weicher Klang und leiser Herzschlag auf jedem zweiten Schlag
+    g = GRUND if grund is None else grund; M.an(flaeche([g + x for x in akk], t1 - t0 + .3, 1.5 * v, 800), t0, 1, 0, .6)
+    if herzen: [M.an(fest("herz", lambda: herz(.8)), b * TB, .55 * v) for b in range(int(np.ceil(t0 / TB - .05)), int(np.ceil(t1 / TB - .3))) if b % 2 == 0]
+def anlauf(t0, t1, v=1.0):       # Spannung vor dem Einsatz: Rauschen steigt, Klatschen wird dichter, endet genau bei t1
+    M.an(ansteig(t1 - t0, 1.3), t0, .9 * v, 0, .2); n = int(round((t1 - t0) / TB * 4)); [M.an(fest("klatsch", tklatsch), t1 - (n - i) * TB / 4, (.12 + .45 * (i / n) ** 2) * v) for i in range(n)]
+def einsatz(t, v=1.0, grund=None): g = GRUND if grund is None else grund; M.an(boom(1.0), t, .75 * v, 0, .3); M.an(tstab([g, g + 12, g + 19, g + 24, g + 27], 1.2, 3200), t, 1.0 * v, 0, .5)       # großer Schlag, zum Beispiel auf der Titelkarte
+def melodie(t0, t1, noten, laenge, v=1.0, trans=0):       # noten: [(sechzehntel, ton, länge in sechzehnteln)], wiederholt sich nach laenge Sechzehnteln
+    q0, q1 = int(np.ceil(t0 / TB * 4 - .05)), t1 / TB * 4 - .3; k = 0
+    while q0 + k * laenge < q1:
+        for q, m, d in noten:
+            if q0 + k * laenge + q < q1: M.an(fest(("ton", m + trans, d), lambda: tton(m + trans, d * TB / 4)), (q0 + k * laenge + q) * TB / 4, v, .2 * (-1) ** q, .4)
+        k += 1

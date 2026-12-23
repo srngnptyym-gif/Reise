@@ -9,6 +9,9 @@ gelbe Ärmel = du. Oben eine Anzeige, die immer weiter steigt; am Ende eine Wend
 **Musik**: selbst erzeugt, 135 Schläge pro Minute, wippender Bass, gesungener Refrain aus dem Film.
 Klicks und Schnitte liegen auf dem Takt. Zum Nachdenken setzt sie aus und kommt dann voll zurück.
 
+Ab dem dritten Film ausgedachte, komische Geschichten mit härterem Techno (150 Schläge pro Minute, eigenes Stück je Film).
+Jeder dieser Filme beginnt mit einem übertriebenen Spruch als erstem Satz.
+
 **Länge**: höchstens 90 Sekunden, 1080 × 1920, 30 Bilder pro Sekunde.
 
 ## Filme
@@ -17,8 +20,9 @@ Klicks und Schnitte liegen auf dem Takt. Zum Nachdenken setzt sie aus und kommt 
 |---|---|
 | `milgram/` | „Der letzte Schalter“ – fertig, wird nicht mehr geändert |
 | `luftblase/` | „60 Stunden unter Wasser“ – fertig: der Koch vom gesunkenen Schiff (Harrison Okene, 2013). Kurzer Tanz ab Sekunde 8 |
+| `klopapier/` | „Klopapier leer“ – ausgedachte Komödie: erster Besuch bei den Eltern vom Date. Spruch am Anfang: „die Lampen ausschießen“. Tanz ab Sekunde 13 und 70 |
 
-Gemeinsames für alle Filme liegt in `stil/`: Zeichenstil, Figuren, Schrift, Wasser und Schiff (`meer.js`), Instrumente und Geräusche (`toene.py`).
+Gemeinsames für alle Filme liegt in `stil/`: Zeichenstil, Figuren, Schrift, Wasser und Schiff (`meer.js`), Leute zum Tanzen (`leute.js`), Haus, Bad und Garten (`haus.js`), Instrumente und Geräusche (`toene.py`).
 
 ## Ein Film = ein Ordner (Beispiel `milgram/`)
 

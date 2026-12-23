@@ -34,3 +34,7 @@ node bau/bilder.js milgram milgram/bilder 4           # alle Bilder, etwa 7 Minu
 bash bau/film.sh milgram                              # fertige MP4 mit und ohne Musik
 node bau/titel.js milgram milgram/titelbild.jpg
 ```
+
+## Profilbild
+
+`marke/profilbild.png`, gebaut mit `node bau/titel.js marke marke/profilbild.png`.

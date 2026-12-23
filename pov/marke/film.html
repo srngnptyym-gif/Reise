@@ -1,0 +1,32 @@
+<!doctype html><html lang=de><meta charset=utf8><title>Profilbild</title>
+<style>@font-face{font-family:"Londrina Solid";font-weight:900;src:url(/node_modules/@fontsource/londrina-solid/files/londrina-solid-latin-900-normal.woff2)}body{margin:0}</style>
+<canvas id=e width=1080 height=1080></canvas><script type=module>
+// Profilbild des Accounts: aufgerissenes Auge, in der Pupille steht DU. Farben und Schrift wie im Film.
+await document.fonts.load('900 300px "Londrina Solid"'); const g = e.getContext('2d'), P = Math.PI;
+const T = '#1b1029', ROT = '#e2433f', DROT = '#8f1a3a', GELB = '#ffd22e', ORA = '#f5891f', PAP = '#fff4da', HAUT = '#ffc49a', HAUT2 = '#ee8a62';
+let z = 7; const zu = () => (z = (z * 16807) % 2147483647) / 2147483647;
+const raster = (farbe, dichte, abst = 21, w = .5) => { g.fillStyle = farbe; const c = Math.cos(w), s = Math.sin(w); for (let i = -60; i < 60; i++) for (let j = -60; j < 60; j++) { const x = 540 + (i * c - j * s) * abst, y = 540 + (i * s + j * c) * abst, r = Math.min(.74, dichte(x, y)) * abst; if (r > 1.2) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } } };
+const kl = x => Math.max(0, Math.min(1, x));
+// Hintergrund mit Strahlen
+g.fillStyle = ROT; g.fillRect(0, 0, 1080, 1080); g.fillStyle = '#f0605a'; for (let i = 0; i < 14; i++) { const a = i * P / 7 + .1, d = P / 14; g.beginPath(); g.moveTo(540, 540); g.lineTo(540 + 900 * Math.cos(a), 540 + 900 * Math.sin(a)); g.lineTo(540 + 900 * Math.cos(a + d), 540 + 900 * Math.sin(a + d)); g.fill(); }
+raster(DROT, (x, y) => .62 * kl((Math.hypot(x - 500, y - 470) - 330) / 330));
+const auge = (rx, ro, ru, dy = 0) => { const p = new Path2D(); p.moveTo(540 - rx, 560 + dy); p.bezierCurveTo(540 - rx * .62, 560 + dy - ro * 1.34, 540 + rx * .62, 560 + dy - ro * 1.34, 540 + rx, 560 + dy); p.bezierCurveTo(540 + rx * .62, 560 + dy + ru * 1.34, 540 - rx * .62, 560 + dy + ru * 1.34, 540 - rx, 560 + dy); p.closePath(); return p; };
+const rand = (p, b) => { g.strokeStyle = T; g.lineWidth = b; g.lineJoin = g.lineCap = 'round'; g.stroke(p); };
+// ab hier das Auge, etwas kleiner: TikTok schneidet rund aus
+g.save(); g.translate(540, 540); g.scale(.93, .93); g.translate(-543, -558);
+// Lider mit Schatten
+const lid = auge(500, 440, 392); g.save(); g.translate(16, 24); g.fillStyle = T; g.fill(lid); rand(lid, 34); g.restore(); g.fillStyle = HAUT; g.fill(lid); g.save(); g.clip(lid); raster(HAUT2, (x, y) => .66 * kl((y - 640) / 260) + .5 * kl((x - 820) / 200), 19, .3); g.restore(); rand(lid, 30);
+// Augapfel
+const ball = auge(442, 352, 322); g.fillStyle = PAP; g.fill(ball); g.save(); g.clip(ball);
+raster('#c9a8c4', (x, y) => .6 * kl((370 - y) / 110) + .5 * kl((Math.abs(x - 540) - 330) / 120), 19, .3);
+g.strokeStyle = ROT; g.lineWidth = 9; g.lineCap = 'round'; for (const [x, y, s] of [[150, 545, 1], [168, 600, 1], [930, 545, -1], [912, 605, -1]]) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + 34 * s, y + (y > 570 ? -6 : 10)); g.lineTo(x + 58 * s, y + (y > 570 ? 12 : -8)); g.stroke(); }
+// Iris
+const kreis = (r, x = 540, y = 548) => { const p = new Path2D(); p.arc(x, y, r, 0, 7); return p; };
+g.fillStyle = GELB; g.fill(kreis(292)); g.save(); g.clip(kreis(292)); raster(ORA, (x, y) => .74 * kl((Math.hypot(x - 510, y - 500) - 215) / 110), 17, .2); g.strokeStyle = '#c4531a'; g.lineWidth = 7; for (let i = 0; i < 44; i++) { const a = i * P / 22 + zu() * .06, r = 236 + zu() * 22; g.beginPath(); g.moveTo(540 + 212 * Math.cos(a), 548 + 212 * Math.sin(a)); g.lineTo(540 + r * Math.cos(a), 548 + r * Math.sin(a)); g.stroke(); } g.restore(); rand(kreis(292), 26);
+g.fillStyle = T; g.fill(kreis(214));
+g.save(); g.translate(544, 566); g.rotate(-.05); g.font = '900 338px "Londrina Solid"'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = ROT; g.fillText('DU', 9, 11); g.fillStyle = PAP; g.fillText('DU', 0, 0); g.restore();
+g.fillStyle = '#ffffff'; g.fill(kreis(50, 372, 372)); rand(kreis(50, 372, 372), 13); g.restore(); rand(ball, 28); g.restore();
+// Papierkorn
+const im = g.getImageData(0, 0, 1080, 1080); for (let i = 0; i < im.data.length; i += 4) { const n = (zu() - .5) * 11; im.data[i] += n; im.data[i + 1] += n; im.data[i + 2] += n; } g.putImageData(im, 0, 0);
+window.titelbild = () => e.toDataURL('image/png'); window.bereit = true;
+</script></html>

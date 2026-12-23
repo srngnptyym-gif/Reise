@@ -16,7 +16,7 @@ Klicks und Schnitte liegen auf dem Takt. Zum Nachdenken setzt sie aus und kommt 
 | Ordner | Film |
 |---|---|
 | `milgram/` | „Der letzte Schalter“ – fertig, wird nicht mehr geändert |
-| `luftblase/` | „60 Stunden unter Wasser“ – der Koch vom gesunkenen Schiff (Harrison Okene, 2013). Kurzer Tanz ab Sekunde 8 |
+| `luftblase/` | „60 Stunden unter Wasser“ – fertig: der Koch vom gesunkenen Schiff (Harrison Okene, 2013). Kurzer Tanz ab Sekunde 8 |
 
 Gemeinsames für alle Filme liegt in `stil/`: Zeichenstil, Figuren, Schrift, Wasser und Schiff (`meer.js`), Instrumente und Geräusche (`toene.py`).
 

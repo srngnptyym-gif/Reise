@@ -17,7 +17,7 @@ def funk(a):
     a = np.tanh(filt(filt(a/rms(a)*.3, [420, 3300], 'band', 3)*2.6, [380, 3600], 'band')*1.4)*.2; n = len(a)+int(.22*SR); x = np.zeros(n); v = int(.10*SR); x[v:v+len(a)] = a
     x += filt(r7.standard_normal(n), [900, 4200], 'band')*.018; k = T(.05); x[:len(k)] += np.sin(2*np.pi*1250*k)*.10*np.sin(np.pi*k/.05); k = T(.09); x[-len(k):] += filt(r7.standard_normal(len(k)), [700, 5000], 'band')*.10*np.exp(-k/.03); return x, .10
 sprech, chor = Spur(N), Spur(N); st = {}
-LAUT = {'n25': .92, 'n26': 1.02, 'n14': 1.12, 'n15a': 1.08, 'n15b': 1.12, 'n19a': 1.05}
+LAUT = {'n04': 1.12, 'n05': 1.22, 'n06': 1.15, 'n07': 1.3, 'n08a': 1.4, 'n08b': 1.32, 'n08c': 1.18, 'n12b': 1.12, 'n13': 1.15, 'n19b': 1.15, 'n24': 1.1, 'n28': 1.15, 'n25': 1.02, 'n26': 1.02, 'n14': 1.12, 'n15a': 1.08, 'n15b': 1.12, 'n19a': 1.05}
 for i, b in ST.items():
     a = laden(i); st[i] = (b*BT, len(a)/SR)
     if i[0] == 't': x, v = funk(a); sprech.add(x, b*BT-v, 1.12); continue
@@ -26,6 +26,7 @@ for i, b in ST.items():
         h = hall(y, 1.6, 2600, .02)*.5; h[:len(y)] += np.c_[y, y]*1.1; sprech.add(h, b*BT, 1.1); d = filt(y, [300, 1700], 'band')
         for k, (z, g) in enumerate(((1.7, .42), (2.3, .24), (2.8, .13))): chor.add(hall(d, 1.4, 1600), (b+z)*BT, g*1.3, [-.4, .5, -.1][k])
     else: sprech.add(y, b*BT, LAUT.get(i, 1.05))
+if os.path.exists(H+'ton/satz/japs.wav'): a = laden('japs'); sprech.add(filt(a/rms(a)*.11, 120, 'high'), (M['luft']+.35)*BT, 1.)   # nach Luft schnappen (Finn)
 if '--ohne-stimme' in sys.argv: sprech.b[:] = 0; chor.b[:] = 0   # Vorschau, bevor es die Aufnahme gibt
 # ---------- Musik: g-Moll, der Bass steigt Takt für Takt eine Treppe hinab (g f es d)
 G = 31
@@ -144,7 +145,7 @@ plus(bss.b*D, .33); plus(filt(syn.b, 180, 'high')*D, .85); plus(hall(syn.b[:N], 
 for c in (0, 1): mus[:, c] = np.where(fk > 17500, mus[:, c], svf(mus[:, c], fk, .9, 0))
 plus(fx.b*(.35+.65*D), .42); sp = np.clip(pegel(sprech.b)/.18, 0, 1)
 mitte = filt(mus, [350, 3800], 'band', 1); mus = mus-mitte*(.82*sp)[:, None]; mus *= (1-.40*sp)[:, None]
-kf = np.clip(np.log(fk/300)/np.log(18000/300), .45, 1); kd = kck.b*(.62*(1-.12*sp)*kf)[:, None]; gm = filt(ger.b, [350, 3800], 'band', 1); fxs = (ger.b-gm*(.62*sp)[:, None])*(1-.30*sp)[:, None]
+kf = np.clip(np.log(fk/300)/np.log(18000/300), .45, 1); kd = kck.b*(.62*(1-.12*sp)*kf)[:, None]; gm = filt(ger.b, [350, 3800], 'band', 1); fxs = (ger.b-gm*(.74*sp)[:, None])*(1-.30*sp)[:, None]
 sang = chor.b*.72*(1-.3*sp)[:, None]; alles = kd+mus+fxs*.75+sprech.b*1.6+sang; ohne = fxs*.8+sprech.b*1.6
 if __name__ == '__main__' and '--ohne-stimme' in sys.argv: fertig(alles[:N], H+'ton/vorschau.wav', -12.)
 elif __name__ == '__main__':

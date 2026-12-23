@@ -11,6 +11,15 @@ Klicks und Schnitte liegen auf dem Takt. Zum Nachdenken setzt sie aus und kommt 
 
 **Länge**: höchstens 90 Sekunden, 1080 × 1920, 30 Bilder pro Sekunde.
 
+## Filme
+
+| Ordner | Film |
+|---|---|
+| `milgram/` | „Der letzte Schalter“ – fertig, wird nicht mehr geändert |
+| `luftblase/` | „60 Stunden unter Wasser“ – der Koch vom gesunkenen Schiff (Harrison Okene, 2013). Kurzer Tanz ab Sekunde 8 |
+
+Gemeinsames für alle Filme liegt in `stil/`: Zeichenstil, Figuren, Schrift, Wasser und Schiff (`meer.js`), Instrumente und Geräusche (`toene.py`).
+
 ## Ein Film = ein Ordner (Beispiel `milgram/`)
 
 | Datei | Inhalt |
@@ -34,6 +43,9 @@ node bau/bilder.js milgram milgram/bilder 4           # alle Bilder, etwa 7 Minu
 bash bau/film.sh milgram                              # fertige MP4 mit und ohne Musik
 node bau/titel.js milgram milgram/titelbild.jpg
 ```
+
+Vorschau ohne Stimmen, solange es noch keine Aufnahme gibt (neue Filme):
+`python luftblase/platzhalter.py && python luftblase/klang.py --ohne-stimme` (schreibt `ton/vorschau.wav`).
 
 ## Profilbild
 

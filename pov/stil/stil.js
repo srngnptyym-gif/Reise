@@ -6,16 +6,20 @@ export const W = 1080, H = 1920;
 export const C = {};                       // Farbtöpfe der aktuellen Stimmung (geteilte Color-Objekte)
 const v3 = h => { const c = new THREE.Color(h); return c; };
 export const STIMMUNG = {
-  mint:  { wand:'#a5dcc6', wand2:'#4aa08f', boden:'#ecc988', metall:'#cfdcd3', metall2:'#7f9c97', holz:'#dd9350', haut:'#f7c9a0', haut2:'#f3b78d', kittel:'#e9eee4', jacke:'#f4b02f', weste:'#e5604a', hose:'#3f5d7a', papier:'#fff4da', akzent:'#ff4a3d', schatten:[.50,.46,.78] },
-  gelb:  { wand:'#f7c559', wand2:'#d9803a', boden:'#e8a765', metall:'#eadfba', metall2:'#a08a6a', holz:'#c26a35', haut:'#f9c795', haut2:'#f2b07d', kittel:'#fbf0d2', jacke:'#ef8f2b', weste:'#d2453a', hose:'#5a4a66', papier:'#fff4da', akzent:'#ff3b30', schatten:[.60,.36,.52] },
-  rot:   { wand:'#e2433f', wand2:'#8f1a3a', boden:'#6d1a3c', metall:'#f3c7a8', metall2:'#a34a50', holz:'#8a2238', haut:'#ffc49a', haut2:'#f7a37c', kittel:'#ffe6cc', jacke:'#ff9a2e', weste:'#ff6a4a', hose:'#3b1438', papier:'#fff0d4', akzent:'#ffd22e', schatten:[.40,.12,.34] },
-  nacht: { wand:'#3b3f8f', wand2:'#252560', boden:'#2a2458', metall:'#9fa6d8', metall2:'#565a9c', holz:'#4b3a80', haut:'#c9b8e6', haut2:'#a995d2', kittel:'#d4d9f7', jacke:'#8d7be0', weste:'#7d6ad8', hose:'#1f1c48', papier:'#f0ecff', akzent:'#ff4a5d', schatten:[.32,.30,.55] },
-  party: { wand:'#ff86bd', wand2:'#7a45e6', boden:'#ffd440', metall:'#8be7e6', metall2:'#3fb0c9', holz:'#ff8c42', haut:'#ffd0a6', haut2:'#ffb98b', kittel:'#fffbe8', jacke:'#ffb21f', weste:'#17b7a6', hose:'#3b4fd0', papier:'#fff7e0', akzent:'#ff2f6e', schatten:[.58,.40,.85] },
+  mint:  { wand:'#a5dcc6', wand2:'#4aa08f', boden:'#ecc988', metall:'#cfdcd3', metall2:'#7f9c97', holz:'#dd9350', haut:'#f7c9a0', haut2:'#f3b78d', kittel:'#e9eee4', jacke:'#f4b02f', weste:'#e5604a', hose:'#3f5d7a', papier:'#fff4da', akzent:'#ff4a3d', braun:'#9c6242', braun2:'#7d4a33', neo:'#2f4d5e', helm:'#ffc531', wasser:'#3fa9b0', nebel:'#4aa08f', schatten:[.50,.46,.78] },
+  gelb:  { wand:'#f7c559', wand2:'#d9803a', boden:'#e8a765', metall:'#eadfba', metall2:'#a08a6a', holz:'#c26a35', haut:'#f9c795', haut2:'#f2b07d', kittel:'#fbf0d2', jacke:'#ef8f2b', weste:'#d2453a', hose:'#5a4a66', papier:'#fff4da', akzent:'#ff3b30', braun:'#9c5f3a', braun2:'#7c472c', neo:'#4a4660', helm:'#ffb52e', wasser:'#3f9aa6', nebel:'#d9803a', schatten:[.60,.36,.52] },
+  rot:   { wand:'#e2433f', wand2:'#8f1a3a', boden:'#6d1a3c', metall:'#f3c7a8', metall2:'#a34a50', holz:'#8a2238', haut:'#ffc49a', haut2:'#f7a37c', kittel:'#ffe6cc', jacke:'#ff9a2e', weste:'#ff6a4a', hose:'#3b1438', papier:'#fff0d4', akzent:'#ffd22e', braun:'#a35a3e', braun2:'#7e3d30', neo:'#4a1c44', helm:'#ffc02e', wasser:'#5a2468', nebel:'#5a1440', schatten:[.40,.12,.34] },
+  nacht: { wand:'#3b3f8f', wand2:'#252560', boden:'#2a2458', metall:'#9fa6d8', metall2:'#565a9c', holz:'#4b3a80', haut:'#c9b8e6', haut2:'#a995d2', kittel:'#d4d9f7', jacke:'#8d7be0', weste:'#7d6ad8', hose:'#1f1c48', papier:'#f0ecff', akzent:'#ff4a5d', braun:'#7d5a78', braun2:'#624566', neo:'#2a2a60', helm:'#ffce58', wasser:'#2f3f8f', nebel:'#1d1c4a', schatten:[.32,.30,.55] },
+  party: { wand:'#ff86bd', wand2:'#7a45e6', boden:'#ffd440', metall:'#8be7e6', metall2:'#3fb0c9', holz:'#ff8c42', haut:'#ffd0a6', haut2:'#ffb98b', kittel:'#fffbe8', jacke:'#ffb21f', weste:'#17b7a6', hose:'#3b4fd0', papier:'#fff7e0', akzent:'#ff2f6e', braun:'#a8623f', braun2:'#8a4c34', neo:'#4a35b8', helm:'#ffd12e', wasser:'#23b7cf', nebel:'#7a45e6', schatten:[.58,.40,.85] },
+  tief:  { wand:'#2a7f8c', wand2:'#155266', boden:'#1b6472', metall:'#86c9c0', metall2:'#357c86', holz:'#2f7a74', haut:'#e8b48c', haut2:'#d99a72', kittel:'#d9f2e6', jacke:'#ffb52e', weste:'#ff6a3d', hose:'#174a5e', papier:'#effff2', akzent:'#ff5a3c', braun:'#9a5a3c', braun2:'#774029', neo:'#23435a', helm:'#ffc82e', wasser:'#1f8f9c', nebel:'#0b3347', schatten:[.24,.40,.58] },
+  luft:  { wand:'#58b0a6', wand2:'#2b7480', boden:'#3b8a8c', metall:'#b4ddcf', metall2:'#4d8f96', holz:'#e08a45', haut:'#f7c9a0', haut2:'#f3b78d', kittel:'#e9f4e4', jacke:'#ffbe33', weste:'#ff6a45', hose:'#25566e', papier:'#fff6dc', akzent:'#ff4f3a', braun:'#a5643f', braun2:'#84492f', neo:'#2b4a60', helm:'#ffc82e', wasser:'#1c7f93', nebel:'#0d3a4c', schatten:[.30,.36,.62] },
+  schwarz:{ wand:'#1c4a5e', wand2:'#0f2c42', boden:'#123448', metall:'#4f8a96', metall2:'#1f4f62', holz:'#24505a', haut:'#d9a27a', haut2:'#c08a66', kittel:'#a9cfd0', jacke:'#ffb52e', weste:'#e8542e', hose:'#0f3046', papier:'#dff7ec', akzent:'#ff4a3a', braun:'#7a4632', braun2:'#5c3225', neo:'#16304a', helm:'#ffc02e', wasser:'#0f4a60', nebel:'#061c2e', schatten:[.20,.26,.42] },
+  schirm:{ wand:'#6fc79a', wand2:'#2f7a62', boden:'#3f9070', metall:'#b8f0cc', metall2:'#3f8a6c', holz:'#5aa884', haut:'#d8ffe0', haut2:'#b4ecc4', kittel:'#d8ffe0', jacke:'#c8ffd4', weste:'#5fb890', hose:'#1f5a4a', papier:'#eaffee', akzent:'#ff5a4a', braun:'#8fd6ac', braun2:'#6cb58c', neo:'#2c6a58', helm:'#c8ffd4', wasser:'#2f8a70', nebel:'#0e3a30', schatten:[.22,.40,.36] },
 };
 for (const k in STIMMUNG.mint) if (k !== 'schatten') C[k] = v3(STIMMUNG.mint[k]);
 C.tusche = v3('#1b1029'); C.weiss = v3('#ffffff');
 export const G = { // geteilte Uniforms
-  uL: { value: new THREE.Vector3(0, 2.6, .6) }, uLK: { value: 1 }, uFill: { value: new THREE.Vector3(-.4, .5, .75).normalize() }, uFK: { value: .34 },
+  uL: { value: new THREE.Vector3(0, 2.6, .6) }, uLK: { value: 1 }, uFill: { value: new THREE.Vector3(-.4, .5, .75).normalize() }, uFK: { value: .34 }, uAbf: { value: .05 }, uKeg: { value: new THREE.Vector4(0, 0, -1, -2) },
   uSM: { value: new THREE.Matrix4() }, uST: { value: null }, uSchatt: { value: 1 }, uPap: { value: C.papier }, uAkz: { value: C.akzent }, uTus: { value: C.tusche },
 };
 export const schattenTon = new THREE.Vector3(.5, .46, .78);
@@ -36,13 +40,13 @@ void main(){ vec4 p = vec4(position,1.); vec3 n = normal; vI = vec3(-1.);
  vec4 w = modelMatrix*p; vW = w.xyz; vN = normalize(mat3(modelMatrix)*n); vU = uv; vec4 q = viewMatrix*w; vD = -q.z; gl_Position = projectionMatrix*q; }`;
 const FS = `precision highp float; precision highp int; in vec3 vN, vW, vI; in vec2 vU; in float vD;
 layout(location=0) out vec4 oA; layout(location=1) out vec4 oB;
-uniform vec3 uCol, uL, uFill, uPap, uAkz, uTus; uniform float uId, uGlow, uLK, uFK, uSchatt, uMapOn, uCut, uHell; uniform sampler2D uMap, uST; uniform mat4 uSM; uniform vec2 uRep;
+uniform vec3 uCol, uL, uFill, uPap, uAkz, uTus; uniform float uId, uGlow, uLK, uFK, uSchatt, uMapOn, uCut, uHell, uAbf; uniform vec4 uKeg; uniform sampler2D uMap, uST; uniform mat4 uSM; uniform vec2 uRep;
 void main(){ vec3 n = normalize(vN); if(!gl_FrontFacing) n = -n; vec3 c = uCol; float ti = 0.; if(vI.x >= 0.) c = vI;
  if(uMapOn > .5){ vec4 m = texture(uMap, vU*uRep); if(uCut > .5 && m.a < .5) discard; c = mix(c, uPap, m.g); c = mix(c, uAkz, m.b); c = mix(c, uTus, m.r); ti = max(m.r, m.b); }
  vec3 l = uL - vW; float d = length(l); l /= d; float k = max(dot(n,l),0.);
  vec4 s = uSM*vec4(vW + n*.012, 1.); vec3 q = s.xyz/s.w*.5+.5; float sh = 1.;
  if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.&&s.w>0.){ float z = texture(uST, q.xy).r; if(z < d - .035) sh = 0.; }
- float t = k*mix(1., sh, uSchatt)*uLK*1.25/(1.+.05*d*d) + max(dot(n,uFill),0.)*uFK + uHell;
+ float keg = uKeg.w < -1.5 ? 1. : smoothstep(uKeg.w, mix(uKeg.w, 1., .35), dot(-l, uKeg.xyz)); float t = keg*k*mix(1., sh, uSchatt)*uLK*1.25/(1.+uAbf*d*d) + max(dot(n,uFill),0.)*uFK + uHell;
  t = mix(t, min(t,.9), step(.4,ti)); t = mix(t, 2., uGlow);
  oA = vec4(c, clamp(t, 0., 2.)); vec3 vn = mat3(viewMatrix)*n; oB = vec4(vn.xy, vD, uId); }`;
 const DFS = `precision highp float; in vec3 vN, vW, vI; in vec2 vU; in float vD; layout(location=0) out vec4 o; uniform vec3 uL; uniform sampler2D uMap; uniform float uCut, uMapOn; void main(){ if(uCut>.5&&uMapOn>.5&&texture(uMap,vU).a<.5) discard; o = vec4(length(uL-vW),0.,0.,1.); }`;
@@ -63,11 +67,12 @@ export function leinwand(w, h, mal, o = {}) {
 }
 export const schrift = (px, w = 900) => `${w} ${px}px "Londrina Solid"`;
 // ---------- Druck
-const PFS = `precision highp float; in vec2 vU; out vec4 o; uniform sampler2D tA, tB; uniform vec3 uTus, uSch, uPap, uAkz; uniform vec2 uR; uniform float uSeed, uLid, uInv, uVig, uVers, uUnscharf, uDick, uWeiss, uSchwarz, uDoppel;
+const PFS = `precision highp float; in vec2 vU; out vec4 o; uniform sampler2D tA, tB; uniform vec3 uTus, uSch, uPap, uAkz; uniform vec2 uR; uniform float uSeed, uLid, uInv, uVig, uVers, uUnscharf, uDick, uWeiss, uSchwarz, uDoppel, uWell, uZeit, uNebel, uNebA; uniform vec3 uNebF;
 float h(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }
 float n2(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
 void main(){ vec2 px = 1./uR; vec2 q = vU*uR;
  vec2 wo = (vec2(n2(q/34.+uSeed*17.1), n2(q/34.+91.+uSeed*13.7))-.5)*5.2 + (vec2(n2(q/9.+uSeed*7.), n2(q/9.+40.+uSeed*5.))-.5)*1.6;
+ if(uWell > 0.) wo += vec2(sin(q.y/85.+uZeit*2.1)+.5*sin(q.y/37.-uZeit*3.), cos(q.x/110.+uZeit*1.7))*uWell;
  vec2 u = vU + wo*px; vec4 b = texture(tB, u); float dick = uDick*(.75+.6*n2(q/60.+uSeed*3.));
  float fI=0., fD=0., fN=0.; const int K = 12;
  for(int i=0;i<K;i++){ float a = 6.2831853*float(i)/float(K); vec2 d = vec2(cos(a),sin(a)); vec4 s = texture(tB, u+d*px*2.7*dick);
@@ -83,6 +88,7 @@ void main(){ vec2 px = 1./uR; vec2 q = vU*uR;
  float hs = abs(fract((q.x+q.y*.8)/15. + n2(q/40.)*.35)-.5)*2.; float tief = 1.-smoothstep(-.06,.12,t); c = mix(c, uTus, smoothstep(1.-tief*.62-.08, 1.-tief*.62+.08, hs)*step(.01,tief)*.85);
  float hi = smoothstep(1.02,1.10,t)*step(t,1.9); c = mix(c, mix(c,uPap,.55), hi);
  c = mix(c, uTus, li);
+ if(uNebel > 0.){ float ti = b.w < .5 ? 60. : b.z; float nb = 1.-exp(-max(0., ti-uNebA)*uNebel); if(t < 1.9 || b.w < .5 || b.z > uNebA+3.) c = mix(c, uNebF, clamp(mix(nb, smoothstep(pu-.12, pu+.12, nb*1.1), .30), 0., 1.)*(t < 1.9 || b.w < .5 ? 1. : .6)); }
  float ko = n2(q/2.2)*.5+n2(q/5.)*.5; c *= .955+.09*ko; c = mix(c, uPap, step(.985, n2(q/3.1+uSeed*0.))*.16);
  if(uInv > 0.){ float lum = dot(c, vec3(.3,.59,.11)); vec3 iv = lum > .42 ? uTus : (lum > .2 ? uAkz : uPap); c = mix(c, iv, uInv); }
  c = mix(c, uPap, uWeiss); c = mix(c, uTus, uSchwarz);
@@ -94,13 +100,16 @@ export class Druck {
     this.rt = new THREE.WebGLRenderTarget(W * mass, H * mass, { count: 2, type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: true }); this.rt.textures[1].minFilter = this.rt.textures[1].magFilter = THREE.NearestFilter;
     this.st = new THREE.WebGLRenderTarget(1536, 1536, { type: THREE.HalfFloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }); G.uST.value = this.st.texture; this.sk = new THREE.PerspectiveCamera(118, 1, .05, 14);
     this.u = { tA: { value: this.rt.textures[0] }, tB: { value: this.rt.textures[1] }, uTus: { value: C.tusche }, uSch: { value: schattenTon }, uPap: { value: C.papier }, uAkz: { value: C.akzent }, uR: { value: new THREE.Vector2(W, H) },
-      uSeed: { value: 0 }, uLid: { value: 0 }, uInv: { value: 0 }, uVig: { value: .5 }, uVers: { value: 1 }, uUnscharf: { value: 0 }, uDick: { value: 1 }, uWeiss: { value: 0 }, uSchwarz: { value: 0 }, uDoppel: { value: 0 } };
+      uSeed: { value: 0 }, uLid: { value: 0 }, uInv: { value: 0 }, uVig: { value: .5 }, uVers: { value: 1 }, uUnscharf: { value: 0 }, uDick: { value: 1 }, uWeiss: { value: 0 }, uSchwarz: { value: 0 }, uDoppel: { value: 0 }, uWell: { value: 0 }, uZeit: { value: 0 }, uNebel: { value: 0 }, uNebA: { value: 0 }, uNebF: { value: C.nebel } };
     this.qs = new THREE.Scene(); this.qk = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
     this.qs.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: 'out vec2 vU; void main(){ vU = uv; gl_Position = vec4(position.xy,0.,1.); }', fragmentShader: PFS, uniforms: this.u, depthTest: false })));
     this.kam = new THREE.PerspectiveCamera(70, W / H, .03, 40); this.szene = new THREE.Scene();
   }
   blick(p, z, fov = 70, roll = 0) { const k = this.kam; k.position.set(...p); k.up.set(0, 1, 0); k.lookAt(...z); k.rotateZ(roll); if (k.fov !== fov) { k.fov = fov; } k.updateProjectionMatrix(); k.updateMatrixWorld(); }
   licht(p, z = [p[0], 0, p[2] - .01], kraft = 1, fuell = .34) { G.uL.value.set(...p); G.uLK.value = kraft; G.uFK.value = fuell; this.sk.position.set(...p); this.sk.up.set(0, 0, -1); this.sk.lookAt(...z); }
+  // Taschenlampe: Kegel vom Licht zum Ziel, w = Rand (Kosinus); ohne Angabe normales Licht
+  kegel(p, z, kraft = 1.6, fuell = .06, rand = .90, abfall = .05) { this.licht(p, z, kraft, fuell); const d = new THREE.Vector3(...z).sub(new THREE.Vector3(...p)).normalize(); this.sk.up.set(...(Math.abs(d.y) > .9 ? [0, 0, -1] : [0, 1, 0])); this.sk.lookAt(...z); G.uKeg.value.set(d.x, d.y, d.z, rand); G.uAbf.value = abfall; }
+  normal() { G.uKeg.value.w = -2; G.uAbf.value = .05; for (const k of ['uWell', 'uNebel', 'uNebA']) this.u[k].value = 0; this.u.uNebF.value = C.nebel; }
   zeichne(seed) {
     const r = this.r; this.u.uSeed.value = seed; this.szene.updateMatrixWorld(true); this.sk.updateMatrixWorld(); this.sk.matrixWorldInverse.copy(this.sk.matrixWorld).invert(); G.uSM.value.multiplyMatrices(this.sk.projectionMatrix, this.sk.matrixWorldInverse);
     const alt = []; this.szene.traverseVisible(o => { if (o.isMesh) { alt.push([o, o.material, o.visible]); if (o.material.userData.wirft) o.material = o.material.userData.d; else o.visible = false; } });

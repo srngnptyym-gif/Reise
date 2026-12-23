@@ -5,3 +5,4 @@ package-lock.json
 bilder/
 pruefung/
 satz-alt/
+__pycache__/

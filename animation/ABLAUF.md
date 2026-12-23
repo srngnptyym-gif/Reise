@@ -9,7 +9,8 @@ Der TikTok-Kanal heißt **Schattenfakten**. Seit dem 22.12.2026 ist der ganze Ka
 - Der Text am Anfang sagt sofort, worum es geht und dass es echt ist: „Wie die Mona Lisa 1911 geklaut wurde“.
 - Zu jedem Film gehören **Titelbild und Caption**.
 - Sonst alles wie im Mona-Lisa-Film: flache 2D-Figuren mit dunkler Kontur, Schnitt etwa alle 1,5 bis 2,5 Sekunden, Untertitel Wort für Wort, Marken oben, trockener Humor am Rand.
-- Stimme immer „Schattenfakten“ in ElevenLabs (Modell Eleven v4), **Grundton tief und ruhig, leichtes Schwanken ist erlaubt**, so wie im Mona-Lisa-Film. Nicht so stark wie im Eiffelturm-Film (Nutzer am 23.12.2026: „Nicht diese hohe schnelle Stimme“, danach zu den anderen Videos: „Da kann die Stimme ein wenig schwanken aber nicht so stark wie jetzt“). Kein `[urgently]`, kein `[excited]`: Damit sprang die Stimme fast eine Oktave nach oben. In TikTok legt der Nutzer den Song „Matryoshka“ darüber, deshalb immer zwei Fassungen: **ohne Musik** und mit eigener Musik.
+- Stimme immer „Schattenfakten“ in ElevenLabs (Modell Eleven v4), **Grundton tief und ruhig, leichtes Schwanken ist erlaubt**, so wie im Mona-Lisa-Film. Nicht so stark wie im Eiffelturm-Film (Nutzer am 23.12.2026: „Nicht diese hohe schnelle Stimme“, danach zu den anderen Videos: „Da kann die Stimme ein wenig schwanken aber nicht so stark wie jetzt“). Kein `[urgently]`, kein `[excited]`: Damit sprang die Stimme fast eine Oktave nach oben. 
+- **Musik:** Ab dem Titanic-Film ist die Fassung **mit eigener Musik** vorerst die Hauptfassung (Nutzer am 23.12.2026: „ich denke du hast da eigene Musik die du da gut verwenden kannst im Video“). Sie muss das Video von Anfang bis Ende tragen und zu Thema, Zeit und Ort passen. Die Fassung **ohne Musik** kommt weiter mit, falls er in TikTok „Matryoshka“ darüberlegt; Sounds aus der TikTok-Bibliothek enden dort nach 60 Sekunden. Keine Fassung mit Musik erst ab der Minute, das hat er für die täglichen Filme abgelehnt.
 
 ## Credits
 - Die Sprachaufnahme ist bis **700 Credits pro Film** dauerhaft freigegeben, **eine** Aufnahme pro Film. Vorher `estimate_only`.
@@ -28,7 +29,7 @@ Werkzeuge einmal je Rechner: `animation/einrichten.sh <scratchpad>/werkzeug` (gi
 7. **Ton:** `klang_szenen.py`. Zu jeder sichtbaren Bewegung ein Geräusch, Musik passend zu Zeit und Ort (Bausteine in `gemeinsam/klang.py`, für dunkle Stellen `finster` und `schreck`). `node ../../bau/bild.js bilder 4 nur-zeiten`, dann `$PY ../../bau/ton.py ton/mischung.wav spuren` (Ordner `spuren` vorher anlegen).
 8. **Rendern:** `node ../../bau/bild.js bilder 4` (rund 2 Minuten, währenddessen Ton bauen), dann `bash ../../bau/film.sh bilder ton/mischung.wav <name>.mp4` und dasselbe mit `ton/mischung-ohne-musik.wav` nach `<name>-ohne-musik.mp4`. Einzelne Teile neu: `nur=2`.
 9. **Prüfen:** `$PY ../../bau/pruefen.py $MODELL <film>` muss bei beiden Fassungen `ALLES OK` melden. Danach Einzelbilder aus dem fertigen Film ansehen, etwa eins pro Sekunde.
-10. **Schicken** (`SendUserFile`): Film ohne Musik, Film mit Musik, `titelbild.png`. In der Nachricht: Caption zum Kopieren (auch in `beschreibung.txt`), Kosten der Aufnahme, unsichere Fakten, Quellenlinks. Kurz, auf Deutsch, für das Handy.
+10. **Schicken** (`SendUserFile`): Film mit Musik (zuerst), Film ohne Musik, `titelbild.png`. In der Nachricht: Caption zum Kopieren (auch in `beschreibung.txt`), Kosten der Aufnahme, unsichere Fakten, Quellenlinks. Kurz, auf Deutsch, für das Handy.
 11. **Sichern:** Stand in `THEMENPLAN.md` eintragen, bei weniger als sieben offenen Themen neue ergänzen, committen und pushen. MP4 und WAV bleiben draußen (`.gitignore`).
 
 ## Erzählweise

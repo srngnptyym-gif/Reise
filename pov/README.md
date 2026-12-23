@@ -21,6 +21,9 @@ Jeder dieser Filme beginnt mit einem übertriebenen Spruch als erstem Satz.
 | `milgram/` | „Der letzte Schalter“ – fertig, wird nicht mehr geändert |
 | `luftblase/` | „60 Stunden unter Wasser“ – fertig: der Koch vom gesunkenen Schiff (Harrison Okene, 2013). Kurzer Tanz ab Sekunde 8 |
 | `klopapier/` | „Klopapier leer“ – ausgedachte Komödie: erster Besuch bei den Eltern vom Date. Spruch am Anfang: „die Lampen ausschießen“. Tanz ab Sekunde 13 und 70 |
+| `papa/` | „Papa ist noch wach“ – geplant für den 24.12.2026, Entwurf in `papa/plan.md` |
+
+Ablauf für neue Filme, Stimmen und freie Sprüche: `bau/ABLAUF.md`.
 
 Gemeinsames für alle Filme liegt in `stil/`: Zeichenstil, Figuren, Schrift, Wasser und Schiff (`meer.js`), Leute zum Tanzen (`leute.js`), Haus, Bad und Garten (`haus.js`), Instrumente und Geräusche (`toene.py`).
 

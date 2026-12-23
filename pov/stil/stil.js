@@ -71,11 +71,12 @@ export function leinwand(w, h, mal, o = {}) {
 }
 export const schrift = (px, w = 900) => `${w} ${px}px "Londrina Solid"`;
 // ---------- Druck
-const PFS = `precision highp float; in vec2 vU; out vec4 o; uniform sampler2D tA, tB; uniform vec3 uTus, uSch, uPap, uAkz; uniform vec2 uR; uniform float uSeed, uLid, uInv, uVig, uVers, uUnscharf, uDick, uWeiss, uSchwarz, uDoppel, uWell, uZeit, uNebel, uNebA; uniform vec3 uNebF;
+const PFS = `precision highp float; in vec2 vU; out vec4 o; uniform sampler2D tA, tB; uniform vec3 uTus, uSch, uPap, uAkz; uniform vec2 uR; uniform float uSeed, uLid, uInv, uVig, uVers, uUnscharf, uDick, uWeiss, uSchwarz, uDoppel, uWell, uZeit, uNebel, uNebA, uKlar; uniform vec3 uNebF;
 float h(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }
 float n2(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
 void main(){ vec2 px = 1./uR; vec2 q = vU*uR;
  vec2 wo = (vec2(n2(q/34.+uSeed*17.1), n2(q/34.+91.+uSeed*13.7))-.5)*5.2 + (vec2(n2(q/9.+uSeed*7.), n2(q/9.+40.+uSeed*5.))-.5)*1.6;
+ wo *= mix(1., .30, uKlar);
  if(uWell > 0.) wo += vec2(sin(q.y/85.+uZeit*2.1)+.5*sin(q.y/37.-uZeit*3.), cos(q.x/110.+uZeit*1.7))*uWell;
  vec2 u = vU + wo*px; vec4 b = texture(tB, u); float dick = uDick*(.75+.6*n2(q/60.+uSeed*3.));
  float fI=0., fD=0., fN=0.; const int K = 12;
@@ -88,23 +89,24 @@ void main(){ vec2 px = 1./uR; vec2 q = vU*uR;
  float t = a.w; vec2 z = vU-.5; float vig = dot(z*vec2(1.25,1.05), z*vec2(1.25,1.05)); if(t < 1.9) t -= smoothstep(.12,.62,vig)*uVig;
  vec3 c = a.rgb; vec3 sch = c*uSch;
  float ca=cos(.6), sa=sin(.6); vec2 r = mat2(ca,-sa,sa,ca)*q/11.; float pu = length(fract(r)-.5)*1.414;
- float dk = 1.-smoothstep(.20,.62,t); float ras = smoothstep(pu-.07,pu+.07, dk*1.12); c = mix(c, sch, t>.66?0.:ras);
- float hs = abs(fract((q.x+q.y*.8)/15. + n2(q/40.)*.35)-.5)*2.; float tief = 1.-smoothstep(-.06,.12,t); c = mix(c, uTus, smoothstep(1.-tief*.62-.08, 1.-tief*.62+.08, hs)*step(.01,tief)*.85);
+ float dk = 1.-smoothstep(.20,.62,t); float ras = smoothstep(pu-.07,pu+.07, dk*1.12);  if(uKlar > 0.){ float dq = 1.-smoothstep(.30,.50,t); ras = mix(ras, smoothstep(pu-.10,pu+.10, dq*1.45-.12), uKlar); }
+ c = mix(c, sch, t>.66?0.:ras);
+ float hs = abs(fract((q.x+q.y*.8)/15. + n2(q/40.)*.35)-.5)*2.; float tief = (1.-smoothstep(-.06,.12,t))*mix(1., .55, uKlar); c = mix(c, uTus, smoothstep(1.-tief*.62-.08, 1.-tief*.62+.08, hs)*step(.01,tief)*.85);
  float hi = smoothstep(1.02,1.10,t)*step(t,1.9); c = mix(c, mix(c,uPap,.55), hi);
  c = mix(c, uTus, li);
  if(uNebel > 0.){ float ti = b.w < .5 ? 60. : b.z; float nb = 1.-exp(-max(0., ti-uNebA)*uNebel); if(t < 1.9 || b.w < .5 || b.z > uNebA+3.) c = mix(c, uNebF, clamp(mix(nb, smoothstep(pu-.12, pu+.12, nb*1.1), .30), 0., 1.)*(t < 1.9 || b.w < .5 ? 1. : .6)); }
- float ko = n2(q/2.2)*.5+n2(q/5.)*.5; c *= .955+.09*ko; c = mix(c, uPap, step(.985, n2(q/3.1+uSeed*0.))*.16);
+ float ko = n2(q/2.2)*.5+n2(q/5.)*.5; c *= mix(.955+.09*ko, .985+.03*ko, uKlar); c = mix(c, uPap, step(.985, n2(q/3.1+uSeed*0.))*.16*(1.-uKlar));
  if(uInv > 0.){ float lum = dot(c, vec3(.3,.59,.11)); vec3 iv = lum > .42 ? uTus : (lum > .2 ? uAkz : uPap); c = mix(c, iv, uInv); }
  c = mix(c, uPap, uWeiss); c = mix(c, uTus, uSchwarz);
  float lid = uLid*1.25*(.5+.10*cos((vU.x-.5)*3.0)); if(uLid > 0.){ float e = min(vU.y, 1.-vU.y); float w = (n2(vec2(q.x/26., uSeed*9.))-.5)*.008; c = mix(uTus, c, smoothstep(0.,.006, e-lid*.82+w)); }
  o = vec4(c,1.); }`;
 export class Druck {
-  constructor(canvas, mass = 1) {
+  constructor(canvas, mass = 1, fein = 1) {
     const r = this.r = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true }); r.outputColorSpace = THREE.LinearSRGBColorSpace; r.setSize(W * mass, H * mass, false); r.autoClear = true; r.setClearColor(0, 1);
-    this.rt = new THREE.WebGLRenderTarget(W * mass, H * mass, { count: 2, type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: true }); this.rt.textures[1].minFilter = this.rt.textures[1].magFilter = THREE.NearestFilter;
+    this.rt = new THREE.WebGLRenderTarget(W * mass * fein, H * mass * fein, { count: 2, type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: true }); this.rt.textures[1].minFilter = this.rt.textures[1].magFilter = THREE.NearestFilter;
     this.st = new THREE.WebGLRenderTarget(1536, 1536, { type: THREE.HalfFloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }); G.uST.value = this.st.texture; this.sk = new THREE.PerspectiveCamera(118, 1, .05, 14);
     this.u = { tA: { value: this.rt.textures[0] }, tB: { value: this.rt.textures[1] }, uTus: { value: C.tusche }, uSch: { value: schattenTon }, uPap: { value: C.papier }, uAkz: { value: C.akzent }, uR: { value: new THREE.Vector2(W, H) },
-      uSeed: { value: 0 }, uLid: { value: 0 }, uInv: { value: 0 }, uVig: { value: .5 }, uVers: { value: 1 }, uUnscharf: { value: 0 }, uDick: { value: 1 }, uWeiss: { value: 0 }, uSchwarz: { value: 0 }, uDoppel: { value: 0 }, uWell: { value: 0 }, uZeit: { value: 0 }, uNebel: { value: 0 }, uNebA: { value: 0 }, uNebF: { value: C.nebel } };
+      uSeed: { value: 0 }, uLid: { value: 0 }, uInv: { value: 0 }, uVig: { value: .5 }, uVers: { value: 1 }, uUnscharf: { value: 0 }, uDick: { value: 1 }, uWeiss: { value: 0 }, uSchwarz: { value: 0 }, uDoppel: { value: 0 }, uWell: { value: 0 }, uZeit: { value: 0 }, uNebel: { value: 0 }, uNebA: { value: 0 }, uNebF: { value: C.nebel }, uKlar: { value: 0 } };
     this.qs = new THREE.Scene(); this.qk = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
     this.qs.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: 'out vec2 vU; void main(){ vU = uv; gl_Position = vec4(position.xy,0.,1.); }', fragmentShader: PFS, uniforms: this.u, depthTest: false })));
     this.kam = new THREE.PerspectiveCamera(70, W / H, .03, 40); this.szene = new THREE.Scene();

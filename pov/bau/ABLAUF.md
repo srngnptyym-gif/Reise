@@ -8,7 +8,7 @@ nie Drogen, Alkohol oder Konsum, auch nicht in Caption und Hashtags. Alle Figure
 2. `skript.json` (Sätze), `regie/*.txt` (Regie für die Stimmen). Preis zuerst mit `estimate_only` holen: **alle Stimmen zusammen unter 1000 Credits**, eine Aufnahme je Text.
 3. Aufnahmen nach `ton/neu/`, `aufnahme.py <werkzeug> liste`, SCHNITT eintragen, `aufnahme.py <werkzeug>`.
 4. `zeitplan.py` (PLAN: Reihenfolge und Pausen) → `ablauf.json`.
-5. `szenen.js`: Szenen je Marke. Figuren `stil/leute.js`, Haus und Garten `stil/haus.js`. Prüfbilder: `bash bau/blaetter.sh <film> a 2 21 76.5`.
+5. `szenen.js`: Szenen je Marke. Figuren `stil/typen.js` (neu, ab `papa/`; `stil/leute.js` nur für den Klopapier-Film), klares Bild mit `uKlar = 1`, Haus und Garten `stil/haus.js`. Prüfbilder: `bash bau/blaetter.sh <film> a 2 21 76.5`.
 6. `klang.py`: eigenes Stück (andere Tonart, andere Melodie als bisher) und Geräusche; darf kein `LEISE` oder `UEBERLAPPT` melden.
 7. `node bau/bilder.js <film> <film>/bilder 4` (rund 6 Minuten, im Hintergrund), nur einzelne Stellen neu: letztes Argument `52-57,212-221`.
 8. `bash bau/film.sh <film>`, `python bau/pruefen.py <film> <werkzeug>`, Bilder mit `bau/blatt.sh` ansehen.

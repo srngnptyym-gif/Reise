@@ -23,9 +23,12 @@ def puls_(b0, b1, v=1.0):       # nur Herzschlag und Teppich
     for b in range(b0, b1): M.an(HK, b * B, (.55 if b % 2 == 0 else .3) * v); M.an(schlag(.7), (b + .5) * B, .35 * v)
 def anlauf(b0, b1): d = (b1 - b0) * B; M.an(ansteig(d, 1.5), b0 * B, 1, 0, .2); [M.an(KL, b0 * B + i * B / 4, .18 + .5 * (i / (4 * (b1 - b0))) ** 2) for i in range(4 * (b1 - b0))]
 ENDE = int(round(D / B)); a, b, c, d = ST("geheim.1"), ST("geheim.3"), ST("warten.1"), ST("nochmal.1"); e, f, g, h = ST("beweis.1"), ST("frage.1"), ST("frage.2"), ST("schluss.1")
-treiben(0, ST("paris.1"), .9); treiben(ST("paris.1"), a); puls_(a, b); anlauf(b - 3, b); treiben(b, c); puls_(c, d); anlauf(d - 4, d); treiben(d, e - 2); puls_(e - 2, f); anlauf(f, g); [M.an(HK, x * B, .8) for x in range(f, g)]; treiben(g, h, .95)
+import os; AB_MINUTE = os.environ.get("MUSIK") == "ab-minute"      # Musik erst ab "Kein Beweis" (Schlag 144, 59,6 s): übernimmt, wenn der TikTok-Sound nach 60 s endet
+if AB_MINUTE: treiben(e, f)
+else: treiben(0, ST("paris.1"), .9); treiben(ST("paris.1"), a); puls_(a, b); anlauf(b - 3, b); treiben(b, c); puls_(c, d); anlauf(d - 4, d); treiben(d, e - 2); puls_(e - 2, f)
+anlauf(f, g); [M.an(HK, x * B, .8) for x in range(f, g)]; treiben(g, h, .95)
 M.an(stab((40, 47, 52, 53), 1.3), h * B, 1, 0, .6); M.an(boom(1, 2.2), h * B, .9, 0, .4); [M.an(HK, x * B, .6 * (1 - (x - h) / (ENDE - h))) for x in range(h, ENDE)]
-for x in (0, ST("paris.1"), b, d, e, g): M.an(boom(.9), x * B, .8, 0, .3)
+for x in ((e, g) if AB_MINUTE else (0, ST("paris.1"), b, d, e, g)): M.an(boom(.9), x * B, .8, 0, .3)
 # ---------- Geräusche ----------
 for i, z in enumerate(SZ):
     if i: G.an(stoer(.12, 1), z["von"], .5, (-1) ** i * .3)

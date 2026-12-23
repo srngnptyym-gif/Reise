@@ -13,6 +13,9 @@ node ../animation/bau/bild.js teile 4
 python ../animation/bau/ton.py ton/mischung.wav
 bash ../animation/bau/film.sh teile ton/mischung.wav eiffelturm.mp4
 bash ../animation/bau/film.sh teile ton/mischung-ohne-musik.wav eiffelturm-ohne-musik.mp4
+# Fassung für TikTok-Sounds, die nach 60 s enden: eigene Musik setzt erst bei 59,6 s ein
+MUSIK=ab-minute python ../animation/bau/ton.py ton/mischung-ab-minute.wav
+bash ../animation/bau/film.sh teile ton/mischung-ab-minute.wav eiffelturm-musik-ab-minute.mp4
 python ../animation/bau/pruefen.py <modellordner> eiffelturm.mp4
 node ../animation/bau/titelbild.js titelbild.png
 ```

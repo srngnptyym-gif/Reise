@@ -9,7 +9,7 @@ Der TikTok-Kanal heißt **Schattenfakten**. Seit dem 22.12.2026 ist der ganze Ka
 - Der Text am Anfang sagt sofort, worum es geht und dass es echt ist: „Wie die Mona Lisa 1911 geklaut wurde“.
 - Zu jedem Film gehören **Titelbild und Caption**.
 - Sonst alles wie im Mona-Lisa-Film: flache 2D-Figuren mit dunkler Kontur, Schnitt etwa alle 1,5 bis 2,5 Sekunden, Untertitel Wort für Wort, Marken oben, trockener Humor am Rand.
-- Stimme immer „Schattenfakten“ in ElevenLabs (Modell Eleven v4), **von Anfang bis Ende tief, ruhig und einheitlich** (Nutzer am 23.12.2026: „Lass die Stimme einheitlich, tief. Nicht diese hohe schnelle Stimme“). Kein `[urgently]`, kein `[excited]`, kein künstlich beschleunigter Anfang. In TikTok legt der Nutzer den Song „Matryoshka“ darüber, deshalb immer zwei Fassungen: **ohne Musik** und mit eigener Musik.
+- Stimme immer „Schattenfakten“ in ElevenLabs (Modell Eleven v4), **Grundton tief und ruhig, leichtes Schwanken ist erlaubt**, so wie im Mona-Lisa-Film. Nicht so stark wie im Eiffelturm-Film (Nutzer am 23.12.2026: „Nicht diese hohe schnelle Stimme“, danach zu den anderen Videos: „Da kann die Stimme ein wenig schwanken aber nicht so stark wie jetzt“). Kein `[urgently]`, kein `[excited]`: Damit sprang die Stimme fast eine Oktave nach oben. In TikTok legt der Nutzer den Song „Matryoshka“ darüber, deshalb immer zwei Fassungen: **ohne Musik** und mit eigener Musik.
 
 ## Credits
 - Die Sprachaufnahme ist bis **700 Credits pro Film** dauerhaft freigegeben, **eine** Aufnahme pro Film. Vorher `estimate_only`.
@@ -21,7 +21,7 @@ Werkzeuge einmal je Rechner: `animation/einrichten.sh <scratchpad>/werkzeug` (gi
 
 1. **Thema:** nächstes offenes aus `THEMENPLAN.md`. `bau/neu.sh 003_kurzname`, danach im Ordner `filme/003_kurzname` arbeiten.
 2. **Fakten:** jede Aussage per Websuche prüfen, am besten mit zwei Quellen, und mit Link in `fakten.md` eintragen. Umstrittenes im Text kennzeichnen („Manche sagen …“) oder weglassen. Nichts erfinden. Hält das Thema nicht, das nächste nehmen.
-3. **Skript:** `sprechtext.txt` (Regie `[deep voice] [serious]` am Anfang jedes Absatzes, `…` für Pausen, sonst keine Regieanweisungen) und derselbe Text satzweise in `skript.json` (`id`, `t`, gelbe Schlüsselwörter `k`). Richtwert **125 bis 150 Wörter, höchstens 1.000 Zeichen**, das sind rund 500 Credits und 65 bis 75 Sekunden. Zahlen ausschreiben.
+3. **Skript:** `sprechtext.txt` (mit Regie wie `[serious]`, `[softly]`, `[curious]`, `…` für Pausen) und derselbe Text satzweise in `skript.json` (`id`, `t`, gelbe Schlüsselwörter `k`). Richtwert **125 bis 150 Wörter, höchstens 1.000 Zeichen**, das sind rund 500 Credits und 65 bis 75 Sekunden. Zahlen ausschreiben.
 4. **Aufnahme:** Stimme mit `creative_list_voices` suchen („Schattenfakten“), `eleven_v4`, `generations_count` 1. Ergebnis nach `ton/stimme.mp3` laden.
 5. **Wortzeiten:** `$PY ../../bau/ausrichten.py $MODELL` (alle Wörter sollten gefunden werden), dann `$PY ../../bau/stimme.py`: Es muss `STIMME OK` melden, sonst dem Nutzer sagen, welche Sätze ausreißen, und nicht einfach neu aufnehmen (kostet). Pausen in `pausen.json`, dann `$PY ../../bau/zeit.py`. Das Skript bricht ab, wenn der Film nicht 60 bis 80 Sekunden lang ist.
 6. **Bilder:** `js/szenen.js`, 30 bis 40 Szenen, dazu `titel.txt` und `js/titelbild.js`. Muster für Dichte und Witz: `monalisa/js/szenen.js`. Eigene Figuren und Schauplätze für das Thema zeichnen, nicht den Louvre wiederverwenden. Kontrolle: `node ../../bau/standbilder.js pruefung/s <zeiten>`, **jede Szene ansehen** und korrigieren. `node ../../bau/titelbild.js titelbild.png` ebenfalls ansehen.
@@ -40,7 +40,7 @@ Werkzeuge einmal je Rechner: `animation/einrichten.sh <scratchpad>/werkzeug` (gi
   4. **Ort und Zeit**, höchstens 2 s und ein bis zwei Bilder: „Paris. Der Louvre ist zu.“ Das Jahr steht schon im Aufmacher und in der Marke, gesprochen kostet es über eine Sekunde. Kein Wetter, keine Wochentage, wenn sie nichts bedeuten.
   5. **Hauptfigur** mit `namensschild(...)`, höchstens fünf Wörter mit Spannung: „Vincenzo Peruggia ist trotzdem drin.“
   Dann sofort Handlung. Gibt es keine einzelne Hauptfigur, übernimmt der Gegenstand diese Rolle (das Schiff, die Stadt).
-  Das Tempo entsteht durch **kurze Sätze und schnelle Bilder**, nicht durch eine schnelle Stimme: Der Opener wird so tief und ruhig gesprochen wie der Rest, `tempo` in `pausen.json` bleibt leer. Als `handlung` steht dort der erste Satz nach der Vorstellung; `zeit.py` bricht ab, wenn er später als 10 Sekunden kommt.
+  Das Tempo entsteht durch **kurze Sätze und schnelle Bilder**, nicht durch eine schnelle Stimme: Der Opener wird so tief gesprochen wie der Rest, Regie `[serious]`. `tempo` in `pausen.json` bleibt leer oder höchstens bei 1.05. Als `handlung` steht dort der erste Satz nach der Vorstellung; `zeit.py` bricht ab, wenn er später als 10 Sekunden kommt.
   Vor der Aufnahme drei Opener schreiben und den nehmen, bei dem man am dringendsten wissen will, wie es weitergeht.
 - Nach dem Einstieg: Es kippt, dann die Auflösung, eine Frage an die Zuschauer, „Akte geschlossen.“
 - Höchstens zehn Wörter pro Satz, Gegenwart, konkret statt groß. Alle zehn Sekunden ein „Doch“ oder eine Frage.

@@ -1,0 +1,1 @@
+{ "name": "pov-filme", "private": true, "type": "module", "dependencies": { "three": "0.188.0", "@fontsource/londrina-solid": "*" } }

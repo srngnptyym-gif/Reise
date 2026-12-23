@@ -1,6 +1,8 @@
 # Der Mann, der den Eiffelturm verkaufte
 
-Einzelner Film in Rot und Schwarz (1080 × 1920, 30 Bilder/s, 77 s). Alles schlägt auf 145 BPM, erster Schlag bei 0,0 s. **Dieser Stil gilt nur für diesen Film.** Die täglichen Filme folgen `animation/ABLAUF.md`.
+Einzelner Film in Rot und Schwarz (1080 × 1920, 30 Bilder/s, 79 s). Alles schlägt auf 145 BPM, erster Schlag bei 0,0 s. **Dieser Stil gilt nur für diesen Film.** Die täglichen Filme folgen `animation/ABLAUF.md`.
+
+Die Stimme ist die zweite Aufnahme vom 23.12.2026, durchgehend `[serious]`: Der Nutzer wollte sie hier einheitlich tief, die erste sprang bei `[urgently]` auf über 200 Hz. In `ton/stimme.mp3` sind vier Stücke mit `rubberband` um 2 bis 3,5 Halbtöne gesenkt (poisson.1, schmier.1, nochmal.1, beweis.2).
 
 Neu bauen (in diesem Ordner, Werkzeuge aus `../animation/bau`):
 

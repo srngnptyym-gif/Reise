@@ -194,7 +194,7 @@ def fertig(x, name, lufs):
     x = filt(x, 28, 'high')
     def limit(y):
         p = np.abs(y).max(1); k = int(.004*SR); m = ss.oaconvolve(np.array(librosa.util.frame(np.pad(p, (k, k)), frame_length=2*k+1, hop_length=1).max(0)) if len(p) < 0 else __import__('scipy.ndimage', fromlist=['x']).maximum_filter1d(p, 2*k+1), np.hanning(2*k+1)/np.hanning(2*k+1).sum(), 'same')
-        return y*np.minimum(1, .89/np.maximum(m, 1e-6))[:, None]
+        return y*np.minimum(1, .78/np.maximum(m, 1e-6))[:, None]
     g = 1.
     for _ in range(4):
         y = limit(np.tanh(x*g*1.1)/1.1); sf.write(H+'ton/'+name, y, SR, 'PCM_16')

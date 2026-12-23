@@ -10,7 +10,7 @@ Akten 001 (Radium Girls) und 002 (Tanzwut) sind im alten Stil erschienen, der Mo
 
 | Nr. | Art | Thema | Aufmacher (Entwurf) | Stand |
 |---|---|---|---|---|
-| 003 | Katastrophe | Titanic: die Warnungen in der letzten Nacht | WIE DIE TITANIC 1912 / ALLE WARNUNGEN ÜBERHÖRTE | offen |
+| 003 | Katastrophe | Titanic: die Warnungen in der letzten Nacht | WIE DIE TITANIC 1912 / DIE WARNUNG ABWÜRGTE | fertig |
 | 004 | Erster Weltkrieg | Weihnachtsfrieden an der Front (**am 24.12. bringen**) | WIE WEIHNACHTEN 1914 / DEN KRIEG ANHIELT | offen |
 | 005 | Rätsel | Tutanchamun und der angebliche Fluch | WIE EIN GRAB 1922 / ZUM FLUCH WURDE | offen |
 | 006 | Zweiter Weltkrieg | Tsutomu Yamaguchi: in Hiroshima und in Nagasaki | WIE EIN MANN 1945 / ZWEI ATOMBOMBEN ÜBERLEBTE | offen |

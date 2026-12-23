@@ -66,25 +66,8 @@ G.an(futter(.3), sz(32) + .05, .6); w = WT("pflicht", 3) + .08; G.an(holz(2.0), 
 G.an(boom(1.0), sz(34), .8, 0, .35); G.an(plopp(520, 1.1), sz(34) + .18, .8, 0, .3); [G.an(schlag(1.1), sz(k), .8, (-.3, .3)[k - 35], .2) for k in (35, 36)]
 G.an(wisch(.4), sz(37) + .15, .6); w = WT("akte", 1) + .13; G.an(holz(2.0), w, 1.0, 0, .35); G.an(boom(1.1), w, .6, 0, .4)
 e = WT("akte", 1) + .75; G.an(knarren(.35, .7), e + .1, .5, 0, .2); G.an(meer(1.6, .8), e + .2, .6, .2); G.an(schlag(1.2), e + 1.83, .9); G.an(holz(1.0), e + 1.83, .7, 0, .3)
-# ---------- Musik: Techno, 132 BPM, d-Moll ----------
-GRUND = 38; x = round((WT("abwuerg", 4) + .12) / TB * 2) / 2 * TB
-techno(0, x, .85, saeure=.55); einsatz(x, .7)                                            # bricht genau mit dem Stempel „ABGEWÜRGT“ ab
-anlauf(sz(3) - TB, sz(3), .8); einsatz(sz(3)); techno(sz(3), sz(4), saeure=.4)
-L = [(0, 74, 2), (3, 77, 2), (6, 81, 3), (10, 79, 2), (13, 77, 2), (16, 74, 2), (19, 76, 2), (22, 77, 3), (26, 73, 2), (29, 74, 3)]     # Melodie
-techno(sz(4), sz(6), .9, klatsch=.6, stab=.5); melodie(sz(4), sz(6), L, 32, .75)
-techno(sz(6), sz(9), saeure=.5); techno(sz(9), sz(11), .85, saeure=.9)                                    # Warnungen stapeln sich, das Schiff bremst nicht
-techno(sz(11), sz(13), .9, kick_=0, groll=0, klatsch=0, stab=.6); M.an(flaeche([50, 57, 62], ez(12) - sz(11), .8), sz(11), .8, 0, .4)
-techno(sz(13), sz(14), .9, klatsch=0, bass_=.6, stab=0); anlauf(sz(14) - 2 * TB, sz(14), .7)
-techno(sz(14), sz(16), saeure=.3); melodie(sz(14), sz(16), [(q, {77: 78}.get(m, m) + 12, d) for q, m, d in L], 32, .8)     # fröhliche Privatpost
-techno(sz(16), sz(17) - TB / 2, saeure=1.0, klatsch=0); einsatz(sz(17), .9); techno(sz(17), sz(18), .85, saeure=.9); techno(sz(18), sz(19), .9, klatsch=0, stab=0)
-w = WT("ab", 4); techno(sz(19), w - .02, .85, klatsch=0, saeure=.4, stab=0); M.an(abfall(.9, 147, 1.2), w, .9, 0, .4)      # Gerät aus, Musik aus
-M.f = 1.2; still(sz(20), sz(22), .8, herzen=False); [M.an(spieluhr(m + 12, 1.5), sz(20) + k * TB, .45, .1, .5) for k, m in enumerate((74, 73, 69)) if sz(20) + k * TB < ez(20)]
-M.f = 1.0; still(sz(22), sz(23), 1.0, akk=(0, 6, 12, 13)); anlauf(sz(23) - 3 * TB, sz(23), .9); einsatz(sz(23), .9); still(sz(23), sz(24), .8, akk=(0, 1, 7, 12))
-SOS = [(0, 86, 1), (1, 86, 1), (2, 86, 1), (4, 81, 2), (6, 81, 2), (8, 81, 2), (11, 86, 1), (12, 86, 1), (13, 86, 1)]
-techno(sz(24), sz(26), .95, saeure=.6, stab=.7); melodie(sz(24), sz(26), SOS, 16, .42)                          # Notruf als Melodie
-still(sz(26), sz(27), 1.0); techno(sz(27), sz(29), .75, klatsch=0, hats=.5, stab=0)
-still(sz(29), sz(30), 1.0); M.f = 1.3; still(sz(30), sz(32) - TB, 1.0, herzen=False)
-for k, m in enumerate((78, 76, 74, 74, 71, 71, 69)): M.an(streicher(m, TB * 1.6, 1.0, 1900, .1), sz(30) + (k + .5) * TB * 1.5, .42, .1, .6) if sz(30) + (k + 1) * TB * 1.5 < sz(32) else None       # Choral „Bethany" (1856, gemeinfrei)
-M.f = 1.0; anlauf(sz(32) - TB, sz(32), .6); techno(sz(32), sz(34), .8, stab=.6); melodie(sz(32), sz(34), L, 32, .75)
-einsatz(sz(34), .45); techno(sz(34), sz(37) - TB, .8, saeure=.6, stab=.6); anlauf(sz(37) - 2 * TB, sz(37), .8)
-w = WT("akte", 1) + .13; M.an(flaeche([38, 45, 50], w - sz(37), 1.2), sz(37), 1, 0, .4); einsatz(w, .7); techno(round(w / TB) * TB + TB, D - .5, .55, klatsch=.5, saeure=.5, stab=0)
+# ---------- Musik: die Erkennungsmusik von Schattenfakten, hier nur die Einteilung ----------
+w = WT("akte", 1) + .13; ab = WT("ab", 4)
+erkennung(sz(3), w, [(sz(3), sz(9), "voll"), (sz(9), sz(11), "druck"), (sz(11), sz(13), "ruhig"), (sz(13), sz(16), "voll"), (sz(16), sz(18), "druck"), (sz(18), ab, "voll"), (sz(20), sz(23), "trauer"),
+    (sz(23), sz(24), "ruhig"), (sz(24), sz(26), "druck"), (sz(26), sz(32) - TB, "trauer"), (sz(32), sz(34), "voll"), (sz(34), sz(37), "druck")])
+M.an(abfall(.9, 147, 1.2), ab, .9, 0, .4); einsatz(sz(17), .7)

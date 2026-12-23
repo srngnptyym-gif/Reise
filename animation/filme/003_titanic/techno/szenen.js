@@ -93,7 +93,7 @@ szene(A('abwuerg') - .12, { ein: 'wisch' }, (g, t, T) => {
   const w = WT('abwuerg', 4) + .12, k = raus(t / .35), q = T - w, r = q > 0 ? Math.exp(-q * 6) * Math.sin(q * 40) * .05 : 0; telegramm(g, lerp(1500, 540, k), 720, 1.72, -.05 + r, 'EISWARNUNG', ['WIR SIND GESTOPPT', 'UND VOM EIS', 'UMGEBEN']); stempel(g, 'ABGEWÜRGT', 540, 760, 150, q);
 });
 // 3 Titelkarte
-szene(E('abwuerg') + .2, { ein: 'blitz' }, (g, t) => titelkarte(g, t, { zeilen: ['DIE', 'LETZTE', 'WARNUNG'], gelb: [2], c1: '#0f2450', c2: '#17346c' }));
+szene(E('abwuerg') + .2, { ein: 'blitz', voll: 1 }, (g, t) => titelkarte(g, t, { zeilen: ['DIE', 'LETZTE', 'WARNUNG'], gelb: [2], c1: '#0f2450', c2: '#17346c' }));
 // 4 Nordatlantik
 szene(A('ort') - .12, { ein: 'wisch' }, (g, t) => { zoom(g, 1.02 + t * .05, () => { himmel(g, t); scholle(g, 930 - t * 30, 1160, .5); see(g, 1150, t, { v: 60 }); titanic(g, 620 - t * 60, 1240, .98, { t }); g.save(); g.globalAlpha = .28; mit(g, 620 - t * 60, 1330, [1, -.6], 0, () => titanic(g, 0, 0, .98, { t, dampf: 0 })); g.restore(); scholle(g, 160 + t * 40, 1700, 1.5, .4); }, 540, 1100); schild(g, 'NORDATLANTIK', '22:55 UHR', ss(.15, .45, t)); });
 // 5 Jack Phillips

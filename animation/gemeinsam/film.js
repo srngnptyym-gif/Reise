@@ -1,7 +1,7 @@
 // Szenenenden: jede Szene läuft bis zur nächsten
 SZ.sort((a, b) => a.von - b.von).forEach((s, i) => s.bis = SZ[i + 1]?.von ?? ZEIT.dauer);
-// Techno-Filme: jeder Schnitt liegt genau auf einem halben Schlag
-if (BPM) { const e = 30 / BPM; SZ.forEach((s, i) => { if (i) s.von = Math.max(SZ[i - 1].von + e, Math.round((s.von + .08) / e) * e); }); SZ.forEach((s, i) => s.bis = SZ[i + 1]?.von ?? ZEIT.dauer); }
+// Techno-Filme: jeder Schnitt liegt genau auf einem halben Schlag, mit { voll: 1 } auf einem ganzen (Titelkarte: dort beginnt die Erkennungsmelodie)
+if (BPM) { const e = 30 / BPM; SZ.forEach((s, i) => { if (i) { const r = s.voll ? 2 * e : e; s.von = Math.max(SZ[i - 1].von + e, Math.round((s.von + .08) / r) * r); } }); SZ.forEach((s, i) => s.bis = SZ[i + 1]?.von ?? ZEIT.dauer); }
 // ---------- Bild zu einem Zeitpunkt: Szene, Übergang, Untertitel, Filmkorn ----------
 const leinwand = document.getElementById('c'), G = leinwand.getContext('2d', { willReadFrequently: true });
 // Untertitel: Gruppen aus wenigen Wörtern, Wort für Wort

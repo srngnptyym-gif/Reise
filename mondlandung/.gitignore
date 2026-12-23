@@ -1,0 +1,8 @@
+*.mp4
+ton/*.wav
+ton/szenen.json
+teile/
+spuren/
+pruefung/
+js/fotos.js
+__pycache__/

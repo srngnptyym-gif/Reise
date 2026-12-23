@@ -1,0 +1,19 @@
+[
+ {"id": "hook", "t": "Die NASA hat die Originalbänder der Mondlandung gelöscht.", "k": ["gelöscht."]},
+ {"id": "film", "t": "War alles nur ein Film?", "k": ["Film?"]},
+ {"id": "zuschauer", "t": "Über eine halbe Milliarde Menschen sieht damals zu.", "k": ["Milliarde"]},
+ {"id": "zweifel", "t": "Doch Millionen zweifeln bis heute.", "k": ["zweifeln"]},
+ {"id": "flagge", "t": "Die Flagge weht. Ohne Luft.", "k": ["weht.", "Luft."]},
+ {"id": "sterne", "t": "Der Himmel ist schwarz. Kein einziger Stern.", "k": ["Stern."]},
+ {"id": "studio", "t": "Das Gerücht: gedreht im Filmstudio.", "k": ["Filmstudio."]},
+ {"id": "perfekt", "t": "Klingt perfekt. Bis man genau hinsieht.", "k": ["hinsieht."]},
+ {"id": "stange", "t": "Die Flagge hängt an einer Querstange. Das sind Falten, kein Wind.", "k": ["Querstange.", "Falten,"]},
+ {"id": "kamera", "t": "Die Sterne sind zu schwach für die Kamera.", "k": ["schwach"]},
+ {"id": "baender", "t": "Und die Bänder? Überspielt, weil Bänder knapp waren.", "k": ["Überspielt,"]},
+ {"id": "kopien", "t": "Die Fernsehbilder gibt es noch.", "k": ["Fernsehbilder"]},
+ {"id": "spiegel", "t": "Und die Astronauten ließen einen Spiegel da.", "k": ["Spiegel"]},
+ {"id": "laser", "t": "Bis heute schießen Forscher Laser darauf. Und das Licht kommt zurück.", "k": ["Laser", "zurück."]},
+ {"id": "moskau", "t": "Selbst Moskau, der größte Gegner, gratuliert.", "k": ["Moskau,", "gratuliert."]},
+ {"id": "frage", "t": "Waren wir auf dem Mond? Alles spricht dafür. Und was glaubst du?", "k": ["Mond?", "du?"]},
+ {"id": "schluss", "t": "Akte geschlossen.", "k": []}
+]

@@ -1,5 +1,5 @@
 // Der rot-schwarze Stil: Lichtkreis, Geisterschrift, Ringe, Linien, Streifen, Herzschlag auf dem Beat, Bildstörung
-const BPM = 145, SCHLAG = 60 / BPM, HELL = '#f8061a', ROT = '#c40314', TIEF = '#4a0007', LICHT = '#ff2b33', MITTEL = '#8c0610';
+const SCHLAG = 60 / 145, HELL = '#f8061a', ROT = '#c40314', TIEF = '#4a0007', LICHT = '#ff2b33', MITTEL = '#8c0610';
 const beat = T => Math.floor(T / SCHLAG + 1e-4), phase = T => T - beat(T) * SCHLAG;
 // Herzschlag: harter Schlag auf dem Beat, kleiner Nachschlag auf der halben Zeit (bum-bum). Jeder zweite Beat ist stärker
 function herz(T, versatz = 0) { T = Math.max(0, T - versatz); const p = phase(T), stark = beat(T) % 2 ? .68 : 1; return stark * Math.exp(-p / .072) + (p > SCHLAG / 2 ? .34 * Math.exp(-(p - SCHLAG / 2) / .06) : 0); }

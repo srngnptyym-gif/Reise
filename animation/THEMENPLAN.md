@@ -22,7 +22,7 @@ Akten 001 (Radium Girls) und 002 (Tanzwut) sind im alten Stil erschienen, der Mo
 | 012 | DDR | Flucht im selbst genähten Heißluftballon | WIE ZWEI FAMILIEN 1979 / AUS DER DDR FLOGEN | offen |
 | 013 | Zweiter Weltkrieg | Eine Leiche mit falschen Papieren täuscht die Wehrmacht | WIE EIN TOTER 1943 / HITLER REINLEGTE | offen |
 | 014 | Rätsel | Jack the Ripper (echte Opfer, sehr zurückhaltend) | WARUM JACK THE RIPPER / NIE GEFASST WURDE | offen |
-| 015 | Weltall | Mondlandung: die Rede für den Fall, dass sie sterben | WAS NIXON 1969 / NIE VORLESEN MUSSTE | offen |
+| 015 | Weltall | Mondlandung: die Rede für den Fall, dass sie sterben | WAS NIXON 1969 / NIE VORLESEN MUSSTE | offen; nur die Rede erzählen, die Fälschungsfrage hat der Extrafilm `mondlandung/` |
 | 016 | Katastrophe | Pompeji: die letzten Stunden | WIE POMPEJI / AN EINEM TAG VERSCHWAND | offen |
 | 017 | Was wäre, wenn | Fehlalarm 1983: beinahe Atomkrieg | WAS WÄRE, WENN 1983 / EIN MANN GEHORCHT HÄTTE | offen |
 | 018 | Täter | Victor Lustig verkauft den Eiffelturm | WIE EIN MANN 1925 / DEN EIFFELTURM VERKAUFTE | fertig, Einzelfilm im rot-schwarzen Stil in `eiffelturm/` |

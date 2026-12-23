@@ -1,4 +1,5 @@
-"""Spricht alle Sätze mit der freien Stimme Supertonic 3 (läuft lokal, kostet nichts).
+"""Freie Stimme Supertonic 3 (läuft lokal, kostet nichts). Nur noch für den Refrain: python stimmen.py <modellordner> h01 h02
+Alle anderen Sätze kommen aus aufnahme.py; ohne h01 h02 würde dieses Skript sie überschreiben.
 Aufruf: python stimmen.py <modellordner> [id ...]   Ergebnis: ton/satz/<id>.wav + ton/satz.json
 Je Satz werden mehrere Fassungen erzeugt; genommen wird die, deren Text die Spracherkennung richtig versteht."""
 import sys, json, re, os, difflib
@@ -21,7 +22,7 @@ sk = json.load(open(hier+'/skript.json')); os.makedirs(hier+'/ton/satz', exist_o
 aus = json.load(open(hier+'/ton/satz.json')) if os.path.exists(hier+'/ton/satz.json') else {}
 for z in sk['saetze']:
     if nur and z['id'] not in nur: continue
-    p = sk['sprecher'][z['s']]; best = None
+    p = {'N': {'sid': 5, 'speed': 1.12}, 'E': {'sid': 7, 'speed': 1.0}, 'W': {'sid': 8, 'speed': 1.0}}[z['s']]; best = None
     for v in range(4):
         g = so.GenerationConfig(); g.sid = p['sid']; g.speed = z.get('speed', p['speed']); g.num_steps = 20; g.extra = {'lang': 'de'}
         r = tts.generate(z['t'], g); a = schneid(np.array(r.samples), r.sample_rate); h = hoer(a, r.sample_rate)

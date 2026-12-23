@@ -92,19 +92,19 @@ def voc(a, hoch=0., lang=1.):
     if lang != 1: a = librosa.effects.time_stretch(a, rate=1/lang)
     return librosa.effects.pitch_shift(a, sr=SR, n_steps=hoch, bins_per_octave=12) if hoch else a
 def schrei(i, hoch, lang, wand=.6):
-    a = voc(laden(i), hoch, lang); a = a/rms(a)*.2; a = np.tanh(a*4)*.3; w = filt(filt(a, 330, 'high'), 2600-900*wand); return w/rms(w)*.17
+    a = voc(laden(i), hoch, lang); a = a/rms(a)*.2; a = np.tanh(a*2.2)*.4; w = filt(filt(a, 220, 'high'), 5200-2200*wand); return w/rms(w)*.17   # echter Ruf, nur durch die Wand gedämpft
 st = {}; sat = json.load(open(H+'ton/satz.json')); lippe = {}
 sprech, chor = Spur(), Spur()
-AU = schrei('w01', 3, 1.15, .1)
+AU = schrei('w01', 0, 1, .1)[:int(.42*SR)]; AU = AU*np.minimum(1, np.linspace(9, 0, len(AU)))
 for i, b in P['stimme'].items():
     if i[0] == 'w':
-        a = {'w01': lambda: schrei(i, 3, 1.3), 'w02': lambda: schrei(i, 3.5, .95), 'w03': lambda: schrei(i, 6, 2.6), 'w04': lambda: schrei(i, 5, 1.05), 'w05': lambda: laden(i)/rms(laden(i))*.15}[i]()
+        a = {'w01': lambda: schrei(i, 0, 1), 'w02': lambda: schrei(i, 0, 1), 'w03': lambda: schrei(i, 0, 1), 'w04': lambda: schrei(i, 0, 1), 'w05': lambda: laden(i)/rms(laden(i))*.15}[i]()
         if i != 'w05': h = hall(a, .5, 2200, .004)*.55; h[:len(a)] += np.c_[a, a]; sprech.add(h, b*BT, 1.15)
         else: sprech.add(a, b*BT)
     else:
-        a = laden(i); a = a/rms(a)*.15; a = filt(a, 80, 'high'); a = np.tanh(a*2.2)/2.0
+        a = laden(i); a = a/rms(a)*.15; a = filt(a, 80, 'high'); a = np.tanh(a*1.8)/1.65
         if i[0] == 'e': h = hall(a, .8, 3000, .01)*.28; h[:len(a)] += np.c_[a, a]; sprech.add(h, b*BT, 1.02)
-        else: sprech.add(a+filt(a, 3500, 'high')*.35, b*BT, {'n10': 1.12, 'n11': 1.18, 'n12': 1.2, 'n23': 1.14}.get(i, 1.05))
+        else: sprech.add(a+filt(a, 3500, 'high')*.35, b*BT, {'n05': 1.22, 'n06': 1.12, 'n07': 1.12, 'n10': 1.14, 'n11': 1.3, 'n12': 1.15, 'n14': 1.5, 'n19': 1.35, 'n21': 1.12, 'n23': 1.22, 'n25': 1.12}.get(i, 1.05))
     st[i] = (b*BT, len(a)/SR); 
     k = int(SR/30); e = np.sqrt([(a[j:j+k]**2).mean() for j in range(0, len(a), k)]); lippe[i] = [round(float(min(1, v/.2)), 2) for v in e]
 # ---------- Musik

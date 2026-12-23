@@ -17,7 +17,9 @@ Klicks und Schnitte liegen auf dem Takt. Zum Nachdenken setzt sie aus und kommt 
 |---|---|
 | `skript.json` | Sätze mit Sprecher |
 | `ablauf.json` | Zeitplan in Taktschlägen |
-| `stimmen.py`, `klang.py` | freie Stimme (Supertonic 3, kostenlos), Musik und Geräusche |
+| `regie/`, `ton/neu/*.mp3` | Regieanweisungen und bezahlte ElevenLabs-Aufnahmen (Erzähler Finn, Versuchsleiter Rupert, Mister Wallace Helmut; eleven_v4) |
+| `pruefe_aufnahme.py`, `aufnahme.py` | Aufnahmen anhören lassen, in Sätze schneiden, Wortzeiten messen |
+| `stimmen.py`, `klang.py` | Refrain mit freier Stimme (Supertonic 3), Musik und Geräusche |
 | `szenen.js` | Räume, Kamera, Handlung |
 | `fakten.md`, `beschreibung.txt` | Belege, TikTok-Text |
 
@@ -25,7 +27,8 @@ Klicks und Schnitte liegen auf dem Takt. Zum Nachdenken setzt sie aus und kommt 
 
 ```bash
 npm install
-python milgram/stimmen.py <Ordner mit Stimmmodellen> && python milgram/klang.py
+python milgram/stimmen.py <Ordner mit Stimmmodellen> h01 h02      # nur der Refrain
+python milgram/aufnahme.py <Ordner mit Stimmmodellen> && python milgram/klang.py
 bash bau/blaetter.sh milgram probe 2 21 76.5 153      # Prüfbilder bei diesen Taktschlägen
 node bau/bilder.js milgram milgram/bilder 4           # alle Bilder, etwa 7 Minuten
 bash bau/film.sh milgram                              # fertige MP4 mit und ohne Musik

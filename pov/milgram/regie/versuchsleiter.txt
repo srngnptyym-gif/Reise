@@ -1,0 +1,1 @@
+[strict] Bei jedem Fehler einen Schalter höher. [long pause] [coldly] Bitte weitermachen. [long pause] [threatening] Das Experiment erfordert, dass Sie weitermachen. [long pause] [coldly] Keine Antwort ist auch ein Fehler.

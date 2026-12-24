@@ -1,0 +1,2 @@
+// Titelbild: Thema in ein bis zwei Wörtern, roter Streifen macht neugierig, Motiv zeigt es ohne Ton. Kopf und Gesicht bleiben frei.
+function titelbild(g) { TANZ.k = 0; TANZ.T = 1.2; cover(g, { titel: 'SIE LEUCHTETEN', streifen: 'RADIOAKTIV!', c1: '#040a26', c2: '#0a1846', schein: '#1f8bff', motiv: g => { leucht(g, 540, 1060, 900, .9); mit(g, 540, 2560, 1.92, 0, () => mensch(g, 1, { dk: .45, glow: 3, hg: 1, l: [-205, -700], r: [205, -700], kopf: { lid: .05, lach: 1, braue: -.8, bx: 0 } })); staubflug(g, 70, 5, -20, 700, 1120, 900); } }); }

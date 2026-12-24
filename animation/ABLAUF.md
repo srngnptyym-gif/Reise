@@ -75,3 +75,12 @@ Werkzeuge einmal je Rechner: `animation/einrichten.sh <scratchpad>/werkzeug` (gi
 ## Ordner
 - `gemeinsam/`: Zeichenwerkzeug (`kern.js`), Figuren, Schauplätze, Requisiten, Marke (`marke.js`), Klänge (`klang.py`), Erkennungsmusik (`erkennung.py`), Mischung. Was mehrere Filme brauchen, kommt hierhin. Bestehende Funktionen nicht so ändern, dass alte Filme anders aussehen.
 - `vorlage/`: Startpunkt für jeden Film. `filme/`: die Filme. `bau/`: Skripte, immer aus dem Filmordner starten.
+
+## Sonderformat: Stimme nur am Anfang (einmalig, `filme/extra_goiania`)
+
+Nur auf Wunsch, nicht für die täglichen Filme. Alle Schalter sind freiwillig, ohne sie bleibt alles wie bisher.
+
+- `pausen.json`: `takt0` verschiebt das Taktraster (Drop genau auf 5,0 s), `frei: 1` rastet Sätze nicht ein, `dauer` legt die Filmlänge fest, `stille: [[von, bis]]` schaltet den ganzen Ton stumm.
+- Szene: `text: 'ZEILE|ZEILE *GELB* ~BLAU~ ^ROT^'` zeigt Untertitel ohne Stimme (bleibt bis zur nächsten Szene mit `text`), `eigen: 1` blendet die gesprochenen Untertitel aus, `fest: 1` lässt den Szenenanfang ungerastet.
+- `klang_szenen.py` dort zeigt, wie die Erkennungsmusik um `takt0` verschoben wird.
+- `pruefen.py` meldet bei diesem Format zu wenige erkannte Wörter, wenn die Musik mitläuft. Dann zusätzlich nur die ersten 4,5 Sekunden prüfen.

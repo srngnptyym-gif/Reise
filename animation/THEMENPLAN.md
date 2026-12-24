@@ -34,4 +34,6 @@ Akten 001 (Radium Girls) und 002 (Tanzwut) sind im alten Stil erschienen, der Mo
 | 024 | Düsterer Fakt | Napoleons Marsch nach Moskau | WIE NAPOLEON 1812 / SEINE ARMEE VERLOR | offen |
 
 ## Zurückgestellt, weil zu unbekannt
-Melasseflut in Boston (Akte 002 hatte sie als Nächstes angekündigt), Sonnensturm 1859, Flannan Isles, Arsen-Grün, Nyos-See, Kaspar Hauser, D. B. Cooper, Tambora, Tunguska, Mary Celeste, Thomas Blood, Centralia, Hinterkaifeck, Schlafkrankheit, Goiânia, Eyam, Pont-Saint-Esprit. Nur auf Wunsch des Nutzers.
+Melasseflut in Boston (Akte 002 hatte sie als Nächstes angekündigt), Sonnensturm 1859, Flannan Isles, Arsen-Grün, Nyos-See, Kaspar Hauser, D. B. Cooper, Tambora, Tunguska, Mary Celeste, Thomas Blood, Centralia, Hinterkaifeck, Schlafkrankheit, Eyam, Pont-Saint-Esprit. Nur auf Wunsch des Nutzers.
+
+**Sonderfilme auf Wunsch (zählen nicht als Akte):** Goiânia 1987, 24.12.2026, Ordner `filme/extra_goiania` (Stimme nur 5 Sekunden, danach Techno und Untertitel ohne Stimme).

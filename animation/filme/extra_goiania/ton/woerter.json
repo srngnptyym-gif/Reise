@@ -1,0 +1,63 @@
+[
+{
+"id": "leuchten",
+"t": "Neunzehnhundertsiebenundachtzig leuchteten diese Menschen.",
+"k": [
+"leuchteten"
+],
+"w": [
+[
+"Neunzehnhundertsiebenundachtzig",
+0.0,
+1.3999999713897706
+],
+[
+"leuchteten",
+1.5199999809265137,
+2.199999923706055
+],
+[
+"diese",
+2.319999933242798,
+2.439999933242798
+],
+[
+"Menschen.",
+2.559999942779541,
+2.86
+]
+],
+"a": 0.0,
+"b": 2.86,
+"von": 0.0,
+"bis": 2.92
+},
+{
+"id": "radioaktiv",
+"t": "Sie waren radioaktiv.",
+"k": [
+"radioaktiv."
+],
+"w": [
+[
+"Sie",
+3.29,
+3.319999809265137
+],
+[
+"waren",
+3.5199999809265137,
+3.639999980926514
+],
+[
+"radioaktiv.",
+3.759999990463257,
+4.78
+]
+],
+"a": 3.29,
+"b": 4.78,
+"von": 3.22,
+"bis": 5.04
+}
+]

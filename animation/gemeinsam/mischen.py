@@ -17,6 +17,7 @@ def huelle(x, an=.05, ab=.35):
     return np.interp(np.arange(len(x)), np.arange(len(o)) * b, o)
 hv = np.clip(huelle(V) / .10, 0, 1); mg, gg = 1 - (.66 if BPM else .58) * hv, 1 - .42 * hv; lg = 1 - .5 * hv       # lg: die Melodie der Erkennungsmusik liegt in der Tonlage der Stimme, sie macht beim Sprechen noch mehr Platz
 teile = {"stimme": (V, V), "musik": ((M.l + LEIT.l * lg) * mg * .42, (M.r + LEIT.r * lg) * mg * .42), "effekte": (G.l * gg * .40, G.r * gg * .40)}
+for a, b in Z.get("stille", []): x = np.arange(N + SR * 6) / SR; w = np.where(x < b, np.clip((a - x) / .05 + 1, 0, 1), 1.0); teile = {k: (l * w, r * w) for k, (l, r) in teile.items()}       # "stille" in pausen.json: hier ist wirklich nichts zu hören
 rms = lambda p: 20 * np.log10(np.sqrt(np.mean((p[0][:N] ** 2 + p[1][:N] ** 2) / 2)) + 1e-9)
 print({k: round(rms(v), 1) for k, v in teile.items()}); sp = hv > .6
 print("Abstand der Stimme zu Musik+Effekten beim Sprechen: %.1f dB" % (20*np.log10(np.sqrt(np.mean(V[sp]**2)) / np.sqrt(np.mean((teile["musik"][0][sp] + teile["effekte"][0][sp]) ** 2)))))

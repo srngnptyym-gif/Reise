@@ -1,0 +1,20 @@
+{
+ "vor": 0.06,
+ "ende": 0,
+ "nach": {},
+ "tempo": {
+  "leuchten": 1.05,
+  "radioaktiv": 1.05
+ },
+ "handlung": "leuchten",
+ "bpm": 136,
+ "frei": 1,
+ "takt0": 0.14706,
+ "stille": [
+  [
+   4.5,
+   4.999
+  ]
+ ],
+ "dauer": 71.05
+}

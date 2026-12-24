@@ -71,7 +71,8 @@ function tempo(g, t, n, c = '#ffffff', a = .8, v = 2600, y0 = 0, y1 = H, lw = 4,
 }
 // ---------- Tanzen im Takt. Nur Filme mit "bpm" in pausen.json; ohne bpm bleibt alles wie früher ----------
 const BPM = typeof ZEIT === 'undefined' ? 0 : ZEIT.bpm ?? 0, TANZ = { k: 0, T: 0 };       // k: Stärke in der laufenden Szene (0 = still), setzt film.js aus szene(..., { tanz })
-const takt = (T = TANZ.T) => T * BPM / 60, kickt = (T = TANZ.T, v = 5) => BPM ? Math.exp(-(takt(T) % 1) * v) : 0, wiege = (T = TANZ.T) => BPM ? Math.sin(takt(T) * Math.PI) : 0;       // Schlagzahl; 1 genau auf der Bassdrum; links und rechts im Wechsel
+const TAKT0 = typeof ZEIT === 'undefined' ? 0 : ZEIT.takt0 ?? 0;       // takt0 in pausen.json: das ganze Raster um so viele Sekunden verschieben (nur wenn der Drop auf eine feste Sekunde muss)
+const takt = (T = TANZ.T) => (T - TAKT0) * BPM / 60 + (TAKT0 ? 4 : 0), kickt = (T = TANZ.T, v = 5) => BPM ? Math.exp(-(takt(T) % 1) * v) : 0, wiege = (T = TANZ.T) => BPM ? Math.sin(takt(T) * Math.PI) : 0;       // Schlagzahl; 1 genau auf der Bassdrum; links und rechts im Wechsel
 const hopp = (T = TANZ.T, versatz = 0) => BPM ? Math.abs(Math.sin((takt(T) - versatz) * Math.PI)) : 0;       // 0 auf dem Schlag (unten), 1 dazwischen (oben)
 const kopfTanz = (o = {}) => { const k = TANZ.k * (o.tanz ?? 1), s = o.gegen ? -1 : 1; return k ? { x: s * wiege() * 11 * k, y: (kickt() * 17 - 5) * k, r: s * wiege() * .085 * k } : { x: 0, y: 0, r: 0 }; };
 // Haltung für tanzende Figuren: person(g, { ...tanzt('pump'), ... }). Stile: pump (Fäuste abwechselnd hoch), seit (Arme schwingen), hoch (beide Hände oben)

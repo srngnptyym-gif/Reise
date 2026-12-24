@@ -1,0 +1,186 @@
+[
+ {
+  "id": "hook",
+  "t": "Diese Männer sollen sich heute töten.",
+  "k": [
+   "töten."
+  ]
+ },
+ {
+  "id": "bier",
+  "t": "Stattdessen trinken sie zusammen Bier.",
+  "k": [
+   "zusammen",
+   "Bier."
+  ]
+ },
+ {
+  "id": "ort",
+  "t": "Westfront. Heiligabend.",
+  "k": [
+   "Heiligabend."
+  ]
+ },
+ {
+  "id": "stock",
+  "t": "Hauptmann Stockwell hockt im britischen Graben.",
+  "k": [
+   "Stockwell"
+  ]
+ },
+ {
+  "id": "baum",
+  "t": "Drüben stellen die Deutschen Weihnachtsbäume auf.",
+  "k": [
+   "Weihnachtsbäume"
+  ]
+ },
+ {
+  "id": "singen",
+  "t": "Und singen: Stille Nacht.",
+  "k": [
+   "Stille",
+   "Nacht."
+  ]
+ },
+ {
+  "id": "falle",
+  "t": "Die Briten denken: Das ist eine Falle.",
+  "k": [
+   "Falle."
+  ]
+ },
+ {
+  "id": "zurueck",
+  "t": "Doch dann … singen sie zurück.",
+  "k": [
+   "zurück."
+  ]
+ },
+ {
+  "id": "raus",
+  "t": "Am Morgen klettern die Ersten raus. Ohne Gewehr.",
+  "k": [
+   "Ohne",
+   "Gewehr."
+  ]
+ },
+ {
+  "id": "keiner",
+  "t": "Und keiner schießt.",
+  "k": [
+   "keiner"
+  ]
+ },
+ {
+  "id": "tausch",
+  "t": "Im Niemandsland tauschen sie Knöpfe, Tabak und Pudding.",
+  "k": [
+   "Niemandsland"
+  ]
+ },
+ {
+  "id": "fass",
+  "t": "Die Deutschen rollen Bierfässer rüber.",
+  "k": [
+   "Bierfässer"
+  ]
+ },
+ {
+  "id": "haare",
+  "t": "Einer bekommt sogar die Haare geschnitten. Vom Feind.",
+  "k": [
+   "Vom",
+   "Feind."
+  ]
+ },
+ {
+  "id": "tote",
+  "t": "Dann begraben sie ihre Toten. Gemeinsam.",
+  "k": [
+   "Gemeinsam."
+  ]
+ },
+ {
+  "id": "zahl",
+  "t": "Rund hunderttausend Soldaten machen mit.",
+  "k": [
+   "hunderttausend"
+  ]
+ },
+ {
+  "id": "doch",
+  "t": "Doch anderswo wird weiter geschossen.",
+  "k": [
+   "weiter",
+   "geschossen."
+  ]
+ },
+ {
+  "id": "general",
+  "t": "Und die Generäle? Toben. Wer mit dem Feind feiert, dem droht das Kriegsgericht.",
+  "k": [
+   "Toben.",
+   "Kriegsgericht."
+  ]
+ },
+ {
+  "id": "morgen",
+  "t": "Am nächsten Morgen. Stockwell schießt dreimal … in die Luft.",
+  "k": [
+   "dreimal",
+   "Luft."
+  ]
+ },
+ {
+  "id": "tuch",
+  "t": "Er hisst ein Tuch: Frohe Weihnachten.",
+  "k": [
+   "Frohe",
+   "Weihnachten."
+  ]
+ },
+ {
+  "id": "danke",
+  "t": "Drüben antwortet ein Offizier: Danke.",
+  "k": [
+   "Danke."
+  ]
+ },
+ {
+  "id": "salut",
+  "t": "Beide salutieren.",
+  "k": [
+   "salutieren."
+  ]
+ },
+ {
+  "id": "krieg",
+  "t": "Dann fallen zwei Schüsse. Der Krieg geht weiter.",
+  "k": [
+   "Krieg",
+   "weiter."
+  ]
+ },
+ {
+  "id": "jahre",
+  "t": "Noch fast vier Jahre.",
+  "k": [
+   "vier",
+   "Jahre."
+  ]
+ },
+ {
+  "id": "frage",
+  "t": "Hättest du danach … noch auf ihn geschossen?",
+  "k": [
+   "du",
+   "geschossen?"
+  ]
+ },
+ {
+  "id": "akte",
+  "t": "Akte geschlossen.",
+  "k": []
+ }
+]

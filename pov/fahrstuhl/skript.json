@@ -1,0 +1,14 @@
+{
+ "titel": "Bitte nicht springen",
+ "sprecher": {
+  "N": {"stimme": "ElevenLabs Finn, eleven_v4", "rolle": "Erzähler"},
+  "A": {"stimme": "ElevenLabs Ramona (Professional and Calm), eleven_v4", "rolle": "Stimme des Aufzugs"},
+  "C": {"stimme": "ElevenLabs Finn, eleven_v4", "rolle": "Chor, nur in der Fassung mit eigener Musik"}
+ },
+ "saetze": [
+  {"id": "n01", "s": "N", "t": "Du hast deine verdammte Scheißleber auf Montage geschickt! Nach Bottrop!"},
+  {"id": "n02", "s": "N", "t": "Im Aufzug steht der Chef."},
+  {"id": "a01", "s": "A", "t": "Bitte nicht springen!"},
+  {"id": "h01", "s": "C", "t": "Wer nicht springt, der nimmt die Treppe!"}
+ ]
+}

@@ -8,8 +8,8 @@ nie Drogen, Alkohol oder Konsum, auch nicht in Caption und Hashtags. Alle Figure
 2. `skript.json` (Sätze), `regie/*.txt` (Regie für die Stimmen). Preis zuerst mit `estimate_only` holen: **alle Stimmen zusammen unter 1000 Credits**, eine Aufnahme je Text.
 3. Aufnahmen nach `ton/neu/`, `aufnahme.py <werkzeug> liste`, SCHNITT eintragen, `aufnahme.py <werkzeug>`.
 4. `zeitplan.py` (PLAN: Reihenfolge und Pausen) → `ablauf.json`.
-5. `szenen.js`: Szenen je Marke. Figuren `stil/typen.js` (neu, ab `papa/`; `stil/leute.js` nur für den Klopapier-Film), klares Bild mit `uKlar = 1`, Haus und Garten `stil/haus.js`, Straße und Wohnzimmer bei Nacht `stil/nacht.js`, Bäckerei und Brote `stil/laden.js`. Sprechblasen unter das Kinn, nie über Augen oder Mund. Prüfbilder: `bash bau/blaetter.sh <film> a 2 21 76.5`.
-6. `klang.py`: eigenes Stück (andere Tonart, andere Melodie als bisher; benutzt: f, g-Moll, f-Moll, a-Moll als Humpa-Tekk, a-Moll als Jumpstyle mit 155) und Geräusche; darf kein `LEISE` oder `UEBERLAPPT` melden.
+5. `szenen.js`: Szenen je Marke. Figuren `stil/typen.js` (neu, ab `papa/`; `stil/leute.js` nur für den Klopapier-Film), klares Bild mit `uKlar = 1`, Haus und Garten `stil/haus.js`, Straße und Wohnzimmer bei Nacht `stil/nacht.js`, Bäckerei und Brote `stil/laden.js`, Aufzug, Büro und Dach `stil/aufzug.js`. Sprechblasen unter das Kinn, nie über Augen oder Mund. Prüfbilder: `bash bau/blaetter.sh <film> a 2 21 76.5`.
+6. `klang.py`: eigenes Stück (andere Tonart, andere Melodie als bisher; benutzt: f, g-Moll, f-Moll, a-Moll als Humpa-Tekk, a-Moll als Jumpstyle mit 155, d-Moll harmonisch als Polka mit Donk-Bass und 155) und Geräusche; darf kein `LEISE` oder `UEBERLAPPT` melden.
 7. `node bau/bilder.js <film> <film>/bilder 4` (rund 6 Minuten, im Hintergrund), nur einzelne Stellen neu: letztes Argument `52-57,212-221`.
 8. `bash bau/film.sh <film>`, `python bau/pruefen.py <film> <werkzeug>`, Bilder mit `bau/blatt.sh` ansehen.
 9. `window.titelbild` + `node bau/titel.js <film> <film>/titelbild.jpg`, `beschreibung.txt` (zwei kurze Zeilen, fünf Hashtags), Tabelle in `README.md`.
@@ -25,16 +25,18 @@ nie Drogen, Alkohol oder Konsum, auch nicht in Caption und Hashtags. Alle Figure
 | strenger Mann | Rupert | `89gcX1AeMGgcsN8ypHLu` |
 | Mann, der schreit, Papa | Helmut | `OwYx4Jd2f6DQax9m8SVa` |
 | wütende Mama, strenge Bäckerin | Klara (Angry and Powerful) | `vPFocGjG5CEBbSByU2UY` |
+| freundliche Durchsage | Ramona (Professional and Calm) | `6CS8keYmkwxkspesdyA7` |
 
 ## Sprüche für den ersten Satz
 
-Benutzt: Lampen ausschießen (`klopapier/`), Birne wegballern (`papa/`), Gehirnzellen verabschieden (`baeckerei/`).
-Frei: hinter die Binde kippen, Leber auf Montage schicken, Licht ausknipsen, Pegel pflegen, flüssig zu Abend essen, Kehle ölen, sich einen reinorgeln.
+Benutzt: Lampen ausschießen (`klopapier/`), Birne wegballern (`papa/`), Gehirnzellen verabschieden (`baeckerei/`), Leber auf Montage schicken (`fahrstuhl/`).
+Frei: hinter die Binde kippen, Licht ausknipsen, Pegel pflegen, flüssig zu Abend essen, Kehle ölen, sich einen reinorgeln.
 
-## Wenn ein fremdes Lied eingeblendet werden soll (Vorlage: `baeckerei/`)
+## Wenn ein fremdes Lied eingeblendet werden soll (Vorlagen: `baeckerei/`, `fahrstuhl/`)
 
 - Das Lied nie in eine Datei hier einbauen. Den Film im Tempo des Liedes bauen und den Platz dafür in vollen Takten frei lassen.
 - Aufbau: Spruch → ein Satz, der zum Lied führt → ab da läuft das Lied ohne Pause bis zum Filmende. Darunter keine Stimmen mehr: Die Geschichte geht stumm weiter (kurze Sprechblasen, höchstens vier Wörter je Zeile), und alle tanzen dabei im Takt.
 - Gesprungen wird ab etwa Sekunde 7, der Film ist nach rund 30 Sekunden aus. Die letzte Eins bekommt einen Schlussschlag mit Hall, damit nichts abreißt.
+- Soll der Bass auf einer bestimmten Sekunde liegen (`fahrstuhl/`: genau 10,00): im Zeitplan `vor` setzen. So viele Bilder lässt der Film vorn weg, `szenen.js`, `klang.py` und `pruefen.py` rechnen damit.
 - `klang.py` schreibt beide Fassungen: `mischung.wav` mit eigener Musik, `ohne-musik.wav` mit stillem Platz. Der eigene Aufbau steht im gleichen Grundton wie das Lied, hat aber eine eigene Melodie.
 - Beim Schicken auf zwei Stellen genau dazuschreiben: Beginn, Bass, Schlussschlag, Filmende.

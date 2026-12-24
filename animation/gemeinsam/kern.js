@@ -22,7 +22,12 @@ const F = { gelb: '#ffcf3a', rot: '#ff3b46', blau: '#46a8ff', stern: '#59c8ff', 
 function mit(g, x, y, s, r, fn) { g.save(); g.translate(x, y); if (r) g.rotate(r); if (s !== 1) Array.isArray(s) ? g.scale(s[0], s[1]) : g.scale(s, s); fn(); g.restore(); }
 function fuell(g, c) { g.fillStyle = c; g.fill(); }
 function kontur(g, lw = 7, c = K) { g.lineWidth = lw; g.strokeStyle = c; g.lineJoin = g.lineCap = 'round'; g.stroke(); }
-function form(g, c, lw = 7, k = K) { fuell(g, c); if (lw) kontur(g, lw, k); }
+// Kino-Look: nur Filme mit "kino": 1 in pausen.json. Weiche Schattierung am Rand jeder Form, dünnere Kontur, unscharfe Hintergründe, unten dunkel, ruhige Untertitel. Ohne den Schalter bleibt alles wie früher
+const KINO = typeof ZEIT === 'undefined' ? 0 : ZEIT.kino ?? 0;
+function form(g, c, lw = 7, k = K) {
+  fuell(g, c); if (KINO && lw) { g.save(); g.clip(); g.lineJoin = 'round'; g.strokeStyle = 'rgba(20,6,22,.032)'; for (let b = 10; b > 1; b -= .9) { g.lineWidth = lw * b; g.stroke(); } g.restore(); }
+  if (lw) kontur(g, KINO ? lw * .66 : lw, k);
+}
 function rr(g, x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
 function kreis(g, x, y, r, ry) { g.beginPath(); g.ellipse(x, y, Math.max(0, r), Math.max(0, ry ?? r), 0, 0, TAU); }
 function poly(g, p, zu = true) { g.beginPath(); p.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); if (zu) g.closePath(); }
@@ -44,7 +49,12 @@ function gelenk(ax, ay, bx, by, l1, l2, seite) {
 }
 function rohr(g, p, w, c, lw = 7) { // dickes Glied mit Kontur
   const zug = () => { g.beginPath(); g.moveTo(...p[0]); if (p.length === 3) g.quadraticCurveTo(p[1][0], p[1][1], p[2][0], p[2][1]); else for (const q of p.slice(1)) g.lineTo(...q); };
-  g.lineCap = g.lineJoin = 'round'; zug(); g.lineWidth = w + 2 * lw * .9; g.strokeStyle = K; g.stroke(); zug(); g.lineWidth = w; g.strokeStyle = c; g.stroke();
+  g.lineCap = g.lineJoin = 'round'; zug(); g.lineWidth = w + 2 * lw * (KINO ? .6 : .9); g.strokeStyle = K; g.stroke(); zug(); g.lineWidth = w; g.strokeStyle = c; g.stroke();
+  if (KINO && typeof c === 'string' && c[0] === '#') for (const [b, m] of [[1, .26], [.93, .22], [.86, .18], [.79, .14], [.72, .1], [.65, .07], [.58, .04], [.5, 0]]) { zug(); g.lineWidth = w * b; g.strokeStyle = m ? mix(c, '#0e061a', m) : c; g.stroke(); }
+}
+// Raum mit Rückwand und Boden, einmal gezeichnet. Im Kino-Look unscharf, damit die Figuren davor stehen. Muss in zoom(...) oder über den Rand hinaus liegen
+function kulisse(g, name, w1, w2, b, fn, hb = 1250, unscharf = KINO ? 5 : 0) {
+  g.drawImage(vorrat('ku' + name, 1560, 2400, q => { const c = unscharf ? new OffscreenCanvas(1560, 2400) : 0, z = c ? c.getContext('2d') : q; z.save(); z.translate(240, 240); z.fillStyle = verlauf(z, -240, hb, w1, w2); z.fillRect(-240, -240, 1560, hb + 240); if (fn) fn(z); z.fillStyle = verlauf(z, hb, 2160, b, mix(b, '#080614', .6)); z.fillRect(-240, hb, 1560, 2160 - hb); linie(z, [[-240, hb], [1320, hb]], KINO ? 5 : 9, K); z.restore(); if (c) { q.filter = `blur(${unscharf}px)`; q.drawImage(c, 0, 0); q.filter = 'none'; } }), -240, -240);
 }
 function glut(g, x, y, r, c, a = 1) { // Lichtschein
   if (a <= 0 || r <= 0) return; g.save(); g.globalCompositeOperation = 'lighter';

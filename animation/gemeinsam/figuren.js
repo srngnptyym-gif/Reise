@@ -5,7 +5,7 @@ function auge2(g, x, y, R, o) { // ein Auge mit Lid; o: bx, by, lid, schock, zu,
   const h = y - r + r * 2 * o.lid * (1 - o.schock); if (h > y - r + 1) { g.fillStyle = o.haut; g.fillRect(x - r * 2, y - r * 2, r * 4, h - y + r * 2); linie(g, [[x - r * 2, h], [x + r * 2, h]], 5.5, K); } g.restore(); kreis(g, x, y, r + 1, r); kontur(g, 5.5);
 }
 function kopf(g, o = {}) {
-  const { haut = '#f3c49d', haut2 = '#d99a72', haar = '#2b2028', b = 1, dreh = 0, lid = .18, braue = 0, dick = 15, mund = 0, lach = .3, bx = 0, by = 0, schock = 0, bart = '', frisur = 'kurz', hut = '', nase = 1, nasef = '#eaa980', brille = 0, zu = 0, zwink = 0, wange = 0, kinn = 0, hinten = 0, schweiss = 0 } = o;
+  const { haut = '#f3c49d', haut2 = '#d99a72', haar = '#2b2028', b = 1, dreh = 0, lid = .18, braue = 0, dick = KINO ? 10 : 15, mund = 0, lach = .3, bx = 0, by = 0, schock = 0, bart = '', frisur = 'kurz', hut = '', nase = KINO ? .66 : 1, nasef = '#eaa980', brille = 0, zu = 0, zwink = 0, wange = 0, kinn = 0, hinten = 0, schweiss = 0 } = o;
   const d = dreh * 32, B = 88 * b;
   if (hut === 'dame') { weich(g, [[-B - 26, 40], [-B - 34, -60], [0, -150], [B + 34, -60], [B + 26, 40], [0, 70]], true, .5); form(g, haar); }
   for (const s of [-1, 1]) { const x = s * (B + 4) - d * .8; kreis(g, x, 8, 20, 28); form(g, haut); kreis(g, x, 8, 8, 14); fuell(g, haut2); }
@@ -29,7 +29,7 @@ function kopf(g, o = {}) {
     else if (frisur === 'dame') { weich(g, [[-B - 16, 20], [-B - 22, -70], [-40, -140], [40, -140], [B + 22, -70], [B + 16, 20], [B - 8, -34], [0, -80], [-B + 8, -34]], true, .5); form(g, haar); }
     else if (frisur === 'kurz') { weich(g, [[-B - 6, -4], [-B - 6, -80], [-30, -128], [40, -126], [B + 6, -78], [B + 6, -4], [B - 12, -44], [0, -76], [-B + 12, -44]], true, .42); form(g, haar); }
     // Gesicht
-    const R = 21, ax = 37 * Math.min(1.12, b); for (const s of [-1, 1]) { const x = s * ax + d, y = -10, z = zwink && s === 1 ? -1 : zu; auge2(g, x, y, R, { bx, by, lid, schock, zu: z, haut: haut2 });
+    const R = KINO ? 17.5 : 21, ax = 37 * Math.min(1.12, b); for (const s of [-1, 1]) { const x = s * ax + d, y = -10, z = zwink && s === 1 ? -1 : zu; auge2(g, x, y, R, { bx, by, lid, schock, zu: z, haut: haut2 });
       const br = braue * 13, hoch = schock * 24; linie(g, [[x + s * 26, y - 33 - hoch + br * .2], [x, y - 40 - hoch], [x - s * 24, y - 32 - hoch + br]], dick, o.brauenf ?? haar); }
     if (brille) for (const s of [-1, 1]) { kreis(g, s * ax + d, -8, 32); g.fillStyle = 'rgba(200,235,255,.25)'; g.fill(); kontur(g, 6, brille === 1 ? '#d5a63f' : K); } if (brille) linie(g, [[d - 8, -10], [d + 8, -10]], 6, brille === 1 ? '#d5a63f' : K);
     weich(g, [[-13 * nase + d * 1.35, -2], [12 * nase + d * 1.35, -2], [27 * nase + d * 1.5, 32 * nase], [4 + d * 1.5, 46 * nase], [-22 * nase + d * 1.4, 34 * nase]], true, .5); form(g, nasef, 6);

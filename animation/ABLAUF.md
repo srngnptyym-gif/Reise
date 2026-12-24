@@ -3,7 +3,7 @@
 Der TikTok-Kanal heißt **Schattenfakten**. Seit dem 22.12.2026 ist der ganze Kanal im Animationsstil des Films `monalisa/`. Der alte Stil mit ChatGPT-Bildern (`schattenfakten/` auf einem anderen Branch) wird nicht mehr verwendet. Dieses Dokument gilt für jeden Film. Stand und Themen: `THEMENPLAN.md`.
 
 ## Wünsche des Nutzers
-- Zwei Filme am Tag, gegen 8 und gegen 13 Uhr (seit 25.12.2026, vorher einer um 8 Uhr). Testwoche bis 31.12.: alle Filme im normalen Format mit durchgehender Stimme, danach anhand der TikTok-Statistik entscheiden. Die Themen sucht Claude aus: düstere, finstere, spannende Fakten der Geschichte, auch „Was wäre, wenn …“ und Geschichten wie die vom Mann, der die Mona Lisa gestohlen hat.
+- Zwei Filme am Tag, gegen 8 und gegen 13 Uhr (seit 25.12.2026, vorher einer um 8 Uhr). Testwoche bis 31.12.: alle Filme im **Kino-Format** (Abschnitt unten), danach anhand der TikTok-Statistik entscheiden. Die Themen sucht Claude aus: düstere, finstere, spannende Fakten der Geschichte, auch „Was wäre, wenn …“ und Geschichten wie die vom Mann, der die Mona Lisa gestohlen hat.
 - **Themen, die jeder kennt** und über die viele mehr wissen wollen, wie die Mona Lisa oder die Weltkriege. Nichts Nischiges. Prüffrage und Liste: `THEMENPLAN.md`.
 - Länge **60 bis 80 Sekunden**.
 - Der Text am Anfang sagt sofort, worum es geht und dass es echt ist: „Wie die Mona Lisa 1911 geklaut wurde“.
@@ -76,11 +76,20 @@ Werkzeuge einmal je Rechner: `animation/einrichten.sh <scratchpad>/werkzeug` (gi
 - `gemeinsam/`: Zeichenwerkzeug (`kern.js`), Figuren, Schauplätze, Requisiten, Marke (`marke.js`), Klänge (`klang.py`), Erkennungsmusik (`erkennung.py`), Mischung. Was mehrere Filme brauchen, kommt hierhin. Bestehende Funktionen nicht so ändern, dass alte Filme anders aussehen.
 - `vorlage/`: Startpunkt für jeden Film. `filme/`: die Filme. `bau/`: Skripte, immer aus dem Filmordner starten.
 
-## Sonderformat: Stimme nur am Anfang (`filme/extra_goiania`, `filme/005_tutanchamun`)
+## Kino-Format: Standard für alle Filme ab dem 25.12.2026
 
-Nur auf Wunsch, nicht für die täglichen Filme. Alle Schalter sind freiwillig, ohne sie bleibt alles wie bisher.
+Anlass: Der Nutzer hat am 24.12.2026 drei Videos geschickt („So Videos gehen momentan aber richtig viral“; 13 Mio., 2,4 Mio. und nach wenigen Stunden 46.000 Aufrufe). Nachgemessen: Alle drei sprechen nur in den ersten 5 Sekunden (10 bis 19 Wörter), danach nur Musik mit Beat und kurze Untertitel. Nur das Prinzip übernehmen, keine Figuren, Bilder, Texte oder Melodien von dort. Wo dieser Abschnitt etwas anderes sagt als der Rest des Dokuments, gilt er.
 
-- `pausen.json`: `takt0` verschiebt das Taktraster (Drop genau auf 5,0 s), `frei: 1` rastet Sätze nicht ein, `dauer` legt die Filmlänge fest, `stille: [[von, bis]]` schaltet den ganzen Ton stumm, `stimme_db: 6` macht die Stimme um so viele Dezibel lauter und dichter.
-- Szene: `text: 'ZEILE|ZEILE *GELB* ~BLAU~ ^ROT^'` zeigt Untertitel ohne Stimme (bleibt bis zur nächsten Szene mit `text`), `eigen: 1` blendet die gesprochenen Untertitel aus, `fest: 1` lässt den Szenenanfang ungerastet.
-- `klang_szenen.py` dort zeigt, wie die Erkennungsmusik um `takt0` verschoben wird.
+- **Aufbau:** 0 bis 4,5 s Stimme (10 bis 14 Wörter, zwei Sätze: „1922 …“ und der Schlag), 4,5 bis 5,0 s Stille, **Drop genau bei 5,0 s** auf der Jahres- und Ortstafel (das Jahr in einem Gegenstand des Themas), danach keine Stimme mehr. Länge 62 bis 70 s. Schluss: Frage an die Zuschauer oder ein letzter Fakt, das letzte Bild führt zum ersten zurück, damit der Film von vorn weiterläuft. Kein „Akte geschlossen“ gesprochen.
+- **Untertitel: 20 bis 24 Zeilen, je 2 bis 8 Wörter, zusammen 100 bis 130.** Tutanchamun hatte 33 Zeilen und 243 Wörter, das ist doppelt so viel wie im besten Vorbild und zu viel zum Mitlesen. Ein Gedanke je Zeile, ein farbiges Wort: gelb = Name, Ort, Zahl, rot = Gefahr. Zwischendurch ganz kurze („Niemand warnte sie.“).
+- **Bilder:** jede Zeile steht 2,2 bis 3,5 s und bekommt **zwei bis drei verschiedene Bilder** (`text` nur an der ersten Szene, die folgenden ohne `text`), also etwa alle 1,1 bis 1,8 s ein neues: Gesicht groß, Gegenstand groß, Karte, Röntgenbild oder Schnitt durch etwas, Zahl, Menschenmenge. Hauptmotiv zwischen y 350 und 1150, darunter wird es dunkel und dort stehen die Untertitel (y 1300).
+- **Eine Hauptfigur mit Namen und Alter**, spätestens in der ersten Zeile nach der Tafel. Sie hat ein festes Merkmal (Farbe, Kleidungsstück) und kommt mindestens sechsmal vor, auch am Ende.
+- **Ernst statt witzig:** keine Gags, kein Klangpegel bei schlimmen Szenen, große Nasen und Glupschaugen vermeiden (`nase` weglassen, `schock` höchstens .5). Buchstaben wippen nur noch bei den Farbwörtern, das macht `film.js`.
+- **Technik:** in `pausen.json` `"kino": 1` dazu die Werte aus `filme/005_tutanchamun/pausen.json` (`bpm`, `takt0`, `frei`, `stille`, `stimme_db: 5`, `dauer`). `kino` schaltet weiche Schatten, dünnere Konturen, unscharfe Hintergründe und die ruhigen Untertitel ein; ältere Filme sehen unverändert aus (nachgeprüft).
+  - Räume mit `kulisse(g, name, wand1, wand2, boden, q => {...})` zeichnen, dann wird der Hintergrund unscharf. Figuren und Gegenstände davor bleiben scharf.
+  - Gesprochener Anfang: in `szenen.js` `const SATZBILD = ['*1922* öffneten sie|dieses|!*Grab.*', 'Dann starb|der|!^Erste.^'];` baut die Wörter im Takt der Stimme auf, `!` = große Zeile. Dann kein `aufmacher(...)` und keine anderen Wörter im Bild.
+  - Untertitel: `text: 'Zeile eins|Zeile *zwei*'` in normaler Groß- und Kleinschreibung.
+  - `klang_szenen.py` und die Funktion `akt(schläge, ...)` aus `filme/005_tutanchamun` übernehmen. Dauer = 5 + Schläge × 0,44118 + 1,2.
 - `pruefen.py` meldet bei diesem Format zu wenige erkannte Wörter, wenn die Musik mitläuft. Dann zusätzlich nur die ersten 4,5 Sekunden prüfen.
+- Kosten: rund 45 Credits je Film statt rund 500.
+- Zurück zum Format mit durchgehender Stimme: `kino` weglassen, alles andere in diesem Dokument gilt dann wie beschrieben. Weitere Schalter ohne `kino`: `eigen: 1` blendet gesprochene Untertitel in einer Szene aus, `fest: 1` lässt den Szenenanfang ungerastet.

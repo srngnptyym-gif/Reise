@@ -67,7 +67,7 @@ G.an(boom(1.0), sz(34), .8, 0, .35); G.an(plopp(520, 1.1), sz(34) + .18, .8, 0, 
 G.an(wisch(.4), sz(37) + .15, .6); w = WT("akte", 1) + .13; G.an(holz(2.0), w, 1.0, 0, .35); G.an(boom(1.1), w, .6, 0, .4)
 e = WT("akte", 1) + .75; G.an(knarren(.35, .7), e + .1, .5, 0, .2); G.an(meer(1.6, .8), e + .2, .6, .2); G.an(schlag(1.2), e + 1.83, .9); G.an(holz(1.0), e + 1.83, .7, 0, .3)
 # ---------- Musik: die Erkennungsmusik von Schattenfakten, hier nur die Einteilung ----------
-w = WT("akte", 1) + .13; ab = WT("ab", 4)
-erkennung(sz(3), w, [(sz(3), sz(9), "voll"), (sz(9), sz(11), "druck"), (sz(11), sz(13), "ruhig"), (sz(13), sz(16), "voll"), (sz(16), sz(18), "druck"), (sz(18), ab, "voll"), (sz(20), sz(23), "trauer"),
-    (sz(23), sz(24), "ruhig"), (sz(24), sz(26), "druck"), (sz(26), sz(32) - TB, "trauer"), (sz(32), sz(34), "voll"), (sz(34), sz(37), "druck")])
-M.an(abfall(.9, 147, 1.2), ab, .9, 0, .4); einsatz(sz(17), .7)
+w = WT("akte", 1) + .13
+erkennung(sz(3), w, [(sz(3), sz(9), "voll"), (sz(9), sz(11), "druck"), (sz(11), sz(13), "ruhig"), (sz(13), sz(16), "voll"), (sz(16), sz(18), "druck"), (sz(18), sz(20), "voll"), (sz(20), sz(23), "trauer"),
+    (sz(23), sz(24), "ruhig"), (sz(24), sz(26), "druck"), (sz(26), sz(32), "trauer"), (sz(32), sz(34), "voll"), (sz(34), sz(37), "druck")])
+einsatz(sz(17), .7)

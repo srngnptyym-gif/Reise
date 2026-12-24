@@ -2,6 +2,7 @@
 SZ.sort((a, b) => a.von - b.von).forEach((s, i) => s.bis = SZ[i + 1]?.von ?? ZEIT.dauer);
 // Techno-Filme: jeder Schnitt liegt genau auf einem halben Schlag, mit { voll: 1 } auf einem ganzen (Titelkarte: dort beginnt die Erkennungsmelodie)
 if (BPM) { const e = 30 / BPM; SZ.forEach((s, i) => { if (i) { const r = s.voll ? 2 * e : e; s.von = Math.max(SZ[i - 1].von + e, Math.round((s.von + .08) / r) * r); } }); SZ.forEach((s, i) => s.bis = SZ[i + 1]?.von ?? ZEIT.dauer); }
+const DROP = BPM ? SZ.find(s => s.voll)?.von ?? 0 : 0;       // Titelkarte = Drop der Erkennungsmusik: davor wird nur angedeutet getanzt, danach richtig
 // ---------- Bild zu einem Zeitpunkt: Szene, Übergang, Untertitel, Filmkorn ----------
 const leinwand = document.getElementById('c'), G = leinwand.getContext('2d', { willReadFrequently: true });
 // Untertitel: Gruppen aus wenigen Wörtern, Wort für Wort
@@ -15,7 +16,7 @@ const korn = [0, 1, 2, 3].map(k => { const c = new OffscreenCanvas(360, 360), q 
 const vig = (() => { const c = new OffscreenCanvas(W, H), q = c.getContext('2d'), v = q.createRadialGradient(W / 2, H * .46, H * .3, W / 2, H * .46, H * .68); v.addColorStop(0, 'rgba(4,5,20,0)'); v.addColorStop(1, 'rgba(4,5,20,.5)'); q.fillStyle = v; q.fillRect(0, 0, W, H); return c; })();
 const zwischen = new OffscreenCanvas(W, H), ZG = zwischen.getContext('2d', { willReadFrequently: true });
 function zeichne(bild) {
-  const T = bild / FPS, s = SZ.findLast(x => T >= x.von - 1e-6) ?? SZ[0], t = Math.max(0, T - s.von), d = s.bis - s.von, g = G; TANZ.T = T; TANZ.k = BPM ? s.tanz ?? 1 : 0; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = N0; g.fillRect(0, 0, W, H);
+  const T = bild / FPS, s = SZ.findLast(x => T >= x.von - 1e-6) ?? SZ[0], t = Math.max(0, T - s.von), d = s.bis - s.von, g = G; TANZ.T = T; TANZ.k = BPM ? s.tanz ?? (T < DROP ? .3 : 1) : 0; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = N0; g.fillRect(0, 0, W, H);
   const e = s.ein ?? 'schlag', u = clamp(t / .26), z = (e === 'schlag' || e === 'blitz' ? 1 + .13 * Math.pow(1 - u, 3) : 1) * (1 + .016 * TANZ.k * kickt()); g.save(); g.translate(W / 2, 900); g.scale(z, z); g.translate(-W / 2, -900); s.f(g, t, T, d); g.restore();
   const rest = s.bis - T, nxt = SZ[SZ.indexOf(s) + 1]?.ein; let wx = 0; if (e === 'wisch' && t < .2) wx = Math.pow(1 - t / .2, 2) * 900; else if (nxt === 'wisch' && rest < .1) wx = -Math.pow(1 - rest / .1, 2) * 700;
   if (Math.abs(wx) > 4) { ZG.clearRect(0, 0, W, H); ZG.drawImage(leinwand, 0, 0); g.fillStyle = N0; g.fillRect(0, 0, W, H); for (let i = 0; i < 26; i++) { g.globalAlpha = 1 / (i + 1); const x = wx * (.62 + i * .03); g.drawImage(zwischen, x, 0); g.drawImage(zwischen, x - Math.sign(wx) * W, 0); } g.globalAlpha = 1; }

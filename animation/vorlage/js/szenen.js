@@ -10,7 +10,7 @@ szene(0, { ein: 'keiner' }, (g, t) => {
 });
 // 2
 szene(A('keiner') - .12, { ein: 'wisch' }, (g, t) => { zoom(g, 1.02 + t * .03, () => { galerie(g); leereStelle(g); mit(g, 850, 1440, 1.02, 0, () => waerter(g, { atem: t * 2, kopf: { zu: 1, lach: .2 }, kr: .16 })); zzz(g, 900, 560, t); }); schild(g, 'LOUVRE', 'PARIS', ss(.2, .5, t)); });
-// 3 Titelkarte, in der Sprechpause nach dem Einstieg. voll: 1 legt sie auf einen ganzen Schlag, dort setzt die Erkennungsmelodie ein
+// 3 Titelkarte, in der Sprechpause nach dem Einstieg. voll: 1 legt sie auf einen ganzen Schlag, dort liegt der Drop der Erkennungsmusik
 szene(E('keiner') + .2, { ein: 'blitz', voll: 1 }, (g, t) => titelkarte(g, t, { zeilen: ['DER', 'MONA', 'LISA', 'RAUB'], gelb: [1, 2] }));
 // 4 Ort und Zeit, 5 Datum, 6 Hauptfigur mit namensschild(g, t - .62, 'VINCENZO PERUGGIA', 'HANDWERKER · 29 JAHRE'): siehe monalisa/js/szenen.js, Szenen 4 bis 7
 // Schluss, in jedem Film gleich: nur Titel und Bild in der Akte ändern

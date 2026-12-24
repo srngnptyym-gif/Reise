@@ -80,7 +80,7 @@ Werkzeuge einmal je Rechner: `animation/einrichten.sh <scratchpad>/werkzeug` (gi
 
 Nur auf Wunsch, nicht für die täglichen Filme. Alle Schalter sind freiwillig, ohne sie bleibt alles wie bisher.
 
-- `pausen.json`: `takt0` verschiebt das Taktraster (Drop genau auf 5,0 s), `frei: 1` rastet Sätze nicht ein, `dauer` legt die Filmlänge fest, `stille: [[von, bis]]` schaltet den ganzen Ton stumm.
+- `pausen.json`: `takt0` verschiebt das Taktraster (Drop genau auf 5,0 s), `frei: 1` rastet Sätze nicht ein, `dauer` legt die Filmlänge fest, `stille: [[von, bis]]` schaltet den ganzen Ton stumm, `stimme_db: 6` macht die Stimme um so viele Dezibel lauter und dichter.
 - Szene: `text: 'ZEILE|ZEILE *GELB* ~BLAU~ ^ROT^'` zeigt Untertitel ohne Stimme (bleibt bis zur nächsten Szene mit `text`), `eigen: 1` blendet die gesprochenen Untertitel aus, `fest: 1` lässt den Szenenanfang ungerastet.
 - `klang_szenen.py` dort zeigt, wie die Erkennungsmusik um `takt0` verschoben wird.
 - `pruefen.py` meldet bei diesem Format zu wenige erkannte Wörter, wenn die Musik mitläuft. Dann zusätzlich nur die ersten 4,5 Sekunden prüfen.

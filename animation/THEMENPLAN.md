@@ -4,7 +4,7 @@
 
 Prüffrage für jedes neue Thema: **Kennt ein 16-Jähriger den Namen schon?** Wenn nein, kommt es nicht auf die Liste. Das Bekannte steht im Aufmacher und auf dem Titelbild, das Unbekannte ist die Geschichte dahinter.
 
-Jeden Tag das nächste offene Thema. Die Fakten werden erst geprüft, wenn das Thema dran ist: Was hier steht, auch der Aufmacher, ist ein Entwurf und noch kein geprüfter Fakt. Hält ein Thema nicht, rückt das nächste nach. Ein fester Tag geht vor. Die Arten wechseln sich ab.
+Jeder Film nimmt das nächste offene Thema, zwei Filme am Tag. Sind weniger als vier offen, neue bekannte Themen ergänzen. Die Fakten werden erst geprüft, wenn das Thema dran ist: Was hier steht, auch der Aufmacher, ist ein Entwurf und noch kein geprüfter Fakt. Hält ein Thema nicht, rückt das nächste nach. Ein fester Tag geht vor. Die Arten wechseln sich ab.
 
 Akten 001 (Radium Girls) und 002 (Tanzwut) sind im alten Stil erschienen, der Mona-Lisa-Raub liegt in `monalisa/`.
 

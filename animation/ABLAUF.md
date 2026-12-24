@@ -1,9 +1,9 @@
-# Schattenfakten: so entsteht jeden Tag ein Animationsfilm
+# Schattenfakten: so entstehen jeden Tag die Animationsfilme
 
 Der TikTok-Kanal heißt **Schattenfakten**. Seit dem 22.12.2026 ist der ganze Kanal im Animationsstil des Films `monalisa/`. Der alte Stil mit ChatGPT-Bildern (`schattenfakten/` auf einem anderen Branch) wird nicht mehr verwendet. Dieses Dokument gilt für jeden Film. Stand und Themen: `THEMENPLAN.md`.
 
 ## Wünsche des Nutzers
-- Jeden Tag um 8 Uhr ein Film. Die Themen sucht Claude aus: düstere, finstere, spannende Fakten der Geschichte, auch „Was wäre, wenn …“ und Geschichten wie die vom Mann, der die Mona Lisa gestohlen hat.
+- Zwei Filme am Tag, gegen 8 und gegen 13 Uhr (seit 25.12.2026, vorher einer um 8 Uhr). Testwoche bis 31.12.: alle Filme im normalen Format mit durchgehender Stimme, danach anhand der TikTok-Statistik entscheiden. Die Themen sucht Claude aus: düstere, finstere, spannende Fakten der Geschichte, auch „Was wäre, wenn …“ und Geschichten wie die vom Mann, der die Mona Lisa gestohlen hat.
 - **Themen, die jeder kennt** und über die viele mehr wissen wollen, wie die Mona Lisa oder die Weltkriege. Nichts Nischiges. Prüffrage und Liste: `THEMENPLAN.md`.
 - Länge **60 bis 80 Sekunden**.
 - Der Text am Anfang sagt sofort, worum es geht und dass es echt ist: „Wie die Mona Lisa 1911 geklaut wurde“.

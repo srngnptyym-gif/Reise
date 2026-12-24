@@ -3,7 +3,7 @@
 # ---------- Geräusche ----------
 for k in range(6): G.an(tritt(.8), .06 + k * .42, .6, (-1) ** k * .25, .3)
 G.an(boom(1.1), .02, .8, 0, .3); G.an(schnarchen(1.2), sz(2) + .2, .3, .5)
-G.an(ansteig(1.0), sz(3) - 1.0, .55, 0, .2); G.an(boom(1.2), sz(3), .9, 0, .3); [G.an(holz(.9 + k * .1), sz(3) + .1 + k * TB / 4, .72, 0, .25) for k in range(4)]        # Titelkarte: ein Wort je Sechzehntel
+G.an(boom(1.2), sz(3), .9, 0, .3); [G.an(holz(.9 + k * .1), sz(3) + .1 + k * TB / 4, .72, 0, .25) for k in range(4)]        # Titelkarte: ein Wort je Sechzehntel
 n = len(SZ); w = WT("akte", 1) + .13; G.an(holz(2.0), w, 1.0, 0, .35); G.an(boom(1.1), w, .6, 0, .4)        # Stempel am Schluss
 e = WT("akte", 1) + .75; G.an(knarren(.35, .7), e + .1, .5, 0, .2); G.an(pling(2637, 1.2), e + .95, .7, .3, .5)
 # ---------- Musik: die Erkennungsmusik von Schattenfakten (gemeinsam/erkennung.py). In jedem Film dasselbe Stück, hier wird nur eingeteilt, wo welcher Teil läuft ----------

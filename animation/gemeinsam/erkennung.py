@@ -1,7 +1,7 @@
 """Erkennungsmusik von Schattenfakten: dasselbe Stück in jedem Film, damit man den Kanal am Klang erkennt. Wird von bau/ton.py nach klang.py geladen.
 
 Fest und in jedem Film gleich: 136 BPM, d-Moll mit Gis, Akkorde D D B A, die gesungene Melodie SF_LIED (ihr Anfang D A Gis F liegt im Rhythmus von „Schat-ten-fak-ten“), Leitklang, Bass, Schlagzeug.
-Ablauf, auch immer gleich: Die Melodie allein, ohne Beat -> Spannung -> Drop auf der Titelkarte -> dieselbe Melodie von vorn mit Techno-Beat, der bis zum Schluss bleibt.
+Ablauf, auch immer gleich: Die Melodie allein, ohne Beat -> sie wird leise -> Drop auf der Titelkarte -> dieselbe Melodie von vorn mit Techno-Beat, der bis zum Schluss bleibt.
 Pro Film anders ist nur, wo welcher Teil läuft: erkennung(titel, akte, [(von, bis, art), ...]).
 """
 from scipy.signal import lfilter as _lf
@@ -12,17 +12,16 @@ SF_LIED = (((0, 3, 74), (3, 3, 81), (6, 4, 80), (10, 2, 77), (12, 2, 76), (14, 2
 SF_FOLGE = (0, 1, 0, 0, 1, 0)       # Reihenfolge der Strophen ab dem Drop
 SF_BASS = (None, 0, 0, 12, None, 0, 0, 12, None, 0, 12, 0, None, 0, 7, 12); SF_AB = [0]; LEIT = Spur()       # LEIT: eigene Spur der Melodie, mischen.py senkt sie unter der Stimme stärker ab als den Beat. SF_AB: Schläge, auf denen die Melodie neu beginnt (Filmanfang und Drop)
 # ---------- Klänge, die nur diese Musik hat ----------
-def sf_kurve(noten, biegen=0):       # eine Stimme singt die ganze Zeile: Töne gleiten ineinander, lange Töne schwingen. Gibt Phase und Lautstärke zurück
+def sf_kurve(noten):       # eine Stimme singt die ganze Zeile: Töne gleiten ineinander, lange Töne schwingen. Gibt Phase und Lautstärke zurück
     n = int((max(a + l for a, l, _ in noten) * TB / 4 + .45) * SR); t = np.arange(n) / SR; ziel, env, vib = np.full(n, float(noten[0][2])), np.zeros(n), np.zeros(n)
     for i, (a, l, m) in enumerate(noten):
         x0 = int(a * TB / 4 * SR); x1 = int(noten[i+1][0] * TB / 4 * SR) if i + 1 < len(noten) else n; s = t[x0:x1] - t[x0]; d = l * TB / 4
         ziel[x0:x1] = m; env[x0:x1] = (1 - .5 * np.exp(-s * 34)) * (1.08 - .3 * np.minimum(1, s / .7)) * np.exp(-np.maximum(0, s - d) * 20); vib[x0:x1] = .2 * np.clip((s - .14) / .22, 0, 1)
-        if biegen and i == len(noten) - 1: ziel[x0:x1] += biegen * np.clip(s / d, 0, 1) ** 2.2
     k = np.exp(-1 / (.02 * SR)); ziel = _lf([1 - k], [1, -k], ziel, zi=[ziel[0] * k])[0]; k = np.exp(-1 / (.004 * SR)); env = _lf([1 - k], [1, -k], env)
     return 2 * np.pi * np.cumsum(midi(ziel + vib * np.sin(2 * np.pi * 5.6 * t))) / SR, env
-def sf_gesang(noten, biegen=0):       # Leitklang allein: hohl und hauchig wie ein Blasinstrument
-    p, e = sf_kurve(noten, biegen); x = sum(np.sin(p * k + k * .4) * g for k, g in enumerate((1, .2, .42, .13, .2, .07, .1, .04, .05), 1)); return hart(x * e, 1.15) * .3 + bp(rnd.standard_normal(len(p)), 1400, 5200) * e * .016
-def sf_saegen(noten, q, biegen=0): p, e = sf_kurve(noten, biegen); p = p * q; return tp(sum(np.sin(p * k + k * .9) / k for k in range(1, 13)), 4200) * e * .17       # dazu ab dem Drop breite Sägezähne, links und rechts verstimmt
+def sf_gesang(noten):       # Leitklang allein: hohl und hauchig wie ein Blasinstrument
+    p, e = sf_kurve(noten); x = sum(np.sin(p * k + k * .4) * g for k, g in enumerate((1, .2, .42, .13, .2, .07, .1, .04, .05), 1)); return hart(x * e, 1.15) * .3 + bp(rnd.standard_normal(len(p)), 1400, 5200) * e * .016
+def sf_saegen(noten, q): p, e = sf_kurve(noten); p = p * q; return tp(sum(np.sin(p * k + k * .9) / k for k in range(1, 13)), 4200) * e * .17       # dazu ab dem Drop breite Sägezähne, links und rechts verstimmt
 def sf_unter(noten): p, e = sf_kurve(noten); return (np.sin(p / 2) + .35 * np.sin(p * 1.5)) * e * .2       # und dieselbe Melodie eine Oktave tiefer
 def sf_glas(m, d=1.5, v=1): t = zt(d); f = midi(m); return aus((np.sin(2*np.pi*f*t + 1.4*np.exp(-t*7)*np.sin(2*np.pi*f*3.5*t)) * np.exp(-t*2.8) + .3*np.sin(2*np.pi*f*2.003*t) * np.exp(-t*5)) * np.minimum(1, t/.003), .1) * .3 * v
 def sf_bass(m, d=.13, v=1): t = zt(d); f = midi(m); x = tp(saege(f, t, 16), 750) + .8*np.sin(2*np.pi*f*t); return aus(hart(x * np.exp(-t*9), 1.7), .02) * np.minimum(1, t/.003) * .34 * v
@@ -33,10 +32,10 @@ def sf_kick(v=1):       # harte Techno-Bassdrum: tiefer Schlag, stark angezerrt,
     return aus((x + biss + knall) * np.minimum(1, t / .0008) * np.exp(-np.maximum(0, t - .27) * 22), .04) * .74 * v
 def sf_becken(d=1.6, v=1): t = zt(d); return hp(rau(d), 4500) * np.exp(-t*3.2) * .2 * v
 # ---------- Das Stück ----------
-def singe(s, t, noten, v, voll=0.0, name=None, biegen=0):       # eine Zeile der Melodie ab t, mit leisem Echo. voll: Anteil der Techno-Schichten
+def singe(s, t, noten, v, voll=0.0, name=None):       # eine Zeile der Melodie ab t, mit leisem Echo. voll: Anteil der Techno-Schichten
     f = (lambda n, bau: fest(("sf", name, n), bau)) if name is not None else (lambda n, bau: bau())
-    x = f("g", lambda: sf_gesang(noten, biegen)); s.an(x, t, v, 0, .38); s.an(x, t + .75 * TB, .13 * v, -.7, .3); s.an(x, t + 1.5 * TB, .06 * v, .7, .3)
-    if voll: s.an(f("l", lambda: sf_saegen(noten, .9945, biegen)), t, voll * v, -.55, .25); s.an(f("r", lambda: sf_saegen(noten, 1.0055, biegen)), t, voll * v, .55, .25); s.an(f("u", lambda: sf_unter(noten)), t, voll * v, 0, .1)
+    x = f("g", lambda: sf_gesang(noten)); s.an(x, t, v, 0, .38); s.an(x, t + .75 * TB, .13 * v, -.7, .3); s.an(x, t + 1.5 * TB, .06 * v, .7, .3)
+    if voll: s.an(f("l", lambda: sf_saegen(noten, .9945)), t, voll * v, -.55, .25); s.an(f("r", lambda: sf_saegen(noten, 1.0055)), t, voll * v, .55, .25); s.an(f("u", lambda: sf_unter(noten)), t, voll * v, 0, .1)
 def thema(teile, ende, v=1.0):       # alles ab dem Drop. art: voll (alles), druck (Gefahr, Flucht), ruhig (Beat ohne Klatschen und Bass, Melodie nur gesungen), trauer (Beat dumpf wie hinter einer Wand, Melodie nur gesungen, leise)
     b0 = SF_AB[-1]; T, L, W = Spur(), Spur(), Spur(); pump, zart, breit = np.ones(len(T.l)), np.zeros(len(T.l)), np.zeros(len(T.l)); u = .8 * v; q1 = int(round(ende / TB * 4))
     for x, y, art in teile: i, j = int(x * SR), int(y * SR); zart[i:j] = {"voll": 1.0, "druck": .8, "ruhig": .95, "trauer": .75}[art]; breit[i:j] = {"voll": 1.0, "druck": .7, "ruhig": 0, "trauer": 0}[art]
@@ -63,14 +62,13 @@ def logo(t, v=1.0):       # Schluss: das Wasserzeichen frei und groß, endet auf
     M.an(boom(.9), t, .6 * v, 0, .3); M.an(sf_stab((50, 62, 65, 69)), t, .7 * v, 0, .5); singe(M, t, [(0, 3, 74), (3, 3, 81), (6, 4, 80), (10, 6, 77), (16, 7, 74)], 1.15 * v, 1.0)
     for p, m in SF_MEL: M.an(fest(("sf", "glas", m + 12), lambda: sf_glas(m + 12)), t + p * TB / 4, .4 * v, 0, .6)
     e = t + 4 * TB; [M.an(fest("sfkick", sf_kick), t + b * TB, .7 * v) for b in range(4)]; M.an(boom(1.1, 2.0), e, .9 * v, 0, .4); M.an(sf_stab((38, 50, 57, 62, 65), 1.2), e, 1.1 * v, 0, .7); M.an(sf_glas(86, 2.0), e, .5 * v, 0, .7)
-def auftakt(t1, v=1.0):       # Anfang bis zum Drop bei t1: die Melodie allein über einem liegenden Klang, die letzten zwei Schläge bleiben auf einem Ton stehen, der hochgezogen wird
-    b = int(round(t1 / TB)); h = (b - 2) * 4; n = [(a, min(l, h - a), m) for a, l, m in SF_LIED[0] if a < h] + [(h, 7, 81)]
-    M.an(boom(.8, 1.8), 0, .6 * v, 0, .4); singe(LEIT, 0, n, 1.05 * v, 0, None, 5); M.an(np.sin(2*np.pi*midi(38)*zt(t1)) * .07 * np.minimum(1, zt(t1) / .3), 0, v)
-    for k in range(0, b, 4): m = min(4, b - k); M.an(flaeche(SF_FLAECHE[k // 4 % 4] if k < b - 2 else SF_FLAECHE[3], m * TB + .15, .9 * v, 900), k * TB, 1, 0, .5)
-    e = t1 - TB / 4; w = 3 * TB; M.an(ansteig(w, 1.5), e - w, .8 * v, 0, .25)
-    for i in range(8): M.an(fest("klatsch", tklatsch), e - 2 * TB + i * TB / 4, (.1 + .05 * i) * v, 0, .15)       # dichter werdendes Klatschen
-    i, j = int(e * SR), int(t1 * SR); f = int(.012 * SR)
-    for s in (M.l, M.r, M.h, LEIT.l, LEIT.r, LEIT.h): s[i:i+f] *= np.linspace(1, 0, f); s[i+f:] = 0       # ein Atemzug Stille, dann der Drop
+def auftakt(t1, v=1.0):       # Anfang bis zum Drop bei t1: die Melodie allein über einem liegenden Klang, dann wird beides leise, dann der Drop. Nichts wird hochgezogen, kein Anschwellen. Nutzer am 24.12.2026: „nicht pitchen sondern leise machen … Melodie, dann leise dann Drop“
+    b = int(round(t1 / TB)); n = [(a, min(l, b * 4 - a), m) for a, l, m in SF_LIED[0] if a < b * 4]; A, B = Spur(), Spur()
+    A.an(boom(.8, 1.8), 0, .6 * v, 0, .4); singe(B, 0, n, 1.05 * v); A.an(np.sin(2*np.pi*midi(38)*zt(t1)) * .07 * np.minimum(1, zt(t1) / .3), 0, v)
+    for k in range(0, b, 4): m = min(4, b - k); A.an(flaeche(SF_FLAECHE[k // 4 % 4], m * TB + .15, .9 * v, 900), k * TB, 1, 0, .5)
+    x = np.arange(len(A.l)) / SR; g = 10 ** (np.interp(x, [t1 - 4 * TB, t1 - 1.5 * TB, t1], [0, -11, -13]) / 20) * np.clip((t1 - x) / .012, 0, 1)       # vier Schläge vor dem Drop beginnt das Leiserwerden, die letzten anderthalb Schläge bleiben leise
+    for ziel, q in ((M, A), (LEIT, B)):
+        for a in "lrh": getattr(ziel, a)[:] += getattr(q, a) * g
 def erkennung(titel, akte, teile, v=1.0):       # titel: Beginn der Titelkarte = Drop, akte: Zeitpunkt des Schlussstempels, teile: [(von, bis, art), ...] lückenlos ab der Titelkarte bis zur Schlussszene. Vor allen anderen M.an(...) aufrufen
     b = int(round(titel / TB)); w = int(np.ceil(max(akte / TB + .15, Z["saetze"][-1]["b"] / TB - .1 if Z["saetze"] else 0))) * TB; SF_AB[:] = [0, b]; titel = b * TB
     if w + 4 * TB + .9 > D: print(f"ACHTUNG: Das Schlusslogo braucht nach dem Stempel mehr Platz, 'ende' in pausen.json um {w + 4 * TB + .9 - D:.2f} s erhöhen")

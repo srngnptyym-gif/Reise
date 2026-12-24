@@ -13,7 +13,7 @@ def brummel(d, f=120, v=1): t = zt(d); return bp(saege(1, np.cumsum(f * (1 + .22
 # ---------- Geräusche ----------
 G.an(boom(1.1), .02, .8, 0, .3); G.an(wind(2.1), 0, .9); G.an(metall(720, .5, .8), .25, .5, -.1, .2); [G.an(knirsch(), q, .6, p) for q, p in ((.1, -.4), (.5, .4), (1.2, -.3))]
 w = WT("bier", 4) - .05; [G.an(klack(.6), sz(2) + .1 + k * .3, .3, .3 * (-1) ** k, .1) for k in range(3)]; G.an(prost(1.2), w, .9, 0, .3); G.an(funkeln(.6, .7, 10), w + .05, .4, 0, .3)
-G.an(ansteig(.7), sz(3) - .7, .45, 0, .2); G.an(boom(1.2), sz(3), .9, 0, .3); [G.an(holz(.9 + k * .1), sz(3) + .1 + k * TB / 4, .72, 0, .25) for k in range(3)]
+G.an(boom(1.2), sz(3), .9, 0, .3); [G.an(holz(.9 + k * .1), sz(3) + .1 + k * TB / 4, .72, 0, .25) for k in range(3)]
 G.an(wind(ez(4) - sz(4) + .2, 1.2), sz(4), 1.0); G.an(schuss(.5, 1), sz(4) + .3, .4, .5, .6); G.an(futter(.3), sz(5) + .02, .7); G.an(schlag(.9), sz(5) + .02, .6)
 G.an(plopp(300, 1.0), sz(6) + .05, .7); G.an(boom(.7, .9), sz(6) + .42, .6, 0, .2); G.an(wisch(.28), sz(6) + .38, .8, .4); [G.an(klack(.5), sz(6) + .3 + k * .07, .28, .1) for k in range(14)]       # klappernde Zähne
 G.an(futter(.6, 1.2), sz(7) + .1, .8); G.an(knarren(.4, .8), sz(7) + .15, .5, 0, .2); G.an(schlag(1.0), sz(7) + .55, .7)

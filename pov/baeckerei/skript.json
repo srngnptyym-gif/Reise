@@ -1,0 +1,32 @@
+{
+ "titel": "Du stehst auf der Liste",
+ "sprecher": {
+  "N": {"stimme": "ElevenLabs Finn, eleven_v4", "rolle": "Erzähler"},
+  "D": {"stimme": "ElevenLabs Finn, eleven_v4", "rolle": "du (erwachsen), völlig neben der Spur"},
+  "B": {"stimme": "ElevenLabs Klara (Angry and Powerful), eleven_v4", "rolle": "Bäckerin, benimmt sich wie eine Türsteherin"},
+  "O": {"stimme": "ElevenLabs Opa Johann, eleven_v4", "rolle": "Opa mit Rollator"}
+ },
+ "saetze": [
+  {"id": "n01", "s": "N", "t": "Du hast jede einzelne beschissene Gehirnzelle verabschiedet!"},
+  {"id": "n02", "s": "N", "t": "Und die letzte hat gewunken, die Arschgeige!"},
+  {"id": "n03", "s": "N", "t": "Seit zwei Stunden stehst du vorm Club."},
+  {"id": "n04", "s": "N", "t": "Es ist 'ne verdammte Bäckerei."},
+  {"id": "d01", "s": "D", "t": "Ich steh auf der Liste."},
+  {"id": "b01", "s": "B", "t": "Hier drin gibt's nur eine Regel!"},
+  {"id": "b02", "s": "B", "t": "So! Was darf's sein?"},
+  {"id": "d02", "s": "D", "t": "Einmal Garderobe, bitte."},
+  {"id": "b03", "s": "B", "t": "Mit Butter?"},
+  {"id": "o01", "s": "O", "t": "Himmel, Arsch und Zwirn!"},
+  {"id": "o02", "s": "O", "t": "Ich will nur zwei Brötchen!"},
+  {"id": "n05", "s": "N", "t": "Du drehst dich um."},
+  {"id": "d03", "s": "D", "t": "Opa. Hier gibt's nur eine Regel."},
+  {"id": "b04", "s": "B", "t": "Macht zwölf Euro Eintritt."},
+  {"id": "b05", "s": "B", "t": "Garderobe hinten links."},
+  {"id": "d04", "s": "D", "t": "Ich wusste es!"},
+  {"id": "n06", "s": "N", "t": "Eine Gehirnzelle kommt zurück."},
+  {"id": "b06", "s": "B", "t": "Du kommst hier nicht rein."},
+  {"id": "h01", "s": "C", "t": "Wer nicht springt, kriegt kein Brötchen!"},
+  {"id": "h02", "s": "C", "t": "Spring!"},
+  {"id": "h03", "s": "C", "t": "Höher!"}
+ ]
+}

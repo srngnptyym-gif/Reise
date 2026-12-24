@@ -33,7 +33,8 @@ Frei: hinter die Binde kippen, Leber auf Montage schicken, Licht ausknipsen, Peg
 
 ## Wenn ein fremdes Lied eingeblendet werden soll (Vorlage: `baeckerei/`)
 
-- Das Lied nie in eine Datei hier einbauen. Den Film im Tempo des Liedes bauen und die Einspieler als freie Plätze in vollen Takten lassen.
-- Aufbau: Szene mit eigener Melodie, die sich acht Takte lang aufbaut → Einspieler (2 Takte Satz + 8 Takte Bass) → auf der nächsten Eins ein Schlussschlag mit Hall, damit nichts abreißt → wieder Szene.
-- `klang.py` schreibt beide Fassungen: `mischung.wav` mit eigener Musik, `ohne-musik.wav` mit stillen Einspielern. Der eigene Aufbau steht im gleichen Grundton wie das Lied, hat aber eine eigene Melodie.
-- Beim Schicken die Sekunden der Einspieler auf zwei Stellen genau dazuschreiben.
+- Das Lied nie in eine Datei hier einbauen. Den Film im Tempo des Liedes bauen und den Platz dafür in vollen Takten frei lassen.
+- Aufbau: Spruch → ein Satz, der zum Lied führt → ab da läuft das Lied ohne Pause bis zum Filmende. Darunter keine Stimmen mehr: Die Geschichte geht stumm weiter (kurze Sprechblasen, höchstens vier Wörter je Zeile), und alle tanzen dabei im Takt.
+- Gesprungen wird ab etwa Sekunde 7, der Film ist nach rund 30 Sekunden aus. Die letzte Eins bekommt einen Schlussschlag mit Hall, damit nichts abreißt.
+- `klang.py` schreibt beide Fassungen: `mischung.wav` mit eigener Musik, `ohne-musik.wav` mit stillem Platz. Der eigene Aufbau steht im gleichen Grundton wie das Lied, hat aber eine eigene Melodie.
+- Beim Schicken auf zwei Stellen genau dazuschreiben: Beginn, Bass, Schlussschlag, Filmende.

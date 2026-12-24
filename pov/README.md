@@ -22,7 +22,7 @@ Jeder dieser Filme beginnt mit einem übertriebenen Spruch als erstem Satz.
 | `luftblase/` | „60 Stunden unter Wasser“ – fertig: der Koch vom gesunkenen Schiff (Harrison Okene, 2013). Kurzer Tanz ab Sekunde 8 |
 | `klopapier/` | „Klopapier leer“ – ausgedachte Komödie: erster Besuch bei den Eltern vom Date. Spruch am Anfang: „die Lampen ausschießen“. Tanz ab Sekunde 13 und 70 |
 | `papa/` | „Papa ist noch wach“ – ausgedachte Komödie: 4 Uhr nachts, Papa sitzt im Sessel, Verfolgungsjagd mit Latsche. Spruch am Anfang: „die Birne weggeballert“. Tanz ab Sekunde 10, neue Figuren, klares Bild |
-| `baeckerei/` | „Du stehst auf der Liste“ – ausgedachte Komödie: du stehst vorm Club an, der Club ist eine Bäckerei. Spruch am Anfang: „Gehirnzellen verabschiedet“. Zwei Musik-Einspieler in vollen Takten (Sekunde 13,16–28,65 und 42,58–58,06), dazu eine Fassung mit freien Einspielern für ein anderes Lied mit 155 Schlägen pro Minute |
+| `baeckerei/` | „Bäckerei oder Club?“ (31 Sekunden) – ausgedachte Komödie: du stehst vorm Club an, der Club ist eine Bäckerei. Spruch am Anfang: „Gehirnzellen verabschiedet“. Nur zwei gesprochene Sätze, ab Sekunde 5,42 läuft die Musik durch und die Geschichte geht stumm und tanzend weiter; gesprungen wird ab Sekunde 7. Dazu eine Fassung mit freiem Platz für ein anderes Lied mit 155 Schlägen pro Minute. Die erste, längere Fassung (69 Sekunden, zwei Einspieler) steht im Commit `42e977c` |
 
 Ablauf für neue Filme, Stimmen und freie Sprüche: `bau/ABLAUF.md`.
 

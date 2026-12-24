@@ -76,7 +76,7 @@ Werkzeuge einmal je Rechner: `animation/einrichten.sh <scratchpad>/werkzeug` (gi
 - `gemeinsam/`: Zeichenwerkzeug (`kern.js`), Figuren, Schauplätze, Requisiten, Marke (`marke.js`), Klänge (`klang.py`), Erkennungsmusik (`erkennung.py`), Mischung. Was mehrere Filme brauchen, kommt hierhin. Bestehende Funktionen nicht so ändern, dass alte Filme anders aussehen.
 - `vorlage/`: Startpunkt für jeden Film. `filme/`: die Filme. `bau/`: Skripte, immer aus dem Filmordner starten.
 
-## Sonderformat: Stimme nur am Anfang (einmalig, `filme/extra_goiania`)
+## Sonderformat: Stimme nur am Anfang (`filme/extra_goiania`, `filme/005_tutanchamun`)
 
 Nur auf Wunsch, nicht für die täglichen Filme. Alle Schalter sind freiwillig, ohne sie bleibt alles wie bisher.
 

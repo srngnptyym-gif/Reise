@@ -1,0 +1,2 @@
+// Titelbild: Thema in ein bis zwei Wörtern, roter Streifen macht neugierig, Motiv zeigt es ohne Ton. Kopf und Gesicht bleiben frei.
+function titelbild(g) { TANZ.k = 0; TANZ.T = 1.2; cover(g, { titel: 'TUTANCHAMUN', streifen: 'VERFLUCHT?', c1: '#140a1c', c2: '#3a1a10', schein: '#ff9a30', motiv: g => { leucht(g, 540, 1180, 1000, .8); maske(g, 540, 1180, 1.72, 0, { glut: 1, dk: 0, lach: 0 }); staubflug(g, 70, 5, -20, 600, 1120, 1000); } }); }

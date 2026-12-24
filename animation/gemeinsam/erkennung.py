@@ -27,6 +27,10 @@ def sf_unter(noten): p, e = sf_kurve(noten); return (np.sin(p / 2) + .35 * np.si
 def sf_glas(m, d=1.5, v=1): t = zt(d); f = midi(m); return aus((np.sin(2*np.pi*f*t + 1.4*np.exp(-t*7)*np.sin(2*np.pi*f*3.5*t)) * np.exp(-t*2.8) + .3*np.sin(2*np.pi*f*2.003*t) * np.exp(-t*5)) * np.minimum(1, t/.003), .1) * .3 * v
 def sf_bass(m, d=.13, v=1): t = zt(d); f = midi(m); x = tp(saege(f, t, 16), 750) + .8*np.sin(2*np.pi*f*t); return aus(hart(x * np.exp(-t*9), 1.7), .02) * np.minimum(1, t/.003) * .34 * v
 def sf_stab(ms, v=1): t = zt(.5); x = sum(saege(midi(m) * q, t, 14) for m in ms for q in (.993, 1.0, 1.007)) / len(ms) / 1.5; return aus(hart(hp(tp(x, 3400), 220) * np.exp(-t*8), 1.5), .06) * .34 * v
+def sf_kick(v=1):       # harte Techno-Bassdrum: tiefer Schlag, stark angezerrt, mit Knall vorn und langem Nachdruck. Nutzer am 24.12.2026: „Mach den Beat noch bisschen härter“
+    t = zt(.42); p = 2 * np.pi * (50 * t + 5.4 * (1 - np.exp(-t * 34)) + .9 * (1 - np.exp(-t * 260))); x = hart(np.sin(p) * np.exp(-t * 7) * 1.9, 2.6) * .78
+    biss = bp(hart(np.sin(p) * np.exp(-t * 9) * 3, 4), 130, 3200) * np.exp(-t * 14) * .9; knall = bp(rau(.42), 1500, 7000) * np.exp(-t * 170) * 1.5
+    return aus((x + biss + knall) * np.minimum(1, t / .0008) * np.exp(-np.maximum(0, t - .27) * 22), .04) * .74 * v
 def sf_becken(d=1.6, v=1): t = zt(d); return hp(rau(d), 4500) * np.exp(-t*3.2) * .2 * v
 # ---------- Das Stück ----------
 def singe(s, t, noten, v, voll=0.0, name=None, biegen=0):       # eine Zeile der Melodie ab t, mit leisem Echo. voll: Anteil der Techno-Schichten
@@ -42,23 +46,23 @@ def thema(teile, ende, v=1.0):       # alles ab dem Drop. art: voll (alles), dru
     for q in range(b0 * 4, q1):
         t = q * TB / 4; art = next((c for x, y, c in teile if x - .06 <= t < y - .06), teile[-1][2]); r = q - b0 * 4; k, tk = r % 16, r // 16 % 4; g = SF_GRUND[tk]; dumpf = art == "trauer"; laut = art in ("voll", "druck")
         if r % 4 == 0:
-            M.an(fest("kick_dumpf", lambda: tp(tkick(), 130) * 1.25) if dumpf else fest("kick", tkick), t, {"voll": 1.02, "druck": 1.02, "ruhig": .85, "trauer": .68}[art] * u)
-            i = int(t * SR); n = min(int(TB * SR), len(pump) - i); pump[i:i+n] = 1 - (.3 if dumpf else .62) * np.exp(-zt(TB)[:n] * 11)
-            if not dumpf: T.an(fest(("sfg", g), lambda: tgroll(midi(g - 12))), t + TB * .22, (.55 if laut else .4) * u)
-            if laut and k in (4, 12): M.an(fest("klatsch", tklatsch), t, 1.2 * u, 0, .2)
+            M.an(fest("kick_dumpf", lambda: tp(tkick(), 130) * 1.25) if dumpf else fest("sfkick", sf_kick), t, {"voll": 1.12, "druck": 1.16, "ruhig": .88, "trauer": .68}[art] * u)
+            i = int(t * SR); n = min(int(TB * SR), len(pump) - i); pump[i:i+n] = 1 - (.3 if dumpf else .78) * np.exp(-zt(TB)[:n] * 9.5)
+            if not dumpf: T.an(fest(("sfg", g), lambda: tgroll(midi(g - 12))), t + TB * .22, (.56 if laut else .4) * u)
+            if laut and k in (4, 12): M.an(fest("klatsch", tklatsch), t, 1.4 * u, 0, .22)
         if laut:
-            if SF_BASS[k] is not None: b = g + SF_BASS[k]; T.an(fest(("sfb", b), lambda: sf_bass(b)), t, .95 * u)
+            if SF_BASS[k] is not None: b = g + SF_BASS[k]; T.an(fest(("sfb", b), lambda: sf_bass(b)), t, 1.02 * u)
             if art == "druck" and r % 4: T.an(tsaeure(g + 12 + (0, 0, 1, 0, 0, 3, 0, 1)[r % 8], 480 + 700 * (.5 + .5*np.sin(q * .05)) + 160 * (r % 4)), t, 1.0 * u, .15, .08)
         if not dumpf:
             M.an(fest("hc", lambda: hat(1.1, .03)), t, (.4, .6, 0, .6)[r % 4] * u, -.35)
-            if r % 4 == 2: M.an(fest("ho", lambda: hat(1.4, .09)), t, (1.8 if laut else 1.0) * u, .25)
+            if r % 4 == 2: M.an(fest("ho", lambda: hat(1.4, .09)), t, (2.2 if laut else 1.0) * u, .25)
         if k == 0: d = min(16, q1 - q) * TB / 4; T.an(flaeche(SF_FLAECHE[tk], d + .25, (.55 if laut else .95) * v, 800), t, 1, 0, .5)
     k = np.exp(-1 / (.05 * SR)); zart, breit = (_lf([1 - k], [1, -k], x) for x in (zart, breit)); sanft = .55 + .45 * pump
     for a in "lrh": getattr(M, a)[:] += getattr(T, a) * pump; getattr(LEIT, a)[:] += (getattr(L, a) * zart + getattr(W, a) * breit) * sanft
 def logo(t, v=1.0):       # Schluss: das Wasserzeichen frei und groß, endet auf dem Grundton
     M.an(boom(.9), t, .6 * v, 0, .3); M.an(sf_stab((50, 62, 65, 69)), t, .7 * v, 0, .5); singe(M, t, [(0, 3, 74), (3, 3, 81), (6, 4, 80), (10, 6, 77), (16, 7, 74)], 1.15 * v, 1.0)
     for p, m in SF_MEL: M.an(fest(("sf", "glas", m + 12), lambda: sf_glas(m + 12)), t + p * TB / 4, .4 * v, 0, .6)
-    e = t + 4 * TB; [M.an(fest("kick", tkick), t + b * TB, .7 * v) for b in range(4)]; M.an(boom(1.1, 2.0), e, .9 * v, 0, .4); M.an(sf_stab((38, 50, 57, 62, 65), 1.2), e, 1.1 * v, 0, .7); M.an(sf_glas(86, 2.0), e, .5 * v, 0, .7)
+    e = t + 4 * TB; [M.an(fest("sfkick", sf_kick), t + b * TB, .7 * v) for b in range(4)]; M.an(boom(1.1, 2.0), e, .9 * v, 0, .4); M.an(sf_stab((38, 50, 57, 62, 65), 1.2), e, 1.1 * v, 0, .7); M.an(sf_glas(86, 2.0), e, .5 * v, 0, .7)
 def auftakt(t1, v=1.0):       # Anfang bis zum Drop bei t1: die Melodie allein über einem liegenden Klang, die letzten zwei Schläge bleiben auf einem Ton stehen, der hochgezogen wird
     b = int(round(t1 / TB)); h = (b - 2) * 4; n = [(a, min(l, h - a), m) for a, l, m in SF_LIED[0] if a < h] + [(h, 7, 81)]
     M.an(boom(.8, 1.8), 0, .6 * v, 0, .4); singe(LEIT, 0, n, 1.05 * v, 0, None, 5); M.an(np.sin(2*np.pi*midi(38)*zt(t1)) * .07 * np.minimum(1, zt(t1) / .3), 0, v)

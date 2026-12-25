@@ -27,8 +27,12 @@ nie Drogen, Alkohol oder Konsum, auch nicht in Caption und Hashtags. Alle Figure
 | strenger Mann | Rupert | `89gcX1AeMGgcsN8ypHLu` |
 | Mann, der schreit, Papa | Helmut | `OwYx4Jd2f6DQax9m8SVa` |
 | wütende Mama, strenge Bäckerin | Klara (Angry and Powerful) | `vPFocGjG5CEBbSByU2UY` |
-| Mama und Kind mit polnischem Akzent (Kind in `aufnahme.py` ×1,32 höher) | Lidia (Polin) | `krT8bQ9QkNHGgJmCDKmG` |
+| Mama mit polnischem Akzent | Paula (Polin) | `d6HbSxCEp91Je5dgMDY2` |
+| Papa mit polnischem Akzent | Niko (Pole) | `v9e5F9pKWRDItizJqtVi` |
+| Kind mit polnischem Akzent (in `aufnahme.py` höher gestimmt) | Lidia (Polin) | `krT8bQ9QkNHGgJmCDKmG` |
 | freundliche Durchsage | Ramona (Professional and Calm) | `6CS8keYmkwxkspesdyA7` |
+
+**Akzent:** Der Text bleibt immer deutsch, nur die Aussprache ist fremd. Deutsche Rechtschreibung plus Akzent-Hinweis klang fast akzentfrei. Deshalb die deutschen Wörter für die Stimme in polnischer Rechtschreibung schreiben („Hojte du niks szpringen baj Autofaren“); in Untertiteln und Blasen steht normales Deutsch.
 
 ## Sprüche für den ersten Satz
 

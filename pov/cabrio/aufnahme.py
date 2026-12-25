@@ -1,17 +1,21 @@
-"""Schneidet die Studio-Aufnahmen (ton/neu/F,M,K.mp3 von ElevenLabs, Regie in regie/) in Sätze und misst die Wortzeiten.
-F = Finn, M und K = zwei Aufnahmen von Mama und Kuba (dieselbe Sprecherin aus Polen; Kuba wird höher gestimmt, damit er nach Kind klingt).
+"""Schneidet die Studio-Aufnahmen (ton/neu/*.mp3 von ElevenLabs, Regie in regie/) in Sätze und misst die Wortzeiten.
+G und F = Finn, M und V = Mama, P = Papa, K = Kuba (höher gestimmt, damit er nach Kind klingt). Der Text der Familie ist Deutsch in polnischer Lautschrift.
 Aufruf: python aufnahme.py <modellordner> liste     zeigt die gesprochenen Stücke mit Zeit und erkanntem Text
         python aufnahme.py <modellordner>           schneidet nach SCHNITT -> ton/satz/<id>.wav + ton/satz.json
 SCHNITT: id -> (Aufnahme, [(von, bis), ...], Pause zwischen den Stücken, Tempo, Tonhöhe). Zeiten in Sekunden."""
 import sys, os, json, subprocess, numpy as np, soundfile as sf, librosa, sherpa_onnx as so
 H = os.path.dirname(os.path.abspath(__file__))+'/'; A = sys.argv[1].rstrip('/')+'/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/'
-SCHNITT = {'n01': ('F', [(.05, 1.34)], 0, 1.20, 1), 'n02': ('F', [(2.01, 3.69)], 0, 1.17, 1), 'n03': ('F', [(4.83, 6.82)], 0, 1.20, 1), 'h01': ('F', [(7.71, 9.62)], 0, 1, 1),
- 'm01': ('M', [(.05, 1.78)], 0, 1.15, 1), 'm02': ('M', [(2.54, 5.05)], 0, 1.14, 1), 'm03': ('K', [(5.345, 5.85)], 0, 1, 1), 'k01': ('M', [(9.26, 10.26)], 0, 1.10, 1.32)}
+SCHNITT = {'n01': ('G', [(.05, 1.38)], 0, 1.18, 1), 'n02': ('G', [(2.19, 4.02)], 0, 1.18, 1), 'n03': ('G', [(4.60, 5.86)], 0, 1.08, 1), 'n04': ('F', [(4.83, 6.82)], 0, 1.20, 1), 'h01': ('F', [(7.71, 9.62)], 0, 1, 1),
+ 'm01': ('V', [(.05, .58)], 0, 1, 1), 'm02': ('M', [(2.64, 4.80)], 0, 1.10, 1), 'm04': ('M', [(8.28, 9.80)], 0, 1.05, 1),
+ 'p01': ('P', [(.09, .74), (1.01, 2.06)], .10, 1.10, 1), 'p02': ('P', [(4.66, 5.91)], 0, 1.10, 1), 'p03': ('P', [(6.50, 7.32)], 0, 1.04, 1), 'p04': ('P', [(8.01, 8.92), (9.14, 9.86)], .12, 1.06, 1),
+ 'k01': ('K', [(.05, 1.22)], 0, 1.18, 1.30), 'k02': ('K', [(2.51, 4.95)], 0, 1.05, 1.22)}
+# Wortzeiten von Hand, wo die Erkennung Wörter zusammenzieht oder trennt
+FEST = {'n02': [0, .15, .71, .87], 'p03': [0, .42], 'k02': [0, .95, 1.33, 1.51]}
 asr = so.OfflineRecognizer.from_transducer(encoder=A+'encoder.int8.onnx', decoder=A+'decoder.int8.onnx', joiner=A+'joiner.int8.onnx', tokens=A+'tokens.txt', model_type='nemo_transducer', num_threads=4)
 def hoer(x, sr):
     s = asr.create_stream(); s.accept_waveform(16000, np.r_[np.zeros(4000), librosa.resample(x, orig_sr=sr, target_sr=16000), np.zeros(6000)].astype('float32')); asr.decode_stream(s); return s.result
 quelle = {}
-for n in 'FMK':
+for n in 'FGMVPK':
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{H}ton/neu/{n}.mp3', '-ac', '1', '-ar', '44100', f'{H}ton/neu/{n}.wav'], check=True); quelle[n] = sf.read(f'{H}ton/neu/{n}.wav')
 if 'liste' in sys.argv:
     for n, (a, sr) in quelle.items():
@@ -44,7 +48,7 @@ for i, (n, teile, pause, tempo, ton) in SCHNITT.items():
         if tok.startswith(' ') or not w: w.append([tok.strip(), round(max(0, t0-.25), 2)])
         else: w[-1][0] += tok
     if i[0] == 'h': w = [[texte[i][0], 0]]
-    w = [q for q in w if q[0] not in ('-', '–')]
+    w = [q for q in w if q[0] not in ('-', '–')]; w = [[a, z] for a, z in zip(texte[i], FEST[i])] if i in FEST else w
     if i in texte and i[0] != 'h' and len(w) != len(texte[i]): print('  !! andere Wortzahl:', i, texte[i], w)
     aus[i] = {'d': round(len(y)/sr, 3), 'w': w}; print(i, f'{len(y)/sr:.2f}s', ' '.join(f'{q[0]}@{q[1]}' for q in w))
 json.dump(aus, open(H+'ton/satz.json', 'w'), ensure_ascii=False, indent=0)

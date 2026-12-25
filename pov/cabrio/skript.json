@@ -2,18 +2,25 @@
  "titel": "Heute mal nicht springen",
  "sprecher": {
   "N": {"stimme": "ElevenLabs Finn, eleven_v4", "rolle": "Erzähler"},
-  "M": {"stimme": "ElevenLabs Lidia (Stimme aus Polen), eleven_v4, Regie: starker polnischer Akzent", "rolle": "Mama"},
-  "K": {"stimme": "ElevenLabs Lidia, höher gestimmt", "rolle": "Kuba"},
+  "M": {"stimme": "ElevenLabs Paula (Stimme aus Polen), eleven_v4, deutscher Text in polnischer Lautschrift", "rolle": "Mama"},
+  "P": {"stimme": "ElevenLabs Niko (Slavic Comedy Accent), eleven_v4, deutscher Text in polnischer Lautschrift", "rolle": "Papa"},
+  "K": {"stimme": "ElevenLabs Lidia (Stimme aus Polen), eleven_v4, höher gestimmt", "rolle": "Kuba"},
   "C": {"stimme": "ElevenLabs Finn, eleven_v4", "rolle": "Chor, nur in der Fassung mit eigener Musik"}
  },
  "saetze": [
   {"id": "n01", "s": "N", "t": "Du bist fünf."},
-  {"id": "n02", "s": "N", "t": "Und du fährst schon Cabrio."},
-  {"id": "m01", "s": "M", "t": "Kuba! No chodź tu!"},
-  {"id": "m02", "s": "M", "t": "Heute mal nicht springen beim Autofahren!"},
-  {"id": "m03", "s": "M", "t": "Dobrze?"},
-  {"id": "k01", "s": "K", "t": "Dobrze, Mama."},
-  {"id": "n03", "s": "N", "t": "Und dann geht das Radio an."},
-  {"id": "h01", "s": "C", "t": "Spring, Kuba, spring!"}
+  {"id": "n02", "s": "N", "t": "Dein Cabrio ist tiefergelegt."},
+  {"id": "n03", "s": "N", "t": "Und dein Papa auch."},
+  {"id": "m01", "s": "M", "t": "Kuba!"},
+  {"id": "m02", "s": "M", "t": "Heute du nix springen bei Autofahren!"},
+  {"id": "p01", "s": "P", "t": "Sonst Radio weg!"},
+  {"id": "k01", "s": "K", "t": "Ja, Mama."},
+  {"id": "n04", "s": "N", "t": "Und dann geht das Radio an."},
+  {"id": "h01", "s": "C", "t": "Spring, Kuba, spring!"},
+  {"id": "m04", "s": "M", "t": "Was ich habe gesagt?!"},
+  {"id": "p02", "s": "P", "t": "Radio weg!"},
+  {"id": "p03", "s": "P", "t": "Auto weg!"},
+  {"id": "p04", "s": "P", "t": "Pierogi weg!"},
+  {"id": "k02", "s": "K", "t": "Nein! Nicht die Pierogi!"}
  ]
 }

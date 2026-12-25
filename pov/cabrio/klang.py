@@ -1,7 +1,8 @@
 """Musik, Geräusche und Mischung für "Heute mal nicht springen". Raster und Schnittmarken aus ablauf.json.
 Eigenes Stück: Pump-House mit Orgelbass zwischen den Schlägen, 155 Schläge/min, c-Moll, eigene Melodie im 3-3-2-Schritt. Einleitung: lässiges Cruisen (Zupfbass, Schnipser),
 bei Mama bricht es ab und schleicht auf Zehenspitzen; der Finger drückt genau auf der Eins des Liedes aufs Radio. Dann ohne Pause: 2 Takte Satz + 12 Takte Bass, auf der nächsten Eins ein
-Schlussschlag mit Hall. Ab dem Satz spricht niemand mehr. Zwei Fassungen: mischung.wav = alles mit eigener Musik; ohne-musik.wav = ab dem Satz still (nur der Schlussschlag), dort kann ein anderes Lied hinein.
+Schlussschlag mit Hall: Papa schaltet das Radio aus. Im Lied spricht niemand, danach schimpfen die Eltern ohne Musik weiter, nur mit Geräuschen. Zwei Fassungen: mischung.wav = alles mit
+eigener Musik; ohne-musik.wav = vom Satz bis zum Schlussschlag still, dort kann ein anderes Lied hinein.
 Der Film lässt die ersten P['vor'] Bilder weg: Darum fehlt den fertigen Tondateien vorn dieselbe Zeit.
 Aufruf: python klang.py  ->  ton/mischung.wav, ton/ohne-musik.wav, ton/nur-musik.wav, ton/huelle.json"""
 import json, os, sys
@@ -13,7 +14,7 @@ wt = lambda i, k=0: ST[i]+SAT[i]['w'][min(k, len(SAT[i]['w'])-1)][1]/BT
 bis = lambda i: ST[i]+SAT[i]['d']/BT
 def laden(i): a, s = sf.read(H+f'ton/satz/{i}.wav'); return librosa.resample(a, orig_sr=s, target_sr=SR) if s != SR else a
 # ---------- Stimmen
-sprech, chor = Spur(N), Spur(N); st = {}; LAUT = {'n01': 1.15, 'n02': 1.12, 'n03': 1.15, 'm01': 1.15, 'm02': 1.15, 'm03': 1.10, 'k01': 1.32}
+sprech, chor = Spur(N), Spur(N); st = {}; LAUT = {'n01': 1.15, 'n02': 1.12, 'n03': 1.15, 'n04': 1.15, 'm01': 1.05, 'm02': 1.15, 'm04': 1.12, 'p01': 1.18, 'p02': 1.12, 'p03': 1.12, 'p04': 1.18, 'k01': 1.32, 'k02': 1.10}
 for i, b in ST.items():
     a = laden(i); st[i] = (b*BT, len(a)/SR); a = a/rms(a)*.15; a = filt(a, 80, 'high'); a = np.tanh(a*1.6)/1.5; y = a+filt(a, 3500, 'high')*(.35 if i[0] == 'n' else .22)
     if i == 'm01': h = hall(y, .5, 6000, .03)*.10; h[:len(y)] += np.c_[y, y]; y = h     # ruft über den Hof
@@ -82,7 +83,7 @@ def satz(a):
     EI['fx'].add(anstieg(4*BT, 300, 11000), (a+4)*BT, .62)
 def cruisen(z):
     """Einleitung: halbes Tempo, Zupfbass, Schnipser auf 2 und 4, gepfiffenes Motiv; reißt ab, wenn Mama ruft"""
-    BA = {0: 48, 3: 51, 4: 55, 6: 53, 8: 51, 11: 50, 12: 48, 14: 43}; ME = {4: 79, 6: 75, 7: 72, 10: 74, 12: 75, 20: 79, 22: 80, 23: 79, 26: 75}
+    BA = {0: 48, 3: 51, 4: 55, 6: 53, 8: 51, 11: 50, 12: 48, 14: 43}; ME = {4: 79, 6: 75, 7: 72, 10: 74, 12: 75, 20: 79, 22: 80, 23: 79, 26: 75, 34: 79, 36: 75, 38: 72, 40: 74}
     for s in range(0, int(z*4)):
         t = s/4*BT; q = s % 16
         if q % 2 == 0 and q//2*2 in BA and s % 2 == 0: SZ['bss'].add(zupf(BA[q]-12, .6), t, 1.5)
@@ -111,7 +112,7 @@ def schluss(S_, b, ms, d=2.6):
     x = np.zeros(int(.5*SR))
     for m in ms: y = leit(m, .24); x[:len(y)] += y[:len(x)]/2.6
     k = KI*1.1; x[:len(k)] += k; c = CR*.55; n = min(len(c), len(x)); x[:n] += c[:n]; h = hall(x, d, 7000, .01)*.55; h[:len(x)] += np.c_[x, x]; S_['fx'].add(h, b*BT, .95); S_['fx'].add(boom(1.4), b*BT, .6); kicks.append(round(b*BT, 4))
-cruisen(M['ruf']-.1); schleichen(12, 22); anlassen(M['rein'], M['radio']+.9); satz(E); lauf(D0); schluss(EI, A, (48, 55, 60, 67, 72, 79, 84)); schluss(FR, A, (45, 57, 64, 69, 76, 81))
+cruisen(M['ruf']-.1); schleichen(13, 22); anlassen(M['rein'], M['radio']+.9); satz(E); lauf(D0); schluss(EI, A, (48, 55, 60, 67, 72, 79, 84)); schluss(FR, A, (45, 57, 64, 69, 76, 81))
 KURVE = [(0, 9000), (M['ruf']-.7, 14000), (M['ruf']-.05, 500), (M['ruf']+.5, 12000), (M['rein'], 9000), (M['radio'], 15000), (E-.2, 1200), (A-1, 18000), (P['ende'], 18000)]
 kx, ky = zip(*KURVE); fk = np.exp(np.interp(np.arange(N+SR*4)/SR/BT, kx, np.log(ky)))
 # ---------- Geräusche: g_ in beiden Fassungen (nur vor dem Lied), e_ nur in der eigenen Fassung
@@ -124,15 +125,20 @@ def tapp(q): t = T(.06); return np.sin(2*np.pi*np.cumsum((520, 640)[q % 2]*(1+.8
 def feder_(f=190, d=.42, g=1.): t = T(d); w = f*(1+.55*np.exp(-t/.05))*(1+.16*np.sin(2*np.pi*17*t)*np.exp(-t/.18)); return (np.sin(2*np.pi*np.cumsum(w)/SR)+.5*np.sin(2*np.pi*np.cumsum(w*2.02)/SR))*np.exp(-t/.13)*np.minimum(1, t/.004)*.6*g
 def himmel(): y = np.zeros(int(1.6*SR)); [y.__iadd__(0) for _ in ()]; ms = (72, 76, 79, 84, 88, 91, 96); [y[int(i*.045*SR):int(i*.045*SR)+len(q)].__iadd__(q[:len(y)-int(i*.045*SR)]) for i, m in enumerate(ms) for q in (glocke(m, 1.0)*.42,)]; return y
 def kratzer(d=.30): t = T(d); return filt(rng.standard_normal(len(t)), [700, 5200], 'band')*np.abs(np.sin(2*np.pi*7*t*(1+.6*t/d)))*np.exp(-t/.16)*1.1+puls(260*np.exp(-t/.10)+80, len(t), .4)*np.exp(-t/.07)*.35
-# Einleitung: Brille klackt auf, Hupe, Funkeln, Abbruch, Tür, Zeigefinger, Heiligenschein, Sprung ins Auto, Radioknopf
-bw = wt('n01', 2)-.25; g_(pieps(1500, .16, -.6), bw-.45, .22); g_(klack(1.1), bw, .42); g_(glocke(100, .9), bw+.05, .30, .3); g_(hupe(), M['cabrio']+.05, .34, -.2); g_(hupe(), M['cabrio']+.42, .34, -.2); g_(himmel(), wt('n02', 4)-.05, .16)
-g_(kratzer(), M['ruf']-.35, .50); g_(knarzen(.30, 230), M['ruf']-.05, .20, .2); [g_(rauschen(.12, 900, 2600, .9, .3, .4, 40+q), wt('m02', 2)+q*.5, .22, .2) for q in range(4)]; g_(boom(.7), wt('m02', 2)-.05, .32); g_(pieps(760, .20, .5), M['klar']+1.5, .16, .3)
+# Einleitung: Brille klackt auf, Hupe, das Auto sackt ab, Liege knarzt, Abbruch, Tür, Zeigefinger, "Radio weg", Heiligenschein, Sprung ins Auto, Radioknopf
+bw = wt('n01', 2)-.25; tw = wt('n02', 3); g_(pieps(1500, .16, -.6), bw-.45, .22); g_(klack(1.1), bw, .42); g_(glocke(100, .9), bw+.05, .30, .3); g_(hupe(), M['cabrio']+.05, .30, -.2); g_(rauschen(.55, 5200, 900, .7, .02, .5, 41), tw-.05, .34); g_(feder_(120, .5), tw+.10, .50); g_(himmel(), tw+.25, .14)
+g_(knarzen(.34, 150), M['liege']+.15, .30, -.2); [g_(rauschen(.7, 6500, 7800, .5, .1, .5, 42+q), M['liege']+q*1.6, .10, .3) for q in range(2)]; g_(boom(.6), wt('n03', 3), .22)
+g_(kratzer(), M['ruf']-.35, .50); g_(knarzen(.30, 230), M['ruf']-.05, .20, .2); [g_(rauschen(.12, 900, 2600, .9, .3, .4, 40+q), wt('m02', 2)+q*.5, .20, .2) for q in range(4)]; g_(boom(.7), wt('m02', 2)-.05, .32); g_(boom(.9), wt('p01', 1)-.05, .42); g_(stich((48, 51, 54), .3), wt('p01', 1)-.05, .22)
 g_(himmel(), bis('k01')-.35, .24); g_(rauschen(.35, 400, 2600, .8, .3, .3, 51), M['rein']+.15, .42); g_(feder_(170, .5), M['rein']+1.15, .60); g_(quietsch(520, .20), M['rein']+1.45, .22); g_(watsche(.6), M['rein']+1.13, .25); g_(rauschen(.30, 500, 1800, .8, .4, .2, 52), M['radio']+.6, .24); g_(klack(1.5), E-.12, .60)
 # Unter dem Lied (nur eigene Fassung): kleine Tupfer zur stummen Geschichte
-[e_(feder_(150+22*(q % 4), .34), D0+q, .30, (-.3, .3)[q % 2]) for q in range(8)]; [e_(quietsch(480+90*q, .18), M['los']+q+.05, .40) for q in range(4)]; e_(hupe(), M['nachbarn']+.5, .30); e_(hupe(), M['nachbarn']+.9, .30)
-e_(pfiff(91, .34, -1.), M['polizei']+.05, .55, .2); e_(himmel(), M['seepferd']+.7, .34); e_(watsche(.8), M['gilt']+.05, .45); e_(glocke(93, 1.0), M['hunger']+.1, .45); [e_(tapp(q), M['pierogi']+.75+q*.17, .50, (-.4, .4)[q % 2]) for q in range(20)]
-[e_(pieps(620+70*(q % 3), .20, .7), M['kita']+.5+q*.5, .30, (-.4, 0, .4)[q % 3]) for q in range(6)]; [e_(feder_(160+20*(q % 3), .32), M['voll']+q, .30) for q in range(4)]; e_(knarzen(.30, 200), M['mama']-.1, .4); e_(boom(.8), M['mama'], .5); e_(himmel(), M['nie']+.05, .36)
-[e_(tapp(q % 2), M['schlappen']+q*.5, .70, (-.3, .3)[q % 2]) for q in range(4)]; [e_(feder_(180, .34), M['egal']+q, .34) for q in range(2)]; e_(rauschen(.32, 400, 3000, .8, .4, .2, 53), A-.95, .5); e_(feder_(130, .6), A+.05, .55); e_(klack(1.1), A+.85, .40)
+[e_(feder_(150+22*(q % 4), .34), D0+q, .30, (-.3, .3)[q % 2]) for q in range(4)]; [e_(quietsch(480+90*q, .18), M['los']+q+.05, .40) for q in range(4)]; [e_(tapp(q), M['jagd']+q*.5, .55, (-.5, .5)[q % 2]) for q in range(8)]; e_(hupe(), M['jagd']+.5, .30); e_(hupe(), M['jagd']+.9, .30)
+e_(pfiff(91, .34, -1.), M['polizei']+.05, .55, .2); e_(himmel(), M['seepferd']+.7, .34); e_(watsche(.8), M['gilt']+.05, .45); [e_(tapp(q), M['gilt']+1+q*.5, .30, (-.4, .4)[q % 2]) for q in range(6)]; e_(glocke(93, 1.0), M['hunger']+.1, .45); [e_(tapp(q), M['pierogi']+.75+q*.17, .50, (-.4, .4)[q % 2]) for q in range(20)]
+[e_(knirsch(q+3), M['isst']+.3+q*.5, .45, -.2) for q in range(7)]; [e_(pieps(620+70*(q % 3), .20, .7), M['kita']+.3+q*.5, .30, (-.4, 0, .4)[q % 3]) for q in range(6)]; e_(knarzen(.30, 200), M['heim']-.1, .4); e_(boom(.8), M['heim'], .5); [e_(atem(.34, q % 2 == 0), M['heim']+.6+q*.8, .40, .3) for q in range(4)]; e_(himmel(), M['nie']+.05, .36); [e_(quietsch(420+60*q, .16), M['nie']+q+.05, .24) for q in range(4)]; e_(knarzen(.8, 120), M['hand']+.4, .45); e_(klack(1.4), A-.02, .7)
+# Danach (beide Fassungen): Knopf, Radio herausgerissen, Auto weggeschoben, Paukenschlag bei jedem "weg", Heulen, Schmatzen
+g_(klack(1.5), A+.02, .7); g_(boom(.8), M['gesagt']-.1, .25); g_(kratzer(.34), M['radioweg']+.15, .42, .2); [g_(pieps(1900-500*q, .07, -.7), M['radioweg']+.7+q*.18, .12, .3) for q in range(3)]
+for i, k, g in (('p02', 1, .42), ('p03', 1, .42), ('p04', 1, .62)): g_(boom(.9), wt(i, k)-.03, g); g_(trommel(92, .20), wt(i, k)-.03, g*.9)
+g_(rauschen(.9, 300, 900, .8, .5, .3, 54), M['autoweg']+.2, .34, -.2); [g_(quietsch(640+110*q, .15), M['autoweg']+.5+q*.55, .20, -.3+.3*q) for q in range(4)]; [g_(zupf(m, .4), M['essenweg']+.1+q*.5, .55) for q, m in enumerate((48, 47, 46, 45))]; g_(rauschen(.30, 600, 2600, .8, .4, .2, 55), wt('p04', 1), .30, .3)
+g_(blasen(2.2, 26, 5), M['nein']+.3, .30); g_(rauschen(2.0, 1500, 2600, .5, .3, .5, 56), M['nein']+.3, .10); [g_(leit(m, .30 if q < 2 else .8, .6), bis('k02')+.15+q*.75, .20) for q, m in enumerate((55, 54, 53))]; [g_(knirsch(q+11), M['mampf']+.6+q*.62, .42, -.1) for q in range(4)]; g_(glocke(96, 1.2), M['mampf']+1.75, .34, .2)
 # ---------- Chor (nur eigene Fassung)
 TON = {'h01': [(0, 60), (.25, 63), (.5, 67), (.62, 65), (.80, 60)]}
 for i, b in [(c[1], c[0]) for c in P['chor']]:
@@ -156,7 +162,7 @@ SZM, EIM, FRM = band(SZ, True), band(EI, False), band(FR, False)
 # Auf der Eins des Liedes wird alles davor weich geschlossen (kein Rest unter dem fremden Lied)
 z = np.arange(N+SR*4)/SR/BT; frei = np.ones(N+SR*4); frei[(z >= E) & (z < A)] = 0; frei = np.where((z >= E-.06) & (z < E), np.minimum(frei, (E-z)/.06), frei)
 gm = filt(ger.b, [350, 3800], 'band', 1); zu_ = np.where(z < E, np.minimum(1, np.maximum(0, E-z)/.06), 0)[:, None]; fxs = (ger.b-gm*(.70*sp)[:, None])*(1-.30*sp)[:, None]
-alles = SZM*zu_*.95+EIM+fxs*.75*np.where(z < E, 1, np.maximum(0, 1-(z-E)*2))[:, None]+gei.b*.7+sprech.b*1.6+chor.b*.80; ohne = (SZM*zu_*1.02+FRM*1.02+fxs*.78+sprech.b*1.6)*frei[:, None]
+alles = SZM*zu_*.95+EIM+fxs*.75*np.where((z < E) | (z >= A-.01), 1, np.maximum(0, 1-(z-E)*2))[:, None]+gei.b*.7+sprech.b*1.6+chor.b*.80; ohne = (SZM*zu_*1.02+FRM*1.02+fxs*.78+sprech.b*1.6)*frei[:, None]
 VS = round(P['vor']/30*SR)      # so viel fehlt dem Film vorn
 aus_ = np.minimum(1, np.maximum(0, END-np.arange(N)/SR)/.12)[:, None]
 if __name__ == '__main__':
@@ -167,4 +173,4 @@ if __name__ == '__main__':
         a, b = int(st[i][0]*SR), int((st[i][0]+st[i][1])*SR); r = lambda x: 20*np.log10(np.sqrt((filt(x[max(0, a-2000):b], [300, 3500], 'band')**2).mean())+1e-9); d = r(sprech.b*1.6)-r(alles-sprech.b*1.6)
         nx = [v for v in ST.values() if v > ST[i]]; e = (st[i][0]+st[i][1])/BT; print(f"{i:5s} {ST[i]:6.1f}-{e:6.1f} Abstand {d:5.1f} dB", 'UEBERLAPPT' if nx and e > min(nx)+.05 else '', 'LEISE' if d < 7 else '')
     p = lambda x, a, b: round(20*np.log10(np.sqrt((x[int(a*BT*SR):int(b*BT*SR)]**2).mean())+1e-9), 1)
-    print('Pegel eigene Fassung (dB):', {k: p(alles, a, b) for k, a, b in (('Cruisen', 0, 7), ('Mama', 8, 22), ('Einsteigen', 22, 27), ('Satz', E, D0), ('Bass 1', D0, D0+16), ('Bass 2', D0+16, D0+32), ('Bass 3', D0+32, A), ('Schlussschlag', A, A+1.5))}); print('Fassung mit freiem Platz, dort muss Stille sein:', p(ohne, E, A))
+    print('Pegel eigene Fassung (dB):', {k: p(alles, a, b) for k, a, b in (('Cruisen', 0, 11), ('Mama', 13, 22), ('Einsteigen', 25, E), ('Satz', E, D0), ('Bass 1', D0, D0+16), ('Bass 2', D0+16, D0+32), ('Bass 3', D0+32, A), ('Schlussschlag', A, A+1.5), ('Schimpfen', A+2.3, P['ende']-3), ('Ende', P['ende']-3, P['ende']))}); print('Fassung mit freiem Platz, dort muss Stille sein:', p(ohne, E, A))

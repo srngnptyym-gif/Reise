@@ -69,7 +69,7 @@ Werkzeuge einmal je Rechner: `animation/einrichten.sh <scratchpad>/werkzeug` (gi
 ## Bildregeln
 - Marken oben bei y 208, Aufmacher bei y 350 bis 500, Untertitel bei y 1462. Dort darf kein Gesicht liegen. Rechts unten und ganz unten liegen TikTok-Knöpfe.
 - Der Aufmacher läuft höchstens 2,2 Sekunden. In dieser Zeit steht sonst kein Text im Bild außer den Untertiteln.
-- Titelbild mit `cover(...)`: Thema in ein bis zwei Wörtern, roter Streifen, der neugierig macht und stimmt, Motiv ohne verdecktes Gesicht, unten der Kanalname. Zwischen y 1540 und 1660 liegt das Namensband.
+- Titelbild mit `cover(...)`: Thema in ein bis zwei Wörtern, roter Streifen, der neugierig macht und stimmt, Motiv ohne verdecktes Gesicht. **Kein Kanalname auf dem Titelbild** (Nutzerwunsch vom 25.12.2026).
 - Schluss immer mit `akteZu(...)`: Akte klappt zu, Stempel, die Hauptfigur schaut noch einmal heraus. Bei Themen mit vielen Toten schaut niemand heraus, dort liegt ein stiller Gegenstand in der Akte.
 
 ## Ordner

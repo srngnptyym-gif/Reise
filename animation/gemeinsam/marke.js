@@ -39,11 +39,11 @@ function akteZu(g, t, T, o) {
     mit(g, -400, 0, [1 - auf * .52, 1], 0, () => stempel(g, 'GESCHLOSSEN', 400, 90, 122, T - w));
   }), 540, 820);
 }
-// Titelbild: oben das Thema in ein bis zwei Wörtern, roter Streifen, Motiv, unten der Kanalname. Wichtiges liegt zwischen y 240 und 1680 (Profilraster)
+// Titelbild: oben das Thema in ein bis zwei Wörtern, roter Streifen, Motiv, kein Kanalname. Wichtiges liegt zwischen y 240 und 1680 (Profilraster)
 function cover(g, o) {
   sonne(g, 540, 900, o.c1 ?? '#6a162c', o.c2 ?? '#821f38', 0); glut(g, 540, 1050, 900, o.schein ?? '#ff9a5a', .5); o.motiv(g);
   const passt = (s, gr, breit, sp) => { g.font = `900 ${gr}px ${SCHRIFT}`; g.letterSpacing = sp + 'px'; const b = g.measureText(s).width; g.letterSpacing = '0px'; return gr * Math.min(1, breit / b); };
   text(g, o.titel, 540, 400, passt(o.titel, 236, 960, 2), F.gelb, { fett: 900, rand: 44, sperr: 2 });
   mit(g, 540, 592, 1, -.035, () => { const gr = passt(o.streifen, 168, 800, 6); g.font = `900 ${gr}px ${SCHRIFT}`; g.letterSpacing = '6px'; const b = g.measureText(o.streifen).width; g.letterSpacing = '0px'; rr(g, -b / 2 - 44, -88, b + 88, 176, 18); form(g, F.rot, 12); text(g, o.streifen, 3, 6, gr, '#fff', { fett: 900, sperr: 6 }); });
-  g.drawImage(vig, 0, 0); band(g, 540, 1600, 1.08);
+  g.drawImage(vig, 0, 0);       // kein Kanalname auf dem Titelbild (Nutzerwunsch 25.12.2026)
 }

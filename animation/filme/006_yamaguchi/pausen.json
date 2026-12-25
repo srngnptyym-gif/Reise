@@ -1,0 +1,14 @@
+{
+ "vor": 0.06,
+ "ende": 0,
+ "nach": {"mann": -0.2, "heim": -0.2},
+ "tempo": {"mann": 1.05, "heim": 1.05, "naga": 1.07},
+ "handlung": "mann",
+ "bpm": 136,
+ "kino": 1,
+ "stimme_db": 5,
+ "frei": 1,
+ "takt0": 0.14706,
+ "stille": [[4.5, 4.999]],
+ "dauer": 69.73
+}

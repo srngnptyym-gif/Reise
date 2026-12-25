@@ -42,6 +42,6 @@ function zeichne(bild) {
   if (e === 'dunkel' && t < .3) { g.fillStyle = `rgba(4,5,16,${1 - t / .3})`; g.fillRect(0, 0, W, H); }
   if (e === 'stoer' && t < .25) for (let i = 0; i < 14; i++) { const y = hash(i + bild * 3) * H, h = 20 + hash(i + bild) * 90; g.drawImage(leinwand, 0, y, W, h, (hash(i * 3 + bild) - .5) * 300 * (1 - t / .25), y, W, h); }
   g.drawImage(vig, 0, 0); if (KINO) { g.drawImage(vig, 0, 0); g.drawImage(fuss, 0, 0, W, H); } if (SATZ.length) satzbild(g, T); else if (!s.eigen) untertitel(g, T); if (KINO) kinozeile(g, T); else schriftzeile(g, T); const n = korn[bild % 4], ox = hash(bild) * 360, oy = hash(bild + 9) * 360; g.save(); g.globalCompositeOperation = 'overlay'; for (let x = -ox; x < W; x += 360) for (let y = -oy; y < H; y += 360) g.drawImage(n, x, y); g.restore();
-  if (T > ZEIT.dauer - .5) { g.fillStyle = `rgba(0,0,0,${ss(ZEIT.dauer - .5, ZEIT.dauer - .08, T)})`; g.fillRect(0, 0, W, H); }
+  if (!KINO && T > ZEIT.dauer - .5) { g.fillStyle = `rgba(0,0,0,${ss(ZEIT.dauer - .5, ZEIT.dauer - .08, T)})`; g.fillRect(0, 0, W, H); }
 }
 window.BILDER = Math.round(ZEIT.dauer * FPS);

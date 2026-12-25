@@ -89,7 +89,8 @@ Anlass: Der Nutzer hat am 24.12.2026 drei Videos geschickt („So Videos gehen m
   - Räume mit `kulisse(g, name, wand1, wand2, boden, q => {...})` zeichnen, dann wird der Hintergrund unscharf. Figuren und Gegenstände davor bleiben scharf.
   - Gesprochener Anfang: in `szenen.js` `const SATZBILD = ['*1922* öffneten sie|dieses|!*Grab.*', 'Dann starb|der|!^Erste.^'];` baut die Wörter im Takt der Stimme auf, `!` = große Zeile. Dann kein `aufmacher(...)` und keine anderen Wörter im Bild.
   - Untertitel: `text: 'Zeile eins|Zeile *zwei*'` in normaler Groß- und Kleinschreibung.
-  - `klang_szenen.py` und die Funktion `akt(schläge, ...)` aus `filme/005_tutanchamun` übernehmen. Dauer = 5 + Schläge × 0,44118 + 1,2.
+  - Muster für alles: `filme/006_yamaguchi` (erster Film in diesem Format). Der Film blendet am Ende nicht ins Schwarze, die letzte Szene (4 Schläge) zeigt noch einmal das erste Bild. In `klang_szenen.py` beginnt das Schlusslogo mit dieser letzten Szene (`w = sz(<letzte>)`).
+  - `klang_szenen.py` und die Funktion `akt(schläge, ...)` aus `filme/006_yamaguchi` übernehmen. Dauer = 5 + Schläge × 0,44118 + 1,2.
 - `pruefen.py` meldet bei diesem Format zu wenige erkannte Wörter, wenn die Musik mitläuft. Dann zusätzlich nur die ersten 4,5 Sekunden prüfen.
 - Kosten: rund 45 Credits je Film statt rund 500.
 - Zurück zum Format mit durchgehender Stimme: `kino` weglassen, alles andere in diesem Dokument gilt dann wie beschrieben. Weitere Schalter ohne `kino`: `eigen: 1` blendet gesprochene Untertitel in einer Szene aus, `fest: 1` lässt den Szenenanfang ungerastet.

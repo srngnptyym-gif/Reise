@@ -1,0 +1,1 @@
+function titelbild(g) { TANZ.k = 0; TANZ.T = 1.2; cover(g, { titel: '2 ATOMBOMBEN', streifen: 'ER ÜBERLEBT BEIDE', c1: '#1c1024', c2: '#3a1a28', schein: '#ff8a3a', motiv: g => { for (const x of [170, 910]) pilz(g, x, 1560, .56); mit(g, 540, 2320, 1.7, 0, () => yama(g, { v: 1, l: [-150, -400], r: [150, -400], kopf: { lid: .1, lach: -.35, braue: -.5 } })); asche(g, 50); } }); }

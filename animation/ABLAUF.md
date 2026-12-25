@@ -81,6 +81,12 @@ Werkzeuge einmal je Rechner: `animation/einrichten.sh <scratchpad>/werkzeug` (gi
 Anlass: Der Nutzer hat am 24.12.2026 drei Videos geschickt („So Videos gehen momentan aber richtig viral“; 13 Mio., 2,4 Mio. und nach wenigen Stunden 46.000 Aufrufe). Nachgemessen: Alle drei sprechen nur in den ersten 5 Sekunden (10 bis 19 Wörter), danach nur Musik mit Beat und kurze Untertitel. Nur das Prinzip übernehmen, keine Figuren, Bilder, Texte oder Melodien von dort. Wo dieser Abschnitt etwas anderes sagt als der Rest des Dokuments, gilt er.
 
 - **Aufbau:** 0 bis 4,5 s Stimme (10 bis 14 Wörter, zwei Sätze: „1922 …“ und der Schlag), 4,5 bis 5,0 s Stille, **Drop genau bei 5,0 s** auf der Jahres- und Ortstafel (das Jahr in einem Gegenstand des Themas), danach keine Stimme mehr. Länge 62 bis 70 s. Schluss: Frage an die Zuschauer oder ein letzter Fakt, das letzte Bild führt zum ersten zurück, damit der Film von vorn weiterläuft. Kein „Akte geschlossen“ gesprochen.
+- **Die ersten 5 Sekunden entscheiden.** Der Nutzer hat am 25.12.2026 gesagt, dass seine 5 Videos im Schnitt nur 5 bis 10 Sekunden angeschaut werden, bei rund 70 Sekunden Länge sind das 7 bis 14 Prozent. Zielwert: über 20 Sekunden. Deshalb:
+  - Bild 0 zeigt etwas mitten in der Bewegung (Sturz, Blitz, Flucht, etwas geht kaputt), keine Figur, die nur dasteht.
+  - Der erste Satz hat höchstens fünf Wörter und ist nach 1,5 bis 2 s gesprochen.
+  - Vier bis fünf Bilder bis zum Drop statt drei.
+  - Der Anfang stellt eine Frage in den Kopf, die erst im letzten Drittel beantwortet wird.
+  - Die Tafel beim Drop steht nur zwei Schläge (0,9 s), dann geht die Geschichte sofort weiter.
 - **Untertitel: 20 bis 24 Zeilen, je 2 bis 8 Wörter, zusammen 100 bis 130.** Tutanchamun hatte 33 Zeilen und 243 Wörter, das ist doppelt so viel wie im besten Vorbild und zu viel zum Mitlesen. Ein Gedanke je Zeile, ein farbiges Wort: gelb = Name, Ort, Zahl, rot = Gefahr. Zwischendurch ganz kurze („Niemand warnte sie.“).
 - **Bilder:** jede Zeile steht 2,2 bis 3,5 s und bekommt **zwei bis drei verschiedene Bilder** (`text` nur an der ersten Szene, die folgenden ohne `text`), also etwa alle 1,1 bis 1,8 s ein neues: Gesicht groß, Gegenstand groß, Karte, Röntgenbild oder Schnitt durch etwas, Zahl, Menschenmenge. Hauptmotiv zwischen y 350 und 1150, darunter wird es dunkel und dort stehen die Untertitel (y 1300).
 - **Eine Hauptfigur mit Namen und Alter**, spätestens in der ersten Zeile nach der Tafel. Sie hat ein festes Merkmal (Farbe, Kleidungsstück) und kommt mindestens sechsmal vor, auch am Ende.

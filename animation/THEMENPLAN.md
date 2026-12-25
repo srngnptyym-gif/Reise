@@ -16,7 +16,7 @@ Akten 001 (Radium Girls) und 002 (Tanzwut) sind im alten Stil erschienen, der Mo
 | 006 | Zweiter Weltkrieg | Tsutomu Yamaguchi: in Hiroshima und in Nagasaki | WIE EIN MANN 1945 / ZWEI ATOMBOMBEN ÜBERLEBTE | fertig am 25.12.2026, erster Film im Kino-Format |
 | 007 | Zweiter Weltkrieg | Das Attentat vom 20. Juli 1944 | DIE BOMBE / UNTER HITLERS TISCH | fertig am 25.12.2026 im Kino-Format, Anfang mit WTF-Moment (zerfetzte Hose) direkt vor dem Drop, Ordner `filme/007_attentat` |
 | 008 | Täter | Flucht aus Alcatraz | KLOPAPIER / DIE FLUCHT AUS ALCATRAZ | fertig am 25.12.2026 (abends vorgezogen, Kurzfassung mit rund 40 s auf Wunsch des Nutzers), Ordner `filme/008_alcatraz` |
-| 025 | Düsterer Fakt | Mittelalter: wie verrückt und gefährlich der Alltag war | ERTRUNKEN / IN DER LATRINE | **als Nächstes, für den Morgen des 26.12.** (Wunsch des Nutzers: etwas Spannendes, Lustiges; rund 30 bis 40 s, `"kurz": 1`). Recherche und Textentwurf: `filme/entwurf_mittelalter.md` |
+| 025 | Düsterer Fakt | Mittelalter: Ritter mit Pferd und Lanze, wie brutal die Kämpfe waren | noch offen | **als Nächstes, fest bestellt für den 26.12. um 8:00**. Ernst, viel Kampf, Bass bei 5,0 s, **neue Melodie**. Alles dazu in `filme/entwurf_mittelalter.md` |
 | 009 | Katastrophe | Tschernobyl: die Nacht im Kontrollraum | WIE EIN TEST 1986 / TSCHERNOBYL ZERSTÖRTE | offen |
 | 010 | Erster Weltkrieg | Sarajevo: das falsch abgebogene Auto | WIE EIN FALSCHER WEG 1914 / ZUM WELTKRIEG FÜHRTE | offen |
 | 011 | Was wäre, wenn | Der Asteroid verfehlt die Dinosaurier | WAS WÄRE, WENN / DIE DINOS ÜBERLEBT HÄTTEN | offen |

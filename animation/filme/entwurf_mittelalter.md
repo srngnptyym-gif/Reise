@@ -1,25 +1,24 @@
-# Entwurf: Mittelalter (Morgen des 26.12.2026)
+# Morgenfilm am 26.12.2026: Ritter mit Pferd und Lanze
 
-Wunsch des Nutzers: „irgendwie so wie die damals sich getötet haben oder wie scheiße es war und dann kommt der Bass“, später: „irgendwas spannendes (lustiges)“. Rund 30 bis 40 Sekunden, Kino-Format, `"kurz": 1` in `pausen.json`. Aufnahme noch nicht gemacht (Schätzung rund 31 Credits).
+Dieser Film ist fest bestellt, auch wenn im Themenplan andere Themen offen sind. Fertig gegen 8:00.
 
-## Text (Entwurf)
-- Stimme: „Im Mittelalter ertranken sechzig Adlige. In Kacke.“ → Bass
-- Erfurt 1184: Der Boden unter ihnen brach ein.
-- Ehestreit? Kampf auf Leben und Tod. / Der Mann stand dabei in einem Loch.
-- Ein Schwein wurde wegen Mordes gehängt.
-- Ein toter Papst kam vor Gericht. / Er verlor.
-- Unschuldig? Dann trag glühendes Eisen.
-- Dann kam die Pest. / Etwa jeder Dritte in Europa starb.
-- Hättest du einen Tag überlebt? → erstes Bild
+## Was der Nutzer will (seine Worte, 25. und 26.12.2026)
+- „Nein du sollst ein ernstes Thema aus dem Mittelalter nehmen irgendwas mit Kämpfen. Nimm einfach ein extremst ernstes und schlimmes Thema und mach bei Sekunde 5 ungefähr den Bass. Mach aber jetzt eine andere Melodie“
+- „Nein mach was mit rittern oder so wie die sich aufschlitzen weil die Kämpfe so schlimm waren. Irgendwie dass wo die mit Pferd und Lanze auf einander rennen und sich dann aufschlitzen. Mach morgen um 8:00“
+- Abgelehnt: die lustige Fassung (Erfurter Latrinensturz, Schwein, toter Papst) und Dracula 1462.
+- Länge: vorher sagte er für das Mittelalter 30 Sekunden, für Alcatraz 40. Also rund 40 s, `"kurz": 1`.
 
-Bilder am Anfang: Gesicht eines Adligen fällt riesig in Bild 0, Boden bricht, Krone kreist in die Grube, brauner Platscher, in der Stille versinkt die Krone. Keine Pestmaske mit Schnabel (erst 17. Jahrhundert). Pest ohne Witz: `{ tanz: 0 }`.
+## Muss drin sein
+- Bild 0: zwei Ritter galoppieren mit eingelegter Lanze aufeinander zu, Visier und Lanzenspitze riesig. Aufprall genau auf dem Drop bei 5,0 s.
+- Durchgehend Kampf, durchgehend ernst: Lanzen splittern, Pferde stürzen, dann Schwert, Streitaxt, Streithammer, Dolch durch den Sehschlitz.
+- Hart zeigen, aber ohne Blutfontänen und offene Wunden (TikTok sperrt das sonst): Schlag, Funken, zerbeulter Helm, Schatten, leeres Pferd. Beim Sterben `{ tanz: 0 }` und Musik `trauer`.
 
-## Fakten (Auszüge der Websuche vom 25.12.2026)
-| Aussage | Stand | Quelle |
-|---|---|---|
-| Erfurter Latrinensturz, 26. Juli 1184, rund 60 Tote | belegt, die Zahl schwankt je nach Quelle. König Heinrich VI. blieb unverletzt | [Wikipedia](https://en.wikipedia.org/wiki/Erfurt_latrine_disaster), [All That's Interesting](https://allthatsinteresting.com/erfurt-latrine-disaster), [History UK](https://history.co.uk/articles/the-erfurt-latrine-disaster) |
-| Ehekampf: Mann bis zur Hüfte im Loch, Frau mit Stein im Schleier | aus Talhoffers Fechtbüchern (1459/1467), er hat wohl selbst nie einen gesehen. Wie oft es tödlich endete, ist umstritten | [ARMA](https://thearma.org/talhoffer/talhoffer14.htm), [Public Domain Review](https://publicdomainreview.org/collection/fechtbucher), [Atlas Obscura](https://atlasobscura.com/articles/trial-by-combat-man-woman) |
-| Falaise 1386: Sau gehängt, weil sie ein Kind getötet hatte | belegt, Quittung des Henkers vom 9. Januar 1386 | [Discover Wildlife](https://www.discoverwildlife.com/animal-facts/pig-murder-trial), [JSTOR Daily](https://daily.jstor.org/when-societies-put-animals-on-trial), [Popular Science](https://www.popsci.com/environment/pig-trials-medieval/) |
-| Leichensynode 897: der tote Papst Formosus vor Gericht | belegt, schuldig gesprochen und in den Tiber geworfen | [National Geographic](https://www.nationalgeographic.com/history/history-magazine/article/vatican-dead-pope-on-trial), [JSTOR Daily](https://daily.jstor.org/the-cadaver-synod-putting-a-dead-pope-on-trial/) |
-| Glühendes Eisen als Gottesurteil | belegt: einige Schritte tragen, Hand verbinden, nach drei Tagen prüfen | [Dewiki](https://dewiki.de/Lexikon/Flussordal) |
-| Pest: etwa jeder Dritte in Europa starb | belegt als Schätzung | [Planet Wissen](https://www.planet-wissen.de/geschichte/mittelalter/leben_im_mittelalter/pwiederschwarzetoddiepestwuetetineuropa100.html), [World History](https://www.worldhistory.org/trans/de/1-17097/schwarzer-tod/) |
+## Vorschlag (Fakten noch NICHT geprüft, morgens zuerst suchen)
+- Turnier von Neuss 1241: sehr viele Ritter (oft genannt: über 60) sterben bei einem Turnier, also bei einem „Spiel“. Anfang z. B.: „Das ist kein Krieg. Das ist ein Spiel.“ → Aufprall, Bass → „Über 60 Ritter sterben an einem Tag.“
+- Dazu Belege, wie die Kämpfe wirklich waren: Skelett von Richard III. (Bosworth 1485, viele Wunden am Schädel), Massengräber von Towton 1461 und Visby 1361.
+- Trägt Neuss die Prüfung nicht: Richard III., der mit der Lanze auf seinen Gegner losreitet und als letzter englischer König in der Schlacht stirbt.
+
+## Neue Melodie
+- Nicht die bisherige Erkennungsmelodie. Vorschlag: „Dies irae“, der Totengesang aus dem 13. Jahrhundert, gemeinfrei ([Hymnary](https://www.hymnary.org/tune/dies_irae_plainsong), [CPDL](https://www.cpdl.org/wiki/index.php/Dies_Irae_(Gregorian_chant))). Anfang in d-Moll: F E F D E C D D.
+- Umsetzen, indem `klang_szenen.py` `SF_LIED`, `SF_MEL`, `SF_GRUND` und `SF_FLAECHE` für diesen Film überschreibt und das Schlusslogo die neuen Anfangstöne spielt. Tiefer Männerchor-Klang vor dem Drop, danach derselbe harte Beat mit 136 BPM. `gemeinsam/erkennung.py` nicht ändern.
+- Beim Schicken fragen, ob die neue Melodie ab jetzt überall laufen soll.

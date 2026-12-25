@@ -18,7 +18,9 @@ Dieser Film ist fest bestellt, auch wenn im Themenplan andere Themen offen sind.
 - Dazu Belege, wie die Kämpfe wirklich waren: Skelett von Richard III. (Bosworth 1485, viele Wunden am Schädel), Massengräber von Towton 1461 und Visby 1361.
 - Trägt Neuss die Prüfung nicht: Richard III., der mit der Lanze auf seinen Gegner losreitet und als letzter englischer König in der Schlacht stirbt.
 
-## Neue Melodie
-- Nicht die bisherige Erkennungsmelodie. Vorschlag: „Dies irae“, der Totengesang aus dem 13. Jahrhundert, gemeinfrei ([Hymnary](https://www.hymnary.org/tune/dies_irae_plainsong), [CPDL](https://www.cpdl.org/wiki/index.php/Dies_Irae_(Gregorian_chant))). Anfang in d-Moll: F E F D E C D D.
-- Umsetzen, indem `klang_szenen.py` `SF_LIED`, `SF_MEL`, `SF_GRUND` und `SF_FLAECHE` für diesen Film überschreibt und das Schlusslogo die neuen Anfangstöne spielt. Tiefer Männerchor-Klang vor dem Drop, danach derselbe harte Beat mit 136 BPM. `gemeinsam/erkennung.py` nicht ändern.
+## Neue Melodie (fertig, liegt beim Nutzer zum Anhören)
+- Nutzer am 26.12.2026 nachts: „Ja genau lasse die ganze Zeit die Musik spielen. Gib mir die Melodie jetzt schonmal dann schaue ich“. Seine Rückmeldung in dieser Sitzung vor dem Bauen beachten.
+- Die Musik läuft vom ersten bis zum letzten Bild durch: in `pausen.json` **kein** `"stille"`. Vor dem Drop wird sie nur leiser.
+- „Dies irae“, Totengesang aus dem 13. Jahrhundert, gemeinfrei ([Hymnary](https://www.hymnary.org/tune/dies_irae_plainsong), [CPDL](https://www.cpdl.org/wiki/index.php/Dies_Irae_(Gregorian_chant))), dazu ein neu geschriebener Gegenteil, Männerchor, Glocke und Galopp.
+- Benutzen: in `klang_szenen.py` `exec(open("../../gemeinsam/dies_irae.py").read())`, dann `dies_irae(11 * TB, teile, w - T0)` in Musikzeit, danach wie in Film 008 alles um `takt0` verschieben. Hörprobe: `gemeinsam/schattenfakten-neue-melodie.m4a`.
 - Beim Schicken fragen, ob die neue Melodie ab jetzt überall laufen soll.

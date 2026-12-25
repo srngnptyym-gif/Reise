@@ -14,7 +14,7 @@ Akten 001 (Radium Girls) und 002 (Tanzwut) sind im alten Stil erschienen, der Mo
 | 004 | Erster Weltkrieg | Weihnachtsfrieden an der Front (**am 24.12. bringen**) | WIE WEIHNACHTEN 1914 / DEN KRIEG ANHIELT | fertig |
 | 005 | Rätsel | Tutanchamun und der angebliche Fluch | 1922 ÖFFNETEN SIE / DIESES GRAB | fertig am 24.12.2026, auf Wunsch im Sonderformat wie Goiânia (Stimme nur 4,5 Sekunden, danach Techno und Untertitel), Ordner `filme/005_tutanchamun` |
 | 006 | Zweiter Weltkrieg | Tsutomu Yamaguchi: in Hiroshima und in Nagasaki | WIE EIN MANN 1945 / ZWEI ATOMBOMBEN ÜBERLEBTE | fertig am 25.12.2026, erster Film im Kino-Format |
-| 007 | Was wäre, wenn | Das Attentat vom 20. Juli 1944 | WAS WÄRE, WENN HITLER / 1944 GESTORBEN WÄRE | offen |
+| 007 | Was wäre, wenn | Das Attentat vom 20. Juli 1944 | WAS WÄRE, WENN HITLER / 1944 GESTORBEN WÄRE | offen, für den Morgen des 25.12. Anfang wie bei Yamaguchi (Nutzerwunsch). Idee für die Stimme, Fakten noch prüfen: „Diese Tasche sollte Hitler töten. Dann schob sie jemand weg. Nur ein kleines Stück.“ |
 | 008 | Täter | Flucht aus Alcatraz | WIE DREI MÄNNER 1962 / AUS ALCATRAZ FLOHEN | offen |
 | 009 | Katastrophe | Tschernobyl: die Nacht im Kontrollraum | WIE EIN TEST 1986 / TSCHERNOBYL ZERSTÖRTE | offen |
 | 010 | Erster Weltkrieg | Sarajevo: das falsch abgebogene Auto | WIE EIN FALSCHER WEG 1914 / ZUM WELTKRIEG FÜHRTE | offen |

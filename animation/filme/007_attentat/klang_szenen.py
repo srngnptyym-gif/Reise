@@ -1,4 +1,5 @@
 # Attentat vom 20. Juli 1944: Geräusche (G) und Musik (M). Kino-Format: Melodie bis 4,5 s, Stille bis 5,0 s, Drop genau bei 5,0 s, danach Techno mit derselben Melodie bis zum Schluss, keine Stimme mehr.
+sz, ez = (lambda k: SZ[k]["von"]), (lambda k: SZ[k]["bis"])       # Szenen hier ab 0 gezählt, wie in szenen.js und ton/szenen.json (in klang.py zählen sie ab 1)
 # ---------- Klänge dieses Films ----------
 def wind(d, v=1): t = zt(d); return bp(rau(d), 260, 900) * (.55 + .45*np.sin(2*np.pi*.42*t + 1)) * np.minimum(1, t/.3) * np.minimum(1, (d-t)/.3) * .16 * v
 def donner(d=3.0, v=1): t = zt(d); return aus((tp(rau(d), 140) * 3.2 + tp(rau(d), 420) * .8) * np.exp(-t*1.1) * np.minimum(1, t/.03) * .5 * v, .1)       # Grollen der Explosion

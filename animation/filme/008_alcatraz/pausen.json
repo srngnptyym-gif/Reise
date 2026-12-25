@@ -1,0 +1,15 @@
+{
+ "vor": 0.06,
+ "ende": 0,
+ "nach": {"kopf": -0.1, "alca": 0},
+ "tempo": {"kopf": 1.07, "alca": 1.04},
+ "handlung": "kopf",
+ "bpm": 136,
+ "kino": 1,
+ "stimme_db": 5,
+ "frei": 1,
+ "takt0": 0.14706,
+ "stille": [[4.5, 4.999]],
+ "kurz": 1,
+ "dauer": 39.73
+}

@@ -27,7 +27,8 @@ with ThreadPoolExecutor(2) as p: b, h = p.submit(bild), p.submit(hoeren); log, (
 i = json.loads(lauf("ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", film).stdout); v = next(s for s in i["streams"] if s["codec_type"] == "video"); d = float(i["format"]["duration"])
 print("\n".join(txt)); print(f'\n{v["width"]}x{v["height"]} {v["r_frame_rate"]} {d:.2f} s, {int(i["format"]["size"])/1e6:.0f} MB')
 if (v["width"], v["height"], v["r_frame_rate"]) != (1080, 1920, "30/1"): fehler.append("Format")
-if not 60 <= d <= 80: fehler.append(f"Länge {d:.1f} s")
+KURZ = json.load(open("pausen.json")).get("kurz")       # nur, wenn der Nutzer einen kürzeren Film bestellt hat
+if not KURZ and not 60 <= d <= 80: fehler.append(f"Länge {d:.1f} s")
 if abs(d - Z["dauer"]) > .1: fehler.append("Länge passt nicht zu ton/zeit.json")
 laut = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", log)[-1]); spitze = float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", log)[-1]); print(f"Lautheit {laut} LUFS, Spitze {spitze} dBFS")
 if abs(laut + 14) > .6 or spitze > -.3: fehler.append("Lautheit")

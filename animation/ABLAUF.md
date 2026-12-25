@@ -5,7 +5,7 @@ Der TikTok-Kanal heißt **Schattenfakten**. Seit dem 22.12.2026 ist der ganze Ka
 ## Wünsche des Nutzers
 - Zwei Filme am Tag, gegen 8 und gegen 13 Uhr (seit 25.12.2026, vorher einer um 8 Uhr). Testwoche bis 31.12.: alle Filme im **Kino-Format** (Abschnitt unten), danach anhand der TikTok-Statistik entscheiden. Die Themen sucht Claude aus: düstere, finstere, spannende Fakten der Geschichte, auch „Was wäre, wenn …“ und Geschichten wie die vom Mann, der die Mona Lisa gestohlen hat.
 - **Themen, die jeder kennt** und über die viele mehr wissen wollen, wie die Mona Lisa oder die Weltkriege. Nichts Nischiges. Prüffrage und Liste: `THEMENPLAN.md`.
-- Länge **60 bis 80 Sekunden**.
+- Länge **60 bis 80 Sekunden**. Kürzer nur, wenn der Nutzer es für einen Film ausdrücklich so bestellt (z. B. Alcatraz, rund 40 s): dann `"kurz": 1` in `pausen.json`.
 - Der Text am Anfang sagt sofort, worum es geht und dass es echt ist: „Wie die Mona Lisa 1911 geklaut wurde“.
 - Zu jedem Film gehören **Titelbild und Caption**.
 - Sonst alles wie im Mona-Lisa-Film: flache 2D-Figuren mit dunkler Kontur, Schnitt etwa alle 1,5 bis 2,5 Sekunden, Untertitel Wort für Wort, Marken oben, trockener Humor am Rand.
@@ -100,10 +100,11 @@ Anlass: Der Nutzer hat am 24.12.2026 drei Videos geschickt („So Videos gehen m
 - **Ernst statt witzig:** keine Gags, kein Klangpegel bei schlimmen Szenen, große Nasen und Glupschaugen vermeiden (`nase` weglassen, `schock` höchstens .5). Buchstaben wippen nur noch bei den Farbwörtern, das macht `film.js`.
 - **Technik:** in `pausen.json` `"kino": 1` dazu die Werte aus `filme/005_tutanchamun/pausen.json` (`bpm`, `takt0`, `frei`, `stille`, `stimme_db: 5`, `dauer`). `kino` schaltet weiche Schatten, dünnere Konturen, unscharfe Hintergründe und die ruhigen Untertitel ein; ältere Filme sehen unverändert aus (nachgeprüft).
   - Räume mit `kulisse(g, name, wand1, wand2, boden, q => {...})` zeichnen, dann wird der Hintergrund unscharf. Figuren und Gegenstände davor bleiben scharf.
-  - Gesprochener Anfang: in `szenen.js` `const SATZBILD = ['*1922* öffneten sie|dieses|!*Grab.*', 'Dann starb|der|!^Erste.^'];` baut die Wörter im Takt der Stimme auf, `!` = große Zeile. Dann kein `aufmacher(...)` und keine anderen Wörter im Bild.
+  - Gesprochener Anfang: in `szenen.js` `const SATZBILD = ['*1922* öffneten sie|dieses|!*Grab.*', 'Dann starb|der|!^Erste.^'];` baut die Wörter im Takt der Stimme auf, `!` = große Zeile, `=` ganz vorn = der ganze Satz steht sofort fertig da (für den ersten Satz, ab Bild 0). Dann kein `aufmacher(...)` und keine anderen Wörter im Bild.
   - Untertitel: `text: 'Zeile eins|Zeile *zwei*'` in normaler Groß- und Kleinschreibung.
   - Muster für alles: `filme/006_yamaguchi` (erster Film in diesem Format). Der Film blendet am Ende nicht ins Schwarze, die letzte Szene (4 Schläge) zeigt noch einmal das erste Bild. In `klang_szenen.py` beginnt das Schlusslogo mit dieser letzten Szene (`w = sz(<letzte>)`).
-  - `klang_szenen.py` und die Funktion `akt(schläge, ...)` aus `filme/006_yamaguchi` übernehmen. Dauer = 5 + Schläge × 0,44118 + 1,2.
+  - **Achtung, Szenenzählung im Ton:** `sz(k)` aus `klang.py` zählt ab 1, `szenen.js` ab 0. In Film 007 kamen dadurch alle Geräusche ein Bild zu früh (am 25.12. korrigiert). In den Kino-Filmen steht deshalb oben in `klang_szenen.py` `sz, ez = (lambda k: SZ[k]["von"]), (lambda k: SZ[k]["bis"])`. Vor dem Senden an einem lauten Bild nachmessen, ob Geräusch und Bild zusammen kommen (`ton/mischung-ohne-musik.wav`).
+  - `klang_szenen.py` und die Funktion `akt(schläge, ...)` aus `filme/008_alcatraz` übernehmen. Dauer = 5 + Schläge × 0,44118 + 1,2.
 - `pruefen.py` meldet bei diesem Format zu wenige erkannte Wörter, wenn die Musik mitläuft. Dann zusätzlich nur die ersten 4,5 Sekunden prüfen.
 - Kosten: rund 45 Credits je Film statt rund 500.
 - Zurück zum Format mit durchgehender Stimme: `kino` weglassen, alles andere in diesem Dokument gilt dann wie beschrieben. Weitere Schalter ohne `kino`: `eigen: 1` blendet gesprochene Untertitel in einer Szene aus, `fest: 1` lässt den Szenenanfang ungerastet.

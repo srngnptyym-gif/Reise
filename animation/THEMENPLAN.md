@@ -15,7 +15,7 @@ Akten 001 (Radium Girls) und 002 (Tanzwut) sind im alten Stil erschienen, der Mo
 | 005 | Rätsel | Tutanchamun und der angebliche Fluch | 1922 ÖFFNETEN SIE / DIESES GRAB | fertig am 24.12.2026, auf Wunsch im Sonderformat wie Goiânia (Stimme nur 4,5 Sekunden, danach Techno und Untertitel), Ordner `filme/005_tutanchamun` |
 | 006 | Zweiter Weltkrieg | Tsutomu Yamaguchi: in Hiroshima und in Nagasaki | WIE EIN MANN 1945 / ZWEI ATOMBOMBEN ÜBERLEBTE | fertig am 25.12.2026, erster Film im Kino-Format |
 | 007 | Zweiter Weltkrieg | Das Attentat vom 20. Juli 1944 | DIE BOMBE / UNTER HITLERS TISCH | fertig am 25.12.2026 im Kino-Format, Anfang mit WTF-Moment (zerfetzte Hose) direkt vor dem Drop, Ordner `filme/007_attentat` |
-| 008 | Täter | Flucht aus Alcatraz | WIE DREI MÄNNER 1962 / AUS ALCATRAZ FLOHEN | offen |
+| 008 | Täter | Flucht aus Alcatraz | WIE DREI MÄNNER 1962 / AUS ALCATRAZ FLOHEN | offen, für den Morgen des 26.12. Entwurf für den Anfang nach den Lecks in `ABLAUF.md` (Fakten noch prüfen): „Dieser Kopf ist aus Klopapier. Die Wärter zählten ihn mit.“ Kopf ab Bild 0 riesig im Bild, Satz fertig lesbar |
 | 009 | Katastrophe | Tschernobyl: die Nacht im Kontrollraum | WIE EIN TEST 1986 / TSCHERNOBYL ZERSTÖRTE | offen |
 | 010 | Erster Weltkrieg | Sarajevo: das falsch abgebogene Auto | WIE EIN FALSCHER WEG 1914 / ZUM WELTKRIEG FÜHRTE | offen |
 | 011 | Was wäre, wenn | Der Asteroid verfehlt die Dinosaurier | WAS WÄRE, WENN / DIE DINOS ÜBERLEBT HÄTTEN | offen |

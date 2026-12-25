@@ -2,7 +2,7 @@
 Eigenes Stück: schnelle Polka mit Donk-Bass, 155 Schläge/min, d-Moll harmonisch, eigene Melodie. Spruch: Polka zieht an; im Aufzug läuft brave Fahrstuhlmusik in A;
 dann ohne Pause bis zum Schluss: 2 Takte Satz + 12 Takte Bass, auf der nächsten Eins ein Schlussschlag mit Hall. Ab dem Satz spricht niemand mehr.
 Zwei Fassungen: mischung.wav = alles mit eigener Musik; ohne-musik.wav = ab dem Satz still (nur der Schlussschlag), dort kann ein anderes Lied hinein.
-Der Film lässt die ersten P['vor'] Bilder weg, damit der Bass genau auf 10,00 s fällt: Darum fehlt den fertigen Tondateien vorn dieselbe Zeit.
+Der Film lässt die ersten P['vor'] Bilder weg, damit der Bass genau auf 12,00 s fällt: Darum fehlt den fertigen Tondateien vorn dieselbe Zeit.
 Aufruf: python klang.py  ->  ton/mischung.wav, ton/ohne-musik.wav, ton/nur-musik.wav, ton/huelle.json"""
 import json, os, sys
 import numpy as np, soundfile as sf, librosa
@@ -99,7 +99,7 @@ def schluss(b, g=1., d=2.6):
     x = np.zeros(int(.5*SR))
     for m in (45, 57, 64, 69, 76, 81): y = saw_(m, .24); x[:len(y)] += y[:len(x)]/3.0
     k = KI*1.1; x[:len(k)] += k; c = CR*.55; n = min(len(c), len(x)); x[:n] += c[:n]; h = hall(x, d, 7000, .01)*.55; h[:len(x)] += np.c_[x, x]; SZ['fx'].add(h, b*BT, .95*g); SZ['fx'].add(boom(1.4), b*BT, .6*g); kicks.append(round(b*BT, 4))
-polka(M['lift']-.1); satz(E); lauf(D0); schluss(A); FAHR = fahrstuhl(10, E)
+polka(M['lift']-.1); satz(E); lauf(D0); schluss(A); FAHR = fahrstuhl(11, E)
 KURVE = [(0, 1300), (2.2, 3800), (M['montage'], 9000), (M['lift']-.6, 16000), (M['lift']-.05, 500), (M['lift']+.4, 400), (A-1, 18000), (P['ende'], 18000)]
 kx, ky = zip(*KURVE); fk = np.exp(np.interp(np.arange(N+SR*4)/SR/BT, kx, np.log(ky)))
 # ---------- Geräusche: g_ in beiden Fassungen (nur vor dem Lied), e_ nur in der eigenen Fassung
@@ -115,17 +115,24 @@ def watsche(g=1.): t = T(.20); return (filt(rng.standard_normal(len(t)), [700, 6
 def tapp(q): t = T(.06); return np.sin(2*np.pi*np.cumsum((520, 640)[q % 2]*(1+.8*np.exp(-t/.006)))/SR)*np.exp(-t/.013)*.7+filt(rng.standard_normal(len(t))*np.exp(-t/.004), 2500, 'high')*.25
 def gurr(d=.55): t = T(d); return np.sin(2*np.pi*np.cumsum(420+70*np.sin(np.pi*t/d))/SR)*(.55+.45*np.sin(2*np.pi*24*t))*np.sin(np.pi*t/d)**.7*.6
 def klirr(seed): t = T(.5); r_ = np.random.default_rng(seed); return sum(np.sin(2*np.pi*f*t+f)*np.exp(-t/dd) for f, dd in zip(r_.uniform(2300, 7800, 9), r_.uniform(.03, .16, 9)))*.16+filt(r_.standard_normal(len(t))*np.exp(-t/.02), 3000, 'high')*.4
-# Klappe auf, Leber raus, hüpft auf die Hand, Transporter, Aufzugtür, Gong
-g_(boom(.8), .2, .45); g_(klack(1.3), .28, .50, -.2); g_(knarzen(.30, 210), .32, .22, -.2); g_(korken(300), .75, .45); g_(pieps(520, .26, .9), 2.30, .30, .2); g_(watsche(.6), 3.28, .34, .3); g_(pieps(860, .16, .4), 3.55, .20, .3)
-g_(motor(2.6*BT), M['montage'], .42); g_(hupe(), M['montage']+.25, .22, .2); g_(rauschen(.55, 500, 4200, .8, .3, .25, 31), M['montage']+1.55, .42, .4)
-g_(motor(2.5*BT), M['bottrop'], .34); g_(hupe(), M['bottrop']+1.55, .20, .1); g_(hupe(), M['bottrop']+1.95, .20, .1)
-g_(bremse(.30), M['lift']-.12, .42); g_(glocke(93, 1.0), M['lift']+.02, .34); g_(tueren(1.1*BT), M['lift']+.2, .46); g_(boom(.6), wt('n02', 3)-.1, .42); g_(gong(), M['ding']+.05, .40)
+def glas(i):
+    """Krug landet auf der Theke: heller Klang, jeder etwas höher"""
+    t = T(.30); f = 1500*2**((i % 10)/12+(i//10)*.16); return (np.sin(2*np.pi*f*t)*np.exp(-t/.060)+.6*np.sin(2*np.pi*f*2.71*t)*np.exp(-t/.030)+.35*np.sin(2*np.pi*f*4.1*t)*np.exp(-t/.016))*.5+filt(rng.standard_normal(len(t))*np.exp(-t/.004), 1500, 'high')*.35+np.sin(2*np.pi*170*t)*np.exp(-t/.020)*.5
+def hicks(k=1.):
+    """Schluckauf: kurzer, hochschnellender Kehllaut, der abreißt"""
+    t = T(.17); f = (210+430*np.minimum(1, t/.085)**1.6)*k; q = puls(f, len(t), .32); h = (filt(q, [620*k, 1300*k], 'band', 2)*1.3+filt(q, [2100, 3300], 'band', 2)*.8)*np.minimum(1, t/.012)*np.where(t < .105, 1, np.exp(-(t-.105)/.006))
+    return np.tanh(h*2.2)*.8+filt(rng.standard_normal(len(t))*np.exp(-np.abs(t-.108)/.004), 900, 'high')*.35
+# 30 Krüge, Schluckauf, Klappe auf, Leber raus auf die Hand, Transporter, Aufzugtür, zweimal Schluckauf vor dem Chef, Gong
+[g_(glas(i), .10+i/30*2.0, .20+.10*(i % 5 == 4)+.18*(i == 29), (-.5, .5)[i % 2]) for i in range(30)]; g_(hicks(), 2.72, .62); g_(boom(.7), 2.12, .35)
+g_(klack(1.3), M['raus']+.06, .50, -.2); g_(knarzen(.30, 210), M['raus']+.10, .22, -.2); g_(korken(300), M['raus']+.30, .45); g_(pieps(520, .26, .9), M['raus']+.95, .30, .2); g_(watsche(.6), M['raus']+1.85, .34, .3)
+g_(motor(2.6*BT), M['montage'], .42); g_(hupe(), M['montage']+.25, .22, .2); g_(hupe(), M['montage']+.65, .20, .2); g_(rauschen(.55, 500, 4200, .8, .3, .25, 31), M['montage']+1.45, .42, .4)
+g_(bremse(.30), M['lift']-.12, .42); g_(glocke(93, 1.0), M['lift']+.02, .34); g_(tueren(1.0*BT), M['lift']+.18, .46); g_(hicks(1.05), M['hicks']+.5, .62, -.2); g_(hicks(.92), M['hicks']+2.5, .66, -.2); g_(boom(.8), wt('n02', 8)-.05, .50); g_(gong(), M['ding']+.05, .40)
 # Unter dem Lied (nur eigene Fassung): kleine Tupfer zur stummen Geschichte
 e_(klack(1.4), E+.5, .6, -.3); e_(knarzen(.35, 160), E+.6, .4, -.3); e_(watsche(.8), E+2.9, .5, -.3); [e_(korken(280+40*(q % 4)), M['los']+q+.05, .16, (-.5, .5)[q % 2]) for q in range(4)]
 [e_(quietsch(620+90*(q % 3), .16), M['nase']+1.45+q, .55) for q in range(6)]; e_(glocke(93, 1.2), M['dingdong'], .55); e_(tueren(.8*BT, 11), M['meeting']-.1, .5); e_(watsche(.7), M['meeting']+2, .5)
-[e_(pieps(300+130*q, .30, .7), M['haus']+q, .32) for q in range(3)]; [e_(klirr(60+q), M['paket']+x, .50, y) for q, (x, y) in enumerate(((.9, -.4), (1.9, .4)))]; [e_(gurr(), M['dach']+x, .50, y) for x, y in ((.7, 0), (1.7, .3), (2.6, -.3))]
-e_(np.tanh(watsche(1.4)), M['taube']+1.5, .6); e_(boom(.9), M['guenther'], .5); e_(watsche(.8), M['noe']+.05, .6); e_(tueren(.7*BT, 12), M['leber']-.2, .5); e_(pieps(620, .22, .8), M['leber']+.2, .40); e_(quietsch(420, .34), M['leber']+2.1, .5)
-[e_(tapp(q), M['leber']+3.1+q*.25, .34) for q in range(7)]; e_(tueren(1.0*BT, 13), M['zu'], .5)
+[e_(pieps(300+130*q, .30, .7), M['haus']+q, .32) for q in range(3)]; [e_(klirr(60+q), M['drop']+x, .32, .5) for q, x in enumerate((1, 3))]; [e_(gurr(), M['dach']+x, .50, y) for x, y in ((.7, 0), (1.7, .3), (2.6, -.3))]
+e_(np.tanh(watsche(1.4)), M['taube']+1.5, .6); e_(boom(.9), M['guenther'], .5); e_(watsche(.8), M['noe']+.05, .6); e_(tueren(.7*BT, 12), M['leber']-.2, .5); e_(pieps(620, .22, .8), M['leber']+.2, .40); e_(quietsch(420, .34), M['leber']+2.6, .5)
+[e_(tapp(q), M['leber']+3.8+q*.25, .34) for q in range(8)]; e_(tueren(1.0*BT, 13), M['zu'], .5)
 # ---------- Chor (nur eigene Fassung)
 TON = {'h01': [(0, 57), (.25, 61), (.5, 64), (.62, 62), (.80, 57)]}
 for i, b in [(c[1], c[0]) for c in P['chor']]:
@@ -160,4 +167,4 @@ if __name__ == '__main__':
         a, b = int(st[i][0]*SR), int((st[i][0]+st[i][1])*SR); r = lambda x: 20*np.log10(np.sqrt((filt(x[max(0, a-2000):b], [300, 3500], 'band')**2).mean())+1e-9); d = r(sprech.b*1.6)-r(alles-sprech.b*1.6)
         nx = [v for v in ST.values() if v > ST[i]]; e = (st[i][0]+st[i][1])/BT; print(f"{i:5s} {ST[i]:6.1f}-{e:6.1f} Abstand {d:5.1f} dB", 'UEBERLAPPT' if nx and e > min(nx)+.05 else '', 'LEISE' if d < 7 else '')
     p = lambda x, a, b: round(20*np.log10(np.sqrt((x[int(a*BT*SR):int(b*BT*SR)]**2).mean())+1e-9), 1)
-    print('Pegel eigene Fassung (dB):', {k: p(alles, a, b) for k, a, b in (('Polka', 2, 9), ('Aufzug', 10, 18), ('Satz', E, D0), ('Bass 1', D0, D0+16), ('Bass 2', D0+16, D0+32), ('Bass 3', D0+32, A), ('Schlussschlag', A, A+1.5))}); print('Fassung mit freiem Platz, dort muss Stille sein:', p(ohne, E, A))
+    print('Pegel eigene Fassung (dB):', {k: p(alles, a, b) for k, a, b in (('Polka', 2, 10), ('Aufzug', 11, 23), ('Satz', E, D0), ('Bass 1', D0, D0+16), ('Bass 2', D0+16, D0+32), ('Bass 3', D0+32, A), ('Schlussschlag', A, A+1.5))}); print('Fassung mit freiem Platz, dort muss Stille sein:', p(ohne, E, A))

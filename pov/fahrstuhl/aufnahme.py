@@ -1,16 +1,16 @@
-"""Schneidet die Studio-Aufnahmen (ton/neu/F,L.mp3 von ElevenLabs, Regie in regie/) in Sätze und misst die Wortzeiten.
-F = Finn (Spruch, Chef, Chor), L = Stimme des Aufzugs.
+"""Schneidet die Studio-Aufnahmen (ton/neu/F,G,L.mp3 von ElevenLabs, Regie in regie/) in Sätze und misst die Wortzeiten.
+F = Finn, erste Aufnahme (Chor), G = Finn, zweite Aufnahme (Spruch mit Bier, Chef), L = Stimme des Aufzugs.
 Aufruf: python aufnahme.py <modellordner> liste     zeigt die gesprochenen Stücke mit Zeit und erkanntem Text
         python aufnahme.py <modellordner>           schneidet nach SCHNITT -> ton/satz/<id>.wav + ton/satz.json
 SCHNITT: id -> (Aufnahme, [(von, bis), ...], Pause zwischen den Stücken, Tempo). Zeiten in Sekunden."""
 import sys, os, json, subprocess, numpy as np, soundfile as sf, librosa, sherpa_onnx as so
 H = os.path.dirname(os.path.abspath(__file__))+'/'; A = sys.argv[1].rstrip('/')+'/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/'
-SCHNITT = {'n01': ('F', [(0.05, 3.17), (3.38, 4.42)], .10, 1.27), 'n02': ('F', [(7.20, 8.39)], 0, 1.06), 'a01': ('L', [(0.06, 1.55)], 0, 1.04), 'h01': ('F', [(9.40, 11.89)], 0, 1)}
+SCHNITT = {'n01': ('G', [(0.06, 4.70)], 0, 1.22), 'n02': ('G', [(5.71, 8.28), (8.91, 9.95)], .24, 1.22), 'a01': ('L', [(0.06, 1.55)], 0, 1.04), 'h01': ('F', [(9.40, 11.89)], 0, 1)}
 asr = so.OfflineRecognizer.from_transducer(encoder=A+'encoder.int8.onnx', decoder=A+'decoder.int8.onnx', joiner=A+'joiner.int8.onnx', tokens=A+'tokens.txt', model_type='nemo_transducer', num_threads=4)
 def hoer(x, sr):
     s = asr.create_stream(); s.accept_waveform(16000, np.r_[np.zeros(4000), librosa.resample(x, orig_sr=sr, target_sr=16000), np.zeros(6000)].astype('float32')); asr.decode_stream(s); return s.result
 quelle = {}
-for n in 'FL':
+for n in 'FGL':
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{H}ton/neu/{n}.mp3', '-ac', '1', '-ar', '44100', f'{H}ton/neu/{n}.wav'], check=True); quelle[n] = sf.read(f'{H}ton/neu/{n}.wav')
 if 'liste' in sys.argv:
     for n, (a, sr) in quelle.items():

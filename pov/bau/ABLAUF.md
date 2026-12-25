@@ -37,6 +37,7 @@ Frei: hinter die Binde kippen, Licht ausknipsen, Pegel pflegen, flüssig zu Aben
 - Das Lied nie in eine Datei hier einbauen. Den Film im Tempo des Liedes bauen und den Platz dafür in vollen Takten frei lassen.
 - Aufbau: Spruch → ein Satz, der zum Lied führt → ab da läuft das Lied ohne Pause bis zum Filmende. Darunter keine Stimmen mehr: Die Geschichte geht stumm weiter (kurze Sprechblasen, höchstens vier Wörter je Zeile), und alle tanzen dabei im Takt.
 - Gesprungen wird ab etwa Sekunde 7, der Film ist nach rund 30 Sekunden aus. Die letzte Eins bekommt einen Schlussschlag mit Hall, damit nichts abreißt.
-- Soll der Bass auf einer bestimmten Sekunde liegen (`fahrstuhl/`: genau 10,00): im Zeitplan `vor` setzen. So viele Bilder lässt der Film vorn weg, `szenen.js`, `klang.py` und `pruefen.py` rechnen damit.
+- Im stummen Teil sagt oben ein kurzer Kasten je Szene, was passiert (`KAP` in `fahrstuhl/szenen.js`, höchstens etwa 22 Zeichen, Gesicht darunter frei lassen). Rückmeldung zu Film 6: Ohne solche Kästen war die Geschichte nicht klar genug, und der Anfang muss sofort zeigen, dass „du“ besoffen bist (nur leere Krüge, niemand trinkt).
+- Soll der Bass auf einer bestimmten Sekunde liegen (`fahrstuhl/`: genau 12,00 = Schlag 31, `vor` 0): sonst im Zeitplan `vor` setzen. So viele Bilder lässt der Film vorn weg, `szenen.js`, `klang.py` und `pruefen.py` rechnen damit.
 - `klang.py` schreibt beide Fassungen: `mischung.wav` mit eigener Musik, `ohne-musik.wav` mit stillem Platz. Der eigene Aufbau steht im gleichen Grundton wie das Lied, hat aber eine eigene Melodie.
 - Beim Schicken auf zwei Stellen genau dazuschreiben: Beginn, Bass, Schlussschlag, Filmende.

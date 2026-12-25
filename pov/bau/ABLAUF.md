@@ -2,7 +2,7 @@
 
 Regeln: höchstens 90 Sekunden, „du“-Sicht, erster Satz = noch nicht benutzter Spruch, wild übertrieben mit Kraftausdrücken.
 Tanz zwischen Sekunde 8 und 15, großer Techno-Einsatz gegen Ende, Wendung am Schluss. Man sieht nur, wie durch „du“ bist:
-nie Drogen, Alkohol oder Konsum, auch nicht in Caption und Hashtags. Alle Figuren sind erwachsen (Ausnahme: `cabrio/`, dort weder Spruch noch Alkohol). Alte Filme nicht ändern.
+nie Drogen, Alkohol oder Konsum, auch nicht in Caption und Hashtags. Alle Figuren sind erwachsen (Ausnahme: `cabrio/` und `freibad/` mit Kuba, dort weder Spruch noch Alkohol). Alte Filme nicht ändern.
 
 **Ab Film 8 (Rückmeldung vom 25.12.2026):** wieder „Du hast dir mal wieder geisteskrank …“ mit neuem Spruch, aber nicht aggressiv, sondern locker und amüsiert wie in `klopapier/` (Regie dort in `regie/`). Nicht zu viel auf einmal, man soll sofort verstehen, was passiert. Bis Sekunde 8–10 lustig darauf hinführen, dass man nicht springen soll oder so etwas, dann kommt das Lied.
 
@@ -10,7 +10,7 @@ nie Drogen, Alkohol oder Konsum, auch nicht in Caption und Hashtags. Alle Figure
 2. `skript.json` (Sätze), `regie/*.txt` (Regie für die Stimmen). Preis zuerst mit `estimate_only` holen: **alle Stimmen zusammen unter 1000 Credits**, eine Aufnahme je Text.
 3. Aufnahmen nach `ton/neu/`, `aufnahme.py <werkzeug> liste`, SCHNITT eintragen, `aufnahme.py <werkzeug>`.
 4. `zeitplan.py` (PLAN: Reihenfolge und Pausen) → `ablauf.json`.
-5. `szenen.js`: Szenen je Marke. Figuren `stil/typen.js` (neu, ab `papa/`; `stil/leute.js` nur für den Klopapier-Film), klares Bild mit `uKlar = 1`, Haus und Garten `stil/haus.js`, Straße und Wohnzimmer bei Nacht `stil/nacht.js`, Bäckerei und Brote `stil/laden.js`, Aufzug, Büro und Dach `stil/aufzug.js`, Cabrio, Wohnstraße am Tag, Imbiss und Kita `stil/cabrio.js`. Sprechblasen unter das Kinn, nie über Augen oder Mund. Prüfbilder: `bash bau/blaetter.sh <film> a 2 21 76.5`.
+5. `szenen.js`: Szenen je Marke. Figuren `stil/typen.js` (neu, ab `papa/`; `stil/leute.js` nur für den Klopapier-Film), klares Bild mit `uKlar = 1`, Haus und Garten `stil/haus.js`, Straße und Wohnzimmer bei Nacht `stil/nacht.js`, Bäckerei und Brote `stil/laden.js`, Aufzug, Büro und Dach `stil/aufzug.js`, Cabrio, Wohnstraße am Tag, Imbiss und Kita `stil/cabrio.js`, Freibad mit Becken, Zehner, Liegen, Wasserfontäne und Musikbox `stil/freibad.js`. Sprechblasen unter das Kinn, nie über Augen oder Mund. Prüfbilder: `bash bau/blaetter.sh <film> a 2 21 76.5`.
 6. `klang.py`: eigenes Stück (andere Tonart, andere Melodie als bisher; benutzt: f, g-Moll, f-Moll, a-Moll als Humpa-Tekk, a-Moll als Jumpstyle mit 155, d-Moll harmonisch als Polka mit Donk-Bass und 155, c-Moll als Pump-House mit Orgelbass und 155) und Geräusche; darf kein `LEISE` oder `UEBERLAPPT` melden.
 7. `node bau/bilder.js <film> <film>/bilder 4` (rund 6 Minuten, im Hintergrund), nur einzelne Stellen neu: letztes Argument `52-57,212-221`.
 8. `bash bau/film.sh <film>`, `python bau/pruefen.py <film> <werkzeug>`, Bilder mit `bau/blatt.sh` ansehen.

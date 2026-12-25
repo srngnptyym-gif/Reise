@@ -12,12 +12,16 @@ def kratz(d=.4, v=1): t = zt(d); return bp(rau(d), 1800, 5200) * (.6 + .4*np.sin
 def tick(v=1): return klack(1.3) * v
 L = lambda k: ez(k) - sz(k)
 fahrt = lambda a, n, v=1: [G.an(schiene((1.0, .7)[k % 2] * v), a + k * TB / 2 + (.09 if k % 2 else 0), .6, .2 * (-1) ** k, .2) for k in range(n)]
-# ---------- 0 bis 5 s ----------
-G.an(donner(3.2, .9), 0, .7, 0, .5); G.an(brand(2.2, .8), 0, .5); G.an(boom(1.3), WT("mann", 3) + .02, .8, 0, .4)
-fahrt(sz(1) + .02, 6, 1.1); G.an(pfiff(.9, .9), sz(1) + .1, .5, .3, .6)
-G.an(propeller(4.5 - sz(2), 1.6), sz(2), .8, .2, .2); G.an(boom(1.4), WT("naga", 1) + .15, .8, 0, .4)
-# ---------- ab dem Drop ----------
-G.an(boom(1.4), sz(4), 1.0, 0, .3); [G.an(tick(1.3), sz(4) + k * TB / 4, .7, .15 * (-1) ** k, .3) for k in range(3)]; G.an(glocke(294, 2.4, .8), sz(4) + .55, .7, 0, .5)
+def fall(d, v=1): t = zt(d); f = np.interp(t, [0, d], [1250, 620]); return np.sin(2*np.pi*np.cumsum(f)/SR) * np.minimum(1, t/.12) * np.minimum(1, (d-t)/.04) * .05 * v       # die Bombe fällt, leise
+# ---------- 0 bis 5 s (Szenen 0 bis 4: Flucht, Hiroshima, Zug, Nagasaki, Stille) ----------
+G.an(donner(2.4, .9), 0, .7, .2, .5); G.an(boom(1.2), 0, .7, 0, .4); [G.an(tritt(1.5, 360), .04 + k * .24, .8, .15 * (-1) ** k, .1) for k in range(5)]; G.an(wisch(.5, 1.3), WT("mann", 3) - .42, .8, 0, .3)
+G.an(boom(1.4), WT("mann", 3) + .02, .8, 0, .4); G.an(brand(sz(2) - sz(1) + .1, 1.0), sz(1), .6); G.an(seufzer(.5, .9), sz(1) + .5, .5, 0, .2)
+fahrt(sz(2) + .02, 6, 1.1); G.an(pfiff(.9, .8), sz(2) + .1, .5, .3, .6)
+G.an(propeller(4.5 - sz(3), 1.6), sz(3), .8, .2, .2); G.an(fall(4.5 - sz(3) - .28, 1.0), sz(3) + .28, .7, .1, .3); G.an(boom(1.3), WT("naga", 1) + .15, .7, 0, .4)
+# ---------- ab dem Drop (Szene 5: Uhr läuft rückwärts, 6: Hiroshima am Morgen) ----------
+G.an(boom(1.4), sz(5), 1.0, 0, .3); [G.an(tick(1.3), sz(5) + .03 + k * TB / 6, .7, .15 * (-1) ** k, .3) for k in range(11)]; G.an(glocke(294, 1.6, .7), sz(5) + .78, .6, 0, .5); G.an(wisch(.7, 1.0), sz(5) + .02, .6, -.3, .3)
+[G.an(vogel(1.2), sz(6) + q, .6, p, .4) for q, p in ((.12, .5), (.45, -.5), (.62, .2))]; G.an(wind(ez(6) - sz(6), .7), sz(6), .5, 0, .3)
+_sz, _ez = sz, ez; sz, ez = (lambda k: _sz(k + 2)), (lambda k: _ez(k + 2))       # ab hier zählen die Szenen zwei weiter, seit der Anfang am 25.12. neu gebaut wurde
 [G.an(kratz(.3, .7), sz(5) + .2 + k * TB, .5, .4, .2) for k in range(2)]; [G.an(kratz(.42, 1.6), sz(6) + k * TB, .9, .1, .1) for k in range(3)]
 G.an(futter(.2, 1.1), sz(7), .7); G.an(kratz(.5, 2.0), sz(7) + .25, 1.0, 0, .1); [G.an(tritt(1.2, 380), sz(8) + k * TB / 2, .8, .3 * (-1) ** k, .15) for k in range(6)]; [G.an(vogel(1.2), sz(8) + q, .5, p, .4) for q, p in ((.2, .6), (.75, -.5))]
 G.an(futter(.5, 1.3), sz(9) + .05, .9, 0, .1); G.an(seufzer(.5, 1.4), sz(9) + .35, .8, 0, .2); G.an(holz(1.5), sz(10) + .03, .9, 0, .4); G.an(pling(1568, 1.0), sz(10) + .1, .5, 0, .5); [G.an(tritt(1.3, 380), sz(11) + k * TB / 2, .9, -.2, .15) for k in range(4)]

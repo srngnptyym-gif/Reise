@@ -27,5 +27,8 @@ Geprüft am 25.12.2026 über die Websuche. Die Seiten selbst ließen sich hier n
 | Verbände an Kopf und Armen in Nagasaki | belegt, die genaue Form ist erfunden | [Wikipedia](https://en.wikipedia.org/wiki/Tsutomu_Yamaguchi) |
 | Kinderwagen im zerstörten Haus | erfunden | |
 | Berg zwischen Bombe und Büro | belegt: Hügel und ein verstärktes Treppenhaus dämpften die Druckwelle, vereinfacht gezeichnet | [History.com](https://www.history.com/articles/the-man-who-survived-two-atomic-bombs) |
+| Erstes Bild: Er rennt vor der Wolke weg | Sinnbild. Belegt ist, dass er sich in einen Graben warf und von der Druckwelle weggeschleudert wurde | [History.com](https://www.history.com/articles/the-man-who-survived-two-atomic-bombs) |
+| Er steht unter der fallenden zweiten Bombe | Sinnbild. Er war bei der Explosion im Büro | [History.com](https://www.history.com/articles/the-man-who-survived-two-atomic-bombs) |
+| „Drei Tage vorher“ | 9. August zurück auf den 6. August 1945 | |
 | Urkunde mit rotem Stempel | Sinnbild | |
 | Kuppelruine in Hiroshima | nach der heutigen Friedensgedenkstätte, stark vereinfacht | |

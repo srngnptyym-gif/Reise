@@ -108,3 +108,14 @@ Anlass: Der Nutzer hat am 24.12.2026 drei Videos geschickt („So Videos gehen m
 - `pruefen.py` meldet bei diesem Format zu wenige erkannte Wörter, wenn die Musik mitläuft. Dann zusätzlich nur die ersten 4,5 Sekunden prüfen.
 - Kosten: rund 45 Credits je Film statt rund 500.
 - Zurück zum Format mit durchgehender Stimme: `kino` weglassen, alles andere in diesem Dokument gilt dann wie beschrieben. Weitere Schalter ohne `kino`: `eigen: 1` blendet gesprochene Untertitel in einer Szene aus, `fest: 1` lässt den Szenenanfang ungerastet.
+
+## Puppen-Look und zwei Fassungen (nur Ritterfilm 025, ob es so bleibt, entscheidet der Nutzer)
+
+Nutzer in der Nacht zum 26.12.2026 zu mehreren viralen Videos: „Mach das genau wie bei den Videos Animation Figuren und so weiter“, dazu „Mach 2 Versionen von den Film jetzt mit und ohne Musik“ und „ich verwende dann den Sound auf TikTok“.
+
+- **Figuren:** `gemeinsam/puppen.js` (große Puppenköpfe, gemalte Augen, rote Wangen, Haarsträhnen, weiche Schatten). Eigene Figuren, nichts abgezeichnet. Muster: `filme/025_richard/js/orte.js` und `szenen.js`, je Zeile zwei Bilder.
+- **`"stil": 2` in `pausen.json`** (zusammen mit `kino: 1`): weiche Überblendungen, Jahreszahl rollt wie ein Zählwerk, kleinere Untertitel, kein Pulsieren.
+- **Takt:** 136 Schläge ab 0 s ohne `takt0`, Drop auf Schlag 12 (5,29 s), Pausen bei Schlag 76 bis 80 und 112 bis 120, Ende bei 152 (67,06 s). So passt der TikTok-Sound, den der Nutzer darüberlegt, ohne Verschieben.
+- **Musik:** `gemeinsam/uhrwerk.py`, eigenes Stück mit gleichem Tempo und Aufbau. Die Melodie des Vorbilds ist nicht übernommen.
+- **Zwei Fassungen:** erst `film.sh bilder ton/mischung.wav x-mit-musik.mp4`, dann `film.sh bilder ton/mischung-ohne-musik.wav x-ohne-musik.mp4 ton/mischung.wav 2`. Die vierte Angabe misst die Lautstärke an der Fassung mit Musik, sonst werden die Geräusche nach dem Drop viel zu laut. `pruefen.py` meldet bei der Fassung ohne Musik deshalb „Lautheit“, das ist gewollt.
+- Der Kopf wird mit `pschaedel` und `marken` gezeigt, nie mit Blut oder offenen Wunden.

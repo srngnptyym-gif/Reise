@@ -9,3 +9,5 @@ Abendfilm vom 26.12.2026 (Nutzer: „Um 20:00 machst du Sarajevo fertig“). Pup
 - Respekt: Die Schüsse sind nur zu hören, im Bild fliegen Tauben auf. Danach zwei Hüte und drei Rosen auf dem Pflaster.
 - Das letzte Bild blendet zurück auf das erste, der Film läuft in einer Schleife.
 - Neu gemeinsam nutzbar: `gemeinsam/puppendinge.js` (Dinge aus Film 009), Handschuhfarbe `handHaut` in `gemeinsam/puppen.js`.
+
+- Nach der Lieferung (26.12.2026, 18:50) neu berechnet: Text kleiner, höher und etwas nach links, damit nichts hinter den TikTok-Knöpfen liegt (Wunsch des Nutzers, gilt ab jetzt immer).

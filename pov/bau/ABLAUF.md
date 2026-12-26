@@ -6,14 +6,14 @@ nie Drogen, Alkohol oder Konsum, auch nicht in Caption und Hashtags. Alle Figure
 
 **Ab Film 8 (Rückmeldung vom 25.12.2026):** wieder „Du hast dir mal wieder geisteskrank …“ mit neuem Spruch, aber nicht aggressiv, sondern locker und amüsiert wie in `klopapier/` (Regie dort in `regie/`). Nicht zu viel auf einmal, man soll sofort verstehen, was passiert. Bis Sekunde 8–10 lustig darauf hinführen, dass man nicht springen soll oder so etwas, dann kommt das Lied.
 
-**Ab Film 9 (Wunsch vom 26.12.2026):** neuer Look wie weiche Knet- oder Vinylfiguren in 3D, weil man die Comic-Figuren schlecht erkennen konnte. Vorlage ist `weihnachten/`: Figuren aus `stil/puppe.js` und `stil/familie.js`, Raum `stil/stube.js`, Bild `stil/knete.js`. Nicht mit `stil/stil.js` und den alten Figuren mischen. Ein Schnitt etwa jede Sekunde, Köpfe groß im Bild, oben Platz für den Kasten lassen (Gesicht unter y 400).
+**Ab Film 9 (Wunsch vom 26.12.2026):** neuer Look wie weiche Knet- oder Vinylfiguren in 3D, weil man die Comic-Figuren schlecht erkennen konnte. Vorlage ist `weihnachten/`: Figuren aus `stil/puppe.js` und `stil/familie.js`, Raum `stil/stube.js` oder Festsaal `stil/saal.js`, Bild `stil/knete.js`. Nicht mit `stil/stil.js` und den alten Figuren mischen. Ein Schnitt etwa jede Sekunde, Köpfe groß im Bild, oben Platz für den Kasten lassen (Gesicht unter y 400).
 
 1. Frischer Rechner: `npm install` in `pov/`, dann `bash bau/einrichten.sh <werkzeugordner>` (außerhalb des Repos).
 2. `skript.json` (Sätze), `regie/*.txt` (Regie für die Stimmen). Preis zuerst mit `estimate_only` holen: **alle Stimmen zusammen unter 1000 Credits**, eine Aufnahme je Text.
 3. Aufnahmen nach `ton/neu/`, `aufnahme.py <werkzeug> liste`, SCHNITT eintragen, `aufnahme.py <werkzeug>`.
 4. `zeitplan.py` (PLAN: Reihenfolge und Pausen) → `ablauf.json`.
 5. `szenen.js`: Szenen je Marke. Figuren `stil/typen.js` (neu, ab `papa/`; `stil/leute.js` nur für den Klopapier-Film), klares Bild mit `uKlar = 1`, Haus und Garten `stil/haus.js`, Straße und Wohnzimmer bei Nacht `stil/nacht.js`, Bäckerei und Brote `stil/laden.js`, Aufzug, Büro und Dach `stil/aufzug.js`, Cabrio, Wohnstraße am Tag, Imbiss und Kita `stil/cabrio.js`, Freibad mit Becken, Zehner, Liegen, Wasserfontäne und Musikbox `stil/freibad.js`. Ab Film 9 stattdessen die Knet-Module (siehe oben). Sprechblasen unter das Kinn, nie über Augen oder Mund. Prüfbilder: `bash bau/blaetter.sh <film> a 2 21 76.5`.
-6. `klang.py`: eigenes Stück (andere Tonart, andere Melodie als bisher; benutzt: f, g-Moll, f-Moll, a-Moll als Humpa-Tekk, a-Moll als Jumpstyle mit 155, d-Moll harmonisch als Polka mit Donk-Bass und 155, c-Moll als Pump-House mit Orgelbass und 155, e-Moll als Hands-Up mit Steel Drum und 155, h-Moll als Schellen-Hardbass mit Akkordeon, Glockenspiel und 155) und Geräusche; darf kein `LEISE` oder `UEBERLAPPT` melden.
+6. `klang.py`: eigenes Stück (andere Tonart, andere Melodie als bisher; benutzt: f, g-Moll, f-Moll, a-Moll als Humpa-Tekk, a-Moll als Jumpstyle mit 155, d-Moll harmonisch als Polka mit Donk-Bass und 155, c-Moll als Pump-House mit Orgelbass und 155, e-Moll als Hands-Up mit Steel Drum und 155, h-Moll als Schellen-Hardbass mit Akkordeon, Glockenspiel und 155, fis-Moll als Disco-Polo-Hardbass mit Pumpbass, Akkordeon und 155) und Geräusche; darf kein `LEISE` oder `UEBERLAPPT` melden.
 7. `node bau/bilder.js <film> <film>/bilder 4` (rund 6 Minuten, im Hintergrund), nur einzelne Stellen neu: letztes Argument `52-57,212-221`.
 8. `bash bau/film.sh <film>`, `python bau/pruefen.py <film> <werkzeug>`, Bilder mit `bau/blatt.sh` ansehen.
 9. `window.titelbild` + `node bau/titel.js <film> <film>/titelbild.jpg`, `beschreibung.txt` (zwei kurze Zeilen, fünf Hashtags), Tabelle in `README.md`.
@@ -36,12 +36,12 @@ nie Drogen, Alkohol oder Konsum, auch nicht in Caption und Hashtags. Alle Figure
 | Oma mit polnischem Akzent | Babcia Bożenka (Polin) | `6qkrzTbAj75WW5U8X5mB` |
 | freundliche Durchsage | Ramona (Professional and Calm) | `6CS8keYmkwxkspesdyA7` |
 
-**Akzent:** Der Text bleibt immer deutsch, nur die Aussprache ist fremd. Deutsche Rechtschreibung plus Akzent-Hinweis klang fast akzentfrei. Deshalb die deutschen Wörter für die Stimme in polnischer Rechtschreibung schreiben („Hojte du niks szpringen baj Autofaren“); in Untertiteln und Blasen steht normales Deutsch. Großbuchstaben und kurze Wörter wie „FIR“ werden buchstabiert, lieber umschreiben („numer fija“). Der Mund folgt ab Film 9 der Lautstärke der Aufnahme (`mund` in `ton/huelle.json`).
+**Akzent:** Der Text bleibt immer deutsch, nur die Aussprache ist fremd. Deutsche Rechtschreibung plus Akzent-Hinweis klang fast akzentfrei. Deshalb die deutschen Wörter für die Stimme in polnischer Rechtschreibung schreiben („Hojte du niks szpringen baj Autofaren“); in Untertiteln und Blasen steht normales Deutsch. Großbuchstaben und kurze Wörter wie „FIR“ werden buchstabiert, lieber umschreiben („numer fija“). **Stärker (ab Film 10):** jede Aufnahme mit einem echten polnischen Satz beginnen und ihn wegschneiden, Hinweis `[very thick Polish accent, rolled R]`, dazu doppeltes r („Szprringen“, „Torrte“); siehe `hochzeit/regie/familie.txt`. Der Mund folgt ab Film 9 der Lautstärke der Aufnahme (`mund` in `ton/huelle.json`).
 
 ## Sprüche für den ersten Satz
 
-Benutzt: Lampen ausschießen (`klopapier/`), Birne wegballern (`papa/`), Gehirnzellen verabschieden (`baeckerei/`), Leber auf Montage schicken (`fahrstuhl/`), einen reinorgeln (`weihnachten/`).
-Frei: hinter die Binde kippen, Licht ausknipsen, Pegel pflegen, flüssig zu Abend essen, Kehle ölen.
+Benutzt: Lampen ausschießen (`klopapier/`), Birne wegballern (`papa/`), Gehirnzellen verabschieden (`baeckerei/`), Leber auf Montage schicken (`fahrstuhl/`), einen reinorgeln (`weihnachten/`), Licht ausknipsen (`hochzeit/`).
+Frei: hinter die Binde kippen, Pegel pflegen, flüssig zu Abend essen, Kehle ölen.
 
 ## Wenn ein fremdes Lied eingeblendet werden soll (Vorlagen: `baeckerei/`, `fahrstuhl/`)
 

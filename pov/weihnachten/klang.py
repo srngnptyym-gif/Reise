@@ -11,7 +11,9 @@ P = json.load(open(H+'ablauf.json')); M = P['marken']; ST = P['stimme']; SAT = j
 E, D0, A = (int(M[k]) for k in ('satz', 'drop', 'schluss'))
 wt = lambda i, k=0: ST[i]+SAT[i]['w'][min(k, len(SAT[i]['w'])-1)][1]/BT
 bis = lambda i: ST[i]+SAT[i]['d']/BT
-def laden(i): a, s = sf.read(H+f'ton/satz/{i}.wav'); return librosa.resample(a, orig_sr=s, target_sr=SR) if s != SR else a
+def laden(i):
+    a, s = sf.read(H+f'ton/satz/{i}.wav'); a = librosa.resample(a, orig_sr=s, target_sr=SR) if s != SR else a
+    return a
 # ---------- Stimmen
 sprech, chor = Spur(N), Spur(N); st = {}; LAUT = {'n01': 1.15, 'n02': 1.15, 'n03': 1.15, 'n04': 1.15, 'm01': 1.12, 'm02': 1.15, 'm03': 1.15, 'm04': 1.15, 'b01': 1.18, 'b02': 1.15, 'b03': 1.12, 'p01': 1.16, 'o01': 1.10}
 for i, b in ST.items():

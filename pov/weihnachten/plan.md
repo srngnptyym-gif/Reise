@@ -21,4 +21,5 @@ Fertig gebaut, wartet auf 8:00 Uhr. Schicken: `weihnachten/film-ohne-musik.mp4` 
 - Liedzeiten: Lied beginnt bei 11,48 s, Sprung bei 13,03 s, Bass bei 14,58 s, Schlussschlag bei 33,16 s, Filmende 51,0 s (155 Schläge/min, gleiche Zeiten wie Film 7 und 8).
 - Credits: rund 474.
 - Dazu sagen: Das Wort „Shem“ und Drogen kommen bewusst nirgends vor, damit TikTok nichts sperrt; man sieht es an Augen, Zähneknirschen und Verhalten. Nach Akzent und neuem Look fragen.
-- Fehlen die MP4 (nicht im Git): `cd pov && npm install`, `ton/satz/` mit `aufnahme.py` neu schneiden (Aufnahmen liegen in `ton/neu/`), `klang.py`, `node bau/bilder.js weihnachten weihnachten/bilder 4` (rund 9 Minuten), `bash bau/film.sh weihnachten`.
+- Geprüft: 1530 Bilder, freier Platz 11,48–33,15 s wirklich still, alle Sätze verständlich, keine Stimme im Lied.
+- Fehlen die MP4 (nicht im Git, rund 20 Minuten): `cd pov && npm install`, `bash bau/einrichten.sh <werkzeugordner>`, `aufnahme.py <werkzeugordner>` (schneidet nur, Aufnahmen liegen bezahlt in `ton/neu/`), `klang.py`, `node bau/bilder.js weihnachten weihnachten/bilder 4` (rund 9 Minuten), `bash bau/film.sh weihnachten`.

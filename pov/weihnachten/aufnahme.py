@@ -7,7 +7,7 @@ import sys, os, json, subprocess, numpy as np, soundfile as sf, librosa, sherpa_
 H = os.path.dirname(os.path.abspath(__file__))+'/'; A = sys.argv[1].rstrip('/')+'/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/'
 SCHNITT = {'n01': ('F', [(.12, 3.15)], 0, 1.28, 1), 'n02': ('F', [(5.17, 6.39)], 0, 1.18, 1), 'n03': ('F', [(7.09, 9.42)], 0, 1.26, 1), 'n04': ('F', [(10.53, 11.16), (12.19, 14.21)], .34, 1.15, 1), 'h01': ('C', [(7.71, 8.17), (8.92, 9.62)], .10, 1, 1),
  'm01': ('M', [(1.01, 2.37)], 0, 1.08, 1), 'm02': ('M', [(3.64, 5.42), (5.50, 6.81)], .04, 1.22, 1), 'm03': ('M', [(7.94, 9.73)], 0, 1.08, 1), 'm04': ('M', [(11.18, 12.82)], 0, 1.08, 1),
- 'b01': ('B', [(.05, 1.07), (1.96, 2.86)], .05, 1.18, 1), 'b02': ('B', [(3.94, 5.26)], 0, 1.08, 1), 'b03': ('B', [(6.60, 7.33)], 0, 1, 1), 'p01': ('P', [(.16, 2.10), (2.42, 3.24)], .22, 1.10, 1), 'o01': ('O', [(.06, 2.85)], 0, 1.06, 1)}
+ 'b01': ('B', [(.05, 1.07), (1.96, 2.86)], .05, 1.18, 1), 'b02': ('B', [(3.94, 5.26)], 0, 1.08, 1), 'b03': ('B', [(6.42, 6.55), (6.73, 7.33)], .075, 1, 1), 'p01': ('P', [(.16, 2.10), (2.42, 3.24)], .22, 1.10, 1), 'o01': ('O', [(.06, 2.85)], 0, 1.06, 1)}
 # Wortzeiten von Hand, wo die Erkennung Wörter zusammenzieht oder trennt
 FEST = {'h01': [0, .56], 'o01': [.07, .30, 1.75, 1.98]}
 asr = so.OfflineRecognizer.from_transducer(encoder=A+'encoder.int8.onnx', decoder=A+'decoder.int8.onnx', joiner=A+'joiner.int8.onnx', tokens=A+'tokens.txt', model_type='nemo_transducer', num_threads=4)

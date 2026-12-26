@@ -13,3 +13,10 @@ Das Pulver auf dem Tisch ist nie zu sehen („Man muss ja das Pulver nicht sehen
 ## Bauen
 Wie Film 10, dazu `stil/kueche.js`: Küche, Herd (hüpft, Klappe, Topf), Küchentisch, Mehlsack, Teig, Kekse (einzeln und als Menge), Blech, Mehlwolke, weiße Nase für jede Figur (`weissnase`), Polizist. Mehlstaub auf allen Knet-Materialien: `bestaube(gruppe, 0..1)` (neuer Wert `uMehl` in `stil/knete.js`, 0 = aus, frühere Filme unverändert).
 Reihenfolge wie in `bau/ABLAUF.md`. Aufnahmen: 434 Credits, fertig, nicht noch einmal bezahlen.
+
+## Stand (26.12.2026, abends)
+Geschickt am 26.12.2026, Rückmeldung offen. Geschickt wurden: `backen/film-ohne-musik.mp4` (freier Platz für das eigene Lied), `backen/film.mp4` (eigene Musik), `backen/titelbild.jpg`, Text aus `beschreibung.txt`.
+- Liedzeiten: Lied beginnt bei 11,48 s, Sprung bei 13,03 s, Bass bei 14,58 s, Schlussschlag bei 33,16 s, Filmende 52,7 s (155 Schläge/min, gleiche Zeiten wie Film 7 bis 10).
+- Credits: 434. Eigene Musik: b-Moll, Donk und Töpfe.
+- Geprüft: 1582 Bilder, freier Platz im Lied wirklich still, alle Sätze zu verstehen („Schuppen“ und „Puder … zucker“ am besten mit Sprechblase), keine Stimme im Lied, kein Flackern.
+- Fehlen die MP4 (nicht im Git, rund 20 Minuten): `cd pov && npm install`, `bash bau/einrichten.sh <werkzeugordner>`, `aufnahme.py <werkzeugordner>` (schneidet nur, Aufnahmen liegen bezahlt in `ton/neu/`), `klang.py`, `node bau/bilder.js backen backen/bilder 4` (rund 13 Minuten), `bash bau/film.sh backen`.

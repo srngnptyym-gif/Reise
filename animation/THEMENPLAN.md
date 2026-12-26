@@ -17,7 +17,7 @@ Akten 001 (Radium Girls) und 002 (Tanzwut) sind im alten Stil erschienen, der Mo
 | 007 | Zweiter Weltkrieg | Das Attentat vom 20. Juli 1944 | DIE BOMBE / UNTER HITLERS TISCH | fertig am 25.12.2026 im Kino-Format, Anfang mit WTF-Moment (zerfetzte Hose) direkt vor dem Drop, Ordner `filme/007_attentat` |
 | 008 | Täter | Flucht aus Alcatraz | KLOPAPIER / DIE FLUCHT AUS ALCATRAZ | fertig am 25.12.2026 (abends vorgezogen, Kurzfassung mit rund 40 s auf Wunsch des Nutzers), Ordner `filme/008_alcatraz` |
 | 025 | Düsterer Fakt | Ritterschlacht: Richard III. bei Bosworth 1485 | RICHARD III. / 9 HIEBE IN DEN SCHÄDEL | fertig am 26.12.2026 (morgens, vom Nutzer bestellt), Ordner `filme/025_richard`. Zwei Fassungen, mit und ohne Musik |
-| 009 | Katastrophe | Tschernobyl: die Nacht im Kontrollraum | WIE EIN TEST 1986 / TSCHERNOBYL ZERSTÖRTE | offen |
+| 009 | Katastrophe | Tschernobyl: die Nacht im Kontrollraum | TSCHERNOBYL / DER FALSCHE KNOPF | fertig am 26.12.2026 (mittags), Ordner `filme/009_tschernobyl`. Zwei Fassungen, mit und ohne Musik |
 | 010 | Erster Weltkrieg | Sarajevo: das falsch abgebogene Auto | WIE EIN FALSCHER WEG 1914 / ZUM WELTKRIEG FÜHRTE | offen |
 | 011 | Was wäre, wenn | Der Asteroid verfehlt die Dinosaurier | WAS WÄRE, WENN / DIE DINOS ÜBERLEBT HÄTTEN | offen |
 | 012 | DDR | Flucht im selbst genähten Heißluftballon | WIE ZWEI FAMILIEN 1979 / AUS DER DDR FLOGEN | offen |

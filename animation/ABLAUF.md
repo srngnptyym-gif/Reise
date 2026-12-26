@@ -109,7 +109,14 @@ Anlass: Der Nutzer hat am 24.12.2026 drei Videos geschickt („So Videos gehen m
 - Kosten: rund 45 Credits je Film statt rund 500.
 - Zurück zum Format mit durchgehender Stimme: `kino` weglassen, alles andere in diesem Dokument gilt dann wie beschrieben. Weitere Schalter ohne `kino`: `eigen: 1` blendet gesprochene Untertitel in einer Szene aus, `fest: 1` lässt den Szenenanfang ungerastet.
 
-## Puppen-Look und zwei Fassungen (nur Ritterfilm 025, ob es so bleibt, entscheidet der Nutzer)
+## Puppen-Look und zwei Fassungen: Standard für ALLE Filme seit 26.12.2026
+
+Nutzer am 26.12.2026 auf die Frage, ob auch Tschernobyl die neuen Puppenfiguren und zwei Fassungen (mit und ohne Musik) bekommen soll: „Ja mach das jetzt immer so“. Dieser Abschnitt geht vor, wo ältere Abschnitte etwas anderes sagen (Erkennungsmusik `erkennung.py`, Tanzen, Hüpfen der Buchstaben, durchgehende Stimme).
+
+- **So anfangen:** `film.html`, `pausen.json` und den Aufbau aus `filme/009_tschernobyl` kopieren, nicht aus der Vorlage. Bühne und Helfer (`hint`, `kam`, `akt`, `schl`, `ruck`, `kegel`, `schicht`, Staub, Qualm, Feuerfunken) liegen jetzt in `gemeinsam/puppenbuehne.js`, im Filmordner stehen nur noch eigene Schauplätze (`js/orte.js`) und Szenen (`js/szenen.js`).
+- **Menschen von heute oder aus dem 20. Jahrhundert:** `pritter(g, { wams, hose, kragen, hautHand: 1, kopf })`. `beine: 0` nur, wenn der Unterkörper hinter etwas steht, sonst endet die Figur sichtbar in der Luft.
+- **Untertitel:** um y 1250 bis 1350. Dort keine Linien, Fahrbahnstreifen oder hellen Kanten ins Bild legen.
+- **Zeit:** ganzer Film mit 42 Bildern am 26.12.2026 in rund 20 Minuten.
 
 Nutzer in der Nacht zum 26.12.2026 zu mehreren viralen Videos: „Mach das genau wie bei den Videos Animation Figuren und so weiter“, dazu „Mach 2 Versionen von den Film jetzt mit und ohne Musik“ und „ich verwende dann den Sound auf TikTok“.
 

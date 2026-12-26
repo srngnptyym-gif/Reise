@@ -14,3 +14,10 @@ Eltern schimpfen und tanzen nie, Oma und Braut dürfen mitspringen. Niemand wird
 
 ## Bauen
 Wie Film 9, dazu `stil/saal.js`: Festsaal, Tanzfläche, Torte (`wippe` schiebt sie schief), Tortenhaufen, DJ-Pult, Brautpaar, Festkleidung für die Familie. Reihenfolge wie in `bau/ABLAUF.md`. Aufnahmen: 522 Credits, fertig, nicht noch einmal bezahlen.
+
+## Stand (26.12.2026, mittags)
+Geschickt am 26.12.2026 kurz vor 12 Uhr deutscher Zeit (eine Stunde früher als bestellt), Rückmeldung offen. Geschickt wurden: `hochzeit/film-ohne-musik.mp4` (freier Platz für das eigene Lied), `hochzeit/film.mp4` (eigene Musik), `hochzeit/titelbild.jpg`, Text aus `beschreibung.txt`.
+- Liedzeiten: Lied beginnt bei 11,48 s, Sprung bei 13,03 s, Bass bei 14,58 s, Schlussschlag bei 33,16 s, Filmende 51,1 s (155 Schläge/min, gleiche Zeiten wie Film 7 bis 9).
+- Credits: 522. Eigene Musik: fis-Moll, im Intro und am Schluss der Hochzeitsmarsch von Wagner (1850, gemeinfrei) selbst eingespielt.
+- Geprüft: 1534 Bilder, freier Platz 11,49–33,15 s wirklich still, alle Sätze verständlich, keine Stimme im Lied. Die am stärksten gefärbten Sätze („Vorfreude“, „Ich hole neue Kuchen“, „Jetzt ich heiraten“) versteht man mit der Sprechblase.
+- Fehlen die MP4 (nicht im Git, rund 15 Minuten): `cd pov && npm install`, `bash bau/einrichten.sh <werkzeugordner>`, `aufnahme.py <werkzeugordner>` (schneidet nur, Aufnahmen liegen bezahlt in `ton/neu/`), `klang.py`, `node bau/bilder.js hochzeit hochzeit/bilder 4` (rund 10 Minuten), `bash bau/film.sh hochzeit`.

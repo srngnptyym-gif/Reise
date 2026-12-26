@@ -21,7 +21,7 @@ for z in saetze:
     aus.append(dict(id=z["id"], t=z["t"], k=z["k"], von=z["von"], bis=z["bis"], film=round(t, 3), tempo=f, a=um(z["a"]), b=um(z["b"]),
                     w=[[w, um(a), um(b)] for w, a, b in z["w"]]))
     t += (z["bis"] - z["von"]) / f + P["nach"].get(z["id"], 0)
-dauer = round(P.get("dauer") or aus[-1]["b"] + P["ende"], 2); KOPF = dict(dauer=dauer, **({"bpm": BPM} if BPM else {}), **{k: P[k] for k in ("takt0", "stille", "stimme_db", "kino") if k in P})       # dauer: feste Länge für Filme mit stummem Hauptteil, takt0: Raster verschieben, stille: [[von, bis]] ganz ohne Ton, stimme_db: Stimme lauter
+dauer = round(P.get("dauer") or aus[-1]["b"] + P["ende"], 2); KOPF = dict(dauer=dauer, **({"bpm": BPM} if BPM else {}), **{k: P[k] for k in ("takt0", "stille", "stimme_db", "kino", "stil") if k in P})       # dauer: feste Länge für Filme mit stummem Hauptteil, takt0: Raster verschieben, stille: [[von, bis]] ganz ohne Ton, stimme_db: Stimme lauter
 json.dump(dict(**KOPF, saetze=aus), open("ton/zeit.json", "w"), ensure_ascii=False, indent=0)
 open("js/zeit.js", "w").write("const ZEIT=" + json.dumps(dict(**KOPF, saetze=aus), ensure_ascii=False) + ";\n")
 for z in aus: print(f'{z["a"]:6.2f}-{z["b"]:6.2f} {z["id"]:12} {z["t"]}')

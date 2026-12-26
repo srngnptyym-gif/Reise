@@ -1,7 +1,7 @@
 """Musik „Uhrwerk“: harter Techno im Aufbau der viralen Vorbilder (Nutzer am 26.12.2026: „Mach möglichst genau die gleiche Melodie Bass Geschwindigkeit und alles“).
 
 Wie im Vorbild sind Tempo (136), Tonart (d-Moll), Aufbau, Geigenklang mit gleitenden Tönen, tickende Uhr, Bassdrum bei 50 Hz und die Lautheit der Bänder. Die Melodie ist eine eigene: ihr Kopf F E F D E C D ist der
-Totengesang „Dies irae“ aus dem 13. Jahrhundert (gemeinfrei), der Rest ist neu geschrieben. Die fremde Melodie Ton für Ton zu übernehmen geht nicht, sie gehört dem anderen Kanal.
+Totengesang „Dies irae“ aus dem 13. Jahrhundert (gemeinfrei), der Rest ist neu geschrieben. Die fremde Melodie (auf TikTok als „Radium Girls“ bekannt) ist nicht übernommen.
 Ablauf in Schlägen zu 60/136 s: 0 Melodie allein, 10,5 leise, 12 Drop (5,29 s), 76 kurze Pause mit Zug nach oben, 80 Melodie eine Oktave höher, 112 zweite Pause, 120 alles, 144 Ausklang ohne Beat, 152 Ende (67,06 s).
 Benutzen: in klang_szenen.py  exec(open("../../gemeinsam/uhrwerk.py").read()); uhrwerk()   mit "bpm": 136, ohne takt0, dauer 67.06.
 """

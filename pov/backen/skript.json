@@ -2,14 +2,14 @@
  "titel": "Nix springen beim Backen",
  "sprecher": {
   "M": {"stimme": "ElevenLabs Paula (Stimme aus Polen), eleven_v4, deutscher Text in polnischer Lautschrift", "rolle": "Mama"},
-  "B": {"stimme": "ElevenLabs Bartlomiej (Stimme aus Polen), eleven_v4, deutscher Text in polnischer Lautschrift", "rolle": "Bartek, das bist du, 32"},
+  "B": {"stimme": "ElevenLabs Bartlomiej (Stimme aus Polen), eleven_v4, deutscher Text in polnischer Lautschrift", "rolle": "Patryk, das bist du, 32"},
   "P": {"stimme": "ElevenLabs Niko (Slavic Comedy Accent), eleven_v4, deutscher Text in polnischer Lautschrift", "rolle": "Papa"},
   "O": {"stimme": "ElevenLabs Babcia Bożenka (Stimme aus Polen), eleven_v4, deutscher Text in polnischer Lautschrift", "rolle": "Oma"},
   "S": {"stimme": "ElevenLabs Rupert, eleven_v4", "rolle": "Polizist"},
   "C": {"stimme": "ElevenLabs Finn, eleven_v4 (Aufnahme aus cabrio/)", "rolle": "Chor, nur in der Fassung mit eigener Musik"}
  },
  "saetze": [
-  {"id": "m01", "s": "M", "t": "Bartek! Was ist an deine Nase?"},
+  {"id": "m01", "s": "M", "t": "Patryk! Was ist an deine Nase?"},
   {"id": "b01", "s": "B", "t": "Puderzucker, Mama!"},
   {"id": "m02", "s": "M", "t": "Wir haben gar keine Puderzucker!"},
   {"id": "m03", "s": "M", "t": "Heute du nix springen! Mehl ist offen!"},

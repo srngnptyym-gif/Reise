@@ -202,7 +202,7 @@ for i, b in [(c[1], c[0]) for c in P['chor']]:
 # ---------- Mischung
 duck = np.ones(N+SR*4)
 for t in kicks: i = int(t*SR); n = int(.19*SR); u = np.linspace(0, 1, n); duck[i:i+n] = np.minimum(duck[i:i+n], .15+.85*u**1.3)
-D = duck[:, None]; sp = np.clip(pegel(sprech.b)/.18, 0, 1)
+D = duck[:, None]; sp = np.clip(pegel(sprech.b)/.18, 0, 1); vz = int(.10*SR); sp = np.maximum(sp, np.r_[sp[vz:], np.zeros(vz)])      # die Musik weicht 0,1 s vor jedem Satz, damit das P am Anfang frei steht
 def band(q, filter_):
     mus = np.zeros((N+SR*4, 2))
     def plus(x, g): m = min(len(x), len(mus)); mus[:m] += x[:m]*g

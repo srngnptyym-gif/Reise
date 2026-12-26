@@ -13,7 +13,7 @@ nie Drogen, Alkohol oder Konsum, auch nicht in Caption und Hashtags. Alle Figure
 3. Aufnahmen nach `ton/neu/`, `aufnahme.py <werkzeug> liste`, SCHNITT eintragen, `aufnahme.py <werkzeug>`.
 4. `zeitplan.py` (PLAN: Reihenfolge und Pausen) → `ablauf.json`.
 5. `szenen.js`: Szenen je Marke. Figuren `stil/typen.js` (neu, ab `papa/`; `stil/leute.js` nur für den Klopapier-Film), klares Bild mit `uKlar = 1`, Haus und Garten `stil/haus.js`, Straße und Wohnzimmer bei Nacht `stil/nacht.js`, Bäckerei und Brote `stil/laden.js`, Aufzug, Büro und Dach `stil/aufzug.js`, Cabrio, Wohnstraße am Tag, Imbiss und Kita `stil/cabrio.js`, Freibad mit Becken, Zehner, Liegen, Wasserfontäne und Musikbox `stil/freibad.js`. Ab Film 9 stattdessen die Knet-Module (siehe oben). Sprechblasen unter das Kinn, nie über Augen oder Mund. Prüfbilder: `bash bau/blaetter.sh <film> a 2 21 76.5`.
-6. `klang.py`: eigenes Stück (andere Tonart, andere Melodie als bisher; benutzt: f, g-Moll, f-Moll, a-Moll als Humpa-Tekk, a-Moll als Jumpstyle mit 155, d-Moll harmonisch als Polka mit Donk-Bass und 155, c-Moll als Pump-House mit Orgelbass und 155, e-Moll als Hands-Up mit Steel Drum und 155, h-Moll als Schellen-Hardbass mit Akkordeon, Glockenspiel und 155, fis-Moll als Disco-Polo-Hardbass mit Pumpbass, Akkordeon und 155) und Geräusche; darf kein `LEISE` oder `UEBERLAPPT` melden.
+6. `klang.py`: eigenes Stück (andere Tonart, andere Melodie als bisher; benutzt: f, g-Moll, f-Moll, a-Moll als Humpa-Tekk, a-Moll als Jumpstyle mit 155, d-Moll harmonisch als Polka mit Donk-Bass und 155, c-Moll als Pump-House mit Orgelbass und 155, e-Moll als Hands-Up mit Steel Drum und 155, h-Moll als Schellen-Hardbass mit Akkordeon, Glockenspiel und 155, fis-Moll als Disco-Polo-Hardbass mit Pumpbass, Akkordeon und 155, b-Moll als Küchen-Hardbass mit Donk, Töpfen und 155) und Geräusche; darf kein `LEISE` oder `UEBERLAPPT` melden.
 7. `node bau/bilder.js <film> <film>/bilder 4` (rund 6 Minuten, im Hintergrund), nur einzelne Stellen neu: letztes Argument `52-57,212-221`.
 8. `bash bau/film.sh <film>`, `python bau/pruefen.py <film> <werkzeug>`, Bilder mit `bau/blatt.sh` ansehen.
 9. `window.titelbild` + `node bau/titel.js <film> <film>/titelbild.jpg`, `beschreibung.txt` (zwei kurze Zeilen, fünf Hashtags), Tabelle in `README.md`.
@@ -26,7 +26,7 @@ nie Drogen, Alkohol oder Konsum, auch nicht in Caption und Hashtags. Alle Figure
 | Erzähler und „du“ (immer) | Finn | `6n4YmXLiuP4C7cZqYOJl` |
 | lauter, fröhlicher Mann | Rumble Rufus | `6H3bSMYtaOIq4PGDaXum` |
 | alter Mann | Opa Johann | `R3XXDwKMU2YHwBcuYUH3` |
-| strenger Mann | Rupert | `89gcX1AeMGgcsN8ypHLu` |
+| strenger Mann, Polizist | Rupert | `89gcX1AeMGgcsN8ypHLu` |
 | Mann, der schreit, Papa | Helmut | `OwYx4Jd2f6DQax9m8SVa` |
 | wütende Mama, strenge Bäckerin | Klara (Angry and Powerful) | `vPFocGjG5CEBbSByU2UY` |
 | Mama mit polnischem Akzent | Paula (Polin) | `d6HbSxCEp91Je5dgMDY2` |
@@ -40,7 +40,7 @@ nie Drogen, Alkohol oder Konsum, auch nicht in Caption und Hashtags. Alle Figure
 
 ## Sprüche für den ersten Satz
 
-Benutzt: Lampen ausschießen (`klopapier/`), Birne wegballern (`papa/`), Gehirnzellen verabschieden (`baeckerei/`), Leber auf Montage schicken (`fahrstuhl/`), einen reinorgeln (`weihnachten/`), Licht ausknipsen (`hochzeit/`).
+Benutzt: Lampen ausschießen (`klopapier/`), Birne wegballern (`papa/`), Gehirnzellen verabschieden (`baeckerei/`), Leber auf Montage schicken (`fahrstuhl/`), einen reinorgeln (`weihnachten/`), Licht ausknipsen (`hochzeit/`). `backen/` fängt auf Wunsch ohne Spruch und ohne Erzähler an.
 Frei: hinter die Binde kippen, Pegel pflegen, flüssig zu Abend essen, Kehle ölen.
 
 ## Wenn ein fremdes Lied eingeblendet werden soll (Vorlagen: `baeckerei/`, `fahrstuhl/`)

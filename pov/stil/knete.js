@@ -20,6 +20,7 @@ export function knet(farbe, o = {}) {
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vOb; varying vec3 vOn;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvOb = position; vOn = normal;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vOb; varying vec3 vOn; uniform float uRand, uHaut;\n' + (o.kopfcode || '')).replace('#include <lights_physical_pars_fragment>', LICHT)
       .replace('#include <color_fragment>', '#include <color_fragment>\nfloat rauPlus = 0.;\n' + (o.farbcode || '')).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = clamp(roughnessFactor + rauPlus, .04, 1.);')
+      .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\nreflectedLight.directSpecular = min(reflectedLight.directSpecular, vec3(3.))*smoothstep(.02, .16, saturate(dot(normal, normalize(vViewPosition))));')      // sonst blitzen einzelne Randpunkte weiß
       .replace('#include <opaque_fragment>', (o.endcode || '') + 'float kante = pow(1. - saturate(dot(normal, normalize(vViewPosition))), 2.6);\noutgoingLight += diffuseColor.rgb*(kante*uRand + vec3(.16,.045,.03)*uHaut);\n#include <opaque_fragment>'); };
   m.customProgramCacheKey = () => (o.kopfcode || '') + (o.farbcode || '') + (o.endcode || ''); return m;
 }

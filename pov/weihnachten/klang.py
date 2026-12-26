@@ -70,7 +70,7 @@ def lauf(a):
         elif hell: EI['prc'].add(SCH[(s//2) % 4], t, .16, .3)
         EI['prc'].add(CH, t, (.04, .09, .11, .12)[s4], -.25)
         if k in L:
-            m = G+24+L[k]; d = .24 if s16 in (0, 8) and not voll else .14; x = akk(m, d, -1.5 if s16 in (0, 8) else 0.); EI['syn'].add(x, t, .52 if not voll else .46); EI['syn'].add(leit(m, d*.8), t, .22 if not voll else .34, .12); EI['syn'].add(x, t+BT*.75, .10, .55); EI['syn'].add(x, t+BT*1.5, .05, -.55)
+            m = G+24+L[k]; d = .24 if s16 in (0, 8) and not voll else .14; x = akk(m, d, -1.5 if s16 in (0, 8) else 0.); EI['syn'].add(x, t, .74 if not voll else .54); EI['syn'].add(leit(m, d*.8), t, .36 if not voll else .40, .12); EI['syn'].add(x, t+BT*.75, .10, .55); EI['syn'].add(x, t+BT*1.5, .05, -.55)
             if hell: EI['syn'].add(glocke(m+(24 if not voll else 12), .7), t, .20, -.25); EI['syn'].add(akk(m+(3 if (L[k]+3) % 12 in (0, 2, 3, 5, 7, 8, 10) else 4), d), t, .17, -.35)
             if voll: EI['syn'].add(leit(m-12, d), t, .22, -.3)
         if hell and s16 in (0, 3, 6, 10, 12, 14): EI['prc'].add(trommel((277, 370, 247, 330)[(s16//3) % 4], .045), t, .18, (-.5, .5)[s % 2])
@@ -180,10 +180,10 @@ e_(knarzen(.4, 80), M['reden']+3.2, .55, -.4); e_(knarzen(.3, 70), M['reden']+4.
 e_(baumkrach(), M['faellt']+1.2, 1.15); e_(boom(1.3), M['faellt']+1.2, .6); [e_(porzellan(1., 80+q), M['faellt']+2.0+q*.4, .4, (-.5, .5)[q % 2]) for q in range(4)]; e_(funkel((95, 98, 102)), M['faellt']+2.3, .3); e_(klack(1.4), A-.02, .7)
 # Danach (beide Fassungen): Stecker, Nadeln rieseln, Schimpfen, Kreide, Oma hüpft, Baum vier kippt
 g_(klack(1.5), A+.02, .7); g_(rauschen(.18, 3000, 300, .8, .02, .1, 61), A+.05, .30); [g_(porzellan(.8, 90+q), A+.75+q*.42, .22/(1+.4*q), (-.4, .4)[q % 2]) for q in range(3)]; [g_(rauschen(.7, 3500, 6500, .5, .3, .4, 70+q), M['schimpf']+q*2.6, .035) for q in range(6)]
-g_(boom(.8), wt('m03', 2)-.05, .30); g_(porzellan(.8, 97), M['nix']+.1, .20, .3); g_(boom(.8), wt('m04', 3)-.05, .34); g_(glocke(98, 1.2), M['doch']+.12, .18, .2); g_(mahlen(.35, 21), bis('b03')+.05, .22); g_(knarzen(.30, 130), M['vier']+.05, .16)
+g_(boom(.8), wt('m03', 2)-.05, .30); g_(porzellan(.8, 97), M['nix']+.1, .20, .3); g_(boom(.8), wt('m04', 3)-.05, .34); g_(glocke(98, .5), M['doch']-.55, .10, .2); g_(mahlen(.35, 21), bis('b03')+.22, .22); g_(knarzen(.30, 130), M['vier']+.05, .16)
 g_(strich(.16), wt('p01', 3)+.35, .75, .1); g_(klack(.7), wt('p01', 3)+.35, .16); hops = [q/.8 for q in range(int(M['undoma']*.8)+1, int(P['ende']*.8)+1)]
 [g_(feder_(170+24*(q % 3), .40), b, .20 if b < M['nuechtern'] else .30, .25) for q, b in enumerate(hops) if b < P['ende']-.4]; [g_(porzellan(.9, 100+q), b+.06, .16, -.2) for q, b in enumerate(hops) if M['nuechtern'] < b < P['ende']-.4]
-g_(funkel((90, 95, 98)), M['wackelt']+.1, .20, -.3); g_(knarzen(.8, 95), M['wackelt']+1.0, .42, -.4); g_(knarzen(.9, 78), M['wackelt']+3.0, .55, -.4); g_(rutsch(84, 60, .75), M['wackelt']+3.7, .22, -.3)
+g_(funkel((90, 95, 98)), M['wackelt']+.1, .20, -.3); g_(knarzen(.8, 95), M['wackelt']+1.0, .70, -.4); g_(knarzen(.9, 78), M['wackelt']+3.0, .95, -.4); g_(rutsch(84, 60, .75), M['wackelt']+3.7, .40, -.3)
 # ---------- Chor (nur eigene Fassung)
 TON = {'h01': [(0, 59), (.42, 66), (.62, 64), (.80, 59)]}
 for i, b in [(c[1], c[0]) for c in P['chor']]:

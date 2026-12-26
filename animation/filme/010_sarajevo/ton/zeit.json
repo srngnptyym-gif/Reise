@@ -1,0 +1,89 @@
+{
+"dauer": 67.06,
+"bpm": 136,
+"stimme_db": 5,
+"kino": 1,
+"stil": 2,
+"saetze": [
+{
+"id": "abbiegen",
+"t": "Dieser Fahrer bog falsch ab.",
+"k": [
+"falsch"
+],
+"von": 0.0,
+"bis": 2.25,
+"film": 0.03,
+"tempo": 1.1,
+"a": 0.03,
+"b": 1.666,
+"w": [
+[
+"Dieser",
+0.03,
+0.285
+],
+[
+"Fahrer",
+0.321,
+0.721
+],
+[
+"bog",
+0.757,
+1.012
+],
+[
+"falsch",
+1.121,
+1.448
+],
+[
+"ab.",
+1.557,
+1.666
+]
+]
+},
+{
+"id": "weltkrieg",
+"t": "Einen Monat später war Weltkrieg.",
+"k": [
+"Weltkrieg"
+],
+"von": 2.25,
+"bis": 4.64,
+"film": 2.075,
+"tempo": 1.1,
+"a": 2.066,
+"b": 3.994,
+"w": [
+[
+"Einen",
+2.066,
+2.321
+],
+[
+"Monat",
+2.357,
+2.685
+],
+[
+"später",
+2.721,
+3.048
+],
+[
+"war",
+3.157,
+3.266
+],
+[
+"Weltkrieg.",
+3.375,
+3.994
+]
+]
+}
+]
+}

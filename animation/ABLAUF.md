@@ -113,7 +113,9 @@ Anlass: Der Nutzer hat am 24.12.2026 drei Videos geschickt („So Videos gehen m
 
 Nutzer am 26.12.2026 auf die Frage, ob auch Tschernobyl die neuen Puppenfiguren und zwei Fassungen (mit und ohne Musik) bekommen soll: „Ja mach das jetzt immer so“. Dieser Abschnitt geht vor, wo ältere Abschnitte etwas anderes sagen (Erkennungsmusik `erkennung.py`, Tanzen, Hüpfen der Buchstaben, durchgehende Stimme).
 
-- **So anfangen:** `film.html`, `pausen.json` und den Aufbau aus `filme/009_tschernobyl` kopieren, nicht aus der Vorlage. Bühne und Helfer (`hint`, `kam`, `akt`, `schl`, `ruck`, `kegel`, `schicht`, Staub, Qualm, Feuerfunken) liegen jetzt in `gemeinsam/puppenbuehne.js`, im Filmordner stehen nur noch eigene Schauplätze (`js/orte.js`) und Szenen (`js/szenen.js`).
+- **So anfangen:** `film.html`, `pausen.json` und den Aufbau aus `filme/010_sarajevo` kopieren, nicht aus der Vorlage. Bühne und Helfer (`hint`, `kam`, `akt`, `schl`, `ruck`, `kegel`, `schicht`, Staub, Qualm, Feuerfunken) liegen jetzt in `gemeinsam/puppenbuehne.js`, im Filmordner stehen nur noch eigene Schauplätze (`js/orte.js`) und Szenen (`js/szenen.js`).
+- **Dinge zum Wiederverwenden:** `gemeinsam/puppendinge.js` (zeigende Hand, Uhr, Schattenriss, Feuerball, Kerze, Krawatte, Volk, Schweiß). Nach `puppenbuehne.js` laden, aber nicht bei Film 009, der hat sie im eigenen Ordner. Handschuhe: `handHaut` bei `pritter`.
+- **Häufige Bildfehler vorher vermeiden:** Hält eine Figur etwas, die Hand nicht doppelt zeichnen (`griff: [null, 0]` und die zweite Hand genau darüber). Sitzende brauchen vorn eine Wagenseite oder einen Tisch, sonst schwebt der Rumpf. Hintergründe höchstens um 290 verschieben, sonst wird der Rand schwarz. Wichtiges endet über y 1200, darunter steht der Untertitel.
 - **Menschen von heute oder aus dem 20. Jahrhundert:** `pritter(g, { wams, hose, kragen, hautHand: 1, kopf })`. `beine: 0` nur, wenn der Unterkörper hinter etwas steht, sonst endet die Figur sichtbar in der Luft.
 - **Untertitel:** um y 1250 bis 1350. Dort keine Linien, Fahrbahnstreifen oder hellen Kanten ins Bild legen.
 - **Zeit:** ganzer Film mit 42 Bildern am 26.12.2026 in rund 20 Minuten.

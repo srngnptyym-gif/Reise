@@ -15,3 +15,10 @@ Eltern schimpfen und tanzen nie, Oma darf mitspringen. Niemand wird verletzt ode
 ## Bauen
 Neuer Look: `stil/knete.js` (Bild, Material, Formen, Schrift), `stil/puppe.js` (Figur mit Gesicht, Armen, Beinen), `stil/familie.js` (Bartek, Mama, Papa, Oma, Karpfen), `stil/stube.js` (Wohnzimmer). Nicht mit `stil/stil.js` mischen.
 Reihenfolge wie in `bau/ABLAUF.md`: `aufnahme.py` → `zeitplan.py` → `klang.py` → `bau/bilder.js` → `bau/film.sh` → `bau/pruefen.py` → `bau/titel.js`. Aufnahmen: rund 474 Credits, fertig, nicht noch einmal bezahlen.
+
+## Stand (26.12.2026, nachts)
+Fertig gebaut, wartet auf 8:00 Uhr. Schicken: `weihnachten/film-ohne-musik.mp4` (freier Platz für das eigene Lied), `weihnachten/film.mp4` (eigene Musik), `weihnachten/titelbild.jpg`, Text aus `beschreibung.txt`.
+- Liedzeiten: Lied beginnt bei 11,48 s, Sprung bei 13,03 s, Bass bei 14,58 s, Schlussschlag bei 33,16 s, Filmende 51,0 s (155 Schläge/min, gleiche Zeiten wie Film 7 und 8).
+- Credits: rund 474.
+- Dazu sagen: Das Wort „Shem“ und Drogen kommen bewusst nirgends vor, damit TikTok nichts sperrt; man sieht es an Augen, Zähneknirschen und Verhalten. Nach Akzent und neuem Look fragen.
+- Fehlen die MP4 (nicht im Git): `cd pov && npm install`, `ton/satz/` mit `aufnahme.py` neu schneiden (Aufnahmen liegen in `ton/neu/`), `klang.py`, `node bau/bilder.js weihnachten weihnachten/bilder 4` (rund 9 Minuten), `bash bau/film.sh weihnachten`.

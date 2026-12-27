@@ -216,8 +216,8 @@ def stempel():
     t = T(.30); y = np.sin(2*np.pi*np.cumsum(90+240*np.exp(-t/.008))/SR)*np.exp(-t/.050)*1.3+filt(rng.standard_normal(len(t)), [500, 5200], 'band')*np.exp(-t/.012)*1.1; z = quietsch(420, .09)*.5; p = int(.17*SR); y[p:p+len(z)] += z; return np.tanh(y)
 # Einleitung: Vögel, Kopf fährt über den Tisch, kommt hoch, zieht die Nase hoch; Mama kommt aus der Hütte
 [g_(vogel(q), b, g, p) for q, b, g, p in ((3, .9, .30, -.5), (8, 3.0, .24, .5), (5, 7.2, .16, .5), (11, 13.1, .16, -.5), (14, 17.9, .20, .5), (17, 18.6, .18, -.4))]
-g_(sauger((M['hoch']-.7)*BT), .45, .62); g_(tapp(1), .30, .25); g_(rutsch(60, 88, .34), M['hoch']-.05, .42); g_(feder_(240, .40), M['hoch']+.55, .34); g_(funkel((79, 82, 86, 91)), M['hoch']+.75, .26); g_(schnief(.34, 1), M['nase']-.62, .62, .05); g_(boom(.7), M['hoch']+.10, .30)
-g_(watsche(.7), M['nase']+.02, .14, -.2); g_(mahlen(.30, 5), M['schnee']-.02, .16); g_(funkel((82, 86, 91)), bis('b01')-.45, .22, .2); g_(boom(.8), wt('m02', 1)-.05, .38); g_(kratzer(.22), M['juli']-.12, .26); g_(grille(.36), M['juli']+1.05, .40, .4)
+g_(sauger((M['hoch']-.7)*BT), .45, .62); g_(tapp(1), .30, .25); g_(rutsch(60, 88, .34), M['hoch']-.05, .42); g_(feder_(240, .40), M['hoch']+.55, .34); g_(funkel((79, 82, 86, 91)), M['hoch']+.75, .26); g_(schnief(.28, 1), M['nase']-.84, .55, .05); g_(boom(.7), M['hoch']+.10, .30)
+g_(mahlen(.30, 5), M['schnee']-.02, .16); g_(funkel((82, 86, 91)), bis('b01')-.45, .22, .2); g_(boom(.8), wt('m02', 1)-.05, .38); g_(kratzer(.22), M['juli']-.12, .26); g_(grille(.36), M['juli']+1.05, .40, .4)
 g_(boom(.8), M['verbot']-.03, .32); g_(watsche(.7), M['verbot']+.02, .16); [g_(quietsch(300+50*q, .16), M['verbot']+.4+q, .13, .3) for q in range(3)]; g_(klack(1.6), E-.10, .60)
 # So viel Energie: Finger trommeln immer schneller auf den Tisch, dann hüpft er schon auf der Stelle
 for q in range(14): g_(tapp(q), M['energie']+.15+3.7*(q/14)**.85, .15+.012*q, (-.25, .25)[q % 2])

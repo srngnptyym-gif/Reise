@@ -2,6 +2,7 @@
 import sys, time; sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from mensch import *
 from mathutils.bvhtree import BVHTree
+from karten import karten
 rng = np.random.default_rng(7)
 E1 = 'expression/units/caucasian/'
 GRUND = {'macrodetails/caucasian-female-young': 1, 'macrodetails/universal-female-young-averagemuscle-averageweight': .55, 'macrodetails/universal-female-young-averagemuscle-minweight': .45,
@@ -32,15 +33,22 @@ class Frau(Mensch):
         rot = .8 * (gl((.48, 6.52, 1.15), (.26, .2, .5)) + gl((-.48, 6.52, 1.15), (.26, .2, .5))) + .5 * gl((0, 6.5, 1.6), (.16, .12, .2)); lid = gl((.3, 6.86, 1.2), (.24, .07, .4)) + gl((-.3, 6.86, 1.2), (.24, .07, .4))
         staub = gl((.5, 6.45, 1.1), (.3, .3, .5)) + gl((-.42, 6.6, 1.1), (.3, .25, .5)) + gl((0, 6.6, 1.5), (.14, .3, .3)) + .6 * gl((.1, 6.1, 1.2), (.3, .2, .5)) + .35 * gl((0, 7.1, 1.3), (.5, .2, .5)) + .3
         s.haut = mat('haut', Roughness=.42, Subsurface_Weight=1., Subsurface_Scale=.045, IOR=1.4); n = N(s.haut); n.b.inputs['Subsurface Radius'].default_value = (1, .32, .16)
-        co = n('TexCoord').outputs[3]; A = lambda a: n('Attribute', attribute_name=a).outputs[2]; fl = n('TexNoise', co, Scale=5., Detail=6., Roughness=.6); fe = n('TexNoise', co, Scale=38., Detail=3.)
+        co = n('Attribute', attribute_name='ruhe').outputs[1]; A = lambda a: n('Attribute', attribute_name=a).outputs[2]; fl = n('TexNoise', co, Scale=5., Detail=6., Roughness=.6); fe = n('TexNoise', co, Scale=38., Detail=3.)
         f = n.misch(n.rampe(fl, (.35, (0, 0, 0)), (.68, (1, 1, 1))), (.70, .44, .335), (.63, .355, .262)); f = n.misch(n.rechne('MULTIPLY', n.rampe(fe, (.52, (0, 0, 0)), (.72, (1, 1, 1))), .16), f, (.42, .20, .13))
         f = n.misch(n.rechne('MULTIPLY', A('rot'), .55), f, (.66, .24, .19)); f = n.misch(n.rechne('MULTIPLY', A('lid'), .38), f, (.30, .15, .14)); f = n.misch(n.rechne('MULTIPLY', n.rampe(A('lippe'), (.03, (0, 0, 0)), (.22, (1, 1, 1))), .92), f, (.34, .035, .035))
+        ka = karten(); bi = bpy.data.images.new('karten', ka.shape[1], ka.shape[0], float_buffer=True); bi.colorspace_settings.name = 'Non-Color'; bi.pixels.foreach_set(ka.astype(np.float32).ravel()); bi.update()
+        xyz = n('SeparateXYZ', co); kt = n('TexImage', n('CombineXYZ', n.rechne('MULTIPLY_ADD', xyz.outputs[0], .5, .5), n.rechne('MULTIPLY_ADD', xyz.outputs[2], 1 / 2.3, -5.6 / 2.3), 0.)); kt.image = bi; kt.extension = 'EXTEND'; ks = n('SeparateColor', kt.outputs[0])
+        f = n.misch(n.rechne('MULTIPLY', ks.outputs[1], .62), f, (.33, .135, .07)); f = n.misch(n.rechne('MULTIPLY', ks.outputs[0], .42), f, (.30, .10, .07))
         n.v(f, n.b.inputs['Base Color']); por = n('TexVoronoi', co, Scale=46., feature='F1'); falt = n('TexNoise', co, Scale=24., Detail=6., Roughness=.7)
-        b1 = n('Bump', Strength=.16, Distance=.012); n.v(por, b1.inputs['Height']); b2 = n('Bump', Strength=.22, Distance=.014); n.v(falt, b2.inputs['Height']); n.v(b1.outputs[0], b2.inputs['Normal']); n.v(b2.outputs[0], n.b.inputs['Normal'])
+        b1 = n('Bump', Strength=.16, Distance=.012); n.v(por, b1.inputs['Height']); b2 = n('Bump', Strength=.22, Distance=.014); n.v(falt, b2.inputs['Height']); n.v(b1.outputs[0], b2.inputs['Normal']); b3 = n('Bump', Strength=.75, Distance=.035, invert=True); n.v(ks.outputs[0], b3.inputs['Height']); n.v(b2.outputs[0], b3.inputs['Normal']); n.v(b3.outputs[0], n.b.inputs['Normal'])
         n.v(n.misch(n.rampe(A('lippe'), (.03, (0, 0, 0)), (.22, (1, 1, 1))), n.rampe(fl, (.3, (.36,) * 3), (.7, (.5,) * 3)), (.24, .24, .24)), n.b.inputs['Roughness'])
         s.leuchtstaub(n, co, A('staub'), 62.)
+        st = n.b.inputs['Emission Strength'].links[0].from_socket; s.lipw, s.know = n('Value'), n('Value'); s.lipw.outputs[0].default_value = s.know.outputs[0].default_value = 0
+        lf = n.rechne('MULTIPLY', n.rechne('MULTIPLY', n.rampe(A('lippe'), (.05, (0, 0, 0)), (.32, (1, 1, 1))), n.rampe(n('TexNoise', co, Scale=16., Detail=5.), (.36, (.12,) * 3), (.64, (1, 1, 1)))), s.lipw)
+        n.v(n.rechne('ADD', n.rechne('ADD', st, lf), n.rechne('MULTIPLY', ks.outputs[2], s.know)), n.b.inputs['Emission Strength'])
         k = s.teil('koerper', 'body', s.haut); sub(k, 2); k['idx'] = 0
         for a, w in (('lippe', lip), ('rot', rot), ('lid', lid), ('staub', staub)): attr(k, a, w[:s.nk])
+        k.data.attributes.new('ruhe', 'FLOAT_VECTOR', 'POINT').data.foreach_set('vector', B(v[:s.nk]).astype(np.float32).ravel())
         s.koerper = Teil(k)
         s.bvh = BVHTree.FromPolygons([tuple(p) for p in v[:s.nk]], [[a for a, _ in p] for p in s.f['body']])
         # ---- Augen
@@ -52,7 +60,7 @@ class Frau(Mensch):
     def leuchtstaub(s, n, co, maske, sk):       # feiner Leuchtstaub: nur sichtbar, wenn der Wert 'dunkel' hochgeht
         vo = n('TexVoronoi', co, Scale=sk, feature='F1'); gr = n('TexNoise', co, Scale=sk * .22, Detail=2.); pu = n.rampe(vo, (.0, (1, 1, 1)), (.20, (0, 0, 0))); wo = n('TexNoise', co, Scale=sk * .07, Detail=6., Roughness=.72)
         z = n('SeparateColor', vo.outputs[1]); wahl = n.rampe(z.outputs[0], (.25, (0, 0, 0)), (1., (1, 1, 1))); w = n('Value'); w.outputs[0].default_value = 0; s.werte.append(w)
-        st = n.rechne('MULTIPLY', n.rechne('MULTIPLY', pu, wahl), n.rechne('MULTIPLY', n.rampe(gr, (.36, (.03,) * 3), (.66, (1, 1, 1))), maske)); st = n.rechne('ADD', st, n.rechne('MULTIPLY', n.rechne('MULTIPLY', n.rampe(wo, (.47, (0, 0, 0)), (.74, (1, 1, 1))), maske), .021)); st = n.rechne('MULTIPLY', st, w)
+        st = n.rechne('MULTIPLY', n.rechne('MULTIPLY', pu, wahl), n.rechne('MULTIPLY', n.rampe(gr, (.36, (.03,) * 3), (.66, (1, 1, 1))), maske)); st = n.rechne('ADD', st, n.rechne('MULTIPLY', n.rechne('MULTIPLY', n.rampe(wo, (.47, (0, 0, 0)), (.74, (1, 1, 1))), maske), .008)); st = n.rechne('MULTIPLY', st, w)
         n.b.inputs['Emission Color'].default_value = (*GLUT, 1); n.v(st, n.b.inputs['Emission Strength'])
     def zaehne_bauen(s):
         m = mat('zahn', Roughness=.12, Subsurface_Weight=.4, Subsurface_Scale=.03, Coat_Weight=.5); n = N(m); a = n('Attribute', attribute_name='glut', attribute_type='OBJECT').outputs[2]; co = n('TexCoord').outputs[3]
@@ -79,7 +87,7 @@ class Frau(Mensch):
         wz = v[w[:, 0]] * (1 - r.sum(1))[:, None] + v[w[:, 1]] * r[:, :1] + v[w[:, 2]] * r[:, 1:]; krone = np.array([.0, 7.9, .05]); p = 15; str_ = np.zeros((n, p, 3))
         for i in range(n):
             x = wz[i].copy(); ho, no, _, _ = s.bvh.find_nearest(Vector(x)); no = np.array(no); ra = x - krone; ra[1] = 0; ra /= np.linalg.norm(ra) + 1e-6; az = abs(math.degrees(math.atan2(x[0], x[2] - .25)))
-            pony = glatt((58 - az) / 8) * (x[1] > 7.3); end = 6.22 + .88 * pony + rng.normal(0, .025) + .12 * glatt((az - 120) / 40); off = .05 + .13 * rng.random() ** .8 * (1 - .45 * pony); d = no * .5 + ra * .8; pf = [x.copy()]; lauf = 0
+            pony = glatt((58 - az) / 8) * (x[1] > 7.3); end = 6.22 + 1.0 * pony + rng.normal(0, .045) + .12 * glatt((az - 120) / 40); off = .05 + .13 * rng.random() ** .8 * (1 - .45 * pony); d = no * .5 + ra * .8; pf = [x.copy()]; lauf = 0
             for k in range(90):
                 d = d * .72 + np.array([0, -1, 0]) * .30 + ra * .10 * max(0, 1 - k / 14); d /= np.linalg.norm(d); x = x + d * .035; lauf += .035
                 ho, no, _, dist = s.bvh.find_nearest(Vector(x)); ho, no = np.array(ho), np.array(no); sd = (x - ho) @ no; o = off * min(1, lauf / .22)
@@ -93,20 +101,20 @@ class Frau(Mensch):
         kind[:, :, 1] += (kurz * u)[..., 0] * .4; fl_ = rng.random(N_) < .02; kind[fl_] += (rng.normal(0, .07, (fl_.sum(), 1, 3)) * u ** 1.5); s.haar = (kind, haare('haar', B(kind), hm, .0034, .35))
         bm = haarfarbe((.045, .022, .013), .4); L = []
         for sg in (1, -1):       # Augenbrauen: schmal, 1920er
-            for _ in range(330):
-                a = rng.random(); x = .135 + .355 * a; y = np.interp(a, [0, .35, .65, 1], [6.985, 7.025, 7.045, 6.965]) + rng.normal(0, .0095) * (1.25 - .8 * a); h = s.bvh.ray_cast(Vector((sg * x, y, 3)), Vector((0, 0, -1)))
+            for _ in range(560):
+                a = rng.random(); x = .135 + .355 * a; y = 6.975 + .078 * math.sin(math.pi * (a * .78 + .05)) - .05 * a * a + rng.normal(0, .0125) * (1.25 - .8 * a); h = s.bvh.ray_cast(Vector((sg * x, y, 3)), Vector((0, 0, -1)))
                 if h[0] is None: continue
                 w = np.array(h[0]); no = np.array(h[1]); ri = np.array([sg * (.55 + .6 * a), .75 - 1.15 * a + rng.normal(0, .12), 0]); ri -= no * (ri @ no); ri /= np.linalg.norm(ri); la = rng.uniform(.04, .075); L.append([w + ri * la * q + no * (.004 + .012 * math.sin(q * 3)) for q in np.linspace(0, 1, 6)])
         L = np.array(L); s.brauen_i = [s.naechste(p[0]) for p in L]; s.brauen = (L, haare('brauen', B(L), bm, .0024, .2))
         s.wimpern = []
         for g, sg in (('l', 1), ('r', -1)):
             c = s.augen[0 if g == 'l' else 1][1]
-            for art, nn, lg in ((2, 11, 1.0), (1, 3, .45)):
+            for art, nn, lg in ((2, 6, .95), (1, 2, .32)):
                 for q in s.f[f'helper-{g}-eyelashes-{art}']:
                     q = [a for a, _ in q]; dd = [np.linalg.norm(v[a] - c) for a in q]; o = np.argsort(dd); a, b = q[o[0]], q[o[1]]; e, f2 = q[o[2]], q[o[3]]
                     if np.linalg.norm(v[a] - v[e]) + np.linalg.norm(v[b] - v[f2]) > np.linalg.norm(v[a] - v[f2]) + np.linalg.norm(v[b] - v[e]): e, f2 = f2, e
                     for _ in range(nn if art == 2 else nn): s.wimpern.append((a, b, e, f2, rng.random(), lg * rng.uniform(.6, 1.35), 1 if art == 2 else -1))
-        s.wi = s.wimpern; s.wimp = haare('wimpern', np.zeros((len(s.wi), 6, 3)), haarfarbe((.008, .006, .005), .3), .0021, .1)
+        s.wi = s.wimpern; s.wimp = haare('wimpern', np.zeros((len(s.wi), 6, 3)), haarfarbe((.008, .006, .005), .3), .0015, .1)
     def naechste(s, p): return int(np.argmin(((s.v[:s.nk] - p) ** 2).sum(1)))
     def kleid_bauen(s):
         m = mat('stoff', Roughness=.85, Sheen_Weight=.35); n = N(m); co = n('TexCoord').outputs[3]; no = n('TexNoise', co, Scale=2.4, Detail=5., Roughness=.6, Distortion=1.); we = n('TexWave', co, Scale=26., Distortion=.4); we2 = n('TexWave', co, Scale=26., bands_direction='Z')

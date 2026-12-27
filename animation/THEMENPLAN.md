@@ -19,8 +19,9 @@ Akten 001 (Radium Girls) und 002 (Tanzwut) sind im alten Stil erschienen, der Mo
 | 025 | Düsterer Fakt | Ritterschlacht: Richard III. bei Bosworth 1485 | RICHARD III. / 9 HIEBE IN DEN SCHÄDEL | fertig am 26.12.2026 (morgens, vom Nutzer bestellt), Ordner `filme/025_richard`. Zwei Fassungen, mit und ohne Musik |
 | 009 | Katastrophe | Tschernobyl: die Nacht im Kontrollraum | TSCHERNOBYL / DER FALSCHE KNOPF | fertig am 26.12.2026 (mittags), Ordner `filme/009_tschernobyl`. Zwei Fassungen, mit und ohne Musik |
 | 010 | Erster Weltkrieg | Sarajevo: das falsch abgebogene Auto | WELTKRIEG / EINMAL FALSCH ABGEBOGEN | fertig am 26.12.2026 (abends), Ordner `filme/010_sarajevo`. Zwei Fassungen, mit und ohne Musik |
-| 011 | Was wäre, wenn | Der Asteroid verfehlt die Dinosaurier | WAS WÄRE, WENN / DIE DINOS ÜBERLEBT HÄTTEN | offen |
-| 012 | DDR | Flucht im selbst genähten Heißluftballon | WIE ZWEI FAMILIEN 1979 / AUS DER DDR FLOGEN | offen |
+| 011 | Düsterer Fakt | Haus der Schmetterlinge: verbleites Benzin, New Jersey 1924 | WAHNSINN / SIE SAHEN SCHMETTERLINGE | fertig am 27.12.2026 (nachts, vom Nutzer bestellt), zählt als Morgenfilm, Ordner `filme/011_schmetterlinge`. Zwei Fassungen, mit und ohne Musik |
+| 026 | Was wäre, wenn | Der Asteroid verfehlt die Dinosaurier | WAS WÄRE, WENN / DIE DINOS ÜBERLEBT HÄTTEN | offen |
+| 012 | DDR | Flucht im selbst genähten Heißluftballon | WIE ZWEI FAMILIEN 1979 / AUS DER DDR FLOGEN | offen, Mittagsfilm am 27.12.2026 |
 | 013 | Zweiter Weltkrieg | Eine Leiche mit falschen Papieren täuscht die Wehrmacht | WIE EIN TOTER 1943 / HITLER REINLEGTE | offen |
 | 014 | Rätsel | Jack the Ripper (echte Opfer, sehr zurückhaltend) | WARUM JACK THE RIPPER / NIE GEFASST WURDE | offen |
 | 015 | Weltall | Mondlandung: die Rede für den Fall, dass sie sterben | WAS NIXON 1969 / NIE VORLESEN MUSSTE | offen; nur die Rede erzählen, die Fälschungsfrage hat der Extrafilm `mondlandung/` |

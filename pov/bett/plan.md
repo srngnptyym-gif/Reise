@@ -1,0 +1,14 @@
+# Film 13: Nix springen auf dem Bett
+
+Zweiter Account (nicht Schattenfakten). Bestellt am 27.12.2026: „Heute 18 Uhr das nächste“. Gebaut wie Film 12: Anfang ohne Spruch und ohne Erzähler, Kopf auf dem Tisch, weiße Nase, rote Augen, harmlose Ausrede, er muss springen, Mama verbietet es, dann das eigene Lied des Nutzers.
+
+**Regeln:** Kein Stoff zu sehen, genannt oder genommen, weder im Film noch in Caption und Hashtags; die Ausrede ist Babypuder, und die Flasche liegt von Anfang an auf dem Tisch. Alle Figuren erwachsen (Patryk ist 32, Vollbart; ein Baby kommt nur im Text vor). Eltern schimpfen und tanzen nie, Oma darf mitspringen. Niemand wird verletzt oder gehauen, auch beim Krach durch den Boden springen alle weiter. Weiße Nase genau wie in Film 11 (`weissnase`), nicht mehr. Text deutsch, nur die Aussprache polnisch; der Nachbar spricht normales Deutsch. Blasen höchstens bis x 900 und y 1480.
+
+## Geschichte (Schläge und Sekunden: `python3 bett/zeitplan.py`)
+1. Vorspann (0–11,5 s): Nacht, 2:59 Uhr, Papa schnarcht mit Schlafmaske. Kopf auf dem Tisch, links nach rechts; Mama ruft „Patryk!“, er schießt hoch, weiße Nase, rote Augen → „Warum ist deine Nase weiß?“ – „Das ist Babypuder!“ – „Babypuder?! Wir haben kein Baby!“ – er zittert und trommelt: „Ich bin SO wach!“ – hüpft auf der Stelle und zeigt auf das Bett: „Ich muss springen!“ – Mama stellt sich davor: „Nix springen! Bett ist neu!“
+2. Lied (11,48–33,16 s, gleiche Takte wie Film 7 bis 12): Der Radiowecker springt auf 3:00, du springst vom Tisch ins neue Bett, Papa fliegt bei jedem Sprung hoch und schläft weiter, das Kissen platzt, dein Kopf kommt bei Oma oben aus dem Boden, Oma springt durch das Loch hinterher, Mama und Papa sind voller Federn und sehen aus wie Hühner (Papa legt ein Ei), unten sitzt Herr Krause wach im Bett und klopft mit dem Besen, alle springen außer Mama und Papa, es klopft an der Tür (Schlussschlag: Tür auf).
+3. Danach: „Guten Tag. Ich wohne unten. Ich kann nicht schlafen!“ – „Ich auch nicht! Seit DREI Tagen!“ – „Und was ist das Weiße hier?“ – Papa als Huhn mit der Flasche: „Babypuder.“ – „Sie haben doch gar kein Baby!“ – „Noch nicht.“ – Mama guckt – Papa drückt auf die Flasche, pfft – der Nachbar hat eine weiße Nase: „Ich bin SO wach!“ – jetzt springt er auch – das Bett kracht durch den Boden – Mama hängt im Loch: „Nix springen, hab ich gesagt!“
+
+## Bauen
+Wie Film 12, dazu `stil/bett.js`: Schlafzimmer mit Tür (`auf`) und Löchern in Decke und Boden (`loecher`), Omas Zimmer darüber, Zimmer des Nachbarn darunter, goldenes Bett (`druck`, `wackel`), Steppdecke und Schlafmaske an Papa, Radiowecker (`zeit`, `puls`), Puderflasche, Federn (`fall`, `platz`, `frei`), Huhn-Verkleidung für jede Figur, Nachbar mit Zipfelmütze, Besen, Ei. Papa liegt mit `schlaeft` auf dem Rücken.
+Reihenfolge wie in `bau/ABLAUF.md`. Aufnahmen: 520 Credits, fertig, nicht noch einmal bezahlen.

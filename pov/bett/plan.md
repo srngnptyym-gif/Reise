@@ -14,7 +14,7 @@ Wie Film 12, dazu `stil/bett.js`: Schlafzimmer mit Tür (`auf`) und Löchern in 
 Reihenfolge wie in `bau/ABLAUF.md`. Aufnahmen: 520 Credits, fertig, nicht noch einmal bezahlen.
 
 ## Stand (27.12.2026)
-Fertig gebaut und geprüft am 27.12.2026 gegen 16:00 (deutsche Zeit), geschickt wird er um 18:00: `bett/film-ohne-musik.mp4` (freier Platz für das eigene Lied), `bett/film.mp4` (eigene Musik), `bett/titelbild.jpg`, Text aus `beschreibung.txt`.
+Fertig gebaut und geprüft am 27.12.2026 gegen 16:00, geschickt am 27.12.2026 um 18:00 (deutsche Zeit), Rückmeldung offen: `bett/film-ohne-musik.mp4` (freier Platz für das eigene Lied), `bett/film.mp4` (eigene Musik), `bett/titelbild.jpg`, Text aus `beschreibung.txt`.
 - Liedzeiten: Lied beginnt bei 11,48 s, Sprung bei 13,03 s, Bass bei 14,58 s, Schlussschlag bei 33,16 s, Filmende 56,9 s (155 Schläge/min, gleiche Zeiten wie Film 7 bis 12).
 - Credits: 520 (vier Aufnahmen: 145,5, 153,5, 141,5 und 79,5). Mamas erster Satz kommt aus `garten/`, der Chor aus `cabrio/`. Eigene Musik: gis-Moll, Wecker-Rave mit Federbass, Weckerpiepen und Uhrenticken.
 - Geprüft: 1707 Bilder, 56,9 s, kein Flackern, keine schwarzen Stellen, freier Platz im Lied wirklich still, −12 LUFS (mit Musik) und −14 LUFS (ohne), alle Sätze zu verstehen.

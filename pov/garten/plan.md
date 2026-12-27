@@ -14,7 +14,8 @@ Wie Film 11, dazu `stil/garten.js`: Garten mit Hütte, Zaun und Tor (`auf`, `sch
 Reihenfolge wie in `bau/ABLAUF.md`. Aufnahmen: 450 Credits, fertig, nicht noch einmal bezahlen.
 
 ## Stand (27.12.2026, nachts)
-Voll gebaut in der Nacht zum 27.12.2026; geschickt wird am 27.12. um 8:00 (deutsche Zeit).
+Fertig gebaut und geprüft in der Nacht zum 27.12.2026; geschickt wird am 27.12. um 8:00 (deutsche Zeit): `garten/film-ohne-musik.mp4` (freier Platz für das eigene Lied), `garten/film.mp4` (eigene Musik), `garten/titelbild.jpg`, Text aus `beschreibung.txt`.
 - Liedzeiten: Lied beginnt bei 11,48 s, Sprung bei 13,03 s, Bass bei 14,58 s, Schlussschlag bei 33,16 s, Filmende 51,9 s (155 Schläge/min, gleiche Zeiten wie Film 7 bis 11).
 - Credits: 450 (Mama 164, Vorsitzender 137, Patryk 89, Papa 60). Eigene Musik: cis-Moll, Gummibass, Rave-Stimme und Schlittenglocken.
+- Geprüft: 1556 Bilder, 51,9 s, kein Flackern, keine schwarzen Stellen, freier Platz im Lied wirklich still, −12 LUFS (mit Musik) und −14 LUFS (ohne), alle Sätze zu verstehen („Schnee!“ von Patryk klingt sehr polnisch, die Sprechblase hilft).
 - Fehlen die MP4 (nicht im Git, rund 20 Minuten): `cd pov && npm install`, `bash bau/einrichten.sh <werkzeugordner>`, `aufnahme.py <werkzeugordner>` (schneidet nur, Aufnahmen liegen bezahlt in `ton/neu/`), `klang.py`, `node bau/bilder.js garten garten/bilder 4` (rund 13 Minuten), `bash bau/film.sh garten`.

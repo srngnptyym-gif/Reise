@@ -16,6 +16,7 @@ class Spur:
     def an(s, x, t, g=1.0, pan=0.0, hall=0.0):
         i = int(t * SR)
         if i < 0: x = x[-i:]; i = 0
+        if i >= len(s.l): return       # liegt hinter dem Filmende (kurze Fassungen)
         x = x[:len(s.l) - i] * g * s.f; n = len(x); w = (pan + 1) * np.pi / 4
         s.l[i:i+n] += x * np.cos(w) * 1.414; s.r[i:i+n] += x * np.sin(w) * 1.414; s.h[i:i+n] += x * hall
 M, G = Spur(), Spur()          # Musik, Geräusche

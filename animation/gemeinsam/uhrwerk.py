@@ -36,7 +36,7 @@ def uw_kick(v=1):       # Bassdrum mit langem Nachdruck bei 50 Hz
 def uw_bass(m, d=.12): t = zt(d); f = midi(m); x = saege(f, t, 30); x = tp(x, 700) + .7 * np.sin(2*np.pi*f*t) + bp(x, 700, 2600, 1) * .9 * np.exp(-t * 14); return aus(hart(x * np.exp(-t * 8), 1.9), .02) * np.minimum(1, t / .002) * .34
 def uw_schnarr(v=1): t = zt(.2); return (bp(rau(.2), 900, 5200) * np.exp(-t * 20) * .7 + hp(rau(.2), 6500) * np.exp(-t * 17) * .95 + np.sin(2*np.pi*190*t) * np.exp(-t * 32) * .4) * .4 * v
 def uw_zug(d, v=1): t = zt(d); x = rau(d); u = t / d; return (bp(x, 400, 1600) * (1 - u) + bp(x, 1500, 7000) * u) * u ** 1.8 * .5 * v       # Rauschen, das anschwillt
-def uhrwerk(v=.95, leise=0.0):       # leise: um so viel dB leiser beim Sprechen (macht sonst mischen.py)
+def uhrwerk(v=.95, leise=0.0, kurz=0):       # leise: um so viel dB leiser beim Sprechen (macht sonst mischen.py). kurz=1: Film endet auf Schlag 80 (35,29 s), die Pause ab 76 ist der Schluss, ohne Zug nach oben
     T, L = Spur(), Spur(); pump = np.ones(len(T.l)); b = lambda k: k * TB; D = lambda m, d, g: flaeche((m, m + 12), d, g, 260)
     for k in range(0, UW_ENDE, 8): M.an(D(38, b(8) + .8, 1.5), b(k), 1.15 * v); M.an(tp(np.sin(2*np.pi*73.4*zt(b(8) + .4)), 200) * np.clip(zt(b(8) + .4) / .4, 0, 1) * np.clip((b(8) + .4 - zt(b(8) + .4)) / .4, 0, 1), b(k), (.13 if k < 8 or k in (112, 144) else .05) * v)       # tiefer Dauerton, der nie abreißt
     for q in range(0, UW_ENDE * 2): M.an(fest(("tick", q % 2), lambda: ticken(q % 2)), q * TB / 2, (.8 if q < 24 or 152 <= q < 160 or 224 <= q < 240 or q >= 288 else .42) * v, (-.3, .3)[q % 2], .12)
@@ -48,7 +48,7 @@ def uhrwerk(v=.95, leise=0.0):       # leise: um so viel dB leiser beim Sprechen
         for q in range(a * 4, e * 4):
             t = q * TB / 4; r = q % 4; ph, nm = next((x, y) for x, y in reversed(UW_FOLGE) if x * 4 <= q); g = UW_GRUND[nm][min(3, (q - ph * 4) // 8)]
             if r == 0:
-                M.an(fest("uwkick", uw_kick), t, .98 * v); i = int(t * SR); m_ = min(int(TB * SR), len(pump) - i); pump[i:i+m_] = 1 - .62 * np.exp(-zt(TB)[:m_] * 9.5)
+                M.an(fest("uwkick", uw_kick), t, .98 * v); i = min(int(t * SR), len(pump)); m_ = min(int(TB * SR), len(pump) - i); pump[i:i+m_] = 1 - .62 * np.exp(-zt(TB)[:m_] * 9.5)
                 if q // 4 % 2: M.an(fest("uwsn", uw_schnarr), t, .95 * v, 0, .18); M.an(fest("klatsch", tklatsch), t, .8 * v, 0, .2)
             else: T.an(fest(("uwb", g, r), lambda: uw_bass(g + (12 if r == 3 else 0))), t, (0, .75, 1.05, 1.0)[r] * v)
             M.an(fest("hc", lambda: hat(1.1, .03)), t, (.3, .75, .75, .7)[r] * v, -.3); r == 2 and M.an(fest("ho", lambda: hat(1.4, .08)), t, .4 * v, .25)
@@ -62,7 +62,7 @@ def uhrwerk(v=.95, leise=0.0):       # leise: um so viel dB leiser beim Sprechen
         if k % 16 == 12 or k in (80, 96, 120, 136): M.an(glocke(146.8, 3.0, 1.0), b(k), .45 * v, 0, .5)
     # erste Pause: ein Ton, Stille der Trommeln, dann zieht die Geige eine Oktave hoch
     L.an(geige(((0, 3.2, 62),)), b(76), .95 * v, 0, .4); h = zt(b(1.9)); f = midi(62 + 12 * np.clip(h / b(.85), 0, 1)); p = 2 * np.pi * np.cumsum(f) / SR
-    zug = tp(sum(np.sin(p * k + k) / k ** .9 for k in range(1, 18)), 5200) * np.minimum(1, h / .03) * np.minimum(1, (b(1.9) - h) / .04) * .17; L.an(zug, b(78.1), 1.0 * v, 0, .3); M.an(uw_zug(b(2)), b(78), .8 * v, 0, .2)
+    zug = tp(sum(np.sin(p * k + k) / k ** .9 for k in range(1, 18)), 5200) * np.minimum(1, h / .03) * np.minimum(1, (b(1.9) - h) / .04) * .17; M.an(boom(1.2, 2.2), b(76), .7 * v, 0, .4) if kurz else (L.an(zug, b(78.1), 1.0 * v, 0, .3), M.an(uw_zug(b(2)), b(78), .8 * v, 0, .2))
     # zweite Pause: Melodie nur mit Uhr und Fläche, zum Schluss Wirbel
     n = UW["B1"]; L.an(geige(n, 0), b(112), 1.0 * v, 0, .55); L.an(geige(n, -12, 1, .5, 1.003, 5), b(112), .55 * v, .2, .4); [M.an(flaeche(UW_KLANG[g], b(2) + .3, .9, 800), b(112 + 2 * i), .7 * v, 0, .5) for i, g in enumerate(UW_GRUND["B1"])]
     M.an(uw_zug(b(3)), b(117), 1.0 * v, 0, .25); [M.an(fest("uwsn", uw_schnarr), b(118 + i / 4), (.12 + .06 * i) * v, 0, .2) for i in range(8)]

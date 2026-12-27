@@ -22,7 +22,7 @@ Akten 001 (Radium Girls) und 002 (Tanzwut) sind im alten Stil erschienen, der Mo
 | 011 | Düsterer Fakt | Haus der Schmetterlinge: verbleites Benzin, New Jersey 1924 | WAHNSINN / SIE SAHEN SCHMETTERLINGE | fertig am 27.12.2026 (nachts, vom Nutzer bestellt), zählt als Morgenfilm, Ordner `filme/011_schmetterlinge` (67 s) und `filme/011_schmetterlinge_kurz` (35 s, auf Wunsch des Nutzers). Beide mit und ohne Musik |
 | 026 | Was wäre, wenn | Der Asteroid verfehlt die Dinosaurier | WAS WÄRE, WENN / DIE DINOS ÜBERLEBT HÄTTEN | offen |
 | 012 | DDR | Flucht im selbst genähten Heißluftballon | GEFLOHEN / IM SELBST GENÄHTEN BALLON | fertig am 27.12.2026 (mittags), 35 s, Ordner `filme/012_ballon`. Zwei Fassungen, mit und ohne Musik |
-| 013 | Zweiter Weltkrieg | Eine Leiche mit falschen Papieren täuscht die Wehrmacht | WIE EIN TOTER 1943 / HITLER REINLEGTE | offen |
+| 013 | Zweiter Weltkrieg | Eine Leiche mit falschen Papieren täuscht die Wehrmacht | DER TOTE / DER HITLER REINLEGTE | fertig am 27.12.2026 (abends, vom Nutzer für 20 Uhr bestellt), 35 s, Ordner `filme/013_leiche`. Zwei Fassungen, mit und ohne Musik |
 | 014 | Rätsel | Jack the Ripper (echte Opfer, sehr zurückhaltend) | WARUM JACK THE RIPPER / NIE GEFASST WURDE | offen |
 | 015 | Weltall | Mondlandung: die Rede für den Fall, dass sie sterben | WAS NIXON 1969 / NIE VORLESEN MUSSTE | offen; nur die Rede erzählen, die Fälschungsfrage hat der Extrafilm `mondlandung/` |
 | 016 | Katastrophe | Pompeji: die letzten Stunden | WIE POMPEJI / AN EINEM TAG VERSCHWAND | offen |

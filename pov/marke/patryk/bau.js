@@ -1,0 +1,3 @@
+// Profilbilder: cd pov && node marke/patryk/bau.js   -> marke/patryk/roh-<name>.png (1080 x 1920), danach mit ffmpeg quadratisch zugeschnitten
+import fs from 'fs'; import { execFileSync } from 'child_process'; import { seite } from '../../bau/seite.js'; const s = await seite('marke/patryk');
+for (const [n, k] of [['weisse-nase', 1], ['normale-nase', 0]]) { const r = `marke/patryk/roh.png`; fs.writeFileSync(r, Buffer.from((await s.p.evaluate(k => profil(k), k)).split(',')[1], 'base64')); execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', r, '-vf', 'crop=1080:1080', '-frames:v', '1', `marke/patryk/profilbild-${n}.png`]); fs.unlinkSync(r); } await s.zu();

@@ -6,7 +6,7 @@ Prüffrage für jedes neue Thema: **Kennt ein 16-Jähriger den Namen schon?** We
 
 Jeder Film nimmt das nächste offene Thema, zwei Filme am Tag. Sind weniger als vier offen, neue bekannte Themen ergänzen. Die Fakten werden erst geprüft, wenn das Thema dran ist: Was hier steht, auch der Aufmacher, ist ein Entwurf und noch kein geprüfter Fakt. Hält ein Thema nicht, rückt das nächste nach. Ein fester Tag geht vor. Die Arten wechseln sich ab.
 
-Akten 001 (Radium Girls) und 002 (Tanzwut) sind im alten Stil erschienen, der Mona-Lisa-Raub liegt in `monalisa/`.
+Akten 001 (Radium Girls, kommt am 28.12.2026 neu als Nr. 027) und 002 (Tanzwut) sind im alten Stil erschienen, der Mona-Lisa-Raub liegt in `monalisa/`.
 
 | Nr. | Art | Thema | Aufmacher (Entwurf) | Stand |
 |---|---|---|---|---|
@@ -20,6 +20,7 @@ Akten 001 (Radium Girls) und 002 (Tanzwut) sind im alten Stil erschienen, der Mo
 | 009 | Katastrophe | Tschernobyl: die Nacht im Kontrollraum | TSCHERNOBYL / DER FALSCHE KNOPF | fertig am 26.12.2026 (mittags), Ordner `filme/009_tschernobyl`. Zwei Fassungen, mit und ohne Musik |
 | 010 | Erster Weltkrieg | Sarajevo: das falsch abgebogene Auto | WELTKRIEG / EINMAL FALSCH ABGEBOGEN | fertig am 26.12.2026 (abends), Ordner `filme/010_sarajevo`. Zwei Fassungen, mit und ohne Musik |
 | 011 | Düsterer Fakt | Haus der Schmetterlinge: verbleites Benzin, New Jersey 1924 | WAHNSINN / SIE SAHEN SCHMETTERLINGE | fertig am 27.12.2026 (nachts, vom Nutzer bestellt), zählt als Morgenfilm, Ordner `filme/011_schmetterlinge` (67 s) und `filme/011_schmetterlinge_kurz` (35 s, auf Wunsch des Nutzers). Beide mit und ohne Musik |
+| 027 | Düsterer Fakt | Radium Girls: die Frauen, die im Dunkeln leuchteten | RADIUM GIRLS / SIE LEUCHTETEN IM DUNKELN | offen, **Morgenfilm am 28.12.2026 um 8:00, vom Nutzer bestellt** („Mach die radium Girls morgen um 8“). Neu im Puppen-Stil, 30 bis 40 s, zwei Fassungen, Akte 001 war der alte Stil. Entwurf für den Anfang: Sie leuchten im Dunkeln, WTF-Moment vor dem Drop: eine bemalt sich aus Spaß die Zähne mit Leuchtfarbe und lächelt. Echte Opfer: keine Witze über Krankheit, keine Verletzungen zeigen. Eigene Bilder, nichts aus fremden Filmen |
 | 026 | Was wäre, wenn | Der Asteroid verfehlt die Dinosaurier | WAS WÄRE, WENN / DIE DINOS ÜBERLEBT HÄTTEN | offen |
 | 012 | DDR | Flucht im selbst genähten Heißluftballon | GEFLOHEN / IM SELBST GENÄHTEN BALLON | fertig am 27.12.2026 (mittags), 35 s, Ordner `filme/012_ballon`. Zwei Fassungen, mit und ohne Musik |
 | 013 | Zweiter Weltkrieg | Eine Leiche mit falschen Papieren täuscht die Wehrmacht | DER TOTE / DER HITLER REINLEGTE | fertig am 27.12.2026 (abends, vom Nutzer für 20 Uhr bestellt), 35 s, Ordner `filme/013_leiche`. Zwei Fassungen, mit und ohne Musik |

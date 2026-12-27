@@ -16,7 +16,7 @@ def laden(i):
     a, s = sf.read(H+f'ton/satz/{i}.wav'); a = librosa.resample(a, orig_sr=s, target_sr=SR) if s != SR else a
     return a
 # ---------- Stimmen
-sprech, chor = Spur(N), Spur(N); st = {}; LAUT = {'m01': 1.12, 'm02': 1.14, 'm03': 1.15, 'm04': 1.18, 'b01': 1.18, 'b02': 1.18, 'p01': 1.16, 's01': 1.12, 's02': 1.12, 's03': 1.12, 's04': 1.18}
+sprech, chor = Spur(N), Spur(N); st = {}; LAUT = {'m01': 1.12, 'm02': 1.14, 'm03': 1.15, 'm04': 1.18, 'b01': 1.18, 'b02': 1.18, 'b03': 1.18, 'p01': 1.16, 's01': 1.12, 's02': 1.12, 's03': 1.12, 's04': 1.18}
 for i, b in ST.items():
     a = laden(i); st[i] = (b*BT, len(a)/SR); a = a/rms(a)*.15; a = filt(a, 80, 'high'); a = np.tanh(a*1.6)/1.5; y = a+filt(a, 3500, 'high')*(.35 if i[0] == 'n' else .22)
     sprech.add(y, b*BT, LAUT[i])
@@ -144,8 +144,8 @@ def schluss(S_, b, ms, d=2.6):
     x = np.zeros(int(.5*SR))
     for m in ms: y = leit(m, .24); x[:len(y)] += y[:len(x)]/2.6
     k = KI*1.1; x[:len(k)] += k; c = CR*.55; n = min(len(c), len(x)); x[:n] += c[:n]; h = hall(x, d, 7000, .01)*.55; h[:len(x)] += np.c_[x, x]; S_['fx'].add(h, b*BT, .95); S_['fx'].add(boom(1.4), b*BT, .6); kicks.append(round(b*BT, 4))
-schleichen(M['nase']+.7, M['burg']-.6, 0); ansdeck(27, E-.4); satz(E); lauf(D0); schluss(EI, A, (43, 50, 55, 62, 67, 74, 79)); schluss(FR, A, [m-TR for m in (45, 57, 64, 69, 76, 81)])
-KURVE = [(0, 14000), (M['nase'], 14000), (M['schnee'], 12000), (M['burg']-.6, 14000), (E-.9, 9000), (E-.2, 1500), (A-1, 18000), (P['ende'], 18000)]
+schleichen(round(M['nase']+.7), 23, 0); ansdeck(24, E-.4); satz(E); lauf(D0); schluss(EI, A, (43, 50, 55, 62, 67, 74, 79)); schluss(FR, A, [m-TR for m in (45, 57, 64, 69, 76, 81)])
+KURVE = [(0, 14000), (M['nase'], 14000), (M['schnee'], 12000), (M['muss']-.6, 14000), (E-.9, 9000), (E-.2, 1500), (A-1, 18000), (P['ende'], 18000)]
 kx, ky = zip(*KURVE); fk = np.exp(np.interp(np.arange(N+SR*4)/SR/BT, kx, np.log(ky)))
 # ---------- Geräusche: g_ in beiden Fassungen (nur vor dem Lied), e_ nur in der eigenen Fassung
 ger, gei = Spur(N), Spur(N); g_ = lambda x, b, g=1., pan=0.: ger.add(x, b*BT, g, pan); e_ = lambda x, b, g=1., pan=0.: gei.add(x, b*BT, g, pan)
@@ -215,10 +215,14 @@ def stempel():
     """Stempel: Schlag auf den Tisch und das Schmatzen, wenn er sich löst"""
     t = T(.30); y = np.sin(2*np.pi*np.cumsum(90+240*np.exp(-t/.008))/SR)*np.exp(-t/.050)*1.3+filt(rng.standard_normal(len(t)), [500, 5200], 'band')*np.exp(-t/.012)*1.1; z = quietsch(420, .09)*.5; p = int(.17*SR); y[p:p+len(z)] += z; return np.tanh(y)
 # Einleitung: Vögel, Kopf fährt über den Tisch, kommt hoch, zieht die Nase hoch; Mama kommt aus der Hütte
-[g_(vogel(q), b, g, p) for q, b, g, p in ((3, .9, .30, -.5), (8, 3.0, .24, .5), (5, 7.2, .16, .5), (11, 13.1, .16, -.5), (14, 17.9, .20, .5), (17, 26.4, .22, -.4))]
-g_(sauger((M['hoch']-.7)*BT), .45, .62); g_(tapp(1), .30, .25); g_(rutsch(60, 88, .34), M['hoch']-.05, .42); g_(feder_(240, .40), M['hoch']+.55, .34); g_(funkel((79, 82, 86, 91)), M['hoch']+.75, .26); g_(schnief(.36, 1), M['hoch']+1.75, .80, .05); g_(schnief(.22, 2), M['hoch']+2.55, .55, .05); g_(boom(.7), M['hoch']+.75, .34)
-g_(knarzen(.30, 150), M['nase']-.05, .20, -.4); g_(watsche(.8), M['nase']+.12, .18, -.4); g_(boom(.7), M['nase']+.12, .30); g_(mahlen(.30, 5), M['schnee']-.02, .16); g_(funkel((82, 86, 91)), bis('b01')-.45, .22, .2); g_(boom(.8), wt('m02', 1)-.05, .38); g_(kratzer(.22), M['juli']-.12, .26); g_(grille(.36), M['juli']+1.05, .40, .4)
-g_(boom(.8), M['verbot']-.03, .32); g_(watsche(.7), M['verbot']+.02, .16); [g_(quietsch(300+50*q, .16), M['burg']+.15+q, .13, .3) for q in range(3)]; g_(feder_(150, .4), M['burg']+.1, .20, .3); g_(klack(1.6), E-.10, .60)
+[g_(vogel(q), b, g, p) for q, b, g, p in ((3, .9, .30, -.5), (8, 3.0, .24, .5), (5, 7.2, .16, .5), (11, 13.1, .16, -.5), (14, 17.9, .20, .5), (17, 18.6, .18, -.4))]
+g_(sauger((M['hoch']-.7)*BT), .45, .62); g_(tapp(1), .30, .25); g_(rutsch(60, 88, .34), M['hoch']-.05, .42); g_(feder_(240, .40), M['hoch']+.55, .34); g_(funkel((79, 82, 86, 91)), M['hoch']+.75, .26); g_(schnief(.34, 1), M['nase']-.62, .62, .05); g_(boom(.7), M['hoch']+.10, .30)
+g_(watsche(.7), M['nase']+.02, .14, -.2); g_(mahlen(.30, 5), M['schnee']-.02, .16); g_(funkel((82, 86, 91)), bis('b01')-.45, .22, .2); g_(boom(.8), wt('m02', 1)-.05, .38); g_(kratzer(.22), M['juli']-.12, .26); g_(grille(.36), M['juli']+1.05, .40, .4)
+g_(boom(.8), M['verbot']-.03, .32); g_(watsche(.7), M['verbot']+.02, .16); [g_(quietsch(300+50*q, .16), M['verbot']+.4+q, .13, .3) for q in range(3)]; g_(klack(1.6), E-.10, .60)
+# So viel Energie: Finger trommeln immer schneller auf den Tisch, dann hüpft er schon auf der Stelle
+for q in range(14): g_(tapp(q), M['energie']+.15+3.7*(q/14)**.85, .15+.012*q, (-.25, .25)[q % 2])
+g_(mahlen(.30, 7), M['energie']-.10, .16); g_(rutsch(57, 81, 3.6*BT), M['energie']+.2, .13); g_(boom(.7), M['energie']-.02, .26)
+[g_(feder_(150+30*q, .34), int(M['muss'])+1+q, .24, (-.15, .15)[q % 2]) for q in range(3)]; g_(funkel((79, 84, 88, 91)), M['muss']+.1, .20, .3)
 # Unter dem Lied (nur eigene Fassung): Tupfer zur stummen Geschichte
 e_(wiki(.14), M['satz']+.02, .35); e_(funkel((79, 82, 86, 91, 94)), M['grins']+.1, .30); e_(rutsch(62, 90, 3.0*BT), M['los']+.7, .40); e_(feder_(70, .7, 1.4), D0+.02, .95); e_(boom(1.3), D0+.02, .55)
 [e_(feder_(120+22*(q % 4), .36), M['drop']+1+q, .30, (-.3, .3)[q % 2]) for q in range(3)]; [e_(rutsch(67, 91, .75*BT), M['hoeher']+.25+2*q, .26) for q in range(2)]; e_(feder_(84, .5), M['hoeher'], .5); e_(feder_(84, .5), M['hoeher']+2, .35)
@@ -271,4 +275,4 @@ if __name__ == '__main__':
         a, b = int(st[i][0]*SR), int((st[i][0]+st[i][1])*SR); r = lambda x: 20*np.log10(np.sqrt((filt(x[max(0, a-2000):b], [300, 3500], 'band')**2).mean())+1e-9); d = r(sprech.b*1.6)-r(alles-sprech.b*1.6)
         nx = [v for v in ST.values() if v > ST[i]]; e = (st[i][0]+st[i][1])/BT; print(f"{i:5s} {ST[i]:6.1f}-{e:6.1f} Abstand {d:5.1f} dB", 'UEBERLAPPT' if nx and e > min(nx)+.05 else '', 'LEISE' if d < 7 else '')
     p = lambda x, a, b: round(20*np.log10(np.sqrt((x[int(a*BT*SR):int(b*BT*SR)]**2).mean())+1e-9), 1)
-    print('Pegel eigene Fassung (dB):', {k: p(alles, a, b) for k, a, b in (('Tisch', 0, M['nase']), ('Mama', M['nase'], M['burg']), ('Burg', M['burg'], E), ('Satz', E, D0), ('Bass 1', D0, D0+16), ('Bass 2', D0+16, D0+32), ('Bass 3', D0+32, A), ('Schlussschlag', A, A+1.5), ('Verein', M['tag'], M['klima']), ('Papa', M['klima'], M['pruef']), ('Tisch 2', M['tisch'], M['ja']), ('Stempel', M['ja'], M['er']), ('Ende', M['er'], P['ende']))}); print('Fassung mit freiem Platz, dort muss Stille sein:', p(ohne, E, A))
+    print('Pegel eigene Fassung (dB):', {k: p(alles, a, b) for k, a, b in (('Tisch', 0, M['nase']), ('Mama', M['nase'], M['energie']), ('Energie', M['energie'], M['verbot']), ('Verbot', M['verbot'], E), ('Satz', E, D0), ('Bass 1', D0, D0+16), ('Bass 2', D0+16, D0+32), ('Bass 3', D0+32, A), ('Schlussschlag', A, A+1.5), ('Verein', M['tag'], M['klima']), ('Papa', M['klima'], M['pruef']), ('Tisch 2', M['tisch'], M['ja']), ('Stempel', M['ja'], M['er']), ('Ende', M['er'], P['ende']))}); print('Fassung mit freiem Platz, dort muss Stille sein:', p(ohne, E, A))

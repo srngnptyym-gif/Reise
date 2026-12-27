@@ -1,9 +1,11 @@
 Kein Erzähler, der Film fängt stumm an (wie backen/). Jede Aufnahme der Familie beginnt mit einem echten polnischen Satz (wird weggeschnitten), danach Deutsch in polnischer Schreibweise mit doppeltem r.
-eleven_v4, eine Aufnahme je Stimme, zusammen 450 Credits (164+89+137+60).
+eleven_v4, eine Aufnahme je Stimme, zusammen 450 Credits (164+89+137+60), für die zweite Fassung dazu Patryks Satz mit der Energie (86,5), also 536,5.
 --- Mama (Paula), M.mp3:
 [very thick Polish accent, rolled R] [angry, loud] No PATRYK, co ty robisz?! [pause] PATRRYK! [pause] Warrum ist dajne NAZE WAJS?! [long pause] [suspicious, furious] SZNEJ?! [pause] Wirr chaben JULI! [long pause] [angry] Hojte du niks SZPRRINGEN! [pause] HYPFBURRG ist GEMITET! [long pause] [screaming, furious] NIKS SZPRRINGEN!!
 --- Patryk (Bartlomiej), B.mp3:
 [thick Polish accent, rolled R] [nervous, very clear pronunciation] No co, mamo? [long pause] Das ist SZNEJ, Mama! [long pause] [proud, cheerful, very clear pronunciation] SZNEJ!
+--- Patryk (Bartlomiej), E.mp3, zweite Fassung („Mama!“ wird weggeschnitten):
+[thick Polish accent, rolled R] [hyperactive, wired, excited, very clear pronunciation] No co, mamo? [long pause] Mama! Ich hab SO viel ENERGIE! [pause] Ich muss SZPRRINGEN!
 --- Papa (Niko), P.mp3:
 [very thick Polish accent, rolled R] [dry, deadpan] No, ja nic nie wiem. [long pause] [dry, deadpan, slow] KLIMA-WANDEL.
 --- Vorsitzender vom Gartenverein (Helmut), S.mp3:

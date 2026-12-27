@@ -41,6 +41,8 @@ nie Drogen, Alkohol oder Konsum, auch nicht in Caption und Hashtags. Alle Figure
 ## Sprüche für den ersten Satz
 
 Benutzt: Lampen ausschießen (`klopapier/`), Birne wegballern (`papa/`), Gehirnzellen verabschieden (`baeckerei/`), Leber auf Montage schicken (`fahrstuhl/`), einen reinorgeln (`weihnachten/`), Licht ausknipsen (`hochzeit/`). `backen/` und `garten/` fangen auf Wunsch ohne Spruch und ohne Erzähler an (Kopf auf dem Tisch, links nach rechts, hoch, weiße Nase).
+
+**Das Verbot braucht einen Grund (Rückmeldung vom 27.12.2026 zu `garten/`):** „Nix springen!“ darf nicht aus dem Nichts kommen. Erst muss die Figur selbst springen wollen, und zwar wegen dem, was vorher passiert ist (aufgedreht, „so viel Energie“, sieht die Hüpfburg), dann verbietet Mama es, dann kommt das Lied.
 Frei: hinter die Binde kippen, Pegel pflegen, flüssig zu Abend essen, Kehle ölen.
 
 ## Wenn ein fremdes Lied eingeblendet werden soll (Vorlagen: `baeckerei/`, `fahrstuhl/`)

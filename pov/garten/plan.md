@@ -13,8 +13,8 @@ Zweiter Account (nicht Schattenfakten). Bestellt in der Nacht zum 27.12.2026: �
 Wie Film 11, dazu `stil/garten.js`: Garten mit Hütte, Zaun und Tor (`auf`, `schnee`), Hüpfburg (`druck`, `wackel`), Regentonne, Grill, Wolke, Schneeflocken (`fall`, `frei`), Schneemann-Verkleidung für jede Figur, Ski, Lupe, Klemmbrett, Vorsitzender, Gartenzwerg. Die Staubfarbe aus `stil/knete.js` lässt sich je Film ändern (`MEHLFARBE`; hier kühler Schnee, ohne Änderung wie bisher).
 Reihenfolge wie in `bau/ABLAUF.md`. Aufnahmen: 450 Credits, fertig, nicht noch einmal bezahlen.
 
-## Stand (27.12.2026, nachts)
-Fertig gebaut und geprüft in der Nacht zum 27.12.2026; geschickt wird am 27.12. um 8:00 (deutsche Zeit): `garten/film-ohne-musik.mp4` (freier Platz für das eigene Lied), `garten/film.mp4` (eigene Musik), `garten/titelbild.jpg`, Text aus `beschreibung.txt`.
+## Stand (27.12.2026)
+Fertig gebaut und geprüft in der Nacht zum 27.12.2026; geschickt am 27.12.2026 um 8:00 (deutsche Zeit), Rückmeldung offen: `garten/film-ohne-musik.mp4` (freier Platz für das eigene Lied), `garten/film.mp4` (eigene Musik), `garten/titelbild.jpg`, Text aus `beschreibung.txt`.
 - Liedzeiten: Lied beginnt bei 11,48 s, Sprung bei 13,03 s, Bass bei 14,58 s, Schlussschlag bei 33,16 s, Filmende 51,9 s (155 Schläge/min, gleiche Zeiten wie Film 7 bis 11).
 - Credits: 450 (Mama 164, Vorsitzender 137, Patryk 89, Papa 60). Eigene Musik: cis-Moll, Gummibass, Rave-Stimme und Schlittenglocken.
 - Geprüft: 1556 Bilder, 51,9 s, kein Flackern, keine schwarzen Stellen, freier Platz im Lied wirklich still, −12 LUFS (mit Musik) und −14 LUFS (ohne), alle Sätze zu verstehen („Schnee!“ von Patryk klingt sehr polnisch, die Sprechblase hilft).

@@ -65,3 +65,4 @@ Vorschau ohne Stimmen, solange es noch keine Aufnahme gibt (neue Filme):
 ## Profilbild
 
 `marke/profilbild.png`, gebaut mit `node bau/titel.js marke marke/profilbild.png`.
+Mit Patryk (gewünscht am 27.12.2026): `marke/patryk/profilbild-weisse-nase.png` und `profilbild-normale-nase.png`, gebaut mit `node marke/patryk/bau.js`.

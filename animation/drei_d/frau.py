@@ -35,18 +35,19 @@ class Frau(Mensch):
         s.haut = mat('haut', Roughness=.42, Subsurface_Weight=1., Subsurface_Scale=.045, IOR=1.4); n = N(s.haut); n.b.inputs['Subsurface Radius'].default_value = (1, .32, .16)
         co = n('Attribute', attribute_name='ruhe').outputs[1]; A = lambda a: n('Attribute', attribute_name=a).outputs[2]; fl = n('TexNoise', co, Scale=5., Detail=6., Roughness=.6); fe = n('TexNoise', co, Scale=38., Detail=3.)
         f = n.misch(n.rampe(fl, (.35, (0, 0, 0)), (.68, (1, 1, 1))), (.70, .44, .335), (.63, .355, .262)); f = n.misch(n.rechne('MULTIPLY', n.rampe(fe, (.52, (0, 0, 0)), (.72, (1, 1, 1))), .16), f, (.42, .20, .13))
-        f = n.misch(n.rechne('MULTIPLY', A('rot'), .55), f, (.66, .24, .19)); f = n.misch(n.rechne('MULTIPLY', A('lid'), .38), f, (.30, .15, .14)); f = n.misch(n.rechne('MULTIPLY', n.rampe(A('lippe'), (.03, (0, 0, 0)), (.22, (1, 1, 1))), .92), f, (.34, .035, .035))
+        f = n.misch(n.rechne('MULTIPLY', A('rot'), .55), f, (.66, .24, .19)); f = n.misch(n.rechne('MULTIPLY', A('lid'), .38), f, (.30, .15, .14)); f = n.misch(n.rechne('MULTIPLY', n.rampe(A('lippe'), (.03, (0, 0, 0)), (.22, (1, 1, 1))), .70), f, (.42, .085, .08))
         ka = karten(); bi = bpy.data.images.new('karten', ka.shape[1], ka.shape[0], float_buffer=True); bi.colorspace_settings.name = 'Non-Color'; bi.pixels.foreach_set(ka.astype(np.float32).ravel()); bi.update()
         xyz = n('SeparateXYZ', co); kt = n('TexImage', n('CombineXYZ', n.rechne('MULTIPLY_ADD', xyz.outputs[0], .5, .5), n.rechne('MULTIPLY_ADD', xyz.outputs[2], 1 / 2.3, -5.6 / 2.3), 0.)); kt.image = bi; kt.extension = 'EXTEND'; ks = n('SeparateColor', kt.outputs[0])
-        f = n.misch(n.rechne('MULTIPLY', ks.outputs[1], .62), f, (.33, .135, .07)); f = n.misch(n.rechne('MULTIPLY', ks.outputs[0], .42), f, (.30, .10, .07))
+        f = n.misch(n.rechne('MULTIPLY', ks.outputs[1], .40), f, (.33, .135, .07)); f = n.misch(n.rechne('MULTIPLY', ks.outputs[0], .24), f, (.30, .10, .07))
         n.v(f, n.b.inputs['Base Color']); por = n('TexVoronoi', co, Scale=46., feature='F1'); falt = n('TexNoise', co, Scale=24., Detail=6., Roughness=.7)
         b1 = n('Bump', Strength=.16, Distance=.012); n.v(por, b1.inputs['Height']); b2 = n('Bump', Strength=.22, Distance=.014); n.v(falt, b2.inputs['Height']); n.v(b1.outputs[0], b2.inputs['Normal']); b3 = n('Bump', Strength=.75, Distance=.035, invert=True); n.v(ks.outputs[0], b3.inputs['Height']); n.v(b2.outputs[0], b3.inputs['Normal']); n.v(b3.outputs[0], n.b.inputs['Normal'])
         n.v(n.misch(n.rampe(A('lippe'), (.03, (0, 0, 0)), (.22, (1, 1, 1))), n.rampe(fl, (.3, (.36,) * 3), (.7, (.5,) * 3)), (.24, .24, .24)), n.b.inputs['Roughness'])
         s.leuchtstaub(n, co, A('staub'), 62.)
         st = n.b.inputs['Emission Strength'].links[0].from_socket; s.lipw, s.know = n('Value'), n('Value'); s.lipw.outputs[0].default_value = s.know.outputs[0].default_value = 0
-        lf = n.rechne('MULTIPLY', n.rechne('MULTIPLY', n.rampe(A('lippe'), (.05, (0, 0, 0)), (.32, (1, 1, 1))), n.rampe(n('TexNoise', co, Scale=16., Detail=5.), (.36, (.12,) * 3), (.64, (1, 1, 1)))), s.lipw)
+        lf = n.rechne('MULTIPLY', n.rechne('MULTIPLY', n.rampe(A('lippe'), (.05, (0, 0, 0)), (.32, (1, 1, 1))), n.rampe(n('TexNoise', co, Scale=5., Detail=3.), (.30, (.55,) * 3), (.64, (1, 1, 1)))), s.lipw)
         n.v(n.rechne('ADD', n.rechne('ADD', st, lf), n.rechne('MULTIPLY', ks.outputs[2], s.know)), n.b.inputs['Emission Strength'])
         k = s.teil('koerper', 'body', s.haut); sub(k, 2); k['idx'] = 0
+        s.lipi = np.where(np.asarray(lip)[:s.nk] > .3)[0]
         for a, w in (('lippe', lip), ('rot', rot), ('lid', lid), ('staub', staub)): attr(k, a, w[:s.nk])
         k.data.attributes.new('ruhe', 'FLOAT_VECTOR', 'POINT').data.foreach_set('vector', B(v[:s.nk]).astype(np.float32).ravel())
         s.koerper = Teil(k)
@@ -101,15 +102,15 @@ class Frau(Mensch):
         kind[:, :, 1] += (kurz * u)[..., 0] * .4; fl_ = rng.random(N_) < .02; kind[fl_] += (rng.normal(0, .07, (fl_.sum(), 1, 3)) * u ** 1.5); s.haar = (kind, haare('haar', B(kind), hm, .0034, .35))
         bm = haarfarbe((.045, .022, .013), .4); L = []
         for sg in (1, -1):       # Augenbrauen: schmal, 1920er
-            for _ in range(560):
-                a = rng.random(); x = .135 + .355 * a; y = 6.975 + .078 * math.sin(math.pi * (a * .78 + .05)) - .05 * a * a + rng.normal(0, .0125) * (1.25 - .8 * a); h = s.bvh.ray_cast(Vector((sg * x, y, 3)), Vector((0, 0, -1)))
+            for _ in range(400):
+                a = rng.random(); x = .135 + .355 * a; y = 6.962 + .058 * math.sin(math.pi * (a * .80 + .02)) - .045 * a * a + rng.normal(0, .0095 * (1 - .55 * a)) * (1.25 - .8 * a); h = s.bvh.ray_cast(Vector((sg * x, y, 3)), Vector((0, 0, -1)))
                 if h[0] is None: continue
                 w = np.array(h[0]); no = np.array(h[1]); ri = np.array([sg * (.55 + .6 * a), .75 - 1.15 * a + rng.normal(0, .12), 0]); ri -= no * (ri @ no); ri /= np.linalg.norm(ri); la = rng.uniform(.04, .075); L.append([w + ri * la * q + no * (.004 + .012 * math.sin(q * 3)) for q in np.linspace(0, 1, 6)])
         L = np.array(L); s.brauen_i = [s.naechste(p[0]) for p in L]; s.brauen = (L, haare('brauen', B(L), bm, .0024, .2))
         s.wimpern = []
         for g, sg in (('l', 1), ('r', -1)):
             c = s.augen[0 if g == 'l' else 1][1]
-            for art, nn, lg in ((2, 6, .95), (1, 2, .32)):
+            for art, nn, lg in ((2, 6, .95), (1, 0, .22)):
                 for q in s.f[f'helper-{g}-eyelashes-{art}']:
                     q = [a for a, _ in q]; dd = [np.linalg.norm(v[a] - c) for a in q]; o = np.argsort(dd); a, b = q[o[0]], q[o[1]]; e, f2 = q[o[2]], q[o[3]]
                     if np.linalg.norm(v[a] - v[e]) + np.linalg.norm(v[b] - v[f2]) > np.linalg.norm(v[a] - v[f2]) + np.linalg.norm(v[b] - v[e]): e, f2 = f2, e
@@ -144,6 +145,10 @@ class Frau(Mensch):
              rohr('huelse', [(.25, .033), (.27, .036), (.48, .038), (.5, .040), (.52, .038)], mat('messing', Base_Color=(.75, .55, .25, 1), Metallic=1., Roughness=.25)), rohr('stiel', [(.5, .036), (.7, .046), (1.2, .042), (4.5, .022)], mat('lack', Base_Color=(.16, .03, .02, 1), Roughness=.25, Coat_Weight=1.))]
         s.pinsel = bpy.data.objects.new('pinsel', None); bpy.context.scene.collection.objects.link(s.pinsel)
         for o in t: o.parent = s.pinsel
+    def mund(s, x=0.):       # vorderster Punkt zwischen den Lippen bei x
+        q = s.v_jetzt[s.lipi]; q = q[np.abs(q[:, 0] - x) < .07]; return s.dr(np.array([[x, q[:, 1].mean(), q[:, 2].max()]]))[0]
+    def zahnspitze(s, x):       # Vorderseite des oberen Zahns bei x
+        t, q, gi, wo, xm, o = min((z for z in s.zahn if z[3] == 'upper'), key=lambda z: abs(z[4] - x)); c = q + s.d_jetzt[gi].mean(0); return s.dr(np.array([[x, c[:, 1].min() * .55 + c[:, 1].max() * .45, c[:, 2].max()]]))[0]
     def stelle(s, w, kopf=(0, 0, 0), blick=(0, 0), wehen=0.):       # w: Formen; kopf: (kippen, drehen, nicken); blick: (seite, hoch) in Grad
         v = s.v.copy(); d = np.zeros_like(v)
         for k, x in w.items():
@@ -158,4 +163,4 @@ class Frau(Mensch):
         L, o = s.brauen; o.data.points.foreach_set('position', B(dr(L + d[s.brauen_i][:, None])).astype(np.float32).ravel()); o.data.update_tag()
         a, b, e, f = (np.array([x[i] for x in s.wi]) for i in range(4)); t = np.array([x[4] for x in s.wi])[:, None]; lg = np.array([x[5] for x in s.wi])[:, None]; ob = np.array([x[6] for x in s.wi])[:, None]
         w0 = v[a] * (1 - t) + v[b] * t; w1 = v[e] * (1 - t) + v[f] * t; ri = (w1 - w0) * lg * 1.25; q = np.stack([w0 + ri * z + np.array([0, 1, 0]) * ob * .035 * z ** 2 * lg for z in np.linspace(0, 1, 6)], 1)
-        s.wimp.data.points.foreach_set('position', B(dr(q)).astype(np.float32).ravel()); s.wimp.data.update_tag(); s.v_jetzt = v; s.dr = dr
+        s.wimp.data.points.foreach_set('position', B(dr(q)).astype(np.float32).ravel()); s.wimp.data.update_tag(); s.v_jetzt = v; s.dr = dr; s.d_jetzt = d

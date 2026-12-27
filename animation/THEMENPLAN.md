@@ -32,7 +32,7 @@ Akten 001 (Radium Girls, kommt am 28.12.2026 neu als Nr. 027) und 002 (Tanzwut) 
 | 019 | Düsterer Fakt | Die Pest in Europa | WIE DIE PEST 1348 / EUROPA LEERTE | offen |
 | 020 | Zweiter Weltkrieg | Die Enigma wird geknackt | WIE EIN RÄTSEL / DEN KRIEG VERKÜRZTE | offen |
 | 021 | Rätsel | Bermudadreieck: Flug 19 | WIE 1945 FÜNF FLUGZEUGE / IM BERMUDADREIECK VERSCHWANDEN | offen |
-| 022 | Täter | Al Capone fällt über seine Steuern | WIE AL CAPONE 1931 / WIRKLICH GEFASST WURDE | offen |
+| 022 | Täter | Al Capone fällt über seine Steuern | AL CAPONE / DIE UNTERHOSEN-FALLE | fertig am 27.12.2026 (nachts, für den Morgen des 28.12. bestellt), 30 s, Ordner `filme/022_capone`. Auf Wunsch nur eine Fassung, ohne Musik |
 | 023 | Was wäre, wenn | Der Supervulkan Yellowstone bricht aus | WAS WÄRE, WENN / YELLOWSTONE AUSBRICHT | offen |
 | 024 | Düsterer Fakt | Napoleons Marsch nach Moskau | WIE NAPOLEON 1812 / SEINE ARMEE VERLOR | offen |
 

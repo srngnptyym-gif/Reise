@@ -244,10 +244,10 @@ def pfft_(d=.55):
     """Plastikflasche wird gedrückt: Luft, die durch ein kleines Loch pfeift"""
     t = T(d); u = t/d; x = np.random.default_rng(6).standard_normal(len(t)); return (svf(x, 5200-2600*u, 1.8, 1)*.8+filt(x, [2500, 9500], 'band')*.6)*np.minimum(1, t/.006)*(1-u)**1.4+np.sin(2*np.pi*np.cumsum(70+60*np.exp(-t/.03))/SR)*np.exp(-t/.07)*.4
 # Einleitung: Nacht, Uhr tickt, Papa schnarcht; Kopf fährt über den Tisch, kommt hoch, zieht die Nase hoch
-[g_(tick(q, .5), q*1.0+.02, .20, -.4) for q in range(1, int(M['verbot']))]; [g_(schnarch(1.25, q), b, g, .4) for q, b, g in ((1, .5, .22), (2, 7.0, .15), (3, 12.4, .20), (4, M['wach']-1.2, .16), (5, M['muss']-.2, .20), (6, M['verbot']+1.9, .20))]
+[g_(tick(q, .5), q*1.0+.02, .20, -.4) for q in range(1, int(M['verbot']))]; [g_(schnarch(1.25, q), b, g, .4) for q, b, g in ((1, .5, .22), (2, 7.0, .15), (3, 12.4, .20), (4, M['wach']-1.2, .16), (5, M['muss']-.2, .20))]
 g_(sauger((M['hoch']-.7)*BT), .45, .62); g_(tapp(1), .30, .25); g_(rutsch(60, 88, .34), M['hoch']-.05, .42); g_(feder_(240, .40), M['hoch']+.55, .34); g_(funkel((79, 82, 86, 91)), M['hoch']+.75, .26); g_(schnief(.28, 1), M['nase']-.84, .55, .05); g_(boom(.7), M['hoch']+.10, .30)
 g_(rutsch(70, 84, .18), M['puder']+.02, .20, .2); g_(puff(.5, .25, 2), M['puder']+.35, .24, .2); g_(funkel((82, 86, 91)), bis('b01')-.45, .22, .2); g_(boom(.7), M['baby']-.03, .24); g_(boom(.8), wt('m02', 1)-.05, .38); g_(kratzer(.22), wt('m02', 1)-.25, .22)
-g_(boom(.8), M['verbot']-.03, .32); g_(watsche(.7), M['verbot']+.02, .16); g_(funkel((84, 88, 91, 96)), wt('m03', 2)+.2, .20, .3); g_(klack(1.6), E-.10, .60)
+g_(boom(.8), M['verbot']-.03, .32); g_(watsche(.7), M['verbot']+.02, .16); g_(funkel((84, 88, 91, 96)), bis('m03')-.55, .20, .3); g_(klack(1.6), E-.10, .60)
 # So wach: Finger trommeln immer schneller auf den Tisch, dann hüpft er schon auf der Stelle
 for q in range(16): g_(tapp(q), M['wach']+.15+3.2*(q/16)**.85, .15+.012*q, (-.25, .25)[q % 2])
 g_(mahlen(.30, 7), M['wach']-.10, .16); g_(rutsch(57, 81, 3.2*BT), M['wach']+.2, .13); g_(boom(.7), M['wach']-.02, .26)

@@ -86,6 +86,17 @@ Anlass: Der Nutzer hat am 24.12.2026 drei Videos geschickt („So Videos gehen m
   - **Leck 2:** Nach dem Drop nicht zurückspulen und keine Vorstellung („Name, Alter, Beruf“). Die ersten drei Zeilen bringen je eine neue Überraschung, zusammen höchstens 6 s. Name und Vorgeschichte erst nach etwa 12 s, in einer Zeile nebenbei.
   - **Schluss:** Die letzte Zeile ist nach 3 s vorbei und läuft sofort ins erste Bild, kein Ausklingen.
   - Vergleichswert für die nächsten Filme: bei 3 s über 60 %, bei 12 s über 30 %. Nach jeder neuen Statistik hier nachtragen.
+  - **Fünf Puppenfilme, Statistik des Nutzers vom 27.12.2026, 22:20 Uhr** (Kurven aus den Bildschirmfotos gemessen, in Prozent noch dabei):
+
+    | Film | Länge | online seit | Aufrufe | Schnitt | ganz gesehen | 2 s | 3 s | 5 s | 8 s | 12 s | 30 s | Likes | neue Follower |
+    |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+    | 010 Sarajevo | 67 s | 12 h | 800 | 16,5 s | 10,4 % | 73 | 61 | 48 | 33 | 26 | 16 | 23 | 0 |
+    | 025 Richard III. | 67 s | 35 h | 838 | 13,1 s | 9,7 % | 61 | 49 | 41 | 29 | 21 | 13 | 21 | 2 |
+    | 009 Tschernobyl | 67 s | 31 h | 949 | 10,3 s | 6,6 % | 61 | 44 | 34 | 21 | 16 | 10 | 40 | 2 |
+    | 011 Schmetterlinge | 35 s | 7 h | 535 | 7,4 s | 7,1 % | 58 | 46 | 35 | 22 | 17 | 7 | 3 | 0 |
+    | 012 Ballon | 35 s | 1,5 h | 297 | 6,8 s | 8,0 % | 51 | 37 | 31 | 21 | 15 | 6 | 8 | 0 |
+
+  - Was daraus folgt (fünf Filme, wenige Aufrufe, also Hinweise und keine Beweise): (1) **Kürzer hat nicht geholfen**, die Leute gehen in den ersten 3 Sekunden, bevor die Länge eine Rolle spielt. (2) **Bester Anfang ist Sarajevo:** eine Person groß im Bild, ein einfacher Satz über einen kleinen Fehler, sofort die riesige Folge („Dieser Fahrer bog falsch ab. Einen Monat später war Weltkrieg.“). Schlechtester ist der Ballon: kleine Figuren weit weg. (3) Zwischen 5 und 8 s, also wenn die Stimme aufhört und die Jahreszahl kommt, geht in jedem Film noch einmal rund ein Drittel der Übrigen.
 - **Die ersten 5 Sekunden entscheiden.** Der Nutzer hat am 25.12.2026 gesagt, dass seine 5 Videos im Schnitt nur 5 bis 10 Sekunden angeschaut werden, bei rund 70 Sekunden Länge sind das 7 bis 14 Prozent. Zielwert: über 20 Sekunden. Deshalb:
   - **Schnell, aber sofort verständlich.** Nutzer am 25.12.2026: „man soll schon verstehen worum es geht. Nicht dass man zu verwirrt ist“. Jedes Bild zeigt genau das, was gerade gesprochen wird, die Hauptfigur ist in jedem davon zu erkennen, oben steht „WAHRE GESCHICHTE · Jahr“. Beginnt die Geschichte danach früher, sagt es die Zeile beim Drop („Drei Tage vorher in Hiroshima.“, Uhr läuft rückwärts). Muster: `filme/006_yamaguchi`, Szenen 0 bis 6. Nutzer am 25.12.2026 nach dem neuen Anfang: „Mach den nächsten Film auch mit so einem Anfang“.
   - **Der zweite Satz ist ein WTF-Moment, dann kommt der Bass.** Nutzer am 25.12.2026 zum Anfang des Attentat-Films: „der erste ist gut, dann mach sowas bisschen lustiges bzw. dass man sich denkt wtf und dann geht der Bass los“. Also: Satz 1 sagt klar, worum es geht, Satz 2 ist absurd, aber wahr, sein Bild steht in der Stille, dann der Drop. Der Witz trifft nie Opfer, nach dem Drop bleibt der Film ernst.

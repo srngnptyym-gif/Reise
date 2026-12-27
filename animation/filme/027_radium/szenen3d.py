@@ -27,15 +27,15 @@ def s2(b, p):
     F = gesicht(b, p)
     def f(t):
         F.licht_(0, 1, 1, 15, .16, .10 + .5 * rampe(t, .9, 2.3)); z = blinz(t, .55, 1.75); k = rampe(t, .3, 1.8)
-        F.stelle(dict(laecheln=.42 * (1 - k) + .08, slit=.30, brauen=.04 + .22 * k, zuL=z + .12 * k, zuR=z + .12 * k), (1 - 4 * k, -10 + 5 * k, 2 + 4 * k), (8 - 6 * k, -5 * k), .02 * math.sin(t * 2)); kam(F.k, np.array([-1.7 + .5 * t, -9.2, 6.75]) + wackel(t), (.02, -1, 6.52), 150 + 8 * t, 7.95)
+        F.stelle(dict(laecheln=.42 * (1 - k) + .08, slit=.30, brauen=.04 + .22 * k, zuL=z + .12 * k, zuR=z + .12 * k), (1 - 4 * k, -10 + 5 * k, 2 + 4 * k), (8 - 6 * k, -5 * k), .02 * math.sin(t * 2)); kam(F.k, np.array([-1.7 + .5 * t, -9.2, 6.75]) + wackel(t), (.02, -1, 6.32), 150 + 8 * t, 7.95)
     return f
 def s5(b, p):       # Pinsel an den Lippen, ganz nah. Zwei Einstellungen
     F = gesicht(b, p)
     def f(t):
-        F.licht_(1, 0, 0, 0, .02 + .05 * rampe(t, 1.6, 4.5)); F.l1.data.energy = 260; F.l2.data.energy = 120
-        if t < 3.0: weg = kn(t, (0, 1), (1.05, .10), (1.25, 0), (2.25, 0), (2.9, .5)); dreh = 2.2 * rampe(t, 1.25, 2.3); K = ((-2.5 + .15 * t, -8.6, 6.15), (.03, -1.35, 6.29), 300 + 8 * t)
-        else: u = (t - 3.0) % .62; weg = kn(u, (0, .42), (.17, 0), (.36, 0), (.6, .5)); dreh = 1.3 * u; K = ((2.6, -8.4, 6.05), (.0, -1.4, 6.30), 370 + 10 * (t - 3))
-        zu_ = 1 - rampe(weg, .02, .25); F.stelle(dict(offen=.20 * (1 - zu_) + .06, zuL=.36, zuR=.36, hoch=.10 * (1 - zu_), zaehne=.10, slit=.3, laecheln=.22), (1.5 * math.sin(t * .9), 0, 1 + 1.4 * (1 - zu_)), (0, -14), 0)
+        F.licht_(1, 0, 0, 0, .01 + .02 * rampe(t, 1.6, 4.5)); F.l1.data.energy = 260; F.l2.data.energy = 45; F.l4.data.energy = 60
+        if t < 3.0: weg = kn(t, (0, 1), (1.05, .10), (1.25, 0), (2.25, 0), (2.9, .5)); dreh = 2.2 * rampe(t, 1.25, 2.3); K = ((-2.5 + .15 * t, -8.6, 6.15), (.03, -1.35, 6.13), 300 + 8 * t)
+        else: u = (t - 3.0) % .62; weg = kn(u, (0, .42), (.17, 0), (.36, 0), (.6, .5)); dreh = 1.3 * u; K = ((2.6, -8.4, 6.05), (.0, -1.4, 6.13), 370 + 10 * (t - 3))
+        zu_ = 1 - rampe(weg, .02, .25); F.stelle(dict(offen=.035 * (1 - zu_) + .05, zuL=.36, zuR=.36, hoch=0, zaehne=.03, slit=.3, laecheln=.22), (1.5 * math.sin(t * .9), 0, 1 + 1.4 * (1 - zu_)), (0, -14), 0)
         m = F.mund(.03) + np.array([0, 0, .01]); F.pinsel.location = B(m + np.array([.95, -.62, .85]) * weg); F.pinsel.rotation_euler = (dreh, .50, -.92); kam(F.k, np.array(K[0]) + wackel(t, .006), K[1], K[2]); F.k.data.dof.aperture_fstop = 5.
     return f
 def s7(b, p):       # sie malt die Zähne an, dann geht das Licht aus
@@ -50,7 +50,7 @@ def s8(b, p):       # das Radium sitzt in den Knochen: der Schädel glüht durch
     F = gesicht(b, p)
     def f(t):
         k = rampe(t, .5, 3.0); puls = 1 + .10 * math.sin(t * 5.2) * k; F.licht_(0, 1, .55, 7 * (1 - .8 * k), .15 * (1 - k), 1.35 * k * puls); F.l5.data.energy = 3; z = blinz(t, .7, 2.9)
-        F.stelle(dict(slit=.28, brauen=.22, laecheln=.10, zuL=z + .06, zuR=z + .06), (-1 + 1.2 * t, 3 - 1.6 * t, 1 + 1.0 * t), (-3 + 1.6 * t, 0), .02 * math.sin(t * 2)); kam(F.k, np.array([.25 - .1 * t, -9.6, 6.62]) + wackel(t), (0, -1, 6.42 - .02 * t), 112 + 7 * t, 8.2)
+        F.stelle(dict(slit=.28, brauen=.22, laecheln=.10, zuL=z + .06, zuR=z + .06), (-1 + 1.2 * t, 3 - 1.6 * t, 1 + 1.0 * t), (-3 + 1.6 * t, 0), .02 * math.sin(t * 2)); kam(F.k, np.array([.25 - .1 * t, -9.6, 6.62]) + wackel(t), (0, -1, 6.28 - .02 * t), 112 + 7 * t, 8.2)
     return f
 # ---------- Dinge ----------
 def dreh(name, prof, m, k=72): V = [(r * math.cos(a), r * math.sin(a), z) for r, z in prof for a in np.linspace(0, 2 * math.pi, k, endpoint=False)]; F = [[i * k + j, i * k + (j + 1) % k, (i + 1) * k + (j + 1) % k, (i + 1) * k + j] for i in range(len(prof) - 1) for j in range(k)]; return netz(name, V, F, m)

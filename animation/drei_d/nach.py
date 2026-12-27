@@ -7,9 +7,9 @@ Q, Z, TX, FPS = sys.argv[1], sys.argv[2], json.load(open(sys.argv[3])), float(sy
 F = ImageFont.truetype(os.environ.get('SCHRIFT'), 78) if os.environ.get('SCHRIFT') else None
 yy, xx = np.mgrid[0:H, 0:W]; rand = 1 - .34 * np.clip((((xx / W - .5) / .75) ** 2 + ((yy / H - .47) / .72) ** 2) - .25, 0, 1)
 def text(b, t):
-    for a, e, z in TX:
+    for a, e, z, *m in TX:       # m: eigene Höhe und Größe
         if not a <= t < e: continue
-        u = min(1, (t - a) / .12); s = 1 + .10 * (1 - u) ** 2; f = F.font_variant(size=int(78 * s)); d = ImageDraw.Draw(b); zl = z.split('|'); y = 1242 - 46 * (len(zl) - 1)
+        u = min(1, (t - a) / .12); s = 1 + .10 * (1 - u) ** 2; f = F.font_variant(size=int((m[1] if m else 78) * s)); d = ImageDraw.Draw(b); zl = z.split('|'); y = m[0] if m else 1242 - 46 * (len(zl) - 1)
         for q in zl:
             wo = q.split(' '); rein = lambda x: x.replace('*', '').replace('^', ''); br = [d.textlength(rein(x), font=f) for x in wo]; le = d.textlength(' ', font=f); x = 515 - (sum(br) + le * (len(wo) - 1)) / 2
             for x_, b_ in zip(wo, br):

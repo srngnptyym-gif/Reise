@@ -1,0 +1,20 @@
+# Film 12: Nix springen im Garten
+
+Zweiter Account (nicht Schattenfakten). Bestellt in der Nacht zum 27.12.2026: „Kommt morgen um 8:00 der nächste ähnliche Film dann. Mit patryk wieder und ‚koks‘ und so weiter“. Gebaut wie Film 11: Anfang ohne Spruch und ohne Erzähler, Kopf auf dem Tisch, weiße Nase, rote Augen, harmlose Ausrede, „nix springen“, dann das eigene Lied des Nutzers.
+
+**Regeln:** Kein Stoff zu sehen, genannt oder genommen, weder im Film noch in Caption und Hashtags; die Ausrede ist Schnee, und dann schneit es wirklich. Alle Figuren erwachsen (Patryk ist 32, Vollbart). Eltern schimpfen und tanzen nie, Oma darf mitspringen. Niemand wird verletzt oder gehauen. Weiße Nase genau wie in Film 11 (`weissnase`), nicht mehr. Text deutsch, nur die Aussprache polnisch; der Vorsitzende spricht normales Deutsch. Blasen höchstens bis x 900 und y 1480.
+
+## Geschichte (Schläge und Sekunden: `python3 garten/zeitplan.py`)
+1. Vorspann (0–11,5 s): Kopf auf dem Gartentisch, links nach rechts, hoch, weiße Nase, rote Augen → „Patryk! Warum ist deine Nase weiß?“ – „Das ist Schnee, Mama!“ – „Schnee?! Wir haben Juli!“ – „Heute du nix springen! Hüpfburg ist gemietet!“
+2. Lied (11,48–33,16 s, gleiche Takte wie Film 7 bis 11): Oma macht das Radio an, du springst vom Tisch auf die Hüpfburg, höher als die Hütte, dein Kopf steckt in der Wolke (und fährt darin von links nach rechts), die Wolke platzt, es schneit im Juli, Mama und Papa sind Schneemänner, Oma fährt Ski, alle haben eine weiße Nase (auch der Gartenzwerg), nur Mama und Papa springen nicht, ein Pfiff am Tor (Schlussschlag: Tor auf).
+3. Danach: „Guten Tag, Gartenverein. Was ist das Weiße hier?“ – „Schnee!“ – „Im Juli?“ – Papa mit gefrorener Wurst: „Klimawandel.“ – „Das muss ich prüfen!“ – der Vorsitzende hat den Kopf auf dem Tisch, links nach rechts, hoch, weiße Nase – „Genehmigt!“ – jetzt springt er auch – Mama: „Nix springen!“
+
+## Bauen
+Wie Film 11, dazu `stil/garten.js`: Garten mit Hütte, Zaun und Tor (`auf`, `schnee`), Hüpfburg (`druck`, `wackel`), Regentonne, Grill, Wolke, Schneeflocken (`fall`, `frei`), Schneemann-Verkleidung für jede Figur, Ski, Lupe, Klemmbrett, Vorsitzender, Gartenzwerg. Die Staubfarbe aus `stil/knete.js` lässt sich je Film ändern (`MEHLFARBE`; hier kühler Schnee, ohne Änderung wie bisher).
+Reihenfolge wie in `bau/ABLAUF.md`. Aufnahmen: 450 Credits, fertig, nicht noch einmal bezahlen.
+
+## Stand (27.12.2026, nachts)
+Voll gebaut in der Nacht zum 27.12.2026; geschickt wird am 27.12. um 8:00 (deutsche Zeit).
+- Liedzeiten: Lied beginnt bei 11,48 s, Sprung bei 13,03 s, Bass bei 14,58 s, Schlussschlag bei 33,16 s, Filmende 51,9 s (155 Schläge/min, gleiche Zeiten wie Film 7 bis 11).
+- Credits: 450 (Mama 164, Vorsitzender 137, Patryk 89, Papa 60). Eigene Musik: cis-Moll, Gummibass, Rave-Stimme und Schlittenglocken.
+- Fehlen die MP4 (nicht im Git, rund 20 Minuten): `cd pov && npm install`, `bash bau/einrichten.sh <werkzeugordner>`, `aufnahme.py <werkzeugordner>` (schneidet nur, Aufnahmen liegen bezahlt in `ton/neu/`), `klang.py`, `node bau/bilder.js garten garten/bilder 4` (rund 13 Minuten), `bash bau/film.sh garten`.

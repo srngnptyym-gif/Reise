@@ -97,6 +97,9 @@ Anlass: Der Nutzer hat am 24.12.2026 drei Videos geschickt („So Videos gehen m
     | 009 Tschernobyl | 67 s | 31 h | 949 | 10,3 s | 6,6 % | 61 | 44 | 34 | 21 | 16 | 10 | 40 | 2 |
     | 011 Schmetterlinge | 35 s | 7 h | 535 | 7,4 s | 7,1 % | 58 | 46 | 35 | 22 | 17 | 7 | 3 | 0 |
     | 012 Ballon | 35 s | 1,5 h | 297 | 6,8 s | 8,0 % | 51 | 37 | 31 | 21 | 15 | 6 | 8 | 0 |
+    | 027 Radium Girls, gezeichnete Fassung (`radium-girls-schatten.mp4`), 28.12. | 36 s | 1,7 h | 1.855 | 4,9 s | 3,4 % | 62 | 38 | 18 | 9 | 7 | 4 | 14 | 0 |
+
+    Radium Girls: 75,5 % der Aufrufe (rund 1.400) kamen über die **Suche**, nur 23,3 % (rund 430) über „Für dich“. Das Thema wird also gesucht, die Fassung hält aber schlechter als alle Puppenfilme. Welche Suchwörter es waren, ist noch offen.
 
   - Was daraus folgt (fünf Filme, wenige Aufrufe, also Hinweise und keine Beweise): (1) **Kürzer hat nicht geholfen**, die Leute gehen in den ersten 3 Sekunden, bevor die Länge eine Rolle spielt. (2) **Bester Anfang ist Sarajevo:** eine Person groß im Bild, ein einfacher Satz über einen kleinen Fehler, sofort die riesige Folge („Dieser Fahrer bog falsch ab. Einen Monat später war Weltkrieg.“). Schlechtester ist der Ballon: kleine Figuren weit weg. (3) Zwischen 5 und 8 s, also wenn die Stimme aufhört und die Jahreszahl kommt, geht in jedem Film noch einmal rund ein Drittel der Übrigen.
 - **Kosten durchgehend gesprochener Filme** (gemessen an 003 und 004: 1.100 Zeichen für 60 s Stimme, 0,5 Credits je Zeichen): 30 s rund 280, 60 s rund 550 Credits. Der Preis enthält einen Einführungsrabatt von 50 %, ohne ihn das Doppelte. Vor jeder Aufnahme mit `estimate_only` nachsehen.

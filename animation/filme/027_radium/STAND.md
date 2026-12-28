@@ -23,3 +23,10 @@ Nutzer zur vierten Fassung: nicht so sehr Zeichentrick, lieber fast echte Dinge,
 - Alles in `echt/`: `rollen.py` (Bewegung und Stoff), `szenen.py` (Straße, Werkstatt, Chef), `ton8.py`, `film.js`/`fertig.js` (Schein, Untertitel), `probe.json` (Schnitt).
 - **Probe** `radium-girls-echt-probe.mp4`: 13,3 s, gleiche Stimme, 0 Credits. Danach entscheidet der Nutzer, ob der ganze Film (36 s) und die nächsten Filme so werden.
 - Rechenzeit: rund 45 Minuten für 13 Sekunden bei 540×960 und 7 Strahlen je Punkt, vier Programme nebeneinander.
+
+## Sechste Fassung: der ganze Film im echten Stil, 28.12.2026
+Nutzer nach der Probe: „Ja mach den Radium Girls Film fertig nur den erstmal“ und „Das mit dem Schatten ist echt gut“.
+- `echt/szenen2.py`: sieben neue Szenen (Pinsel im Mund, Zähne, Radiumglas mit leuchtenden Knochen, Chemiker hinter Blei, Gericht, Zahlen, Grab mit Messgerät). `echt/ton9.py` -> `ton/mischung9.wav`, Schnitt in `echt/film.json` (sechster Wert je Szene = Vergrößerung, unten verankert, damit Schrift im Bild nicht unter dem Untertitel liegt).
+- Rechnen: `szenen.py <Ordner> 540 7 <Szene>:alle`, beliebig viele Programme gleichzeitig (jedes Bild wird mit einer `.nimmt`-Datei belegt; nach einem Absturz verwaiste löschen). Dann `node fertig.js <Ordner> film.json <Ziel.mp4>` und Ton dazu.
+- Ergebnis: `radium-girls-echt.mp4` (36 s, gleiche Stimme, 0 Credits), Titelbild `titelbild-echt.png`, Text `beschreibung.txt`.
+- Schatten, die die Wahrheit zeigen: Tod hinter der Frau, Hörner am Chef, die Frauen hinter dem zahlenden Chef.

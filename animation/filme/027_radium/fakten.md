@@ -5,4 +5,5 @@
 - Chemiker der Firma arbeiteten mit Bleischirmen, Zangen und Masken: Wikipedia (Radium Girls)
 - Fünf Frauen klagten, Vergleich am 4. Juni 1928 (berichtet: je 10.000 Dollar und 600 Dollar im Jahr): https://www.historynet.com/radium-girls-vs-us-radium/ . „muss zahlen“ = Vergleich, kein Urteil.
 - Messgeräte schlagen an Gräbern bis heute aus, Halbwertszeit Radium-226 rund 1600 Jahre: https://roadtrippers.com/magazine/radium-girls-graves/
-- Bildlich übertrieben: Der glühende Schädel und das grüne Leuchten am Grab sind Sinnbilder, Knochen leuchten nicht sichtbar. „Hundertmal am Tag“ ist gerundet. Frau und Grabstein sind frei erfunden.
+- Bildlich übertrieben: Der glühende Schädel (frühere Fassungen), die leuchtenden Handknochen, die Schatten an der Wand und das grüne Leuchten am Grab sind Sinnbilder, Knochen leuchten nicht sichtbar. „Hundertmal am Tag“ ist gerundet. Frau und Grabstein sind frei erfunden.
+- Endgültige Fassung: Chef, Richter, Chemiker, die Ankunft vor Gericht und die Geldübergabe sind nachgestellt und frei gestaltet; das Leuchten der Kleidung im Dunkeln ist überliefert, hier aber verstärkt.

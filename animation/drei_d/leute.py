@@ -56,6 +56,7 @@ class Koerper:
                 if n[6] == '1': ax = ein(s.hand[q][0] * .4 * (1 if q == 'L' else -1) + ax * .6)
                 g = Ge @ rot(ax, w_); sp_ = P.get('spreiz' + q, 0.) * {'1': -.8, '2': 1., '3': .15, '4': -.65, '5': -1.45}[n[6]]
                 if n[8] == '1' and abs(sp_) > 1e-3: pn = s.hand[q][1]; qu = s.b['finger2-1.' + q][1] - s.b['finger5-1.' + q][1]; g = Ge @ rot(pn, sp_ * (1 if np.cross(pn, s.hand[q][0]) @ qu > 0 else -1)) @ rot(ax, w_)
+                if n[6] == '1' and n[8] == '1' and P.get('daumen' + q): da = P['daumen' + q]; g = Ge @ rot(s.hand[q][0], da[0] * (1 if q == 'L' else -1)) @ rot(s.hand[q][1], da[1] * (1 if q == 'L' else -1)) @ Ge.T @ g       # Daumen herumlegen: (zur Handfläche hin, zu den Fingern hin)
             G[b] = g; T[b] = o - g @ h
         s.G, s.T = G, T; return np.stack([np.concatenate([G[b], T[b][:, None]], 1) for b in s.b])       # (Knochen, 3, 4)
     def beuge(s, M, v, W):       # Punkte mit Gewichten W in die Haltung bringen

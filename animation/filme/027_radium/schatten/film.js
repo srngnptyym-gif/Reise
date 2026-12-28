@@ -4,7 +4,7 @@ const WORT = { leuchtet: GRUEN, dunkeln: GRUEN, um: '#ff4d4d', '1917': '#ffcf4a'
 const reinw = w => w.toLowerCase().replace(/[.,:!?]/g, '');
 function setzen(gr) {       // Zeilen: Schlagwort groß in eigener Zeile
   const L = []; let z = []; const zu = () => { if (z.length) L.push({ w: z, k: 0 }); z = []; };
-  for (const w of gr) { if (WORT[reinw(w[0])]) { zu(); L.push({ w: [w], k: 1 }); } else { z.push(w); if (w[3]) zu(); } } zu();
+  for (const w of gr) { if (WORT[reinw(w[0])]) { zu(); L.push({ w: [w], k: 1 }); } else z.push(w); } zu(); for (let i = 0; i < L.length; i++) { const l = L[i]; G.font = '800 66px BC'; if (l.k || G.measureText(l.w.map(w => w[0]).join(' ')).width < 750) continue; const m = Math.ceil(l.w.length / 2); L.splice(i, 1, { w: l.w.slice(0, m), k: 0 }, { w: l.w.slice(m), k: 0 }); i++; }
   for (const l of L) { l.t = l.w.map(w => l.k ? w[0].replace(/[.,:!?]/g, '').toUpperCase() : w[0]); l.gr = l.k ? 158 : 80; for (;;) { G.font = `800 ${l.gr}px BC`; l.b = l.t.map(s => G.measureText(s).width); l.le = l.gr * .23; l.ges = l.b.reduce((a, b) => a + b, 0) + l.le * (l.b.length - 1); if (l.ges <= 760) break; l.gr -= 2; } l.h = l.gr * (l.k ? .96 : 1.12); }
   let h = L.reduce((a, l) => a + l.h, 0), f = Math.min(1, 262 / h), y = 1322 - h * f; for (const l of L) { l.f = f; l.y = y + l.h * f / 2; y += l.h * f; } return L; }
 let UT = [];
@@ -24,6 +24,6 @@ function zeichne(t) {
     if (s.art === 'hoch' || s.art === 'runter') { const r = s.art === 'hoch' ? 1 : -1, y = q * (H + B) * r; mal(vor.f, t, 0, y); mal(s.f, t, 0, y - (H + B) * r); const by = r > 0 ? y - B : y + H; g.fillStyle = verl(g, 0, by, 0, by + B, '#2a1630', '#6a3a44', '#2a1630'); g.fillRect(0, by, W, B); g.fillStyle = '#d89a4a'; g.fillRect(0, by, W, 10); g.fillRect(0, by + B - 10, W, 10); }
     if (s.art === 'seite') { const x = -q * (W + 90); mal(vor.f, t, x); mal(s.f, t, x + W + 90); g.fillStyle = '#1a1430'; g.fillRect(x + W, 0, 90, H); }
   } else s.f(g, t);
-  g.setTransform(1, 0, 0, 1, 0, 0); finish(g, t); g.save(); const a = kl(t / .01) * (1 - st(t, 4.4, 4.68)); if (a > 0) { g.globalAlpha = a; T(g, 'DIE RADIUM GIRLS, 1917', 540, 178, 74, '#ffffff', { rand: 16 }); T(g, 'WAHRE GESCHICHTE', 540, 238, 42, '#ffcf4a', { rand: 12 }); } g.restore(); untertitel(g, t);
+  g.setTransform(1, 0, 0, 1, 0, 0); finish(g, t); g.save(); const a = kl(t / .01) * (1 - st(t, 2.35, 2.6)); if (a > 0) { g.globalAlpha = a; T(g, 'DIE RADIUM GIRLS, 1917', 540, 178, 74, '#ffffff', { rand: 16 }); T(g, 'WAHRE GESCHICHTE', 540, 238, 42, '#ffcf4a', { rand: 12 }); } g.restore(); untertitel(g, t);
 }
 window.fertig = (async () => { await Promise.all([document.fonts.load('800 40px BC'), document.fonts.load('900 40px BC')]); UT = WORTE.map(L => ({ a: L[0][1], L: setzen(L) })); })();

@@ -147,3 +147,9 @@ Nutzer in der Nacht zum 26.12.2026 zu mehreren viralen Videos: „Mach das genau
 - **Musik:** `gemeinsam/uhrwerk.py`, eigenes Stück mit gleichem Tempo und Aufbau. Die Melodie des Vorbilds ist nicht übernommen.
 - **Zwei Fassungen:** erst `film.sh bilder ton/mischung.wav x-mit-musik.mp4`, dann `film.sh bilder ton/mischung-ohne-musik.wav x-ohne-musik.mp4 ton/mischung.wav 2`. Die vierte Angabe misst die Lautstärke an der Fassung mit Musik, sonst werden die Geräusche nach dem Drop viel zu laut. `pruefen.py` meldet bei der Fassung ohne Musik deshalb „Lautheit“, das ist gewollt.
 - Der Kopf wird mit `pschaedel` und `marken` gezeigt, nie mit Blut oder offenen Wunden.
+
+## Filme in echtem 3D (seit Nr. 027, Radium Girls)
+- **Bauteile:** `drei_d/mensch.py`, `frau.py` (Gesicht), `karten.py` (Falten, Sommersprossen, Schädel unter der Haut), `nach.py` (Schein, Körnung, Untertitel). Szenen, Ton und Abschluss als Vorlage in `filme/027_radium/` (`szenen3d.py`, `ton3d.py`, `rechnen.sh`, `fertig.sh`).
+- **Rechenzeit:** 720 x 1280 mit 8 Proben, zwei Rechner nebeneinander: Dinge rund 15 s je Bild, Gesichter 40 bis 70 s. 36 s Film brauchten 5 Stunden, also am Abend vorher starten.
+- **Was echt aussieht:** Dinge ganz nah (Uhr, Farbtopf, Grab), Gesichter im Dunkeln oder mit Licht von einer Seite, Menschen von hinten. Mund fast geschlossen halten, offene Zähne im Lampenlicht wirken schnell falsch.
+- **Kontrolle:** Vor dem Rechnen von jeder Szene zwei kleine Probebilder ansehen (324 breit, 6 Proben).

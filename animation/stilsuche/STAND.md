@@ -15,7 +15,15 @@ Regel aus dem Vergleich: keine echten Gesichter. Gegenstände, Licht und Materia
 | 4 | Geister aus Licht | Menschen aus leuchtendem Staub, der verweht |
 
 Dateien: `proben.py` (Standbilder), `clip.py` (Bewegungstest), `ton.py`, `schnitt.py` (Leuchten, Blätter, Clip).
-Die Entscheidung des Nutzers steht noch aus. Bis dahin nichts umstellen.
+**Entscheidung des Nutzers am 28.12.2026: Mischung aus 1 und 2.** Nächster Schritt: ein erster ganzer Film als Probe.
+
+Regeln für die Mischung:
+- Hauptfigur trägt das Ding der Geschichte als Kopf (Krieg: Helm, Funkgerät, Periskop; Mittelalter: geschlossener Ritterhelm, Glocke, Sanduhr).
+- Alle anderen sind schwarze Schatten mit Lichtkante und glühenden Augen (Soldaten, Menschenmengen, Tiere, Dinosaurier).
+- Bei Themen mit vielen Opfern nur Schatten, keine Dingköpfe: sonst wirkt es wie ein Witz.
+- Gefühl kommt über den Kopf (Uhr bleibt stehen, Wasser schwappt, Licht flackert) und über Hände, nicht über Mimik.
+- Noch nicht getestet: laufende und kämpfende Figuren, Hände. Bisher nur Oberkörper am Tisch.
+- Jede Szene braucht eine helle Leuchtfarbe, sonst ist sie auf dem Handy zu dunkel.
 
 Angehalten auf Wunsch: Kartenflüge (`filme/027_radium/szenen5.py`, `drei_d/karte.py`) und die gemalte zweite Fassung
 der Radium Girls (`szenen4.py`). Für einen Film zur Kubakrise gibt es schon eine Sprachaufnahme (383 Credits, 43 s,

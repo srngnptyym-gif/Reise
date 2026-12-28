@@ -33,9 +33,9 @@ def text(im, t):
             zl[-1].append(w)
             if w[3]: zl.append([])
         zl = [z for z in zl if z]; u = min(1, (t - g[0][1] + .04) / .10); gr = 80 * (1 + .16 * (1 - u) ** 2); y = 1242 - 47 * (len(zl) - 1); akt = max(k for k, w in enumerate(g) if w[1] - .04 <= t) if t >= g[0][1] - .04 else 0; k = 0
-        while max(sum(F(gr).getlength(w[0]) for w in z) + F(gr).getlength(' ') * (len(z) - 1) for z in zl) > 770: gr -= 2
+        while max(sum(F(gr).getlength(w[0]) for w in z) + F(gr).getlength(' ') * 1.5 * (len(z) - 1) for z in zl) > 770: gr -= 2
         for z in zl:
-            br = [F(gr).getlength(w[0]) for w in z]; le = F(gr).getlength(' ') * 1.05; x = 515 - (sum(br) + le * (len(z) - 1)) / 2
+            br = [F(gr).getlength(w[0]) for w in z]; le = F(gr).getlength(' ') * 1.5; x = 515 - (sum(br) + le * (len(z) - 1)) / 2
             for w, b in zip(z, br):
                 da = k <= akt; f = F(gr * (1.10 if k == akt else 1)); c = FA[w[2]] if da and w[2] else (255, 255, 255) if da else (178, 184, 184); d.text((x + b / 2, y), w[0], font=f, fill=c, anchor='mm', stroke_width=10, stroke_fill=(6, 8, 8)); x += b + le; k += 1
             y += 94

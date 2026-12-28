@@ -26,4 +26,6 @@ function zeichne(t) {
   } else s.f(g, t);
   g.setTransform(1, 0, 0, 1, 0, 0); finish(g, t); g.save(); const a = kl(t / .01) * (1 - st(t, 2.35, 2.6)); if (a > 0) { g.globalAlpha = a; T(g, 'DIE RADIUM GIRLS, 1917', 540, 178, 74, '#ffffff', { rand: 16 }); T(g, 'WAHRE GESCHICHTE', 540, 238, 42, '#ffcf4a', { rand: 12 }); } g.restore(); untertitel(g, t);
 }
+// Titelbild: ohne Untertitel, mit großer Schrift
+function titel() { const g = G; tiefe = 0; g.setTransform(1, 0, 0, 1, 0, 0); strasse(g, 4.62); finish(g, 0, .35); const q = verl(g, 0, 1010, 0, 1330, 'rgba(6,6,26,0)', 'rgba(6,6,26,.86)'); g.fillStyle = q; g.fillRect(0, 1010, W, 910); g.save(); g.shadowColor = al(GRUEN, .8); g.shadowBlur = 60; T(g, 'RADIUM GIRLS', 540, 1290, 188, GRUEN, { fett: 900, rand: 30 }); g.restore(); T(g, 'SIE LEUCHTETEN IM DUNKELN', 540, 1425, 86, '#ffffff', { rand: 22 }); }
 window.fertig = (async () => { await Promise.all([document.fonts.load('800 40px BC'), document.fonts.load('900 40px BC')]); UT = WORTE.map(L => ({ a: L[0][1], L: setzen(L) })); })();

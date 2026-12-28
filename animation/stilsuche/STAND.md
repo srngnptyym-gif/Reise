@@ -30,3 +30,5 @@ der Radium Girls (`szenen4.py`). Für einen Film zur Kubakrise gibt es schon ein
 im ElevenLabs-Konto unter "Eilmeldung! Im Atlantik …"); der Film war nicht bestellt.
 
 **Rückmeldung am 28.12.2026 zum ersten ganzen Film:** Schattenfiguren als Grundgerüst gut, aber Uhr als Kopf und glühendes Gesicht nicht. Daraus entstand der Trickfilm-Stil mit gezeichneten Schattenfiguren: `gemeinsam/schatten.js`, Film `filme/027_radium/radium-girls-schatten.mp4`, Beschreibung in `ABLAUF.md`.
+
+**Neue Richtung am 28.12.2026:** kein Zeichentrick, sondern fast echte Kleidung, Dinge und Orte, die Gesichter bleiben im Schatten. Probe: `filme/027_radium/echt/`, Regeln in `ABLAUF.md` unter „Echter Stil mit Schattengesichtern“.

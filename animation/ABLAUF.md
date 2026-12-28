@@ -162,7 +162,7 @@ Regeln in `stilsuche/STAND.md`. Vorlage: `filme/027_radium` (`szenen6.py`, `ton6
 - Steht das Wort schon im Bild (Schild, Stempel, Tür), liegt der Untertitel genau darauf oder fällt weg. Zeigt das Bild Mund oder Zähne, steht der Text oben (`ORT` in `post6.py`).
 - Nach Änderungen am Untertitel nur die betroffenen Bilder löschen und `bau6.sh` starten.
 
-## Schattenfiguren als Trickfilm (Probe seit 28.12.2026, Nutzer entscheidet noch)
+## Schattenfiguren als Trickfilm (verworfen am 28.12.2026: Nutzer möchte es realistischer, kein Zeichentrick)
 Wunsch des Nutzers: Schattenfiguren als Markenzeichen, aber weniger realistisch, näher an den Puppenfilmen, gut animiert, ruhig zu verfolgen und trotzdem spannend; man soll sofort sehen, wer wer ist.
 - **Baukasten:** `gemeinsam/schatten.js`: Figuren mit Gelenken (`frau`, `chef`, `duenn`), Haare, Hüte, Gesichter aus Licht (`m: dreh, nick, blick, zu, froh, wut, trauer, gross, mund, auf, zaehne`), Kantenlicht (`ebene`), Kamera, Lichtstrahlen, Staub, Rauch, Körnung.
 - **Vorlage:** `filme/027_radium/schatten/` (`orte.js` Schauplätze, `szenen.js` Szenen, `film.js` Übergänge und Untertitel, `ton7.py`, `titel()` fürs Titelbild).
@@ -170,3 +170,17 @@ Wunsch des Nutzers: Schattenfiguren als Markenzeichen, aber weniger realistisch,
 - **Regeln:** 14 Szenen in 36 Sekunden, jede 1,5 bis 4,7 s lang mit durchgehender Bewegung. Hauptfigur hat ein festes Erkennungszeichen (rote Schleife), jede Rolle eine eigene Form (Chef: dick, Zylinder, Schnauzer, Schild CHEF).
 - **Markenzeichen:** Der Schatten an der Wand zeigt die Wahrheit (Tod hinter der Frau, Hörner beim Chef, Schädel über dem Farbtopf).
 - **Fehler vermeiden:** Figuren ohne Beine brauchen einen Tisch davor. Wichtiges endet über y 1080, darunter steht der Untertitel. Haut immer nachtblau, Augen als Lichtform ohne Weiß und Pupille, keine Lippen.
+
+## Echter Stil mit Schattengesichtern (Probe seit 28.12.2026, Nutzer entscheidet noch)
+Wunsch des Nutzers: Dinge, Kleidung und Orte fast echt, die Menschen „mit Schatten gespielt“, damit keine Mimik nötig ist. Kein Zeichentrick,
+keine Dinge als Kopf. Ein Gesicht nur in einer Nahaufnahme von rund 5 Sekunden, wenn die Geschichte es braucht (Narbe). Mehr Arbeit ist in Ordnung.
+- **Gesicht = schwarzer Schatten**, Haare, Hut, Kragen und Hände sind echt. Gefühl kommt aus Händen, Schultern und Kopfhaltung.
+- **Eine Signalfarbe je Film** (Radium: Grün), alles andere bleibt gedämpft. Sie zeigt, worum es geht, und steckt auch in den Schlagwörtern der Untertitel.
+- **Der Schatten an der Wand sagt die Wahrheit** (Tod hinter der Frau, Hörner beim Chef).
+- **Alle ein bis zwei Sekunden eine neue Einstellung**, die Kamera steht nie still: ganz, nah auf Hände oder Ding, von unten. Eine Szene liefert so drei Bilder ohne neue Stoffrechnung.
+- **Gesten** über `lebendig()` in `drei_d/leute.py`: Rumpf zuerst, Arm mit Schwung, Handgelenk schleppt nach, Finger nacheinander. Jede Figur bekommt eine kleine Handlung
+  (merkt etwas, reagiert, erschrickt), die auf das gesprochene Wort fällt.
+- Vorbilder (nur Machart, nie nachbauen): Simplicissimus (eine Signalfarbe, Figuren ohne Gesicht, große Schilder) und ein 3D-Erklärfilm (Kamera immer in Bewegung, große klare Gesten, Nahaufnahmen von Händen).
+
+Ablauf: Bewegung in `rollen.py` schreiben -> `skizzen.py <Rolle> …` zeigt sie in Sekunden als graue Figur -> `rollen.py <Rolle>` rechnet den Stoff (rund 10 Minuten für 5 Sekunden, vier nebeneinander)
+-> `probe.sh` für Standbilder -> `szenen.py … <Szene>:alle` mit `TEIL=i/n` -> `fertig.js` macht Schein, Körnung, Untertitel und Film. Werkzeuge: `drei_d/leute.py`, `garderobe.py`, `orte_echt.py`, `skizze.py`; Muster: `filme/027_radium/echt/`.

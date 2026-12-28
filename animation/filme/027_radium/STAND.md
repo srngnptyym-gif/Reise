@@ -7,3 +7,9 @@ Schritte: alle erledigt, geschickt am 28.12.2026. Zum Nachbessern: Szene in szen
 ## Zweite Fassung (28.12.2026, Wunsch: weniger realistisch, mehr Szenen und Wechsel, spannender)
 Neuer Stil: `szenen4.py` (30 Schnitte, STIL=1 in frau.py: große Augen, dicke Strähnen), `ton4.py`, `../../drei_d/nach2.py` (gemalt, Tuschelinien, Zoomstöße, mitlaufende Untertitel), `schnitt4.py`.
 Ablauf: `./rechnen4.sh <Ordner> 648 6 <Szenen>` (überspringt szenen4/*.mp4), dann `./fertig4.sh <Ordner> <alter Ordner>` -> radium-girls-neu.mp4. Danach ansehen, neues Titelbild, schicken. Stimme bleibt, 0 Credits.
+
+## Dritte Fassung: Hausstil (Dingköpfe + Schattenmenschen), 28.12.2026
+Auf Wunsch des Nutzers erster Film im neuen Stil, mit der vorhandenen Stimme (0 Credits), dazu größere, bewegte Untertitel ("Mach den Untertitel auch bisschen spektakulärer").
+- `szenen6.py` Szenen, `ton6.py` Ton (`ton/mischung6.wav`), `post6.py` Leuchten und Untertitel, `schnitt6.py`, `rechnen6.sh` (4-mal starten), `fertig6.sh` (wartet, baut, sichert).
+- Frauen = Schatten, bei denen Augen, Lippen, Zähne und Knochen glühen. Chef = Uhr als Kopf, Chemiker = Bleihelm.
+- Fertige Szenen liegen in `szenen6/`. Ergebnis: `radium-girls-hausstil.mp4`. Danach: prüfen, Titelbild (`$S/tb6/a4/…png`), senden.

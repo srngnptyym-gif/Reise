@@ -2,6 +2,7 @@
 import json, subprocess, os, sys, numpy as np
 from scipy.signal import butter, sosfilt
 from PIL import ImageFont
+MUSIK = float(os.environ.get('MUSIK', 0))       # Anteil der Melodie, 0 = ohne
 SR = 48000; D = 36.0; N = int(D * SR); r = np.random.default_rng(7); os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 st = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', 'ton/stimme.mp3', '-af', 'loudnorm=I=-16:TP=-2:LRA=7', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32).astype(float)
 # (Beginn des Bildes, erstes Wort, letztes Wort davor zu Ende) in der Aufnahme
@@ -45,14 +46,14 @@ for j in range(72):
     if 20.7 < a < 25.0 or a > 33.0 or 13.8 < a < 15.9: continue
     n, k = K_(.05); rein(a, np.sin(2 * np.pi * (2100 if j % 2 else 1650) * k) * np.exp(-k * 120) + .5 * f_(r.normal(0, 1, n), 2500, 7000) * np.exp(-k * 160), .10 if a < 25 else .13)
 # 1 Straße
-schalter(.78); surren(.78, .7, .45); [glocke(.88 + j * .07, 523.25 * 2 ** (q / 12), .035) for j, q in enumerate((0, 7, 12, 16, 19, 24))]; grollen(2.4, 1.5, .34); wisch(3.86, .5, .16)
+schalter(.78); surren(.78, .7, .45); [glocke(.88 + j * .07, 523.25 * 2 ** (q / 12), .035) for j, q in enumerate((0, 5, 8, 12, 17, 20) if MUSIK else (0, 7, 12, 16, 19, 24))]; grollen(2.4, 1.5, .34); wisch(3.86, .5, .16)
 n, k = K_(.8); rein(3.86, sum(np.sin(2 * np.pi * f0 * k) for f0 in (2317, 3480, 5210)) * np.exp(-k * 6), .028); bumm(3.93, .62, 44)
 # 2 Fabrik
 n, k = K_(.75); rein(4.84, (np.sin(2 * np.pi * 587 * k) + np.sin(2 * np.pi * 740 * k) + .5 * f_(r.normal(0, 1, n), 800, 3000)) * np.minimum(1, k * 14) * np.exp(-np.maximum(0, k - .5) * 16), .032)
 wisch(6.2, .5, .10)
 # 3 Werkstatt
 glocke(7.78, 1568, .05, 7); glocke(7.86, 2093, .04, 7); n, k = K_(.2); rein(8.72, np.sin(2 * np.pi * (300 + 900 * k / .2) * k) * np.exp(-k * 22), .10)
-schalter(9.38); [glocke(9.68 + j * .045, 659.25 * 2 ** (q / 12), .030) for j, q in enumerate((0, 3, 7, 10, 12, 15, 19, 22, 24, 27))]; bumm(9.72, .22, 55)
+schalter(9.38); [glocke(9.68 + j * .045, (622.25 if MUSIK else 659.25) * 2 ** (q / 12), .030) for j, q in enumerate((0, 5, 9, 12, 17, 21, 24, 29, 33) if MUSIK else (0, 3, 7, 10, 12, 15, 19, 22, 24, 27))]; bumm(9.72, .22, 55)
 def stoff(a, d=.35, g=.05): n, k = K_(d); rein(a, f_(r.normal(0, 1, n), 700, 4200) * np.sin(np.pi * k / d) ** 1.5 * (.6 + .4 * f_(r.normal(0, 1, n), 5, 30) * 8), g)
 def atem(a, d=.38, g=.10): n, k = K_(d); u = k / d; e = u ** .7 * (1 - u) ** .35; x = r.normal(0, 1, n); rein(a, (f_(x, 900, 1900) + .6 * f_(x, 2400, 4200)) * e, g)
 HAMMER = 28.85 + .52       # Schläge laut rollen.h_richter bei 0,52 und 0,74
@@ -73,7 +74,7 @@ grollen(16.55, .85, .46, 42); bumm(16.98, .62, 60); holz(16.98, 180, .5, 22); n,
 wisch(17.80, .5, .14)
 # 7 Zähne (17,79): malen, dann Licht aus bei 19,46
 for a in (17.95, 18.25, 18.52, 18.80, 19.05): strich(a, .055)
-schalter(19.46); surren(19.60, .6, .30); [glocke(19.62 + j * .05, 783.99 * 2 ** (q / 12), .036) for j, q in enumerate((0, 4, 7, 12, 16, 19))]; bumm(19.52, .24, 52)
+schalter(19.46); surren(19.60, .6, .30); [glocke(19.62 + j * .05, (830.61 if MUSIK else 783.99) * 2 ** (q / 12), .036) for j, q in enumerate((0, 4, 7, 12, 16, 19))]; bumm(19.52, .24, 52)
 # 8 Radium (20,70): das Glas dreht sich, bei 21,98 steht das Schild richtig
 bumm(20.74, .55, 40); grollen(20.95, 1.02, .32, 36); bumm(21.99, .60, 46); n, k = K_(1.0); rein(20.95, f_(r.normal(0, 1, n), 1800, 5200) * np.sin(np.pi * k) ** 1.2 * (.6 + .4 * np.sin(2 * np.pi * 9 * k)), .035)       # Glas schleift auf Holz
 for a, g in ((21.98, .05), (22.45, .03)):
@@ -109,6 +110,9 @@ stoff(4.75 + 4.5, .4, .04); stoff(16.30, .30, .07); wisch(16.92, .32, .07); stof
 hk = np.convolve(np.abs(aus), np.ones(4800) / 4800, 'same'); bed *= 1 - .45 * np.clip(hk / .05, 0, 1)       # unter der Stimme leiser
 ha = np.zeros(N); 
 for d_, g in ((.031, .10), (.047, .07), (.071, .05)): k = int(d_ * SR); ha[k:] += g * aus[:-k]
-L = aus + ha * .5 + bed; R_ = aus + ha * .5 + np.roll(bed, 420); x = np.stack([L, R_], 1); x[-int(.06 * SR):] *= np.linspace(1, 0, int(.06 * SR))[:, None]; x /= max(1, np.abs(x).max() / .95)
+L = aus + ha * .5 + bed; R_ = aus + ha * .5 + np.roll(bed, 420); x = np.stack([L, R_], 1)
+if MUSIK:       # leise Melodie: unter der Stimme zurück, in den Pausen und am Ende etwas vor
+    sys.path.insert(0, 'echt'); from melodie import melodie; me = melodie(N, SR); hk2 = np.convolve(np.abs(aus), np.ones(int(.35 * SR)) / int(.35 * SR), 'same'); me *= (MUSIK * (1 - .38 * np.clip(hk2 / .04, 0, 1)) * ku([(0, 1), (33.6, 1), (34.2, 1.25), (36, 1.25)]))[:, None]; x += me; me.astype(np.float32).tofile('/tmp/claude-0/s/943395051818/scratchpad/b3d/melodie.f32'); print('Stimme/Melodie dB', round(20 * np.log10(np.sqrt((aus[aus != 0] ** 2).mean()) / np.sqrt((me[aus != 0] ** 2).mean())), 1))
+x[-int(.06 * SR):] *= np.linspace(1, 0, int(.06 * SR))[:, None]; x /= max(1, np.abs(x).max() / .95)
 print('Stimme/Bett dB', round(20 * np.log10(np.sqrt((aus[aus != 0] ** 2).mean()) / np.sqrt((bed ** 2).mean())), 1))
-p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9', '-ar', str(SR), 'ton/mischung9.wav'], stdin=subprocess.PIPE); p.communicate(x.astype(np.float32).tobytes())
+p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9', '-ar', str(SR), 'ton/mischung9' + ('m' if MUSIK else '') + '.wav'], stdin=subprocess.PIPE); p.communicate(x.astype(np.float32).tobytes())

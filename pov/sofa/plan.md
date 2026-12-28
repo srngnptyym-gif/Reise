@@ -18,7 +18,7 @@ Wie Film 13, dazu `stil/sofa.js`: Sofa mit Folie (`druck`, `wackel`, Schild NEU!
 Reihenfolge wie in `bau/ABLAUF.md`. Aufnahmen: 230 Credits, fertig, nicht noch einmal bezahlen.
 
 ## Stand (28.12.2026)
-Fertig gebaut und geprüft am 28.12.2026 gegen 17:00 (deutsche Zeit), geschickt wird um 18:00: `sofa/film-ohne-musik.mp4`, `sofa/titelbild.jpg`, Text aus `beschreibung.txt`.
+Fertig gebaut und geprüft am 28.12.2026 gegen 17:00 (deutsche Zeit), geschickt am 28.12.2026 um 18:00 (deutsche Zeit), Rückmeldung offen: `sofa/film-ohne-musik.mp4`, `sofa/titelbild.jpg`, Text aus `beschreibung.txt`.
 - Geprüft: 1087 Bilder, 36,2 s, kein Flackern, keine schwarzen Stellen, ab dem Lied wirklich still, −14 LUFS, alle Sätze zu verstehen.
 - Über Oma steht „HATSCHI!“, nicht „SCHNIEF“: Niemand zieht etwas hoch, es fliegt nur Staub.
 - Liedzeiten: Lied beginnt bei 11,48 s, Sprung bei 13,03 s, Bass bei 14,58 s, letzte Szene ab 33,16 s, Filmende 36,3 s (155 Schläge/min, gleiche Zeiten wie Film 7 bis 13).

@@ -18,7 +18,9 @@ Wie Film 13, dazu `stil/sofa.js`: Sofa mit Folie (`druck`, `wackel`, Schild NEU!
 Reihenfolge wie in `bau/ABLAUF.md`. Aufnahmen: 230 Credits, fertig, nicht noch einmal bezahlen.
 
 ## Stand (28.12.2026)
-In Arbeit, geschickt wird um 18:00 (deutsche Zeit).
+Fertig gebaut und geprüft am 28.12.2026 gegen 17:00 (deutsche Zeit), geschickt wird um 18:00: `sofa/film-ohne-musik.mp4`, `sofa/titelbild.jpg`, Text aus `beschreibung.txt`.
+- Geprüft: 1087 Bilder, 36,2 s, kein Flackern, keine schwarzen Stellen, ab dem Lied wirklich still, −14 LUFS, alle Sätze zu verstehen.
+- Über Oma steht „HATSCHI!“, nicht „SCHNIEF“: Niemand zieht etwas hoch, es fliegt nur Staub.
 - Liedzeiten: Lied beginnt bei 11,48 s, Sprung bei 13,03 s, Bass bei 14,58 s, letzte Szene ab 33,16 s, Filmende 36,3 s (155 Schläge/min, gleiche Zeiten wie Film 7 bis 13).
 - Credits: 230 (Mama 114, Patryk 116). Mamas erster Satz kommt aus `garten/`, der Chor der Prüffassung aus `cabrio/`. Prüffassung: das Stück aus `bett/` in es-Moll, wird nicht verschickt.
 - Fehlen die MP4 (nicht im Git, rund 15 Minuten): `cd pov && npm install`, `bash bau/einrichten.sh <werkzeugordner>`, `aufnahme.py <werkzeugordner>` (schneidet nur, Aufnahmen liegen bezahlt in `ton/neu/`), `klang.py`, `node bau/bilder.js sofa sofa/bilder 4` (rund 8 Minuten), `bash bau/film.sh sofa`.

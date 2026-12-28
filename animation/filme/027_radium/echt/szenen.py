@@ -161,5 +161,9 @@ if __name__ == '__main__':
         n, _, w = a.partition(':'); L = list(range(round(DAU[n] * FPS)))[teil::von] if w in ('', 'alle') else [int(float(x) * FPS) for x in w.split(',')]; o = f'{ziel}/{n}'; os.makedirs(o, exist_ok=True); L = [i for i in L if not os.path.exists(f'{o}/{i:04d}.png')]
         if not L: continue
         t0 = time.time(); f = G_[n](b, p); print(n, 'gebaut', round(time.time() - t0, 1), flush=True)
-        for i in L: t0 = time.time(); f(i / FPS); bpy.context.scene.render.filepath = f'{o}/{i:04d}.t.png'; bpy.ops.render.render(write_still=True); os.rename(f'{o}/{i:04d}.t.png', f'{o}/{i:04d}.png'); print('BILD', n, i, round(time.time() - t0, 1), flush=True)
+        for i in L:
+            if w in ('', 'alle'):       # jedes Bild nimmt sich nur ein Programm; so können jederzeit weitere mithelfen
+                try: os.close(os.open(f'{o}/{i:04d}.nimmt', os.O_CREAT | os.O_EXCL))
+                except FileExistsError: continue
+            t0 = time.time(); f(i / FPS); bpy.context.scene.render.filepath = f'{o}/{i:04d}.t.png'; bpy.ops.render.render(write_still=True); os.rename(f'{o}/{i:04d}.t.png', f'{o}/{i:04d}.png'); print('BILD', n, i, round(time.time() - t0, 1), flush=True)
     print('FERTIG', *sys.argv[4:], flush=True)

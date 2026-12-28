@@ -7,7 +7,7 @@ def merke(o, p, name='ruhe'):       # Ruhelage für die Stoffmuster; 'viel' = wo
 def gewebe(name, c1, c2, faden=70., rau=.85, sheen=.4, dreck=.35, koerper=0., glut=0, muster=None, glanz=0.):       # Stoff mit Fäden, ungleicher Farbe, etwas Schmutz; glut: Leuchtstaub möglich
     m = mat(name, Roughness=rau, Sheen_Weight=sheen, Sheen_Roughness=.45, Specular_IOR_Level=.25, Coat_Weight=glanz, Coat_Roughness=.35); n = N(m); co = n('Attribute', attribute_name='ruhe').outputs[1]; gr = n('TexNoise', co, Scale=.9, Detail=6., Roughness=.62); fe = n('TexNoise', co, Scale=9., Detail=5., Roughness=.7)
     f = n.misch(n.rampe(gr, (.34, (0, 0, 0)), (.68, (1, 1, 1))), c1, c2); f = n.misch(n.rechne('MULTIPLY', n.rampe(fe, (.45, (0, 0, 0)), (.8, (1, 1, 1))), dreck), f, tuple(x * .45 for x in c1))
-    x = n('SeparateXYZ', co); wa = lambda a, s: n.rechne('SINE', n.rechne('MULTIPLY', a, s * 6.283)); w1, w2 = wa(n.rechne('ADD', x.outputs[0], x.outputs[2]), faden / 6.283 * 2), wa(x.outputs[1], faden / 6.283 * 2); we = n.rechne('MULTIPLY', w1, w2)
+    x = n('SeparateXYZ', co); wa = lambda a, s: n.rechne('SINE', n.rechne('MULTIPLY', a, s * 6.283)); w1, w2 = wa(n.rechne('ADD', x.outputs[0], x.outputs[2]), faden / 6.283 * 2), wa(x.outputs[1], faden / 6.283 * 2); we = n.rechne('MULTIPLY', n.rechne('MULTIPLY', w1, w2), fern(n, math.pi / faden, 4., 9.))
     if muster == 'streif': st = n.rampe(n.rechne('ABSOLUTE', wa(n.rechne('ADD', x.outputs[0], n.rechne('MULTIPLY', x.outputs[2], .35)), 1.1)), (.0, (1, 1, 1)), (.045, (0, 0, 0))); f = n.misch(n.rechne('MULTIPLY', st, .5), f, (.32, .31, .29))
     if muster == 'karo': s1, s2 = [n.rampe(wa(x.outputs[i], .8), (.45, (0, 0, 0)), (.55, (1, 1, 1))) for i in (0, 1)]; f = n.misch(n.rechne('MULTIPLY', n.rechne('ADD', s1, s2), .28), f, tuple(q * .35 for q in c1))
     n.v(f, n.b.inputs['Base Color']); b0 = n('Bump', Strength=.22, Distance=.02); n.v(fe, b0.inputs['Height']); b = n('Bump', Strength=.35, Distance=.006); n.v(we, b.inputs['Height']); n.v(b0.outputs[0], b.inputs['Normal']); n.v(b.outputs[0], n.b.inputs['Normal'])
@@ -17,9 +17,9 @@ def gewebe(name, c1, c2, faden=70., rau=.85, sheen=.4, dreck=.35, koerper=0., gl
     return m, w
 GLUT = (.015, 1., .46)
 def staub_an(n, co, dichte=1., maske=None):       # feiner Leuchtstaub in drei Größen, der Wert macht ihn an
-    w = n('Value'); w.outputs[0].default_value = 0; S = None
+    w = n('Value'); w.outputs[0].default_value = 0; S = None; px = weite_px(n)       # Punkte nie kleiner als ein Bildpunkt, sonst blinken sie beim Bewegen
     for sk, r, wahl, st in ((34., .11, .50, .9), (15., .075, .42, 2.0), (6., .040, .5, 3.2)):
-        vo = n('TexVoronoi', co, Scale=sk, feature='F1'); z = n('SeparateColor', vo.outputs[1]); p = n.rechne('MULTIPLY', n.rampe(vo, (0., (1, 1, 1)), (r * 2.2, (0, 0, 0))), n.rampe(z.outputs[0], (1 - wahl * dichte, (0, 0, 0)), (1., (st,) * 3))); S = p if S is None else n.rechne('ADD', S, p)
+        vo = n('TexVoronoi', co, Scale=sk, feature='F1'); z = n('SeparateColor', vo.outputs[1]); ra = n.rechne('MINIMUM', n.rechne('MAXIMUM', n.rechne('MULTIPLY', px, sk * 1.25), r * 2.2), .46); p = n.rechne('POWER', n.rechne('SUBTRACT', 1., n.rechne('DIVIDE', vo.outputs[0], ra), clamp=True), 1.3); p = n.rechne('MULTIPLY', p, n.rechne('POWER', n.rechne('DIVIDE', r * 2.2, ra), 1.7)); p = n.rechne('MULTIPLY', p, n.rampe(z.outputs[0], (1 - wahl * dichte, (0, 0, 0)), (1., (st,) * 3))); S = p if S is None else n.rechne('ADD', S, p)
     wo = n('TexNoise', co, Scale=1.3, Detail=7., Roughness=.72); fl = n.rampe(wo, (.50, (0, 0, 0)), (.86, (1, 1, 1))); S = n.rechne('ADD', n.rechne('MULTIPLY', S, n.rampe(wo, (.34, (.10,) * 3), (.66, (1, 1, 1)))), n.rechne('MULTIPLY', fl, .035)); hz = n('Attribute', attribute_name='viel').outputs[2]; S = n.rechne('MULTIPLY', S, hz)
     if maske is not None: S = n.rechne('MULTIPLY', S, maske)
     n.b.inputs['Emission Color'].default_value = (*GLUT, 1); n.v(n.rechne('MULTIPLY', S, w), n.b.inputs['Emission Strength']); return w
@@ -103,11 +103,18 @@ def auflegen(t, pts, d, nx=10, ny=24, hoch=0.):       # Stoffstück vorn auf ein
         for i in range(nx): x = l + (r - l) * i / (nx - 1); h = bv.ray_cast(Vector((x, y, 8)), Vector((0, 0, -1)))[0]; V[j, i] = (x, y, (h.z if h else V[j - 1, i, 2]) + d + hoch * math.sin(math.pi * i / (nx - 1)))
     for _ in range(3): V[1:-1, :, 2] = (V[:-2, :, 2] + 2 * V[1:-1, :, 2] + V[2:, :, 2]) / 4; V[:, 1:-1, 2] = (V[:, :-2, 2] + 2 * V[:, 1:-1, 2] + V[:, 2:, 2]) / 4
     return gitter(V)
-def kragen_rund(k, t, weite=.42, tief=.62):       # Bubikragen
-    n1 = k.kopf('neck01')[1]; bv = BVHTree.FromPolygons([tuple(q) for q in np.r_[t.p, k.v[:k.nk]]], [tuple(int(i) for i in q) for q in t.F] + [tuple(a + len(t.p) for a, _ in q) for q in k.f['body']]); na, nb = 72, 8; V = np.zeros((na, nb, 3))
-    for i, a in enumerate(np.linspace(-math.pi * .985, math.pi * .985, na)):
-        fr = (1 - math.cos(a)) / 2; ri = np.array([math.sin(a), 0, -math.cos(a)]); y0 = n1 + .23 - tief * fr ** 1.6
-        for j in range(nb): u = j / (nb - 1); x = np.array([0, y0 - .30 * u - .1 * fr * u, .12]) + ri * (.50 + weite * u + .10 * fr * (1 - u)); h = bv.ray_cast(Vector((x[0], y0 + 2, x[2])), Vector((0, -1, 0))); y = x[1] if h[0] is None else min(max(h[0][1], x[1] - .5), y0 + .15); V[i, j] = [x[0], y + .05 + .05 * math.sin(u * math.pi), x[2]]
+def kragen_rund(k, t, weite=.42, tief=.62):       # Bubikragen: beginnt über dem Rand des Halsausschnitts, fällt nach außen und liegt überall auf dem Stoff auf
+    n1 = k.kopf('neck01')[1]; bv = BVHTree.FromPolygons([tuple(q) for q in np.r_[t.p, k.v[:k.nk]]], [tuple(int(i) for i in q) for q in t.F] + [tuple(a + len(t.p) for a, _ in q) for q in k.f['body']]); na, nb = 96, 9; V = np.zeros((na, nb, 3)); A = np.linspace(-math.pi * .985, math.pi * .985, na); c = np.array([0, 0, .12])
+    p = t.p[(t.p[:, 1] > n1 - 1.) & (np.hypot(t.p[:, 0], t.p[:, 2] - .12) < 1.05)] - c; w = np.arctan2(p[:, 0], -p[:, 2]); ra = np.hypot(p[:, 0], p[:, 2]); ho, we = np.zeros(na), np.zeros(na)
+    for i, a in enumerate(A): s = np.abs((w - a + math.pi) % (2 * math.pi) - math.pi) < .20; j = np.argsort(p[s, 1])[-4:]; ho[i] = p[s, 1][j].max(); we[i] = ra[s][j].mean()
+    gl = lambda x: np.convolve(np.r_[x[0], x[0], x[0], x[0], x, x[-1], x[-1], x[-1], x[-1]], np.hanning(11)[1:-1] / np.hanning(11).sum(), 'valid'); ho, we = gl(gl(ho)), gl(gl(we))
+    for i, a in enumerate(A):
+        ri = np.array([math.sin(a), 0, -math.cos(a)])
+        for j in range(nb): u = max(j - 1, 0) / (nb - 2); x = c + ri * (we[i] + (.0 if j == 0 else .07 + weite * u)); h = bv.ray_cast(Vector((x[0], ho[i] + .35, x[2])), Vector((0, -1, 0)))[0]; so = ho[i] + (.02 if j == 0 else .035) - (.12 + .52 * weite) * u ** 1.3; y = so if h is None or h[1] < so - .30 or j < 2 else min(h[1] + .05 + .03 * math.sin(u * math.pi), ho[i] + .05); V[i, j] = [x[0], y, x[2]]
+    for r in range(5):
+        W = V.copy(); W[1:-1] = (V[:-2] + 2 * V[1:-1] + V[2:]) / 4; W[:, 1:-1] = (W[:, :-2] + 2 * W[:, 1:-1] + W[:, 2:]) / 4; V[:, 2:] = W[:, 2:]
+        for i in range(na):
+            for j in range(1, nb): h, no, _, _ = bv.find_nearest(Vector(V[i, j])); s = (V[i, j] - np.array(h)) @ np.array(no); V[i, j] = V[i, j] + np.array(no) * (.055 - s) if -.6 < s < .055 else V[i, j]
     return gitter(V)
 def band(t, y, h, d=.05, n=96, z0=.12):       # Bund oder Gürtel rund um ein Kleid
     bv = BVHTree.FromPolygons([tuple(p) for p in t.p], [tuple(int(i) for i in q) for q in t.F]); V = np.zeros((n + 1, 4, 3))
@@ -125,6 +132,19 @@ def schuhe(k, m, absatz=.45):       # Lederschuhe um die Füße herum gebaut; gi
             for j, w in enumerate(np.linspace(0, math.pi, r + 1)): V[a, j] = (c + b * np.sign(math.cos(w)) * abs(math.cos(w)) ** .7, .02 + h * abs(math.sin(w)) ** .75, z)
         P, F = gitter(V); o = netz('schuh', B(P), F, m); sub(o, 1); R.append((o, P, 'foot.' + q))
     return R
+def kopf_huelle(k, ohren=True):
+    v = k.v[:k.nk]; y = v[:, 1].max(); s = (v[:, 1] > y - .9) & (v[:, 1] < y - .6); bx = np.abs(v[s, 0]).max() + .015; F = [tuple(a for a, _ in q) for q in k.f['body'] if v[q[0][0], 1] > y - 3.]; return BVHTree.FromPolygons([tuple(p) for p in v], F if ohren else [q for q in F if max(abs(v[a, 0]) for a in q) < bx or v[q[0], 1] < y - 2.])
+GLOCKE = dict(wink=(7, 0, 3), luft=.17, innen=[(-.66, 1.30), (-.54, 1.27), (-.36, 1.09), (-.20, 1.02), (.15, 1.01), (.55, .96), (.90, .79), (1.10, .44), (1.15, .001)])       # Innenform der Hüte: Höhe, Halbmesser (in Kopfweiten)
+ZYLINDER = dict(wink=(-7, 0, 3), luft=.08, innen=[(-.12, .97), (1.2, .95), (3., .95)])
+def anlegen(k, h, hoch=.09):       # kurzes Haar liegt am Kopf an, statt abzustehen
+    bv = kopf_huelle(k, False); P = h['p'].reshape(-1, 3).copy()
+    for i in range(len(P)): ho, no, _, _ = bv.find_nearest(Vector(P[i])); ho, no = np.array(ho), np.array(no); x = (P[i] - ho) @ no; P[i] = ho + no * (hoch * (1 - math.exp(-max(x, .006) / hoch)))
+    return dict(h, p=P.reshape(h['p'].shape))
+def unter_hut(k, h, hut, nah=.045):       # Haare, die unter dem Hut liegen, bleiben innerhalb der Hutform und flach am Kopf: nichts sticht durch
+    v = k.v[:k.nk]; y0 = v[:, 1].max(); s = (v[:, 1] > y0 - .75) & (v[:, 1] < y0 - .55); mi = np.array([0, y0 - .72, (v[s, 2].max() + v[s, 2].min()) / 2]); bx, bz = np.abs(v[s, 0]).max() + hut['luft'] - .01, (v[s, 2].max() - v[s, 2].min()) / 2 + hut['luft']; r = (bx + bz) / 2; w = eul(hut['wink']); bv = kopf_huelle(k); P = h['p'].reshape(-1, 3).copy(); ho_, in_ = np.array(hut['innen']).T
+    for i in np.where(((P - mi) @ w)[:, 1] > -.25)[0]:
+        ho, no, _, _ = bv.find_nearest(Vector(P[i])); ho, no = np.array(ho), np.array(no); d = (P[i] - ho) @ no; P[i] = ho + no * min(max(d, .008), nah)
+    L = (P - mi) @ w; q = np.hypot(L[:, 0] * r / bx, L[:, 2] * r / bz); g = np.interp(L[:, 1], ho_, in_) * r - .05; f = np.where((L[:, 1] > ho_[0]) & (q > g), g / np.maximum(q, 1e-6), 1.); L[:, [0, 2]] *= f[:, None]; return dict(h, p=(L @ w.T + mi).reshape(h['p'].shape))
 def zylinder(k, m, mb, h=2.3, krempe=1.62):       # Zylinder, sitzt auf dem Kopf
     y0 = k.v[:k.nk, 1].max(); K = v = k.v[:k.nk]; s = (v[:, 1] > y0 - .75) & (v[:, 1] < y0 - .55); bx, bz = np.abs(v[s, 0]).max() + .08, (v[s, 2].max() - v[s, 2].min()) / 2 + .08; mz = (v[s, 2].max() + v[s, 2].min()) / 2; r = (bx + bz) / 2; R = []; n = 72
     for prof, mm in (([(r * .98, -.05), (r * 1.0, .02), (r * 1.25, -.03), (r * krempe * .96, .10), (r * krempe, .16), (r * krempe * .985, .20), (r * 1.25, .06), (r * 1.03, .10), (r * .99, .5), (r * .97, 1.2), (r * 1.02, h * .8), (r * 1.09, h - .10), (r * 1.05, h), (r * .6, h + .03), (.001, h + .02)], m), ([(r * 1.035, .11), (r * 1.03, .12), (r * 1.015, .58), (r * .99, .60)], mb)):

@@ -147,9 +147,9 @@ def feder(X, dt, f, z, r):       # Feder mit Dämpfung: z < 1 schwingt über, r 
     k1, k2, k3 = z / (math.pi * f), 1 / (2 * math.pi * f) ** 2, r * z / (2 * math.pi * f); y, v = X[0].copy(), np.zeros_like(X[0]); A = [y.copy()]
     for a, b in zip(X, X[1:]): y = y + dt * v; v = v + dt * (b + k3 * (b - a) / dt - y - k1 * v) / k2; A.append(y.copy())
     return np.array(A)
-def lebendig(h, dauer, weit=1., ruhig=None):
+def lebendig(h, dauer, weit=1., ruhig=None, exakt=()):
     """Macht aus einer Haltung je Zeit h(t) eine lebendige Bewegung. Der Rumpf geht zuerst mit, der Arm folgt mit Schwung und schwingt leicht über, das Handgelenk schleppt nach,
-    jeder Finger bewegt sich etwas später als der davor, die Fingerspitzen zuletzt. Gibt Haltungen je Bild. ruhig: Schlüssel, die genau so bleiben (z. B. 'armR' beim Malen)."""
+    jeder Finger bewegt sich etwas später als der davor, die Fingerspitzen zuletzt. Gibt Haltungen je Bild. ruhig: Schlüssel, die fast genau so bleiben (z. B. 'armR' beim Malen), exakt: bleiben ganz genau so (Hand hält etwas fest)."""
     dt = 1 / (FPS * 5); vor = .8; T = np.arange(-vor, dauer + dt * 5, dt); n0 = int(round(vor / dt)); ruhig = ruhig or (); Z = lambda d: [h(float(max(t + d, 0))) for t in T]; N0 = Z(0.); aus = [dict(p) for p in N0]
     def zieh(L, hol, f, z, r): return feder(np.array([np.asarray(hol(p), float) for p in L]), dt, f, z, r)
     lag = lambda f, z: z / (math.pi * f)       # um so viel hinkt die Feder nach, deshalb wird früher abgelesen
@@ -170,6 +170,7 @@ def lebendig(h, dauer, weit=1., ruhig=None):
         for i, a in enumerate(aus): a['faust' + q] = {k: tuple(D[k][i]) for k in D}; a['spreiz' + q] = float(s_[i])
         ho = weich((zi[:, 1] - 10.8) / 5.) * 9. + feder(np.clip(v[:, 1] * .25, -3, 3), dt, 3., .8, 0.); b = 'clavicle.' + q       # Schulter geht mit, wenn die Hand hoch geht
         for a, w in zip(aus, ho): c = a.get(b, (0, 0, 0)); a[b] = (c[0], c[1], c[2] + vz * float(w))
+    for a, p in zip(aus, N0): a.update({x: p[x] for x in exakt})
     return [aus[n0 + 5 * i] for i in range(int(round(dauer * FPS)))]
 def zwischen(k, P, u):       # Mischung aus Ruhehaltung (u=0) und Haltung P (u=1): Drehungen je Knochen gegenüber dem Elternknochen werden gemischt
     k.pose(P); G, T = k.G, k.T; G2, T2 = {}, {}; w = P.get('wurzel', (0, 0, 0, 0)); R0 = rot((0, 1, 0), w[3]); T0 = np.asarray(w[:3], float) * u + np.array([w[0], 0, w[2]]) * (1 - u)

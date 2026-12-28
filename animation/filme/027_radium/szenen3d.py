@@ -58,7 +58,7 @@ def holz(c1=(.055, .026, .012), c2=(.15, .075, .035), rau=.38):
     m = mat('holz', Roughness=rau, Coat_Weight=.25, Coat_Roughness=.2); n = N(m); co = n('TexCoord').outputs[3]; q = n('Mapping', co, Scale=(.55, 5., 1.)); a = n('TexNoise', q, Scale=1.6, Detail=9., Roughness=.62, Distortion=1.4); f = n('TexNoise', n('Mapping', co, Scale=(1.5, 60., 1.)), Scale=2., Detail=4.)
     n.v(n.misch(n.rampe(f, (.4, (0, 0, 0)), (.75, (.5, .5, .5))), n.misch(n.rampe(a, (.32, (0, 0, 0)), (.68, (1, 1, 1))), c1, c2), (.02, .01, .005)), n.b.inputs['Base Color']); bu = n('Bump', Strength=.35, Distance=.03); n.v(f, bu.inputs['Height']); n.v(bu.outputs[0], n.b.inputs['Normal']); n.v(n.rampe(a, (.3, (rau,) * 3), (.7, (rau + .2,) * 3)), n.b.inputs['Roughness']); return m
 def tisch(gr=60): bpy.ops.mesh.primitive_plane_add(size=gr); o = bpy.context.object; o.data.materials.append(holz()); return o
-def stahl(c=(.55, .54, .52), rau=.22, met=1.): m = mat('stahl', Base_Color=(*c, 1), Metallic=met, Roughness=rau); n = N(m); a = n('TexNoise', n('TexCoord').outputs[3], Scale=14., Detail=8., Roughness=.7); n.v(n.rampe(a, (.35, (rau * .7,) * 3), (.7, (min(1, rau * 1.9),) * 3)), n.b.inputs['Roughness']); return m
+def stahl(c=(.55, .54, .52), rau=.22, met=1.): m = mat('stahl', Base_Color=(*c, 1), Metallic=met, Roughness=rau); n = N(m); a = n('TexNoise', n('TexCoord').outputs[3], Scale=5., Detail=3., Roughness=.5); n.v(n.rampe(a, (.35, (rau * .92,) * 3), (.7, (min(1, rau * 1.15),) * 3)), n.b.inputs['Roughness']); return m
 class Leer: pass
 def pinsel(): x = Leer(); Frau.pinsel_bauen(x); return x
 def farbe(name, st, teil=0):       # Leuchtfarbe, körnig. teil: Wert 'k' deckt sie von links nach rechts auf

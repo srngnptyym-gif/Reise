@@ -26,6 +26,8 @@ def mat(name, **w):
     m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
     for k, x in w.items(): b.inputs[k.replace('_', ' ')].default_value = x
     return m
+def weite_px(n): return n.rechne('MULTIPLY', n('CameraData').outputs[2], n('Attribute', attribute_type='VIEW_LAYER', attribute_name='pixel').outputs[2])       # Größe eines Bildpunkts an dieser Stelle; kam() setzt scene['pixel']
+def fern(n, laenge, ab=3.5, voll=9.): return n.rechne('MULTIPLY', n.rechne('SUBTRACT', n.rechne('DIVIDE', laenge, weite_px(n)), ab), 1 / (voll - ab), clamp=True)       # 1 = Muster gut zu sehen, 0 = zu fein für dieses Bild
 class N:       # kurze Schreibweise für Knoten
     def __init__(s, m): s.m = m; s.t = m.node_tree; s.b = s.t.nodes.get('Principled BSDF')
     def __call__(s, typ, *ein, **w):

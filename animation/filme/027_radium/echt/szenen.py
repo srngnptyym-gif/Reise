@@ -23,7 +23,7 @@ class Rolle:       # eine angezogene Figur mit Leuchtstaub-Schalter
         if ganz and latz:
             se = set(np.where((np.abs(np.arctan2(r.p[:, 0], r.p[:, 2] - .1)) < 1.12) & (r.p[:, 1] > 3.8))[0]); Fv = [q for q in r.F if all(int(a) in se for a in q)]; nr = {a: i for i, a in enumerate(sorted({int(a) for q in Fv for a in q}))}; ps = r.p + normalen(r.p, r.F) * .07; dz.append((ps[list(nr)], np.array([[nr[int(a)] for a in q] for q in Fv]), ms, 1, .03, 1)); dz.append((*band(r, y1 - .20, .55, .10), ms, 1, .03, 1))
         if schleife: sr.append(s.schleife(top))
-        if hut: sr += glocke(k, *hut)
+        if hut: from szenen2 import glocke; sr += glocke(k, *hut)
         s.D = Darsteller(k, M, st, dz, hd, bob(k, farbe=haarfarbe_) if haar == 'bob' else dutt(k, farbe=haarfarbe_), sr, ort, dreh); s.M = M
     def schleife(s, top):       # grüne Schleife im Haar (Signalfarbe des Films), das Erkennungszeichen der Hauptfigur
         m, _ = gewebe('band', (.012, .30, .13), (.02, .42, .19), faden=190, rau=.45, sheen=.6, dreck=.1, glut=.5); s.band = _.outputs[0]; V, F = [], []

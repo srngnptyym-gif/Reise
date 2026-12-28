@@ -171,12 +171,13 @@ Wunsch des Nutzers: Schattenfiguren als Markenzeichen, aber weniger realistisch,
 - **Markenzeichen:** Der Schatten an der Wand zeigt die Wahrheit (Tod hinter der Frau, Hörner beim Chef, Schädel über dem Farbtopf).
 - **Fehler vermeiden:** Figuren ohne Beine brauchen einen Tisch davor. Wichtiges endet über y 1080, darunter steht der Untertitel. Haut immer nachtblau, Augen als Lichtform ohne Weiß und Pupille, keine Lippen.
 
-## Echter Stil mit Schattengesichtern (Probe seit 28.12.2026, Nutzer entscheidet noch)
+## Echter Stil mit Schattengesichtern (seit 28.12.2026, nach der Probe bestellte der Nutzer den ganzen Film 027 so)
 Wunsch des Nutzers: Dinge, Kleidung und Orte fast echt, die Menschen „mit Schatten gespielt“, damit keine Mimik nötig ist. Kein Zeichentrick,
 keine Dinge als Kopf. Ein Gesicht nur in einer Nahaufnahme von rund 5 Sekunden, wenn die Geschichte es braucht (Narbe). Mehr Arbeit ist in Ordnung.
 - **Gesicht = schwarzer Schatten**, Haare, Hut, Kragen und Hände sind echt. Gefühl kommt aus Händen, Schultern und Kopfhaltung.
 - **Eine Signalfarbe je Film** (Radium: Grün), alles andere bleibt gedämpft. Sie zeigt, worum es geht, und steckt auch in den Schlagwörtern der Untertitel.
-- **Der Schatten an der Wand sagt die Wahrheit** (Tod hinter der Frau, Hörner beim Chef).
+- **Der Schatten an der Wand sagt die Wahrheit** (Tod hinter der Frau, Hörner beim Chef, die Frauen riesig hinter dem Chef, der zahlen muss). Der Nutzer will das als Markenzeichen in jedem Film: klein und schlicht,
+  nur wenn es zur Geschichte passt, nicht zu viel (höchstens drei je Film). Dafür plant er einen Satz in der Bio wie „achtet auf den Schatten“.
 - **Alle ein bis zwei Sekunden eine neue Einstellung**, die Kamera steht nie still: ganz, nah auf Hände oder Ding, von unten. Eine Szene liefert so drei Bilder ohne neue Stoffrechnung.
 - **Gesten** über `lebendig()` in `drei_d/leute.py`: Rumpf zuerst, Arm mit Schwung, Handgelenk schleppt nach, Finger nacheinander. Jede Figur bekommt eine kleine Handlung
   (merkt etwas, reagiert, erschrickt), die auf das gesprochene Wort fällt.

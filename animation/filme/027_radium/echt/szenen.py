@@ -3,7 +3,8 @@ import os, sys; os.environ.setdefault('SCHRIFT', '/home/user/Reise/animation/sch
 import time
 GLUT = (.015, 1., .46); WARM = (1, .66, .36); PROBE = os.environ.get('PROBE') == '1'
 def lade(name): return pickle.load(open(f'{LAGER}/{name}{"_p" if PROBE else ""}.pkl', 'rb'))
-def kam(k, pos, auf, mm, fokus=None): k.location = tuple(pos); ziel_auf(k, tuple(auf)); k.data.lens = mm; k.data.dof.focus_distance = fokus or (Vector(tuple(auf)) - k.location).length
+def kam(k, pos, auf, mm, fokus=None, hoch=0.):       # hoch: Anteil der Bildhöhe, um den alles nach oben rutscht (unten stehen die Untertitel)
+    k.location = tuple(pos); ziel_auf(k, tuple(auf)); k.data.lens = mm; k.data.shift_y = -hoch * 16 / 9; k.data.dof.focus_distance = fokus or (Vector(tuple(auf)) - k.location).length
 wackel = lambda t, a=.03: np.array([a * math.sin(t * 1.7 + 1), a * math.sin(t * 1.1), a * math.sin(t * 2.3 + 2)])
 def bereit(b, p, look='AgX - Medium High Contrast', bel=0.): s = szene(b, round(b * 16 / 18) * 2, p); s.view_settings.look = look; s.view_settings.exposure = bel; s.cycles.seed = 3; s.cycles.use_light_tree = True; return s
 def punkt(p, w, c, r=.3): l = bpy.data.lights.new('p', 'POINT'); l.energy = w; l.color = c; l.shadow_soft_size = r; o = bpy.data.objects.new('p', l); bpy.context.scene.collection.objects.link(o); o.location = p; return o
@@ -53,11 +54,11 @@ def strasse(b, p):
         c = bpy.data.collections.new('ohne'); li.light_linking.blocker_collection = c; c.objects.link(ds); c.collection_objects[-1].light_linking.link_state = 'EXCLUDE'
     ne = [nebel((x, y, z), (g, h), c, 0, sk, name=f'n{i}') for i, (x, y, z, g, h, c, sk) in enumerate([(-6, 9, 16, 60, 40, (.55, .68, 1), .10), (4, 3, 4, 60, 14, (.5, .7, .95), .13), (0, -9, 2.5, 50, 9, (.45, .7, .85), .15)])]
     def f(t):
-        i = round(t * FPS); an = float(1 - kv(t, (.72, 0), (.95, 1))); du = float(kv(t, (.80, 0), (1.55, 1))); R.D.bild(i); R.an(11 * du); w.default_value = 60 * an + .4; l.energy = 5200 * an; mond.data.energy = 7500 * (.6 + .4 * du); gr.data.energy = 90 * du; z = float(kv(t, (2.9, 0), (4.1, 1))); zs = float(kv(t, (1.0, 0), (2.4, .5), (3.4, 1))); wand.data.energy = 72000 * zs; mond2.data.energy = 3000 * (1 - .75 * zs); mond.data.energy *= 1 - .6 * zs; ds.location.z = -15.5 + 17.9 * z; ds.rotation_euler[1] = .02 * math.sin(t * 2.2)
+        i = round(t * FPS); an = float(1 - kv(t, (.72, 0), (.95, 1))); du = float(kv(t, (.80, 0), (1.55, 1))); R.D.bild(i); R.an(11 * du); w.default_value = 60 * an + .4; l.energy = 5200 * an; mond.data.energy = 7500 * (.6 + .4 * du); gr.data.energy = 90 * du; z = float(kv(t, (2.9, 0), (4.1, 1))); zs = float(kv(t, (2.75, 0), (3.35, .8), (3.8, 1))); wand.data.energy = 72000 * zs; mond2.data.energy = 3000 * (1 - .75 * zs); mond.data.energy *= 1 - .6 * zs; ds.location.z = -15.5 + 17.9 * z; ds.rotation_euler[1] = .02 * math.sin(t * 2.2)
         for (st, ve, o), g_, a in zip(ne, (.10, .07, .05), (1.5, 2.2, -2.6)): st.default_value = g_ * (.35 + .65 * an + .15 * du); ve[0].default_value = a * t * .5
-        if t < 1.90: u = float(kv(t, (-.5, 0), (2.6, 1))); kam(k, np.array([2.6 - 1.6 * u, -21.5 + 5.6 * u, 6.0 + 3.4 * u]) + wackel(t, .06), (.2 + .3 * u, 0, 8.4 + 2.2 * u), 33)       # ganz, Fahrt hinein
-        elif t < 3.0: u = float(kv(t, (1.4, 0), (3.6, 1))); m = (R.welt(i, 'wrist.L', R.k.kopf('wrist.L') + R.k.hand['L'][1] * .8) + R.welt(i, 'wrist.R', R.k.kopf('wrist.R') + R.k.hand['R'][1] * .8)) / 2; kam(k, m + [3.4 - 1.9 * u, -8.2 + 1.2 * u, 2.6 - .5 * u] + wackel(t, .03), m + [0, .4, .9], 40)       # nah: die leuchtenden Hände
-        else: u = float(kv(t, (2.4, 0), (5.4, 1))); kam(k, np.array([-3.4 + 1.5 * u, -17.5 - 2.2 * u, 3.6 + .3 * u]) + wackel(t, .06), (3.9 + .3 * u, 3, 13.4 + 1.6 * u), 26)       # von unten: hinter ihr wächst der Schatten
+        if t < 1.90: u = float(kv(t, (-.5, 0), (2.6, 1))); kam(k, np.array([2.6 - 1.6 * u, -21.5 + 5.6 * u, 6.0 + 3.4 * u]) + wackel(t, .06), (.2 + .3 * u, 0, 8.4 + 2.2 * u), 33, hoch=.03)       # ganz, Fahrt hinein
+        elif t < 3.0: u = float(kv(t, (1.4, 0), (3.6, 1))); m = (R.welt(i, 'wrist.L', R.k.kopf('wrist.L') + R.k.hand['L'][1] * .8) + R.welt(i, 'wrist.R', R.k.kopf('wrist.R') + R.k.hand['R'][1] * .8)) / 2; kam(k, m + [3.4 - 1.9 * u, -8.2 + 1.2 * u, 2.6 - .5 * u] + wackel(t, .03), m + [0, .4, .9], 40, hoch=.04)       # nah: die leuchtenden Hände
+        else: u = float(kv(t, (2.4, 0), (5.4, 1))); kam(k, np.array([-3.4 + 1.5 * u, -17.5 - 2.2 * u, 3.6 + .3 * u]) + wackel(t, .06), (3.9 + .3 * u, 3, 13.4 + 1.6 * u), 26, hoch=.12)       # von unten: hinter ihr wächst der Schatten
     return f
 # ---- 2: Werkstatt. Fenster im Rücken, deshalb sind die Gesichter dunkel; dann geht das Licht aus und die Uhren leuchten
 def werkstatt(b, p):
@@ -96,9 +97,9 @@ def werkstatt(b, p):
         for l in LL: l.data.energy = 900 * an
         for l in gr: l.data.energy = 60 * du
         for v, _, _ in st: v.default_value = .16 * an
-        if t < 2.05: u = float(kv(t, (-.8, 0), (2.9, 1))); kam(k, np.array([-12.6 + 3.4 * u, -13.6 + 1.6 * u, 13.4 - .9 * u]) + wackel(t, .05), (-1.0 + 1.0 * u, -.6, 10.3), 36, 15.)
-        elif t < 4.10: u = float(kv(t, (1.4, 0), (4.8, 1))); m = Rs[0].uhr.location; kam(k, np.array([m.x + 2.5 - 1.5 * u, m.y - 5.1 + .7 * u, m.z + 3.4 + .2 * u]) + wackel(t, .02), (m.x - .15, m.y + .55, m.z + .55 + .3 * u), 42)
-        else: u = float(kv(t, (3.6, 0), (6.9, 1))); kam(k, np.array([10.4 - 2.6 * u, -13.6 - .8 * u, 13.2 + 1.2 * u]) + wackel(t, .05), (-.4, 1.0, 10.0), 31)
+        if t < 2.05: u = float(kv(t, (-.8, 0), (2.9, 1))); kam(k, np.array([-12.6 + 3.4 * u, -13.6 + 1.6 * u, 13.4 - .9 * u]) + wackel(t, .05), (-1.0 + 1.0 * u, -.6, 10.3), 36, 15., .12)
+        elif t < 4.10: u = float(kv(t, (1.4, 0), (4.8, 1))); m = Rs[0].uhr.location; kam(k, np.array([m.x + 2.5 - 1.5 * u, m.y - 5.1 + .7 * u, m.z + 3.4 + .2 * u]) + wackel(t, .02), (m.x - .15, m.y + .55, m.z + .55 + .3 * u), 42, hoch=.19)
+        else: u = float(kv(t, (3.6, 0), (6.9, 1))); kam(k, np.array([10.4 - 2.6 * u, -13.6 - .8 * u, 13.2 + 1.2 * u]) + wackel(t, .05), (-.4, 1.0, 10.0), 31, hoch=.08)
     return f
 def stell_(c, x, y): o = bpy.data.objects.new('i', None); o.instance_type = 'COLLECTION'; o.instance_collection = c; o.location = (x, y, 0); bpy.context.scene.collection.objects.link(o); return o
 # ---- 3: der Chef. Er sagt „harmlos“, sein Schatten an der Wand sagt die Wahrheit
@@ -137,10 +138,10 @@ def chef(b, p):
     def f(t):
         i = min(round(t * FPS), len(M) - 1); D.bild(i); u = float(kv(t, (1.05, 0), (1.75, 1)))
         for o, V, c in ho_: o.data.vertices.foreach_set('co', D.ganz(k_.starr(M[i], 'head', c + (V - c) * max(u, .01) * [1, 1, 1])).astype(np.float32).ravel()); o.data.update()
-        g = [D.ganz(k_.starr(M[i], b_, k_.b[b_][1])) for b_ in ('finger2-2.R', 'finger3-2.R', 'finger2-3.R')]; hd = D.ganz(k_.starr(M[i], 'wrist.R', k_.kopf('wrist.R') + k_.hand['R'][1] * .55 + k_.hand['R'][0] * 1.15)); ax = D.ganz(k_.starr(M[i], 'wrist.R', k_.kopf('wrist.R') + k_.hand['R'][1])) - D.ganz(k_.starr(M[i], 'wrist.R', k_.kopf('wrist.R'))); d = Vector(tuple(ax)).normalized(); m_ = (g[0] + g[1]) / 2; ze.location = Vector(tuple(m_)) + d * .25; ze.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); sp_ = ze.location + d * .8; es.default_value = 4.5 + 2 * math.sin(t * 5)
+        g = [D.ganz(k_.starr(M[i], b_, k_.b[b_][1])) for b_ in ('finger2-2.R', 'finger3-2.R', 'finger2-3.R')]; hd = D.ganz(k_.starr(M[i], 'wrist.R', k_.kopf('wrist.R') + k_.hand['R'][1] * .55 + k_.hand['R'][0] * 1.15)); ax = D.ganz(k_.starr(M[i], 'wrist.R', k_.kopf('wrist.R') + k_.hand['R'][1])) - D.ganz(k_.starr(M[i], 'wrist.R', k_.kopf('wrist.R'))); pa_ = D.ganz(k_.starr(M[i], 'wrist.R', k_.kopf('wrist.R') + k_.hand['R'][1])) - D.ganz(k_.starr(M[i], 'wrist.R', k_.kopf('wrist.R'))); fi_ = D.ganz(k_.starr(M[i], 'wrist.R', k_.kopf('wrist.R') + k_.hand['R'][0])) - D.ganz(k_.starr(M[i], 'wrist.R', k_.kopf('wrist.R'))); d = Vector(tuple(fi_ * .72 - pa_ * .70)).normalized(); m_ = (g[0] + g[1]) / 2; ze.location = Vector(tuple(m_)) + d * .25; ze.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); sp_ = ze.location + d * .8; es.default_value = 4.5 + 2 * math.sin(t * 5)
         for j, (v, ve, o) in enumerate(ra): o.location = (sp_.x + .25 * j, sp_.y + .1 * j, sp_.z + 3.4); v.default_value = .16; ve[2].default_value = -t * 3.4; ve[0].default_value = 3. * j + .3 * math.sin(t)
-        if t < .98: q = float(kv(t, (-.5, 0), (1.5, 1))); kam(k, np.array([2.6 - 1.6 * q, -18.6 + 2.0 * q, 12.4 - .3 * q]) + wackel(t, .05), (-1.0, 0, 11.6 + .2 * q), 34)
-        else: q = float(kv(t, (.6, 0), (2.9, 1))); kam(k, np.array([-2.2 + .9 * q, -18.2 + 3.4 * q, 9.6 + .3 * q]) + wackel(t, .05), (-1.45, 0, 12.2 + .9 * q), 32)
+        if t < .98: q = float(kv(t, (-.5, 0), (1.5, 1))); kam(k, np.array([2.6 - 1.6 * q, -18.6 + 2.0 * q, 12.4 - .3 * q]) + wackel(t, .05), (-1.0, 0, 11.6 + .2 * q), 33, hoch=.21)
+        else: q = float(kv(t, (.6, 0), (2.9, 1))); kam(k, np.array([-2.2 + .9 * q, -18.2 + 3.4 * q, 9.6 + .3 * q]) + wackel(t, .05), (-.9, 0, 12.2 + .7 * q), 28.5, hoch=.21)
     return f
 if __name__ == '__main__':
     ziel, b, p = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); DAU = dict(strasse=4.75, werkstatt=6.10, chef=2.45); teil, von = (int(x) for x in os.environ.get('TEIL', '0/1').split('/'))

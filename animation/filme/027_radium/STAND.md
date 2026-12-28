@@ -17,3 +17,9 @@ Auf Wunsch des Nutzers erster Film im neuen Stil, mit der vorhandenen Stimme (0 
 
 ## Vierte Fassung: Trickfilm mit Schattenfiguren, 28.12.2026
 Nutzer zur dritten Fassung: Chefs mit Uhrkopf nicht zu erkennen, Gesicht nicht gut, weniger realistisch, ruhiger. Neu gezeichnet in `schatten/`, gleiche Stimme (0 Credits). Ergebnis: `radium-girls-schatten.mp4`, Titelbild `titelbild-schatten.png`.
+
+## Fünfte Fassung: echter Stil mit Schattengesichtern (Probe), 28.12.2026
+Nutzer zur vierten Fassung: nicht so sehr Zeichentrick, lieber fast echte Dinge, Kleidung und Orte, die Gesichter im Schatten; danach „Kriegst du die Hand und Gestik Bewegung noch besser hin“.
+- Alles in `echt/`: `rollen.py` (Bewegung und Stoff), `szenen.py` (Straße, Werkstatt, Chef), `ton8.py`, `film.js`/`fertig.js` (Schein, Untertitel), `probe.json` (Schnitt).
+- **Probe** `radium-girls-echt-probe.mp4`: 13,3 s, gleiche Stimme, 0 Credits. Danach entscheidet der Nutzer, ob der ganze Film (36 s) und die nächsten Filme so werden.
+- Rechenzeit: rund 45 Minuten für 13 Sekunden bei 540×960 und 7 Strahlen je Punkt, vier Programme nebeneinander.

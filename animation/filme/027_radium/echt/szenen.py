@@ -63,7 +63,8 @@ def strasse(b, p):
 # ---- 2: Werkstatt. Fenster im Rücken, deshalb sind die Gesichter dunkel; dann geht das Licht aus und die Uhren leuchten
 def werkstatt(b, p):
     s = bereit(b, p, bel=.35); hi = himmel(.09, 'interior'); dielen(-50, 50, -26, 40); ho = holz((.040, .022, .012), (.10, .056, .030), .45); wp = putz((.30, .285, .24)); netz('wand', [(-60, 34, 0), (60, 34, 0), (60, 34, 9.5), (-60, 34, 9.5)], [(0, 1, 2, 3)], wp); netz('oben', [(-60, 34, 33), (60, 34, 33), (60, 34, 46), (-60, 34, 46)], [(0, 1, 2, 3)], wp); fe = mat('stahlrahmen', Base_Color=(.018, .024, .022, 1), Roughness=.5); him, hs = licht_stoff('himmel', (.80, .90, 1), 5.); nh = N(him); gh = nh('NewGeometry').outputs[0]; wh = nh('TexNoise', nh('Mapping', gh, Scale=(.05, 1., .11)), Scale=1., Detail=6.); hf = nh.misch(nh.rampe(wh, (.35, (0, 0, 0)), (.65, (1, 1, 1))), (.40, .47, .56), (.95, .96, .98)); hd_ = nh('MixRGB', 0., hf, (.05, .11, .26)); nh.v(hd_, nh.b.inputs['Emission Color']); netz('himmel', [(-60, 36, 9), (60, 36, 9), (60, 36, 34), (-60, 36, 34)], [(0, 1, 2, 3)], him)
-    for x in (-46, -23, 0, 23): fenster(x + 1.6, x + 21.4, 9.5, 33, 34, 5, 5, fe, .28, .4); quader((x, 33.7, 22), (3.4, 1.4, 27), wp)
+    PF = []
+    for x in (-46, -23, 0, 23): fenster(x + 1.6, x + 21.4, 9.5, 33, 34, 5, 5, fe, .28, .4); quader((x, 33.7, 22), (3.4, 1.4, 27), wp); PF.append(bpy.context.object)
     quader((0, 33.2, 9.2), (120, 1.8, .6), ho); bk = holz((.075, .040, .020), (.18, .10, .052), .48, .15, 0, 'bank')
     voll, w, _ = farbe('voll', 2.6); U = uhr(voll); W = [w.outputs[0]]; je = {i: farbe(f'mal{i}', 1.6, 1) for _, _, i in MAL}; U2 = uhr(voll, je={i: m for i, (m, _, _) in je.items()}); Rs = []; Ps = []; LL = []
     def bank(y, x0, x1):
@@ -85,7 +86,9 @@ def werkstatt(b, p):
     for y in (-2.8, 14.):
         for x in (-19, -4.7, 9.6, 24): z = 20.5; dreh('schirm', [(.35, z + 1.6), (.5, z + 1.4), (1.1, z + 1.), (2.5, z), (2.6, z - .05)], em, 48, (x, y, 0)); dreh('schirm2', [(2.5, z - .04), (1.05, z + .92), (.3, z + 1.3)], inn, 48, (x, y, 0)); dreh('birne', [(.0001, z - .25), (.35, z - .1), (.42, z + .2), (.2, z + .7)], bi, 20, (x, y, 0)); rohr([(x, y, z + 1.5), (x, y, 46)], .06, fe); l = spot((x, y, z + .1), (x, y, 0), 700, (1, .74, .46), 125, .5, .6); LL.append(l)
     netz('decke', [(-60, -30, 42), (60, -30, 42), (60, 36, 42), (-60, 36, 42)], [(0, 3, 2, 1)], putz((.16, .15, .13))); [quader((x, 4, 40.6), (1.6, 64, 2.8), ho) for x in range(-48, 50, 16)]
-    sonne = licht((-14, 33, 27), (2, 0, 8), 30000, (.92, .95, 1), 20); fuell = licht((-10, -18, 20), (0, -1, 9), 1500, (.70, .82, 1), 14); gr = [punkt((x, -3.6, TISCH + 1.2), 0, GLUT, .8) for x in (-AB, 0, AB)]
+    sonne = licht((-14, 33, 27), (2, 0, 8), 30000, (.92, .95, 1), 20); c = bpy.data.collections.new('ohnepfeiler'); sonne.light_linking.receiver_collection = c; [c.objects.link(o) for o in PF]       # sonst heller Fleck am Pfeiler
+    for co_ in c.collection_objects: co_.light_linking.link_state = 'EXCLUDE'
+    fuell = licht((-10, -18, 20), (0, -1, 9), 1500, (.70, .82, 1), 14); gr = [punkt((x, -3.6, TISCH + 1.2), 0, GLUT, .8) for x in (-AB, 0, AB)]
     st = [nebel((x, 16, 20), (13, 44), (1, .95, .84), 0, form='strahl', dreh_=(math.radians(62), 0, math.radians(8)), rand=.45, name=f'st{i}') for i, x in enumerate((-26, -4, 18))]; k = kamera((0, -18, 12), (0, 0, 10), 40, 2.0)
     def f(t):
         i = round(t * FPS); an = float(1 - kv(t, (4.35, 0), (5.05, 1))); du = 1 - an
@@ -99,7 +102,7 @@ def werkstatt(b, p):
         for v, _, _ in st: v.default_value = .16 * an
         if t < 2.05: u = float(kv(t, (-.8, 0), (2.9, 1))); kam(k, np.array([-12.6 + 3.4 * u, -13.6 + 1.6 * u, 13.4 - .9 * u]) + wackel(t, .05), (-1.0 + 1.0 * u, -.6, 10.3), 36, 15., .12)
         elif t < 4.10: u = float(kv(t, (1.4, 0), (4.8, 1))); m = Rs[0].uhr.location; kam(k, np.array([m.x + 2.5 - 1.5 * u, m.y - 5.1 + .7 * u, m.z + 3.4 + .2 * u]) + wackel(t, .02), (m.x - .15, m.y + .55, m.z + .55 + .3 * u), 42, hoch=.19)
-        else: u = float(kv(t, (3.6, 0), (6.9, 1))); kam(k, np.array([10.4 - 2.6 * u, -13.6 - .8 * u, 13.2 + 1.2 * u]) + wackel(t, .05), (-.4, 1.0, 10.0), 31, hoch=.08)
+        else: u = float(kv(t, (3.6, 0), (6.9, 1))); kam(k, np.array([10.4 - 2.6 * u, -13.6 - .8 * u, 13.2 + 1.2 * u]) + wackel(t, .05), (-.4, 1.0, 10.0), 31, hoch=.13)
     return f
 def stell_(c, x, y): o = bpy.data.objects.new('i', None); o.instance_type = 'COLLECTION'; o.instance_collection = c; o.location = (x, y, 0); bpy.context.scene.collection.objects.link(o); return o
 # ---- 3: der Chef. Er sagt „harmlos“, sein Schatten an der Wand sagt die Wahrheit
@@ -141,7 +144,7 @@ def chef(b, p):
         g = [D.ganz(k_.starr(M[i], b_, k_.b[b_][1])) for b_ in ('finger2-2.R', 'finger3-2.R', 'finger2-3.R')]; hd = D.ganz(k_.starr(M[i], 'wrist.R', k_.kopf('wrist.R') + k_.hand['R'][1] * .55 + k_.hand['R'][0] * 1.15)); ax = D.ganz(k_.starr(M[i], 'wrist.R', k_.kopf('wrist.R') + k_.hand['R'][1])) - D.ganz(k_.starr(M[i], 'wrist.R', k_.kopf('wrist.R'))); pa_ = D.ganz(k_.starr(M[i], 'wrist.R', k_.kopf('wrist.R') + k_.hand['R'][1])) - D.ganz(k_.starr(M[i], 'wrist.R', k_.kopf('wrist.R'))); fi_ = D.ganz(k_.starr(M[i], 'wrist.R', k_.kopf('wrist.R') + k_.hand['R'][0])) - D.ganz(k_.starr(M[i], 'wrist.R', k_.kopf('wrist.R'))); d = Vector(tuple(fi_ * .72 - pa_ * .70)).normalized(); m_ = (g[0] + g[1]) / 2; ze.location = Vector(tuple(m_)) + d * .25; ze.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); sp_ = ze.location + d * .8; es.default_value = 4.5 + 2 * math.sin(t * 5)
         for j, (v, ve, o) in enumerate(ra): o.location = (sp_.x + .25 * j, sp_.y + .1 * j, sp_.z + 3.4); v.default_value = .16; ve[2].default_value = -t * 3.4; ve[0].default_value = 3. * j + .3 * math.sin(t)
         if t < .98: q = float(kv(t, (-.5, 0), (1.5, 1))); kam(k, np.array([2.6 - 1.6 * q, -18.6 + 2.0 * q, 12.4 - .3 * q]) + wackel(t, .05), (-1.0, 0, 11.6 + .2 * q), 33, hoch=.21)
-        else: q = float(kv(t, (.6, 0), (2.9, 1))); kam(k, np.array([-2.2 + .9 * q, -18.2 + 3.4 * q, 9.6 + .3 * q]) + wackel(t, .05), (-.9, 0, 12.2 + .7 * q), 28.5, hoch=.21)
+        else: q = float(kv(t, (.6, 0), (2.9, 1))); kam(k, np.array([-2.2 + .9 * q, -18.2 + 3.4 * q, 9.6 + .3 * q]) + wackel(t, .05), (-.9, 0, 12.2 + .7 * q), 28.5, hoch=.21 + .07 * q)
     return f
 if __name__ == '__main__':
     ziel, b, p = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); DAU = dict(strasse=4.75, werkstatt=6.10, chef=2.45); teil, von = (int(x) for x in os.environ.get('TEIL', '0/1').split('/'))

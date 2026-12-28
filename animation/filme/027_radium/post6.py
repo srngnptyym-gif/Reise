@@ -24,6 +24,8 @@ def setz(im, w, x, y, z=1., rot=0., al=1., zy=None):
     if al < 1: q.putalpha(q.getchannel('A').point(lambda v: int(v * al)))
     im.paste(q, (round(x - q.width / 2), round(y - q.height / 2)), q)
 def feder(u, k=7., w=22.): return 1 - math.exp(-u * k) * math.cos(u * w) if u > 0 else 0.       # schießt über und federt aus
+# Eigene Plätze: steht das Wort schon im Bild, liegt der Untertitel genau darauf oder fällt weg (weg = bis zu dieser Sekunde); bei Mund und Zähnen steht der Text oben
+ORT = {'1917': dict(weg=6.05), 'mund': dict(oben=150), 'spaß': dict(oben=140, hoch=385), 'zähne': dict(oben=150), 'radium': dict(klein=265, key=1100, eine=True), 'blei': dict(klein=640, key=850), 'harmlos': dict(klein=735, key=980, weg=99)}
 def legen(g):       # Zeilen: Schlagwort allein und groß, der Rest klein daneben/darüber
     L, z = [], []
     for w in g:
@@ -36,12 +38,16 @@ def legen(g):       # Zeilen: Schlagwort allein und groß, der Rest klein danebe
         t = [w[0].strip('.,:!?').upper() if key else w[0] for w in z]; gr = 250 if key else 94
         while sum(F(gr).getlength(s) for s in t) + F(gr).getlength(' ') * 1.35 * (len(t) - 1) > (690 if key else 740): gr -= 2
         A.append([z, t, key, gr])
-    ho = [a[3] * (.98 if a[2] else 1.10) for a in A]; mx = 430
+    ho = [a[3] * (.98 if a[2] else 1.10) for a in A]; mx = next((ORT[rein(w[0])].get('hoch', 430) for w in g if rein(w[0]) in ORT), 430)
     if sum(ho) > mx: f = mx / sum(ho); A = [[*a[:3], int(a[3] * f)] for a in A]; ho = [h * f for h in ho]
-    y = 1322 - sum(ho); P = []
+    o = next((ORT[rein(w[0])] for w in g if rein(w[0]) in ORT), {}); y = o['oben'] if 'oben' in o else 1322 - sum(ho); P = []; ks = [a for a in A if not a[2]]
+    if 'klein' in o and len(ks) > 1: z, t = sum((a[0] for a in ks), []), sum((a[1] for a in ks), []); gr = 94
+    if 'klein' in o and len(ks) > 1:
+        while sum(F(gr).getlength(s) for s in t) + F(gr).getlength(' ') * 1.35 * (len(t) - 1) > 830: gr -= 2
+        A = [[z, t, False, gr]] + [a for a in A if a[2]]; ho = [a[3] for a in A]
     for (z, t, key, gr), h in zip(A, ho):
         br = [F(gr).getlength(s) for s in t]; le = F(gr).getlength(' ') * 1.35; x = 505 - (sum(br) + le * (len(t) - 1)) / 2
-        for w, s, b in zip(z, t, br): P.append((s, w[1], x + b / 2, y + h / 2, gr, key, rein(w[0]))); x += b + le
+        for w, s, b in zip(z, t, br): P.append((s, w[1], x + b / 2, (o['key'] if key else o['klein']) if 'klein' in o else y + h / 2, gr, key, rein(w[0]))); x += b + le
         y += h
     return P
 LG = [legen(g) for g in UT]
@@ -57,6 +63,7 @@ def text(im, t):
         u = t - a + .05
         if u < 0: continue
         if not key: z = 1.45 - .45 * min(1, u / .10) + .05 * math.sin(min(1, u / .22) * math.pi); setz(im, wortbild(s, gr, WE, False), x, y + 16 * (1 - min(1, u / .10)), z, (1 if q % 2 else -1) * 3.5 * (1 - min(1, u / .14)), min(1, u / .05) * aus); continue
+        if t < ORT.get(r, {}).get('weg', 0): continue
         c, art = KEY[r]; w = wortbild(s, gr, c, True); z, rot, dx, dy, al = 1., 0., 0., 0., 1.
         if art == 'neon': al = [.25, 1, .35, .15, 1, .55, 1][min(6, int(u * 24))] if u < .30 else .94 + .06 * math.sin(t * 40); z = 1.02 + .03 * math.sin(u * 6); (u < .29) and setz(im, wortbild(s, gr, (24, 70, 50), True), x, y, 1.)
         if art == 'wucht': z = 1 + 2.1 * max(0, 1 - u / .12) ** 2 + .10 * math.exp(-max(0, u - .12) * 9) * math.cos(u * 40); rot = -7 * max(0, 1 - u / .12); al = min(1, u / .06); dx = 12 * math.exp(-max(0, u - .12) * 9) * math.sin(u * 90) * (u > .12)
@@ -69,7 +76,7 @@ def text(im, t):
         if art == 'echo':
             for j in (2, 1): uj = u - .10 - j * .07; uj > 0 and setz(im, w, x, y - gr * j * .92 * min(1, uj / .12), 1 - .07 * j, 0, (.55, .25)[j - 1] * aus)
             z = .5 + .5 * feder(u, 14, 26)
-        if art == 'stempel': z = 1 + 1.9 * max(0, 1 - u / .10) ** 2; rot = 4; dy = 24; al = min(1, u / .05)
+        if art == 'stempel': z = 1 + 1.9 * max(0, 1 - u / .10) ** 2; rot = 4; al = min(1, u / .05)
         if art == 'strahl':
             z = (.6 + .4 * feder(u, 12, 24)) * (1 + .025 * math.sin(t * 14)); la = Image.new('RGBA', (900, 700)); d = ImageDraw.Draw(la); f = min(1, u / .25)
             for j in range(22): w_ = j * 2 * math.pi / 22 + t * .5; r1 = 190; r2 = r1 + (90 + 110 * (.5 + .5 * math.sin(t * 9 + j * 2.4))) * f; b_ = .035; d.polygon([(450 + 1.45 * r1 * math.cos(w_), 350 + .62 * r1 * math.sin(w_)), (450 + 1.45 * r2 * math.cos(w_ - b_), 350 + .72 * r2 * math.sin(w_ - b_)), (450 + 1.45 * r2 * math.cos(w_ + b_), 350 + .72 * r2 * math.sin(w_ + b_))], fill=(*c, int(120 * f)))

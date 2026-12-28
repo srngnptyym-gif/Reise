@@ -15,7 +15,7 @@ Regel aus dem Vergleich: keine echten Gesichter. Gegenstände, Licht und Materia
 | 4 | Geister aus Licht | Menschen aus leuchtendem Staub, der verweht |
 
 Dateien: `proben.py` (Standbilder), `clip.py` (Bewegungstest), `ton.py`, `schnitt.py` (Leuchten, Blätter, Clip).
-**Entscheidung des Nutzers am 28.12.2026: Mischung aus 1 und 2.** Nächster Schritt: ein erster ganzer Film als Probe.
+**Entscheidung des Nutzers am 28.12.2026: Mischung aus 1 und 2.** Erster ganzer Film als Probe: Radium Girls (`filme/027_radium/radium-girls-hausstil.mp4`, 28.12.2026). Ob der Stil bleibt, entscheidet der Nutzer danach.
 
 Regeln für die Mischung:
 - Hauptfigur trägt das Ding der Geschichte als Kopf (Krieg: Helm, Funkgerät, Periskop; Mittelalter: geschlossener Ritterhelm, Glocke, Sanduhr).

@@ -13,3 +13,4 @@ Auf Wunsch des Nutzers erster Film im neuen Stil, mit der vorhandenen Stimme (0 
 - `szenen6.py` Szenen, `ton6.py` Ton (`ton/mischung6.wav`), `post6.py` Leuchten und Untertitel, `schnitt6.py`, `rechnen6.sh` (4-mal starten), `fertig6.sh` (wartet, baut, sichert).
 - Frauen = Schatten, bei denen Augen, Lippen, Zähne und Knochen glühen. Chef = Uhr als Kopf, Chemiker = Bleihelm.
 - Fertige Szenen liegen in `szenen6/`. Ergebnis: `radium-girls-hausstil.mp4`. Danach: prüfen, Titelbild (`$S/tb6/a4/…png`), senden.
+- **Fertig und geprüft am 28.12.2026, 13:45 Uhr**: 36 s, 33 Einstellungen, -14,3 LUFS, Text zwischen x 97 und 913 sowie y 144 und 1324, höchstens 3 große Helligkeitswechsel je Sekunde. Titelbild: `titelbild-hausstil.png` (`titelbild6.py`). Text: `beschreibung.txt`.

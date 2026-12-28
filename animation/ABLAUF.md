@@ -153,3 +153,11 @@ Nutzer in der Nacht zum 26.12.2026 zu mehreren viralen Videos: „Mach das genau
 - **Rechenzeit:** 720 x 1280 mit 8 Proben, zwei Rechner nebeneinander: Dinge rund 15 s je Bild, Gesichter 40 bis 70 s. 36 s Film brauchten 5 Stunden, also am Abend vorher starten.
 - **Was echt aussieht:** Dinge ganz nah (Uhr, Farbtopf, Grab), Gesichter im Dunkeln oder mit Licht von einer Seite, Menschen von hinten. Mund fast geschlossen halten, offene Zähne im Lampenlicht wirken schnell falsch.
 - **Kontrolle:** Vor dem Rechnen von jeder Szene zwei kleine Probebilder ansehen (324 breit, 6 Proben).
+
+### Hausstil: Dingköpfe und Schattenmenschen (Probe seit 28.12.2026, Nutzer entscheidet noch, ob er bleibt)
+Regeln in `stilsuche/STAND.md`. Vorlage: `filme/027_radium` (`szenen6.py`, `ton6.py`, `post6.py`, `schnitt6.py`, `rechnen6.sh`, `fertig6.sh`, `bau6.sh`, `titelbild6.py`).
+- Etwa 30 Einstellungen in 36 Sekunden. 27 neue Szenen (rund 700 Bilder, 648 breit, 8 Proben) brauchen mit 4 Arbeitern gut 1,5 Stunden.
+- Viele gleiche Figuren nur als Sammlungskopien setzen, sonst reicht der Speicher nicht.
+- Untertitel: normale Wörter klein und weiß, Schlagwörter groß mit eigener Wirkung (`KEY` in `post6.py`: neon, wucht, stempel, fall, echo, puls, zittern …).
+- Steht das Wort schon im Bild (Schild, Stempel, Tür), liegt der Untertitel genau darauf oder fällt weg. Zeigt das Bild Mund oder Zähne, steht der Text oben (`ORT` in `post6.py`).
+- Nach Änderungen am Untertitel nur die betroffenen Bilder löschen und `bau6.sh` starten.

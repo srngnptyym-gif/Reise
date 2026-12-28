@@ -31,3 +31,10 @@ Nutzer nach der Probe: „Ja mach den Radium Girls Film fertig nur den erstmal�
 - Ergebnis: `radium-girls-echt.mp4` (36 s, gleiche Stimme, 0 Credits), Titelbild `titelbild-echt.png`, Text `beschreibung.txt`.
 - Schatten, die die Wahrheit zeigen: Tod hinter der Frau, Hörner am Chef, die Frauen hinter dem zahlenden Chef.
 - **Mit leiser Melodie** (Wunsch des Nutzers, 28.12.2026: „so nh leise passende Melodie“): `echt/melodie.py` (eigene Spieluhr, Filzklavier, Streicher, f-Moll, 120 Schläge je Minute wie das Uhrticken), gemischt mit `MUSIK=.052 python echt/ton9.py` -> `ton/mischung9m.wav`. Film: Bild aus `radium-girls-echt.mp4` mit diesem Ton zusammensetzen (`ffmpeg -i Bild -i Ton -map 0:v -map 1:a -c:v copy`), Ergebnis `radium-girls-echt-melodie.mp4` (nicht im Archiv, weil das Bild gleich ist).
+
+## Überarbeitung der sechsten Fassung: ANGEHALTEN am 28.12.2026, gegen 23:15 Uhr
+Nutzer: „Stopp jetzt diesen Film mach nicht weiter. Mach nichts erstmal.“ **Nicht von allein weitermachen**, auch nicht als „angefangener Film“ der täglichen Aufgabe. Der gelieferte Film `radium-girls-echt.mp4` ist noch die alte Fassung.
+- Fertig umgebaut und an Standbildern geprüft: Hände (alle Griffe gemessen), Schleife, Hüte, Kragen, Krawatte, Monokel, Glas, Holz, Blei, Geld, Fenster in der Mauer, Licht am Schnitt der Zähne-Szene, Korn .06.
+- Endgültig gerechnet: `strasse` ganz (114 Bilder), `radium` 85 von 102, der Rest noch nicht. Diese Bilder und die Stoffe (`lager/*.pkl`) liegen nur im Scratchpad und können verloren gehen; dann `stoffe.sh` für alle Rollen (rund 30 bis 40 Minuten) und alle Szenen neu (rund 100 Minuten).
+- Danach fehlen noch: `beruhigen.py` je Szene, `fertig.js`, Ton (`ton/mischung9.wav` und `mischung9m.wav`), Prüfungen, Titelbild (Bild 58 der Zähne-Szene) neu.
+- Der Look selbst steht in `../../drei_d/LOOK.md`.

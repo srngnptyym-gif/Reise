@@ -2,6 +2,8 @@
 
 Der TikTok-Kanal heißt **Schattenfakten**. Seit dem 22.12.2026 ist der ganze Kanal im Animationsstil des Films `monalisa/`. Der alte Stil mit ChatGPT-Bildern (`schattenfakten/` auf einem anderen Branch) wird nicht mehr verwendet. Dieses Dokument gilt für jeden Film. Stand und Themen: `THEMENPLAN.md`.
 
+**Neuer 3D-Look (Gesichter im Schatten):** vollständig beschrieben in `drei_d/LOOK.md`, Vorbild `drei_d/look/look.jpg`. Nutzer am 28.12.2026: „speichere den Look … dass du den nächsten Film in dieser Art gestalten kannst“. Neue Filme erst wieder, wenn er es sagt („Mach nichts erstmal“).
+
 ## Wünsche des Nutzers
 - Zwei Filme am Tag, gegen 8 und gegen 13 Uhr (seit 25.12.2026, vorher einer um 8 Uhr). Testwoche bis 31.12.: alle Filme im **Kino-Format** (Abschnitt unten), danach anhand der TikTok-Statistik entscheiden. Die Themen sucht Claude aus: düstere, finstere, spannende Fakten der Geschichte, auch „Was wäre, wenn …“ und Geschichten wie die vom Mann, der die Mona Lisa gestohlen hat.
 - **Themen, die jeder kennt** und über die viele mehr wissen wollen, wie die Mona Lisa oder die Weltkriege. Nichts Nischiges. Prüffrage und Liste: `THEMENPLAN.md`.

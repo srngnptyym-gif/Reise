@@ -1,0 +1,80 @@
+# Der Schattenfakten-Look in 3D („echter Stil“): so sieht er aus, so wird er gebaut
+
+Gespeichert am 28.12.2026 auf Wunsch des Nutzers („speichere den Look, bzw. die Physik und so von den Körpern und wie die aussehen, wie die sich bewegen und die Texturen und alles andere … dass du den nächsten Film in dieser Art gestalten kannst“). Vorbild: **`look/look.jpg`** ansehen, bevor etwas gebaut wird. Erster Film damit: `../filme/027_radium/echt/`.
+
+## 1. Der Look in einem Absatz
+Kleidung, Dinge und Orte sehen fast echt aus, **das Gesicht bleibt tiefschwarzer Schatten** (passend zum Namen Schattenfakten). Mimik gibt es nicht, alles erzählen Hände, Haltung und Licht. Dunkle, warme oder blaue Räume, **eine einzige Signalfarbe** je Film (Radium: Grün `#52ffa0`), die auch das Erkennungszeichen der Hauptfigur (Schleife, Hutband) und die Schlüsselwörter im Untertitel trägt. Der **Schatten an der Wand verrät die Wahrheit** (Tod hinter der Frau, Hörner am Chef), höchstens dreimal je Film und nur, wenn es Sinn ergibt.
+Nicht gewünscht: Dinge als Köpfe, glühende Schädel, Zeichentrick, sichtbare Gesichter (nur kurz und nah, wenn die Geschichte es braucht, z. B. eine Narbe).
+
+## 2. Bausteine (alles selbst gebaut, Körper von MakeHuman, CC0)
+| Datei | Wofür |
+|---|---|
+| `mensch.py` | Grundlagen: Materialien (`mat`, `N`), Kamera, Licht, `szene()`, `fern()` = Muster in der Ferne ausblenden |
+| `leute.py` | `Koerper` (Skelett, `pose`), Stoff (`Kleid`, `simuliere`), **Bewegung (`lebendig`)**, `Haftung` |
+| `garderobe.py` | `gewebe`, `schattenhaut`, Haare (`bob`, `dutt`), `bluse`, `rock`, `kragen_rund`, `schuhe`, `zylinder`, `unter_hut`, `anlegen`, `Darsteller` |
+| `orte_echt.py` | `mauer`, `pflaster`, `laterne`, `fenster`, `dielen`, `holz`, `metall`, `klarglas`, `putz`, `nebel` |
+| `greifen.py` | Hände fassen Dinge wirklich an (`Hand.schliesse`, `fasse`, `daumen_suche`), Messung `tiefe` in Millimetern |
+| `beruhigen.py` | nimmt am Ende das Flimmern aus den Bildern |
+| `werkzeug/` | `einrichten_3d.sh`, `umgebung.sh`, `stoffe.sh`, `helfer.sh`, `flimmer.py`, `paar.py`, `beispiel.py`, Schrift |
+| `../filme/027_radium/echt/szenen.py`, `szenen2.py` | fertige Figuren und Orte zum Übernehmen: `Rolle` (Frau 1917), `chef`, `glocke`, `tod`, `Pinsel`, `geldstoff`, Werkstatt, Straße, Büro, Gericht, Labor, Friedhof |
+| `../filme/027_radium/echt/rollen.py` | Bewegungen zum Übernehmen: stehen und staunen, malen, reden, lachen, gehen, Hammer schlagen, Geld schieben, Messgerät halten; `anzug` |
+| `../filme/027_radium/echt/film.js`, `fertig.js`, `film.json` | Schein, Randabdunkelung, Untertitel, Schnitt |
+
+Maße in **Dezimetern**. Figur-Achsen: x = links der Person, y hoch, z vorn. Blender: `(x, -z, y)`. 24 Bilder je Sekunde.
+
+## 3. Körper und Bewegung
+- Haltungen werden als Funktion der Zeit geschrieben: `h(t)` gibt ein `dict` mit `wurzel`, Wirbeln (`spine05…neck01`, `head` = nicken, drehen, kippen), `armL/armR = dict(ziel=Handgelenk, pol=Ellbogenrichtung, finger, flaeche)`, `beinL/R`, `faustL/R` (je Finger oder je Glied), `spreizL/R`, `daumenL/R`. Schlüsselbilder mit `kv(t, (Zeit, Wert), …)`.
+- Danach **immer** `lebendig(h, dauer)`. Sie rechnet gedämpfte Federn: Rumpf 2,0 Hz (Dämpfung .80), Kopf 2,6 Hz (.62, holt leicht aus), Arm 3,0 Hz (.60, holt aus und schwingt über), Handgelenk schleppt nach (2,6 Hz), Finger 4,0 Hz, vom Zeigefinger bis zum kleinen Finger 0 bis 0,1 s später, Spitzen zuletzt. Die Schulter geht mit, sobald die Hand über Brusthöhe kommt.
+  - `ruhig=('armR',)`: Arm bleibt fast genau auf der Bahn (Malen, Schreiben). `exakt=('armL', 'faustL')`: bleibt ganz genau (Hand hält etwas fest oder liegt auf).
+- Niemand steht starr: kleines Schwanken mit `sw(t, Periode 2,6 bis 5 s, .5 bis 1,2 Grad)` in Brust, Kopf und Hüfte, jede Figur mit anderer Phase.
+- Sitzende: `runter` −3,2 (Frau), −4,1 (dicker Mann); Tischhöhe `TISCH = 7.6`. Gang: Schritt .66 s, 6,2 dm/s, Fuß 60 % Stand und 40 % Schwung, schwerer Gang mit hängendem Kopf.
+- Große, klare Gesten auf das betonte Wort legen (Hand hebt sich 0,2 bis 0,4 s vorher), Kopf nickt auf Silben.
+- **Hände:** Handgelenk so setzen, dass die Handfläche das Ding berührt, dann mit `fasse()` schließen. Zwei Finger halten einen Stift (`PINSEL_F`), eine liegende Hand berührt mit allen Fingern (`UHR_F`). Die andere Hand nie frei in der Luft vergessen.
+
+## 4. Kleidung (echte Stoffrechnung)
+- Bluse: Masse .18, Zug 12, Biegung .25, Schrumpf −.03. Jackett: Masse .42, Zug 40, Scherung 16, Biegung 5, Güte 9. Rock mit 17 und 29 Falten je Umlauf.
+- Vorlauf 30 Bilder aus der Ruhehaltung, 12 Bilder Ruhe, dann die Handlung. Ränder (Bund, Ärmelsaum, Halsausschnitt) sind festgehalten.
+- Kragen, Schürze, Revers, Krawatte und Knoten werden mit `Haftung` an den Stoff geheftet und machen jede Falte mit. Krawatte zusätzlich glätten (`SMOOTH`, 14 Runden), sonst wird sie wulstig.
+- **Haltung geändert heißt Stoff neu rechnen**, auch bei Änderungen nur an den Fingern. Bekannte Dauer 5 bis 13 Minuten je Rolle, wenn vier nebeneinander laufen.
+
+## 5. Kopf, Haare, Hüte
+- Gesicht: `schattenhaut` (Hände echte Haut, zum Hals hin fließend in Schwarz .0016, rau .92). Kein Streiflicht ins Gesicht.
+- Haare höchstens .20 vom Kopf (`HAAR_DICK`). Schleife **auf** die Haaroberfläche setzen, alle Punkte außerhalb. Unter jeden Hut `unter_hut(...)`, kurzes Haar mit `anlegen(...)`. Brille oder Monokel: Lage aus der Gesichtsform rechnen (Strahl auf Braue und Wange), nicht schätzen.
+- Prüfen: Kopf groß von vier Seiten ansehen.
+
+## 6. Oberflächen
+- Stoff `gewebe`: zwei nahe Farben, große Farbwolken, etwas Schmutz, Fadenmuster (faden 110 bis 240), Glanzschicht `sheen` .1 bis .4.
+- Holz: Jahresringe und Poren, kein verwischtes Rauschen; Metall: fast gleichmäßige Rauheit (.18 bis .45); Glas: `klarglas()` (dünn, am Rand grünlich), nicht das eingebaute brechende Glas. Klötze, Ziegel und Bretter mit überall gleich breiter runder Kante, große Flächen eben.
+- **Jedes feine Muster mit `fern()` ausblenden**, sobald es kleiner als etwa vier Bildpunkte wird. Leuchtpunkte nie kleiner als ein Bildpunkt (`weite_px`).
+- Jedes Ding hat einen Grund im Bild: Fenster mit Rahmen statt Loch, Uhren einzeln liegend, Geld mit eigenem Fantasieschein, nichts steckt ineinander.
+
+## 7. Licht und Kamera
+- Farbwelt AgX „Medium High Contrast“, Belichtung .4 bis .75 über dem Grund. Ein Hauptlicht mit klarem Grund (Fenster, Laterne, Lampe, Tür), dazu sehr schwaches blaues Umgebungslicht (`himmel(.05)`) und ein Randlicht, das die Figur vom Grund löst.
+- Lichtwechsel sind Ereignisse: Licht geht aus, dann leuchtet die Signalfarbe. **Wechsel erst nach oder deutlich vor dem Schnitt**, nie genau darauf, sonst blitzt ein einzelnes Bild. Kein Pulsieren schneller als etwa einmal je Sekunde und nie stärker als 2 %.
+- Schattenbilder: unsichtbarer Umriss mit `nur_schatten(o, licht)`.
+- Brennweite 35 bis 85 mm, Kamera nie ganz still: langsame Fahrt plus `wackel(t, .03)`. Neuer Blickwinkel alle 1 bis 3 s, höchstens drei Schnitte je Sekunde, ruhig genug zum Mitkommen.
+
+## 8. Nachbearbeitung und Text
+- `film.js`: weicher Schein, Randabdunkelung, Korn nur `.06` (mehr flimmert). Untertitel mittig bei x 515, Unterkante y 1300, ein großes Wort in Signalfarbe (150 px), Rest weiß (70 px).
+- Lesbares nie rechts von x 915 unterhalb y 800, nie unter y 1350, nie über y 130 (TikTok-Knöpfe). Schrift im Bild (Schilder) muss über den Untertiteln liegen, sonst Szene mit dem sechsten Wert in `film.json` größer ziehen.
+
+## 9. Ablauf für einen neuen Film
+1. `werkzeug/einrichten_3d.sh <Arbeitsordner>`, dann `source werkzeug/umgebung.sh <Arbeitsordner>`. Zum Ausprobieren: `$PY3D werkzeug/beispiel.py <Bild.png>`.
+2. Neuer Ordner `filme/NNN_name/echt/` mit eigener `rollen.py` und `szenen.py`. Aus 027 übernehmen, nicht neu erfinden: `sys.path` um `filme/027_radium/echt` ergänzen und einführen, was passt.
+3. Text, Stimme und Wortzeiten zuerst (siehe `../ABLAUF.md`), dann Gesten auf die Wörter legen.
+4. **Griffe prüfen, bevor Stoff gerechnet wird** (`pruef_griffe.py` als Muster: alles unter 5 mm). Dann Stoffe: vier Reihen `stoffe.sh` nebeneinander.
+5. Standbilder: `probe.sh <Ordner> 300 7 <Szene:Sek,Sek>`, drei bis vier Szenen nebeneinander. Jede Einstellung **mindestens einmal groß** (540 breit, Ausschnitt vergrößert) ansehen: Hände, Kopf, Rand der Kleidung, Kontakt mit dem Tisch.
+6. Erst wenn alles stimmt: `helfer.sh` viermal starten. 540×960 bei 7 Strahlen, etwa 7 s je Bild mit vier Helfern, 36 s Film = rund 100 Minuten. Während des Rechnens nichts anderes Schweres laufen lassen.
+7. `beruhigen.py <Szene> <Ziel>` für jede Szene, mit `flimmer.py szene …` vergleichen. An zwei alten Szenen gemessen: Flimmern 2,61 → 1,52 und 2,01 → 1,12, keine Schlieren in schnellen Bewegungen.
+8. `fertig.js`, Ton dazu, `flimmer.py film <mp4>`: kein einzelnes helles Bild, dann die üblichen Prüfungen aus `../ABLAUF.md`.
+
+## 10. Was schiefging und nicht wieder passieren darf
+| Fehler (vom Nutzer gesehen oder beim Prüfen gefunden) | Gegenmittel |
+|---|---|
+| Hände steckten im Topf, in Uhren, im Griff | Messung mit `greifen.py`, nie nach Augenmaß |
+| Arm der Freundin ging durch die andere Frau | andere Figur als `('netz', …)`-Körper mitmessen; Hand nach `lebendig` genau aufsetzen (`haften`) |
+| Schleife und Hut im Kopf | auf die Haaroberfläche setzen, `unter_hut` |
+| Muster ergaben keinen Sinn, Bretter wirkten rund | eigene Holz-, Glas-, Metallstoffe, gleich breite Kanten |
+| Film flackerte | Licht nicht auf den Schnitt legen, `fern()`, eigener Startwert je Bild (`cycles.seed = i + 1`), `beruhigen.py`, wenig Korn |
+| Monokel steckte in der Braue, Krawattenknoten wanderte mit dem Kiefer | Lage aus der Form rechnen, Kleidungsteile an den Stoff heften statt an Knochen |
+| Absturz beim Kantenrunden (`to_mesh`, `WEIGHTED_NORMAL`) | `new_from_object`, große Flächen flach schalten |

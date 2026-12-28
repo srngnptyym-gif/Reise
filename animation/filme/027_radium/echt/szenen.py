@@ -1,5 +1,5 @@
 # Radium Girls im echten Stil: echte Kleidung, Dinge und Orte, Gesichter bleiben Schatten. szenen.py <Zielordner> <Breite> <Proben> <Szene[:Sek,Sek|:alle]> …   PROBE=1 nimmt die Standbild-Stoffe
-import os, sys; os.environ.setdefault('SCHRIFT', '/home/user/Reise/animation/schrift.ttf'); from rollen import *
+import os, sys; os.environ.setdefault('SCHRIFT', os.path.dirname(os.path.abspath(__file__)) + '/../../../drei_d/werkzeug/schrift.ttf'); from rollen import *
 import time
 GLUT = (.015, 1., .46); WARM = (1, .66, .36); PROBE = os.environ.get('PROBE') == '1'
 def lade(name): return pickle.load(open(f'{LAGER}/{name}{"_p" if PROBE else ""}.pkl', 'rb'))

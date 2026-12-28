@@ -17,7 +17,7 @@ Nicht gewünscht: Dinge als Köpfe, glühende Schädel, Zeichentrick, sichtbare 
 4. **Eine Geste je Gedanke.** Groß und klar, auf das betonte Wort, dann Ruhe. Beide Hände haben immer etwas zu tun oder liegen auf.
 5. **Man muss sofort sehen, wer das ist** (Chef: Zylinder, Zigarre, Schreibtisch, Schild) und was gerade passiert.
 6. **Weniger Bauteile, dafür fehlerfrei.** Viele Fehler kamen aus zu vielen Figuren und Dingen auf einmal. Lieber zwei Figuren und fünf Dinge, die stimmen.
-7. **Erst messen, dann ansehen, dann rechnen.** Alle Fehler, die der Nutzer fand, wären in einem großen Standbild zu sehen gewesen.
+7. **Erst messen, dann ansehen, dann rechnen.** Bis auf das Flackern wären die Fehler, die der Nutzer fand, in einem großen Standbild zu sehen gewesen; Flackern sieht man nur im bewegten Film (`flimmer.py`).
 
 ## 2. Bausteine (alles selbst gebaut, Körper von MakeHuman, CC0)
 | Datei | Wofür |

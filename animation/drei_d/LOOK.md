@@ -6,6 +6,19 @@ Gespeichert am 28.12.2026 auf Wunsch des Nutzers („speichere den Look, bzw. di
 Kleidung, Dinge und Orte sehen fast echt aus, **das Gesicht bleibt tiefschwarzer Schatten** (passend zum Namen Schattenfakten). Mimik gibt es nicht, alles erzählen Hände, Haltung und Licht. Dunkle, warme oder blaue Räume, **eine einzige Signalfarbe** je Film (Radium: Grün `#52ffa0`), die auch das Erkennungszeichen der Hauptfigur (Schleife, Hutband) und die Schlüsselwörter im Untertitel trägt. Der **Schatten an der Wand verrät die Wahrheit** (Tod hinter der Frau, Hörner am Chef), höchstens dreimal je Film und nur, wenn es Sinn ergibt.
 Nicht gewünscht: Dinge als Köpfe, glühende Schädel, Zeichentrick, sichtbare Gesichter (nur kurz und nah, wenn die Geschichte es braucht, z. B. eine Narbe).
 
+**Ziel in den Worten des Nutzers (28.12.2026, nachts):** „ein von dieser Art animiertes Video, welches die Gesichter schwarz hat und mit den Schatten ein wenig gespielt wird. Die Physik sollte aber realistisch sein, also Hände und Gestik realitätsnah, Gegenstände genauso. Und die Kleidung sollte auch Physik haben. Die Texturen sollten auch stimmen, sodass nichts ineinander steckt oder buggt.“
+
+### Was der Film Radium Girls gelehrt hat
+**Bleibt so:** schwarze Gesichter, der Schatten mit der Wahrheit, die Uhr (gefiel dem Nutzer von Anfang an), eine Signalfarbe, echte Orte.
+**Muss besser werden:**
+1. **Alles ist fest.** Tisch, Topf, Glas, andere Menschen und der eigene Körper sind Hindernisse für Hände **und** Stoff. Beim ersten Film wurden erst nur die Hände gemessen; am 28.12. nachgemessen: in allen Tischszenen sanken Ärmel 9 bis 44 mm in die Platte, der Bauch steckte in der Tischkante. Mit Tisch als Hindernis und Kante vor dem Bauch blieben im Versuch 3 bis 5 mm am Ärmel und 0 mm am Bauch (Chef beim Vorbeugen noch 12 mm: Kante weiter nach vorn oder weniger beugen).
+2. **Der Unterarm selbst muss über der Platte liegen** (er sank 12 bis 35 mm ein, Stoff kann das nicht retten): Ellbogen höher, Handgelenk mindestens .35 über der Platte.
+3. **Gewicht zeigen.** Wer etwas hebt, spannt erst an, dann hebt es sich. Wer etwas ablegt, lässt erst los, wenn es liegt. Dinge fallen mit 98 dm/s², kippen über ihre Kante und bleiben liegen.
+4. **Eine Geste je Gedanke.** Groß und klar, auf das betonte Wort, dann Ruhe. Beide Hände haben immer etwas zu tun oder liegen auf.
+5. **Man muss sofort sehen, wer das ist** (Chef: Zylinder, Zigarre, Schreibtisch, Schild) und was gerade passiert.
+6. **Weniger Bauteile, dafür fehlerfrei.** Viele Fehler kamen aus zu vielen Figuren und Dingen auf einmal. Lieber zwei Figuren und fünf Dinge, die stimmen.
+7. **Erst messen, dann ansehen, dann rechnen.** Alle Fehler, die der Nutzer fand, wären in einem großen Standbild zu sehen gewesen.
+
 ## 2. Bausteine (alles selbst gebaut, Körper von MakeHuman, CC0)
 | Datei | Wofür |
 |---|---|
@@ -62,7 +75,7 @@ Maße in **Dezimetern**. Figur-Achsen: x = links der Person, y hoch, z vorn. Ble
 1. `werkzeug/einrichten_3d.sh <Arbeitsordner>`, dann `source werkzeug/umgebung.sh <Arbeitsordner>`. Zum Ausprobieren: `$PY3D werkzeug/beispiel.py <Bild.png>`.
 2. Neuer Ordner `filme/NNN_name/echt/` mit eigener `rollen.py` und `szenen.py`. Aus 027 übernehmen, nicht neu erfinden: `sys.path` um `filme/027_radium/echt` ergänzen und einführen, was passt.
 3. Text, Stimme und Wortzeiten zuerst (siehe `../ABLAUF.md`), dann Gesten auf die Wörter legen.
-4. **Griffe prüfen, bevor Stoff gerechnet wird** (`pruef_griffe.py` als Muster: alles unter 5 mm). Dann Stoffe: vier Reihen `stoffe.sh` nebeneinander.
+4. **Griffe prüfen, bevor Stoff gerechnet wird** (`pruef_griffe.py` als Muster: alles unter 5 mm). Tisch, Glas und andere Körper als Hindernis mitgeben: `simuliere(..., hindernis=[tischkasten(kante, unten, oben)])`. Nach dem Rechnen `werkzeug/tisch_pruefen.py <Kante> <Unterseite> <Oberseite> <Rolle…>`: Arme unter 6 mm, Rumpf 0. Dann Stoffe: vier Reihen `stoffe.sh` nebeneinander.
 5. Standbilder: `probe.sh <Ordner> 300 7 <Szene:Sek,Sek>`, drei bis vier Szenen nebeneinander. Jede Einstellung **mindestens einmal groß** (540 breit, Ausschnitt vergrößert) ansehen: Hände, Kopf, Rand der Kleidung, Kontakt mit dem Tisch.
 6. Erst wenn alles stimmt: `helfer.sh` viermal starten. 540×960 bei 7 Strahlen, etwa 7 s je Bild mit vier Helfern, 36 s Film = rund 100 Minuten. Während des Rechnens nichts anderes Schweres laufen lassen.
 7. `beruhigen.py <Szene> <Ziel>` für jede Szene, mit `flimmer.py szene …` vergleichen. An zwei alten Szenen gemessen: Flimmern 2,61 → 1,52 und 2,01 → 1,12, keine Schlieren in schnellen Bewegungen.
@@ -73,6 +86,7 @@ Maße in **Dezimetern**. Figur-Achsen: x = links der Person, y hoch, z vorn. Ble
 |---|---|
 | Hände steckten im Topf, in Uhren, im Griff | Messung mit `greifen.py`, nie nach Augenmaß |
 | Arm der Freundin ging durch die andere Frau | andere Figur als `('netz', …)`-Körper mitmessen; Hand nach `lebendig` genau aufsetzen (`haften`) |
+| Ärmel und Bauch steckten im Tisch (erst beim Nachmessen gefunden) | Tisch als Hindernis, Kante vor den Bauch, Unterarm höher, `tisch_pruefen.py` |
 | Schleife und Hut im Kopf | auf die Haaroberfläche setzen, `unter_hut` |
 | Muster ergaben keinen Sinn, Bretter wirkten rund | eigene Holz-, Glas-, Metallstoffe, gleich breite Kanten |
 | Film flackerte | Licht nicht auf den Schnitt legen, `fern()`, eigener Startwert je Bild (`cycles.seed = i + 1`), `beruhigen.py`, wenig Korn |

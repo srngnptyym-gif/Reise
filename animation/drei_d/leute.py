@@ -118,6 +118,8 @@ class Kleid:       # ein Kleidungsstück: Punkte in Ruhe (p), Vierecke (F), Knoc
 def pc2(datei, folge): 
     f = np.asarray(folge, np.float32)
     with open(datei, 'wb') as d: d.write(struct.pack('<12siiffi', b'POINTCACHE2\0', 1, f.shape[1], 0., 1., f.shape[0])); d.write(f.tobytes())
+def tischkasten(kante, unten, oben, breit=12., tief=8.):       # Tischplatte als Hindernis für den Stoff: simuliere(..., hindernis=[tischkasten(...)]); kante = Vorderkante z, liegt vor dem Bauch
+    b = breit; h = kante + tief; return [(-b, unten, kante), (b, unten, kante), (b, unten, h), (-b, unten, h), (-b, oben, kante), (b, oben, kante), (b, oben, h), (-b, oben, h)], [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)]
 def simuliere(k, kleider, posen, tmp, vor=36, ruhe=14, hindernis=None, sprich=False):
     """posen: Haltungen je Bild. Erst geht die Figur in vor Bildern von der Ruhehaltung in die erste, dann ruhe Bilder still, dann läuft die Handlung. Gibt je Kleid (Bilder, Punkte, 3) in Dezimetern, MakeHuman-Achsen."""
     M = np.stack([k.pose(P) for P in posen]); M0 = k.pose({'wurzel': posen[0].get('wurzel', (0, 0, 0, 0))}); vl = []

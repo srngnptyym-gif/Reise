@@ -35,6 +35,7 @@ Nutzer nach der Probe: „Ja mach den Radium Girls Film fertig nur den erstmal�
 ## Überarbeitung der sechsten Fassung: ANGEHALTEN am 28.12.2026, gegen 23:15 Uhr
 Nutzer: „Stopp jetzt diesen Film mach nicht weiter. Mach nichts erstmal.“ **Nicht von allein weitermachen**, auch nicht als „angefangener Film“ der täglichen Aufgabe. Der gelieferte Film `radium-girls-echt.mp4` ist noch die alte Fassung.
 - Fertig umgebaut und an Standbildern geprüft: Hände (alle Griffe gemessen), Schleife, Hüte, Kragen, Krawatte, Monokel, Glas, Holz, Blei, Geld, Fenster in der Mauer, Licht am Schnitt der Zähne-Szene, Korn .06.
+- **Noch offen, erst nach dem Anhalten gemessen:** In `malt1`, `malt2`, `leckt`, `hand`, `chef`, `zahlt` sinken Ärmel 9 bis 44 mm in die Tischplatte und der Bauch steckt in der Tischkante. Vor dem Weiterrechnen: Tischkante vor den Bauch, Unterarme höher, Stoffe mit `tischkasten` neu rechnen, `tisch_pruefen.py`. Die bisherigen Stoffe dieser sechs Rollen und die Bilder von `radium` sind damit überholt.
 - Endgültig gerechnet: `strasse` ganz (114 Bilder), `radium` 85 von 102, der Rest noch nicht. Diese Bilder und die Stoffe (`lager/*.pkl`) liegen nur im Scratchpad und können verloren gehen; dann `stoffe.sh` für alle Rollen (rund 30 bis 40 Minuten) und alle Szenen neu (rund 100 Minuten).
 - Danach fehlen noch: `beruhigen.py` je Szene, `fertig.js`, Ton (`ton/mischung9.wav` und `mischung9m.wav`), Prüfungen, Titelbild (Bild 58 der Zähne-Szene) neu.
 - Der Look selbst steht in `../../drei_d/LOOK.md`.

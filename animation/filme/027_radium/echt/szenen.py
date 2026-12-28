@@ -14,13 +14,16 @@ def nur_schatten(o, licht_):       # unsichtbar, wirft aber Schatten in genau di
     if licht_.light_linking.blocker_collection is None: c = bpy.data.collections.new('blocker'); licht_.light_linking.blocker_collection = c
     bpy.context.scene.collection.objects.unlink(o) if False else None; return o
 class Rolle:       # eine angezogene Figur mit Leuchtstaub-Schalter
-    def __init__(s, name, ort=(0, 0, 0), dreh=0., kleid=((.035, .055, .085), (.055, .080, .115)), latz=((.52, .49, .42), (.62, .585, .51)), haar='bob', schleife=True, muster=None, ganz=False, haarfarbe_=(.022, .010, .006)):
-        k = s.k = Koerper(FRAU); M, E = lade(name); b = bluse(k, puff=.24 if name == 'malt2' else .20); w = s.w = []; mb, x = gewebe('kleid', *kleid, faden=170, glut=.8, muster=muster); w.append(x); ms, x = gewebe('schuerze', *latz, faden=150, glut=1., dreck=.6, sheen=.2); w.append(x); mk, x = gewebe('kragen', (.60, .57, .50), (.66, .63, .56), faden=200, glut=.5, dreck=.2); w.append(x); hm, x = schattenhaut(k); w.append(x); y0 = k.kopf('root')[1]; top = k.v[:k.nk, 1].max(); st = [(b, E[0], mb, .03)]; dz = [(*kragen_rund(k, b), mk, 0, .03, 2)]; hd = [('haut', hand_kopf(k, 13.4), hm)]; sr = []
-        dz.append((*auflegen(b, [(0, -.72, .72, y0 + 4.05), (.35, -.80, .80, y0 + 3.2), (1, -1.05, 1.05, y0 + .9)], .10, 44, 60), ms, 0, .03, 1))
-        for q in (-1, 1): V = []; [V.append([(q * (.62 - .16 * a) + d, 0, 0) for d in (-.13, -.045, .045, .13)]) for a in np.linspace(0, 1, 14)]; bv = BVHTree.FromPolygons([tuple(p) for p in b.p], [tuple(int(i) for i in f) for f in b.F]); V = np.array(V); Y = np.linspace(y0 + 3.95, y0 + 5.5, 14); [V.__setitem__((a, c), (V[a, c, 0], Y[a], (lambda h: (h.z if h else V[a - 1, c, 2] - .12) + .05)(bv.ray_cast(Vector((V[a, c, 0], Y[a], 8)), Vector((0, 0, -1)))[0]))) for a in range(14) for c in range(4)]; dz.append((*gitter(V), ms, 0, .03, 1))
+    def __init__(s, name, ort=(0, 0, 0), dreh=0., kleid=((.035, .055, .085), (.055, .080, .115)), latz=((.52, .49, .42), (.62, .585, .51)), haar='bob', schleife=True, muster=None, ganz=False, haarfarbe_=(.022, .010, .006), hut=None):
+        k = s.k = Koerper(FRAU); M, E = lade(name); b = bluse(k, aermel=5. if name in ('geht', 'stock') else 4.2, puff=.24 if name in ('malt2', 'zahn2') else .20); w = s.w = []; mb, x = gewebe('kleid', *kleid, faden=170, glut=.8, muster=muster); w.append(x); ms, x = gewebe('schuerze', *(latz or ((.5,) * 3,) * 2), faden=150, glut=1., dreck=.6, sheen=.2); w.append(x); mk, x = gewebe('kragen', (.60, .57, .50), (.66, .63, .56), faden=200, glut=.5, dreck=.2); w.append(x); hm, x = schattenhaut(k); w.append(x); y0 = k.kopf('root')[1]; top = k.v[:k.nk, 1].max(); st = [(b, E[0], mb, .03)]; dz = [(*kragen_rund(k, b), mk, 0, .03, 2)]; hd = [('haut', hand_kopf(k, 13.4), hm)]; sr = []
+        if latz: dz.append((*auflegen(b, [(0, -.72, .72, y0 + 4.05), (.35, -.80, .80, y0 + 3.2), (1, -1.05, 1.05, y0 + .9)], .10, 44, 60), ms, 0, .03, 1))
+        for q in (-1, 1) if latz else (): V = []; [V.append([(q * (.62 - .16 * a) + d, 0, 0) for d in (-.13, -.045, .045, .13)]) for a in np.linspace(0, 1, 14)]; bv = BVHTree.FromPolygons([tuple(p) for p in b.p], [tuple(int(i) for i in f) for f in b.F]); V = np.array(V); Y = np.linspace(y0 + 3.95, y0 + 5.5, 14); [V.__setitem__((a, c), (V[a, c, 0], Y[a], (lambda h: (h.z if h else V[a - 1, c, 2] - .12) + .05)(bv.ray_cast(Vector((V[a, c, 0], Y[a], 8)), Vector((0, 0, -1)))[0]))) for a in range(14) for c in range(4)]; dz.append((*gitter(V), ms, 0, .03, 1))
         if ganz:
-            r = rock(k); y1 = r.p[:, 1].max(); st.append((r, E[1], mb, .05)); se = set(np.where((np.abs(np.arctan2(r.p[:, 0], r.p[:, 2] - .1)) < 1.12) & (r.p[:, 1] > 3.8))[0]); Fv = [q for q in r.F if all(int(a) in se for a in q)]; nr = {a: i for i, a in enumerate(sorted({int(a) for q in Fv for a in q}))}; ps = r.p + normalen(r.p, r.F) * .07; dz.append((ps[list(nr)], np.array([[nr[int(a)] for a in q] for q in Fv]), ms, 1, .03, 1)); dz.append((*band(r, y1 - .20, .55, .10), ms, 1, .03, 1)); hd.append(('beine', lambda c, x: .75 < c[1] < 4.2, mat('strumpf', Base_Color=(.010, .009, .009, 1), Roughness=.6))); sr += schuhe(k, mat('leder', Base_Color=(.016, .010, .007, 1), Roughness=.28, Coat_Weight=.4))
+            r = rock(k); y1 = r.p[:, 1].max(); st.append((r, E[1], mb, .05)); hd.append(('beine', lambda c, x: .75 < c[1] < 4.2, mat('strumpf', Base_Color=(.010, .009, .009, 1), Roughness=.6))); sr += schuhe(k, mat('leder', Base_Color=(.016, .010, .007, 1), Roughness=.28, Coat_Weight=.4))
+        if ganz and latz:
+            se = set(np.where((np.abs(np.arctan2(r.p[:, 0], r.p[:, 2] - .1)) < 1.12) & (r.p[:, 1] > 3.8))[0]); Fv = [q for q in r.F if all(int(a) in se for a in q)]; nr = {a: i for i, a in enumerate(sorted({int(a) for q in Fv for a in q}))}; ps = r.p + normalen(r.p, r.F) * .07; dz.append((ps[list(nr)], np.array([[nr[int(a)] for a in q] for q in Fv]), ms, 1, .03, 1)); dz.append((*band(r, y1 - .20, .55, .10), ms, 1, .03, 1))
         if schleife: sr.append(s.schleife(top))
+        if hut: sr += glocke(k, *hut)
         s.D = Darsteller(k, M, st, dz, hd, bob(k, farbe=haarfarbe_) if haar == 'bob' else dutt(k, farbe=haarfarbe_), sr, ort, dreh); s.M = M
     def schleife(s, top):       # grüne Schleife im Haar (Signalfarbe des Films), das Erkennungszeichen der Hauptfigur
         m, _ = gewebe('band', (.012, .30, .13), (.02, .42, .19), faden=190, rau=.45, sheen=.6, dreck=.1, glut=.5); s.band = _.outputs[0]; V, F = [], []
@@ -34,6 +37,10 @@ class Pinsel:
     def __init__(s, rolle):
         s.r = rolle; h = holz((.10, .03, .012), (.26, .09, .035), .3, .6, 2, 'stiel'); me = metall((.75, .62, .38), .22); s.e = bpy.data.objects.new('pinsel', None); bpy.context.scene.collection.objects.link(s.e); m, w, _ = farbe('spitze', 4.); s.w = w.outputs[0]
         for o in (dreh('stiel', [(.035, .42), (.055, .7), (.06, 1.1), (.045, 1.9), (.022, 2.7), (.0001, 2.75)], h, 20), dreh('zwinge', [(.034, .24), (.044, .26), (.042, .42), (.036, .44)], me, 20), dreh('haare', [(.0001, 0), (.012, .03), (.030, .12), (.040, .20), (.034, .26)], m, 20)): o.parent = s.e
+        s.fr = []; r_ = np.random.default_rng(8)       # abstehende Haare, bevor sie angespitzt sind
+        for i in range(26): a = r_.uniform(0, 6.3); w_ = r_.uniform(.05, .20); l = r_.uniform(-.10, .06); o = rohr([(.03 * math.cos(a), .03 * math.sin(a), .22), ((.035 + .3 * w_) * math.cos(a), (.035 + .3 * w_) * math.sin(a), .10), ((.02 + w_) * math.cos(a + .2), (.02 + w_) * math.sin(a + .2), l)], .009, m, 8); o.parent = s.e; s.fr.append(o)
+        s.franse(0)
+    def franse(s, u): [(setattr(o, 'scale', (max(u, .01), max(u, .01), 1)), setattr(o, 'hide_render', u < .02)) for o in s.fr]
     def bild(s, i, ziel):
         k = s.r.k; g = (s.r.welt(i, 'finger1-3.R', k.b['finger1-3.R'][2]) + s.r.welt(i, 'finger2-3.R', k.b['finger2-3.R'][2])) / 2; d = Vector(tuple(np.asarray(ziel) - g)).normalized(); s.e.location = Vector(tuple(np.asarray(ziel))); s.e.rotation_euler = (-d).to_track_quat('Z', 'Y').to_euler(); return s.e.location
 sys.path.append(HE + '/..'); from szenen3d import uhr, farbe, schrift, stell, topf
@@ -61,7 +68,7 @@ def strasse(b, p):
         else: u = float(kv(t, (2.4, 0), (5.4, 1))); kam(k, np.array([-3.4 + 1.5 * u, -17.5 - 2.2 * u, 3.6 + .3 * u]) + wackel(t, .06), (3.9 + .3 * u, 3, 13.4 + 1.6 * u), 26, hoch=.12)       # von unten: hinter ihr wächst der Schatten
     return f
 # ---- 2: Werkstatt. Fenster im Rücken, deshalb sind die Gesichter dunkel; dann geht das Licht aus und die Uhren leuchten
-def werkstatt(b, p):
+def werkstatt(b, p, mund=False):
     s = bereit(b, p, bel=.35); hi = himmel(.09, 'interior'); dielen(-50, 50, -26, 40); ho = holz((.040, .022, .012), (.10, .056, .030), .45); wp = putz((.30, .285, .24)); netz('wand', [(-60, 34, 0), (60, 34, 0), (60, 34, 9.5), (-60, 34, 9.5)], [(0, 1, 2, 3)], wp); netz('oben', [(-60, 34, 33), (60, 34, 33), (60, 34, 46), (-60, 34, 46)], [(0, 1, 2, 3)], wp); fe = mat('stahlrahmen', Base_Color=(.018, .024, .022, 1), Roughness=.5); him, hs = licht_stoff('himmel', (.80, .90, 1), 5.); nh = N(him); gh = nh('NewGeometry').outputs[0]; wh = nh('TexNoise', nh('Mapping', gh, Scale=(.05, 1., .11)), Scale=1., Detail=6.); hf = nh.misch(nh.rampe(wh, (.35, (0, 0, 0)), (.65, (1, 1, 1))), (.40, .47, .56), (.95, .96, .98)); hd_ = nh('MixRGB', 0., hf, (.05, .11, .26)); nh.v(hd_, nh.b.inputs['Emission Color']); netz('himmel', [(-60, 36, 9), (60, 36, 9), (60, 36, 34), (-60, 36, 34)], [(0, 1, 2, 3)], him)
     PF = []
     for x in (-46, -23, 0, 23): fenster(x + 1.6, x + 21.4, 9.5, 33, 34, 5, 5, fe, .28, .4); quader((x, 33.7, 22), (3.4, 1.4, 27), wp); PF.append(bpy.context.object)
@@ -72,7 +79,7 @@ def werkstatt(b, p):
         quader(((x0 + x1) / 2, y - 4.75, TISCH - 1.4), (x1 - x0, .35, 2.2), bk)
         for x in np.arange(x0 + 2, x1, 14): quader((x, y - 4.4, TISCH / 2 - .4), (.9, .9, TISCH - .8), bk); quader((x, y - 1.6, TISCH / 2 - .4), (.9, .9, TISCH - .8), bk)
     AB = 6.6; bank(0, -40, 34); bank(17, -44, 40); r_ = np.random.default_rng(4); FA = [(((.035, .055, .085), (.055, .080, .115)), 'bob', (.022, .010, .006)), (((.075, .055, .038), (.105, .078, .055)), 'dutt', (.060, .022, .009)), (((.045, .070, .058), (.066, .098, .080)), 'dutt', (.020, .012, .008))]
-    for i, (x, rol, fa) in enumerate(((0, 'malt1', 0), (AB, 'malt2', 1), (-AB, 'malt2', 2))): kl, ha, hf = FA[fa]; r = Rolle(rol, (x, 0, 0), (0, -5, 6)[i], kleid=kl, haar=ha, schleife=i == 0, haarfarbe_=hf); Rs.append(r); q = Pinsel(r); Ps.append(q); W.append(q.w)
+    for i, (x, rol, fa) in enumerate(((0, 'leckt' if mund else 'malt1', 0), (AB, 'leckt' if mund else 'malt2', 1), (-AB, 'leckt' if mund else 'malt2', 2))): kl, ha, hf = FA[fa]; r = Rolle(rol, (x, 0, 0), (0, -5, 6)[i], kleid=kl, haar=ha, schleife=i == 0, haarfarbe_=hf); Rs.append(r); q = Pinsel(r); Ps.append(q); W.append(q.w)
     for x in (-2 * AB, 2 * AB): 
         c = bpy.data.collections.new('frau' + str(x)); [c.objects.link(o) for o in Rs[2 if x > 0 else 1].D.obj + list(Ps[2 if x > 0 else 1].e.children) + [Ps[2 if x > 0 else 1].e]]; stell_(c, x + (AB if x > 0 else -AB), 0)
     c2 = [bpy.data.collections.new('h' + str(i)) for i in range(3)]; [[c.objects.link(o) for o in R.D.obj if not o.name.startswith('schleife')] for c, R in zip(c2, Rs)]; ox = (0, AB, -AB); [stell_(c2[i % 3], x - ox[i % 3], 17.0) for i, x in enumerate((-20, -11, -2, 7, 16))]
@@ -90,6 +97,7 @@ def werkstatt(b, p):
     for co_ in c.collection_objects: co_.light_linking.link_state = 'EXCLUDE'
     fuell = licht((-10, -18, 20), (0, -1, 9), 1500, (.70, .82, 1), 14); gr = [punkt((x, -3.6, TISCH + 1.2), 0, GLUT, .8) for x in (-AB, 0, AB)]
     st = [nebel((x, 16, 20), (13, 44), (1, .95, .84), 0, form='strahl', dreh_=(math.radians(62), 0, math.radians(8)), rand=.45, name=f'st{i}') for i, x in enumerate((-26, -4, 18))]; k = kamera((0, -18, 12), (0, 0, 10), 40, 2.0)
+    if mund: from szenen2 import mund_ablauf; return mund_ablauf(s, k, Rs, Ps, W, je, hs, him, sonne, fuell, bs, LL, st, wp)
     def f(t):
         i = round(t * FPS); an = float(1 - kv(t, (4.35, 0), (5.05, 1))); du = 1 - an
         for a, b_, z in MAL: _, v, kk = je[z]; kk.outputs[0].default_value = -.26 + .62 * (1 if z == 10 else .85) * min(max((t - a) / (b_ - a), 0), 1); v.outputs[0].default_value = 1.6 * an + 7 * du
@@ -106,8 +114,8 @@ def werkstatt(b, p):
     return f
 def stell_(c, x, y): o = bpy.data.objects.new('i', None); o.instance_type = 'COLLECTION'; o.instance_collection = c; o.location = (x, y, 0); bpy.context.scene.collection.objects.link(o); return o
 # ---- 3: der Chef. Er sagt „harmlos“, sein Schatten an der Wand sagt die Wahrheit
-def chef(b, p):
-    s = bereit(b, p, bel=.45); hi = himmel(.05, 'interior'); k_ = Koerper(CHEF); M, E = lade('chef'); a = anzug(k_); n1 = k_.kopf('neck01')[1]; y0 = k_.v[:k_.nk, 1].max(); h = lambda v: n1 + (v - 5.39)
+def chef(b, p, zahlt=False):
+    s = bereit(b, p, bel=.45); hi = himmel(.05, 'interior'); k_ = Koerper(CHEF); M, E = lade('zahlt' if zahlt else 'chef'); a = anzug(k_); n1 = k_.kopf('neck01')[1]; y0 = k_.v[:k_.nk, 1].max(); h = lambda v: n1 + (v - 5.39)
     ja, _ = gewebe('anzug', (.018, .019, .026), (.030, .031, .040), faden=120, rau=.9, sheen=.12, dreck=.2, muster='streif'); re, _ = gewebe('revers', (.012, .012, .015), (.018, .018, .022), faden=160, rau=.55, sheen=.15, dreck=.1); he, _ = gewebe('hemd', (.66, .65, .62), (.72, .71, .68), faden=240, rau=.8, sheen=.1, dreck=.1); kr, _ = gewebe('krawatte', (.008, .055, .030), (.012, .080, .042), faden=140, rau=.4, sheen=.5, dreck=.1); go = metall((.85, .62, .26), .18, name='gold'); hm, _ = schattenhaut(k_); q = 1.35
     dz = [(*auflegen(a, [(0, -.45 * q, .45 * q, h(5.28)), (1, -.06, .06, h(3.4))], .085, 20, 40), he, 0, .02, 1), (*auflegen(a, [(0, -.11, .11, h(5.10)), (.08, -.16, .16, h(4.95)), (.12, -.10, .10, h(4.90)), (1, -.24, .24, h(3.45))], .13, 10, 40, .05), kr, 0, .05, 1)]
     for v in (-1, 1): dz.append((*auflegen(a, [(0, *sorted((v * .46 * q, v * .66 * q)), h(5.34)), (.30, *sorted((v * .32 * q, v * .98 * q)), h(4.78)), (.36, *sorted((v * .30 * q, v * .78 * q)), h(4.70)), (.40, *sorted((v * .28 * q, v * .90 * q)), h(4.62)), (1, *sorted((v * .02, v * .16)), h(3.35))], .11, 16, 50, .03), re, 0, .06, 1)); V = kragen_rund(k_, a, .16, .30); 
@@ -138,6 +146,7 @@ def chef(b, p):
     c = bpy.data.collections.new('ohnelampe'); vo.light_linking.blocker_collection = c; [c.objects.link(o) for o in lampe_]
     for co_ in c.collection_objects: co_.light_linking.link_state = 'EXCLUDE'
     ra = [nebel((0, 0, 0), (1.1, 6.4), (.75, .78, .85), 0, .9, rand=.5, name=f'r{i}') for i in range(2)]
+    if zahlt: from szenen2 import zahlt_ablauf; return zahlt_ablauf(k, k_, D, M, ze, es, ra, ho_, pl, sc, ge, pa, vo, (lam, ka, kb, fu))
     def f(t):
         i = min(round(t * FPS), len(M) - 1); D.bild(i); u = float(kv(t, (1.05, 0), (1.75, 1)))
         for o, V, c in ho_: o.data.vertices.foreach_set('co', D.ganz(k_.starr(M[i], 'head', c + (V - c) * max(u, .01) * [1, 1, 1])).astype(np.float32).ravel()); o.data.update()
@@ -147,10 +156,10 @@ def chef(b, p):
         else: q = float(kv(t, (.6, 0), (2.9, 1))); kam(k, np.array([-2.2 + .9 * q, -18.2 + 3.4 * q, 9.6 + .3 * q]) + wackel(t, .05), (-.9, 0, 12.2 + .7 * q), 28.5, hoch=.21 + .07 * q)
     return f
 if __name__ == '__main__':
-    ziel, b, p = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); DAU = dict(strasse=4.75, werkstatt=6.10, chef=2.45); teil, von = (int(x) for x in os.environ.get('TEIL', '0/1').split('/'))
+    ziel, b, p = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); DAU = dict(strasse=4.75, werkstatt=6.10, chef=2.45, mund=4.65, zaehne=2.95, radium=4.25, blei=2.4, gericht=2.6, zahlen=1.95, grab=4.25); import szenen2; G_ = {**globals(), **vars(szenen2)}; teil, von = (int(x) for x in os.environ.get('TEIL', '0/1').split('/'))
     for a in sys.argv[4:]:
         n, _, w = a.partition(':'); L = list(range(round(DAU[n] * FPS)))[teil::von] if w in ('', 'alle') else [int(float(x) * FPS) for x in w.split(',')]; o = f'{ziel}/{n}'; os.makedirs(o, exist_ok=True); L = [i for i in L if not os.path.exists(f'{o}/{i:04d}.png')]
         if not L: continue
-        t0 = time.time(); f = globals()[n](b, p); print(n, 'gebaut', round(time.time() - t0, 1), flush=True)
+        t0 = time.time(); f = G_[n](b, p); print(n, 'gebaut', round(time.time() - t0, 1), flush=True)
         for i in L: t0 = time.time(); f(i / FPS); bpy.context.scene.render.filepath = f'{o}/{i:04d}.t.png'; bpy.ops.render.render(write_still=True); os.rename(f'{o}/{i:04d}.t.png', f'{o}/{i:04d}.png'); print('BILD', n, i, round(time.time() - t0, 1), flush=True)
     print('FERTIG', *sys.argv[4:], flush=True)

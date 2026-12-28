@@ -28,3 +28,5 @@ Regeln für die Mischung:
 Angehalten auf Wunsch: Kartenflüge (`filme/027_radium/szenen5.py`, `drei_d/karte.py`) und die gemalte zweite Fassung
 der Radium Girls (`szenen4.py`). Für einen Film zur Kubakrise gibt es schon eine Sprachaufnahme (383 Credits, 43 s,
 im ElevenLabs-Konto unter "Eilmeldung! Im Atlantik …"); der Film war nicht bestellt.
+
+**Rückmeldung am 28.12.2026 zum ersten ganzen Film:** Schattenfiguren als Grundgerüst gut, aber Uhr als Kopf und glühendes Gesicht nicht. Daraus entstand der Trickfilm-Stil mit gezeichneten Schattenfiguren: `gemeinsam/schatten.js`, Film `filme/027_radium/radium-girls-schatten.mp4`, Beschreibung in `ABLAUF.md`.

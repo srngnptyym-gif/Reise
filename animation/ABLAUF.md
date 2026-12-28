@@ -154,10 +154,19 @@ Nutzer in der Nacht zum 26.12.2026 zu mehreren viralen Videos: „Mach das genau
 - **Was echt aussieht:** Dinge ganz nah (Uhr, Farbtopf, Grab), Gesichter im Dunkeln oder mit Licht von einer Seite, Menschen von hinten. Mund fast geschlossen halten, offene Zähne im Lampenlicht wirken schnell falsch.
 - **Kontrolle:** Vor dem Rechnen von jeder Szene zwei kleine Probebilder ansehen (324 breit, 6 Proben).
 
-### Hausstil: Dingköpfe und Schattenmenschen (Probe seit 28.12.2026, Nutzer entscheidet noch, ob er bleibt)
+### Verworfen am 28.12.2026: Dingköpfe und glühende Gesichter in 3D (Nutzer: Uhr als Kopf nicht als Chef zu erkennen, Gesicht nicht gut)
 Regeln in `stilsuche/STAND.md`. Vorlage: `filme/027_radium` (`szenen6.py`, `ton6.py`, `post6.py`, `schnitt6.py`, `rechnen6.sh`, `fertig6.sh`, `bau6.sh`, `titelbild6.py`).
 - Etwa 30 Einstellungen in 36 Sekunden. 27 neue Szenen (rund 700 Bilder, 648 breit, 8 Proben) brauchen mit 4 Arbeitern gut 1,5 Stunden.
 - Viele gleiche Figuren nur als Sammlungskopien setzen, sonst reicht der Speicher nicht.
 - Untertitel: normale Wörter klein und weiß, Schlagwörter groß mit eigener Wirkung (`KEY` in `post6.py`: neon, wucht, stempel, fall, echo, puls, zittern …).
 - Steht das Wort schon im Bild (Schild, Stempel, Tür), liegt der Untertitel genau darauf oder fällt weg. Zeigt das Bild Mund oder Zähne, steht der Text oben (`ORT` in `post6.py`).
 - Nach Änderungen am Untertitel nur die betroffenen Bilder löschen und `bau6.sh` starten.
+
+## Schattenfiguren als Trickfilm (Probe seit 28.12.2026, Nutzer entscheidet noch)
+Wunsch des Nutzers: Schattenfiguren als Markenzeichen, aber weniger realistisch, näher an den Puppenfilmen, gut animiert, ruhig zu verfolgen und trotzdem spannend; man soll sofort sehen, wer wer ist.
+- **Baukasten:** `gemeinsam/schatten.js`: Figuren mit Gelenken (`frau`, `chef`, `duenn`), Haare, Hüte, Gesichter aus Licht (`m: dreh, nick, blick, zu, froh, wut, trauer, gross, mund, auf, zaehne`), Kantenlicht (`ebene`), Kamera, Lichtstrahlen, Staub, Rauch, Körnung.
+- **Vorlage:** `filme/027_radium/schatten/` (`orte.js` Schauplätze, `szenen.js` Szenen, `film.js` Übergänge und Untertitel, `ton7.py`, `titel()` fürs Titelbild).
+- **Bauen:** `node bilder.js film.html <ordner> 1.5,3,… 360` für Standbilder, `node rechnen.js <ordner>` für den ganzen Film (36 s, 30 Bilder je Sekunde, rund 3,5 Minuten), `film.sh <ordner> <ziel.mp4>`.
+- **Regeln:** 14 Szenen in 36 Sekunden, jede 1,5 bis 4,7 s lang mit durchgehender Bewegung. Hauptfigur hat ein festes Erkennungszeichen (rote Schleife), jede Rolle eine eigene Form (Chef: dick, Zylinder, Schnauzer, Schild CHEF).
+- **Markenzeichen:** Der Schatten an der Wand zeigt die Wahrheit (Tod hinter der Frau, Hörner beim Chef, Schädel über dem Farbtopf).
+- **Fehler vermeiden:** Figuren ohne Beine brauchen einen Tisch davor. Wichtiges endet über y 1080, darunter steht der Untertitel. Haut immer nachtblau, Augen als Lichtform ohne Weiß und Pupille, keine Lippen.

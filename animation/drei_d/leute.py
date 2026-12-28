@@ -52,9 +52,10 @@ class Koerper:
                 a = ik[q + 'arm'][1]; f, p = s.hand[q]; gh = rahmen(R0 @ np.asarray(a['finger'], float), R0 @ np.asarray(a['flaeche'], float)) @ rahmen(f, p).T; ax = ein(s.kopf('wrist.' + q) - s.kopf('lowerarm01.' + q)); r = Ge.T @ gh; qu = Matrix(r.tolist()).to_quaternion(); tw = 2 * math.degrees(math.atan2(np.dot([qu.x, qu.y, qu.z], ax), qu.w)); tw = (tw + 180) % 360 - 180; g = Ge @ rot(ax, tw * .55)
             elif n == 'foot' and q + 'leg' in ik: g = R0 @ eul(ik[q + 'leg'][1].get('fuss', (0, 0, 0)))
             elif n.startswith('finger') and ('faust' + q) in P:
-                c = P['faust' + q]; c = c if isinstance(c, dict) else {k: c for k in '12345'}; k = c[n[6]]; ax = np.cross(s.hand[q][1], s.hand[q][0]) * -1; w_ = {'1': (12, 30, 35), '2': (55, 80, 55)}.get(n[6] if n[6] == '1' else '2')[int(n[8]) - 1] * k
+                c = P['faust' + q]; c = c if isinstance(c, dict) else {k: c for k in '12345'}; k = c[n[6]]; k = k if np.isscalar(k) else k[int(n[8]) - 1]; ax = np.cross(s.hand[q][1], s.hand[q][0]) * -1; w_ = {'1': (12, 30, 35), '2': (55, 80, 55)}.get(n[6] if n[6] == '1' else '2')[int(n[8]) - 1] * k
                 if n[6] == '1': ax = ein(s.hand[q][0] * .4 * (1 if q == 'L' else -1) + ax * .6)
-                g = Ge @ rot(ax, w_)
+                g = Ge @ rot(ax, w_); sp_ = P.get('spreiz' + q, 0.) * {'1': -.8, '2': 1., '3': .15, '4': -.65, '5': -1.45}[n[6]]
+                if n[8] == '1' and abs(sp_) > 1e-3: pn = s.hand[q][1]; qu = s.b['finger2-1.' + q][1] - s.b['finger5-1.' + q][1]; g = Ge @ rot(pn, sp_ * (1 if np.cross(pn, s.hand[q][0]) @ qu > 0 else -1)) @ rot(ax, w_)
             G[b] = g; T[b] = o - g @ h
         s.G, s.T = G, T; return np.stack([np.concatenate([G[b], T[b][:, None]], 1) for b in s.b])       # (Knochen, 3, 4)
     def beuge(s, M, v, W):       # Punkte mit Gewichten W in die Haltung bringen
@@ -141,6 +142,34 @@ def simuliere(k, kleider, posen, tmp, vor=36, ruhe=14, hindernis=None, sprich=Fa
         for t, o in zip(kleider, O): me = o.evaluated_get(dg).data; a = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', a); a = a.reshape(-1, 3) * 10; t.erg.append(np.stack([a[:, 0], a[:, 2], -a[:, 1]], -1))
         if sprich and f % 24 == 0: print('Bild', f, 'von', n, round(_t.time() - t0), 's', flush=True)
     return M, [np.stack(t.erg) for t in kleider]
+def feder(X, dt, f, z, r):       # Feder mit Dämpfung: z < 1 schwingt über, r < 0 holt vor der Bewegung kurz aus
+    k1, k2, k3 = z / (math.pi * f), 1 / (2 * math.pi * f) ** 2, r * z / (2 * math.pi * f); y, v = X[0].copy(), np.zeros_like(X[0]); A = [y.copy()]
+    for a, b in zip(X, X[1:]): y = y + dt * v; v = v + dt * (b + k3 * (b - a) / dt - y - k1 * v) / k2; A.append(y.copy())
+    return np.array(A)
+def lebendig(h, dauer, weit=1., ruhig=None):
+    """Macht aus einer Haltung je Zeit h(t) eine lebendige Bewegung. Der Rumpf geht zuerst mit, der Arm folgt mit Schwung und schwingt leicht über, das Handgelenk schleppt nach,
+    jeder Finger bewegt sich etwas später als der davor, die Fingerspitzen zuletzt. Gibt Haltungen je Bild. ruhig: Schlüssel, die genau so bleiben (z. B. 'armR' beim Malen)."""
+    dt = 1 / (FPS * 5); vor = .8; T = np.arange(-vor, dauer + dt * 5, dt); n0 = int(round(vor / dt)); ruhig = ruhig or (); Z = lambda d: [h(float(max(t + d, 0))) for t in T]; N0 = Z(0.); aus = [dict(p) for p in N0]
+    def zieh(L, hol, f, z, r): return feder(np.array([np.asarray(hol(p), float) for p in L]), dt, f, z, r)
+    lag = lambda f, z: z / (math.pi * f)       # um so viel hinkt die Feder nach, deshalb wird früher abgelesen
+    L1 = Z(lag(2.0, .85) + .07); W = zieh(L1, lambda p: p.get('wurzel', (0, 0, 0, 0)), 2.0, .85, 0.); [a.__setitem__('wurzel', tuple(w)) for a, w in zip(aus, W)]
+    for b in [b for b in N0[0] if b.startswith(('spine', 'clavicle', 'neck', 'head'))]:
+        f, z, r = (2.0, .80, 0.) if b.startswith('spine') else (2.6, .62, -.15); V = zieh(L1 if b.startswith('spine') else Z(lag(f, z) + .04), lambda p: p.get(b, (0, 0, 0)), f, z, r); [a.__setitem__(b, tuple(v)) for a, v in zip(aus, V)]
+    for q, vz in (('L', 1), ('R', -1)):
+        if 'arm' + q not in N0[0]: continue
+        fest = 'arm' + q in ruhig; f, z, r = (3.0, .60, -.22) if not fest else (6., 1., 0.); L2 = Z(lag(f, z)); zi = zieh(L2, lambda p: p['arm' + q]['ziel'], f, z, r); po = zieh(L2, lambda p: p['arm' + q].get('pol', (0, -1, -.4)), 2.4, .9, 0.); v = np.gradient(zi, dt, axis=0); vl = feder(v, dt, 3.5, .7, 0.) * (0 if fest else 1) * weit
+        fi = zieh(Z(lag(2.6, .55)), lambda p: ein(p['arm' + q]['finger']), 2.6 if not fest else 5., .55 if not fest else .9, 0.) - .030 * vl; fl = zieh(Z(lag(2.6, .62)), lambda p: ein(p['arm' + q]['flaeche']), 2.6, .62, 0.); fl = fl / np.linalg.norm(fl, axis=1, keepdims=True)       # Hand schleppt der Bewegung nach
+        for a, x, y, u, w in zip(aus, zi, po, fi, fl): a['arm' + q] = dict(ziel=tuple(x), pol=tuple(y), finger=tuple(u), flaeche=tuple(w))
+        gr = np.einsum('ij,ij->i', vl, fl); D = {}
+        for i, k in enumerate('12345'):       # Daumen und Zeigefinger zuerst, kleiner Finger zuletzt
+            d = (.015, 0., .035, .070, .105)[i]; g_ = []
+            for j in range(3): V = zieh(Z(lag(4., .55) - d - .03 * j), lambda p: (lambda c: (lambda e: e if np.isscalar(e) else e[j])(c[k] if isinstance(c, dict) else c))(p.get('faust' + q, .25)), 4., .55, 0.); g_.append(V + (0 if fest else np.clip(.020 * gr, -.16, .16)) + .012 * np.sin(T * (2.1 + .37 * i) + i * 1.7 + j))
+            D[k] = np.stack(g_, 1)
+        s_ = zieh(Z(lag(3., .6)), lambda p: p.get('spreiz' + q, 2.), 3., .6, 0.)
+        for i, a in enumerate(aus): a['faust' + q] = {k: tuple(D[k][i]) for k in D}; a['spreiz' + q] = float(s_[i])
+        ho = weich((zi[:, 1] - 10.8) / 5.) * 9. + feder(np.clip(v[:, 1] * .25, -3, 3), dt, 3., .8, 0.); b = 'clavicle.' + q       # Schulter geht mit, wenn die Hand hoch geht
+        for a, w in zip(aus, ho): c = a.get(b, (0, 0, 0)); a[b] = (c[0], c[1], c[2] + vz * float(w))
+    return [aus[n0 + 5 * i] for i in range(int(round(dauer * FPS)))]
 def zwischen(k, P, u):       # Mischung aus Ruhehaltung (u=0) und Haltung P (u=1): Drehungen je Knochen gegenüber dem Elternknochen werden gemischt
     k.pose(P); G, T = k.G, k.T; G2, T2 = {}, {}; w = P.get('wurzel', (0, 0, 0, 0)); R0 = rot((0, 1, 0), w[3]); T0 = np.asarray(w[:3], float) * u + np.array([w[0], 0, w[2]]) * (1 - u)
     for b, (e, h, t) in k.b.items():

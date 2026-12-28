@@ -66,7 +66,7 @@ def farbe(name, st, teil=0):       # Leuchtfarbe, körnig. teil: Wert 'k' deckt 
     if teil: k = n('Value'); x = n('SeparateXYZ', co).outputs[0]; d = n.rampe(n.rechne('ADD', n.rechne('MULTIPLY', n.rechne('SUBTRACT', k, x), 9.), n.rechne('MULTIPLY', n.rechne('SUBTRACT', no, .5), .9)), (.0, (0, 0, 0)), (.25, (1, 1, 1))); c = n.misch(d, (.045, .043, .04), c); e = n.rechne('MULTIPLY', e, d)
     n.v(c, n.b.inputs['Base Color']); n.v(e, n.b.inputs['Emission Strength']); bu = n('Bump', Strength=.6, Distance=.012); n.v(no, bu.inputs['Height']); n.v(bu.outputs[0], n.b.inputs['Normal']); return m, w, k
 def schrift(s, gr, m, dick=.012, ab=.006): c = bpy.data.curves.new('z', 'FONT'); c.body = s; c.size = gr; c.align_x, c.align_y = 'CENTER', 'CENTER'; c.extrude = dick; c.bevel_depth = ab; c.bevel_resolution = 2; c.font = bpy.data.fonts.load(TTF, check_existing=True); c.materials.append(m); o = bpy.data.objects.new('z', c); bpy.context.scene.collection.objects.link(o); return o
-def uhr(voll, mal=None, leer=None, zeit=(10, 9)):       # Uhr mit Radius 1, liegt flach, Zifferblatt bei z = 0,1. Gibt die Sammlung zurück
+def uhr(voll, mal=None, leer=None, zeit=(10, 9), je=None):       # Uhr mit Radius 1, liegt flach, Zifferblatt bei z = 0,1. Gibt die Sammlung zurück
     vor = set(bpy.data.objects); st = stahl((.62, .58, .50)); go = stahl((.75, .56, .28), .3); bl = mat('blatt', Base_Color=(.012, .012, .013, 1), Roughness=.42, Coat_Weight=.4, Coat_Roughness=.15); n = N(bl); bu = n('Bump', Strength=.12, Distance=.01); n.v(n('TexNoise', n('TexCoord').outputs[3], Scale=60., Detail=3.), bu.inputs['Height']); n.v(bu.outputs[0], n.b.inputs['Normal'])
     dreh('blatt', [(0.0001, .10), (.5, .10), (1.0, .10)], bl); dreh('ring', [(.98, .06), (.985, .15), (1.02, .20), (1.08, .215), (1.15, .18), (1.18, .08), (1.16, -.05), (1.05, -.09), (.4, -.1)], st); dreh('innen', [(.93, .101), (.935, .112), (.945, .112), (.95, .101)], go)
     for i in range(60):
@@ -77,6 +77,7 @@ def uhr(voll, mal=None, leer=None, zeit=(10, 9)):       # Uhr mit Radius 1, lieg
     for i in range(1, 13):
         a = i * math.pi / 6; m = voll if mal is None or i in (10, 11, 12, 1) else mal if i == 2 else leer
         if i == 6: continue
+        m = (je or {}).get(i, m)       # je: eigene Farbe für einzelne Ziffern
         o = schrift(str(i), .35, m, .004 if m is leer else .012); o.location = (math.sin(a) * .69, math.cos(a) * .69, .105)
     kl = dreh('klein', [(.20, .101), (.205, .108), (.215, .108), (.22, .101)], go); kl.location = (0, -.60, 0)
     def zeiger(a, l, b, z):

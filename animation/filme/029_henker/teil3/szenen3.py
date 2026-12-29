@@ -10,12 +10,13 @@ ART.update(krank=dict(k='mann', stoff='leinen', rock=(5., .14), hut=None, kragen
 def flasche(x, y, z, c, r=.62, h=2.6):
     m = mat('glas', Base_Color=(*c, 1), Roughness=.12, Coat_Weight=.8, Emission_Color=(*c, 1), Emission_Strength=.12); e = dreh('flasche', [(.0001, 0), (r * .94, 0), (r, .08), (r, h * .52), (r * .80, h * .64), (r * .36, h * .74), (r * .34, h * .90), (r * .46, h * .92), (r * .46, h * .97), (.0001, h * .97)], m, 36, (0, 0, 0)); k = dreh('korken', [(.0001, h * .95), (r * .30, h * .95), (r * .34, h * 1.10), (.0001, h * 1.10)], glatt('kork', (.42, .24, .11), .9, .2), 20, (0, 0, 0)); k.parent = e; s = dreh('schild', [(r * 1.015, h * .14), (r * 1.015, h * .42)], glatt('schild', (.72, .62, .44), .9, .08), 36, (0, 0, 0)); s.parent = e; e.location = (x, y, z); return e
 class Binde:       # Verband um den Kopf, folgt der Figur
-    def __init__(s, P, ab=1.15, h=.80, n=60): s.P, s.ab, s.h, s.n = P, ab, h, n; s.o = netz('binde', np.zeros((3 * n, 3)), [[j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i] for j in range(2) for i in range(n)], glatt('binde', (.80, .76, .68), .95, .06)); s.top = None
+    def __init__(s, P, ab=1.05, h=.66, n=60): s.P, s.ab, s.h, s.n = P, ab, h, n; s.o = netz('binde', np.zeros((3 * n, 3)), [[j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i] for j in range(2) for i in range(n)], glatt('binde', (.80, .76, .68), .95, .06)); s.top = None
     def setze(s):
         dg = bpy.context.evaluated_depsgraph_get()
         if s.top is None: s.top = max(max((o.matrix_world @ v.co).z for v in o.evaluated_get(dg).data.vertices) for o in s.P.obj)
-        V = []
-        for j, (dz, d) in enumerate(((0, .24), (s.h / 2, .32), (s.h, .26))): q = huelle(s.P, s.top - s.ab - s.h / 2 + dz, d, s.n + 1)[:-1]; q[:, 2] = s.top - s.ab - s.h / 2 + dz + .10 * np.sin(np.linspace(0, 2 * math.pi, s.n, False)); V.append(q)
+        from scipy.spatial import ConvexHull
+        z0 = s.top - s.ab - s.h / 2; L = np.vstack([huelle(s.P, z0 + dz, 0., 90)[:, :2] for dz in (0, s.h / 2, s.h)]); h = L[ConvexHull(L).vertices]; m = (h.min(0) + h.max(0)) / 2; a = np.arctan2(*(h - m).T[::-1]); o = np.argsort(a); r = np.linalg.norm(h - m, axis=1)[o]; a = a[o]; w = np.linspace(-math.pi, math.pi, s.n, False); R = np.interp(w, np.r_[a - 2 * math.pi, a, a + 2 * math.pi], np.tile(r, 3)); R = np.maximum(R, (np.roll(R, 1) + R + np.roll(R, -1)) / 3); V = []       # ein gemeinsamer Umriss für alle Ränder, damit nichts durchsticht
+        for dz, d in ((0, .13), (s.h / 2, .19), (s.h, .13)): V.append(np.c_[m + np.c_[np.cos(w), np.sin(w)] * (R + d)[:, None], z0 + dz + .07 * np.sin(w)])
         s.o.data.vertices.foreach_set('co', np.vstack(V).ravel()); s.o.data.update()
 def zimmer(b, p, sw=(3.4, 12.6, 25.0), kante=26., tief=9., watt=66000, **w):
     B_ = buehne(b, p, 'henker', 1.0, haupt=(-9, -18, 23), auf=(0, -3, 9), watt=watt, kwatt=9000, kante=FEUER, fuell=650, amb=.72, regal=False, **{**dict(fenster_x=-14.), **w}); tischplatte(kante, tief)

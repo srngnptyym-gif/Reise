@@ -155,8 +155,8 @@ def stock(b, p):
     s = bereit(b, p, bel=.9); himmel(.05, 'interior'); ba = zimmer(); d = Doktor('bett'); be = Bett(ba, d.k); l, fo = kerze((-9.6, -5.2, 9.0)); quader((-9.6, -5.2, 4.4), (3.0, 3.0, 8.8), ba, .1); R = Ratte(16000); k = kamera((0, -30, 14), (0, -4, 11), 35, 3.5); hint = licht((12, 4, 26), (0, -2, 13), 3200, MOND, 3); vorn = licht((-7, -24, 22), (0, -6, 9), 4200, (1, .76, .50), 4); wa = licht((9, -20, 9), (0, -8, 8), 700, (.8, .7, .5), 4)
     def f(t):
         d.bild((t + BETT_AB) * FPS); flackern(l, fo, t, 1500); an = max(max(0., 1 - abs(t + BETT_AB - a) / .16) ** 1.5 for a in STUPS); be.stelle(t, d.spitze, an, t - (STUPS[0] - BETT_AB)); R.stelle(t, be.pfosten, 38, 0., (6, 8 * math.sin(t * 1.3), 0))
-        if t < 35.5 / FPS: u = t / 1.5; kam(k, np.array([-4.2 + .5 * u, -19.5 + .8 * u, 13.4]) + wackel(t, .035), (3.2, -6.2, 10.1), 28.5 + 2.5 * u, hoch=.07)
-        else: u = (t - 1.5) / 1.5; kam(k, np.array([-9.6 + 1.6 * u, -28.5 + 1.2 * u, 16.4 - .5 * u]) + wackel(t, .05), (1.6, -5.6, 10.0), 30 + 2 * u, hoch=.07)
+        if t < 35.5 / FPS: u = t / 1.5; kam(k, np.array([-4.2 + .5 * u, -19.5 + .8 * u, 13.4]) + wackel(t, .035), (1.75, -6.2, 10.3), 24.5 + 2.0 * u, hoch=.07)
+        else: u = (t - 1.5) / 1.5; kam(k, np.array([-9.6 + 1.6 * u, -28.5 + 1.2 * u, 16.4 - .5 * u]) + wackel(t, .05), (.55, -5.6, 10.0), 34 + 1.2 * u, hoch=.14)
     return f
 # ---- 7: Er übersieht den wahren Täter: die Ratte sitzt vor seinen Füßen, ihr Schatten wird zum Tod
 def ratte(b, p):

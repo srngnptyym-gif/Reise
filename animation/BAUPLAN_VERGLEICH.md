@@ -89,6 +89,16 @@ Beispiele aus den bisherigen Filmen:
 Eine Geschichte, die fast jeder vom Namen kennt, mit einer Wendung, die kaum jemand kennt. Düster, eine klare Hauptfigur, ein starker Gegenstand. Noch offen auf unserer Liste: Pompeji, Napoleons Marsch nach Moskau, die Enigma, Flug 19 im Bermudadreieck, Nixons Rede für den Fall, dass die Mondlandung scheitert.
 Nicht noch einmal: Jack the Ripper, Pestdoktor, Henker, Radium Girls, Al Capone, Tschernobyl, Titanic (außer der Nutzer will die Kurzfassung).
 
+## 9b. Lehren aus dem Rasputin-Film (29.12.2026, vom Nutzer zum Speichern bestellt)
+Rasputin war im Titanic-Stil und nach Einschätzung stärker als der Henker: ein neues Bild etwa alle 1,5 Sekunden, Gefühle im Gesicht, Witze, die man ohne Ton versteht. Beim nächsten Film besser machen:
+1. **Bewegung ab dem ersten Bild.** In den ersten 2 Sekunden darf nichts stillstehen. Etwas kracht, fällt oder knallt sofort hin, und die Figur reagiert.
+2. **Gesichter größer.** Bei Figuren soll der Kopf rund ein Viertel bis ein Drittel der Bildhöhe füllen. Keine leere Holzwand darunter.
+3. **Kein Ort mehr als zweimal gleich zeigen,** vor allem nach Sekunde 20. Dazwischen ganz nah heran: Hand, Gegenstand, Auge.
+4. **Erstes Bild mit wenig Text:** Titel und Untertitel, sonst nichts daneben.
+5. **Immer in 1080×1920 abgeben,** nie kleiner.
+6. Figuren tun etwas, sie stehen nicht nur da.
+Länge: 35 bis 40 Sekunden zum Wachsen. TikTok bezahlt erst ab 60 Sekunden, 10.000 Followern und 100.000 Aufrufen in 30 Tagen; dann auf 62 bis 70 gehen.
+
 ## 10. So arbeitest du
 1. Drei Themen mit je einem ersten Satz vorschlagen, der Nutzer wählt.
 2. Fakten prüfen, Drehbuch in den Chat schreiben: Satz, Bild, was passiert.

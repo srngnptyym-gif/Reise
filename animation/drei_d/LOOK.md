@@ -130,3 +130,8 @@ Wunsch des Nutzers: Figuren und Orte schlichter halten, nur die wichtigen Dinge 
 - **Aufschneiden:** `aufschneiden()` macht ein Material auf der Kameraseite durchsichtig, der Rand glimmt. Gut, um Verstecktes zu zeigen.
 - **Wichtiges über die Untertitel legen:** Sitzt das Tier am Boden, das ganze Bild mit `hoch=.2` nach oben schieben.
 - **Todesschatten an schräger Wand:** eigenes Licht, in dem nur die Todesfigur steht, 1,65-mal breiter, 13 dm vor der Hauptfigur.
+
+## Test „Schlichte Bühne“ (29.12.2026, `stilsuche/schlicht`)
+Vorschlag des Nutzers: 3D-Figuren behalten, Orte viel schlichter, mehr Handlung, Dreiteiler zu je 30 bis 40 s. Noch nicht als neuer Stil beschlossen.
+- Bühne: eine Hohlkehle in einer Farbe, ein harter Scheinwerfer, dazu nur die Dinge, die der Satz braucht (Tür, Ratte). Die Figur ist sofort zu erkennen.
+- Gemessen je Bild (540 breit, ein Prozess auf 4 Kernen): Gasse 7,5 bis 9,9 s, Bühne mit gleichen Einstellungen 6,2 bis 8,6 s, Bühne mit 3 Proben und `denoising_prefilter='FAST'`, `denoising_quality='BALANCED'` 2,9 s. Der größte Gewinn kommt also vom Entrauschen und den Proben, nicht vom Weglassen; die ruhigen Flächen machen 3 Proben aber erst brauchbar. Flackern in Bewegung noch nicht geprüft.

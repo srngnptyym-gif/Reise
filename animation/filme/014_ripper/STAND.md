@@ -1,9 +1,16 @@
 # 014 Jack the Ripper, echter Stil
 
-**Stand 29.12.2026:** 5-Sekunden-Probe, vom Nutzer bestellt („Ja mach die 5 Sekunden Probe mit Jack the Ripper“). Ohne Stimme, 0 Credits. Der ganze Film kommt erst, wenn der Nutzer die Probe gut findet.
+**Stand 29.12.2026, 03:45 Uhr: ganzer Film fertig und geliefert** (vom Nutzer bestellt: „Ja mach einmal um 4:00 Uhr den ganzen Film fertig“). 39,9 Sekunden, 1080×1920, 24 Bilder je Sekunde. Hauptfassung `jack-the-ripper.mp4` mit leiser eigener Melodie, dazu `jack-the-ripper-ohne-melodie.mp4` (beide nicht im Git), `titelbild.png`, `beschreibung.txt`, `fakten.md`. Vorher am selben Tag: 5-Sekunden-Probe.
 
-Geliefert am 29.12.2026 gegen 01:25 Uhr (`jack-the-ripper-probe.mp4`, nicht im Git). Gemessen: Hand, Hut und Kopf höchstens 2,8 mm ineinander, Mantel und Körper höchstens 5 mm (Stichprobe alle 10 Bilder), Helligkeit springt nirgends. Rechenzeit: Stoff 5 Minuten, 120 Bilder rund 20 Minuten.
+Zwei Stimmen: Erzähler „Schattenfakten“ und der Ripper selbst, tiefer gemacht. Zusammen 410 ElevenLabs-Credits. Nicht neu aufnehmen.
 
+Schnittfolge (Sekunden): Gasse 0 bis 4,3 | Laternen gehen aus bis 9,1 | Polizist, Schatten hebt den Zylinder bis 12,6 | Brief fällt bis 15,4 | „Dear Boss“ bis 16,7 | Ripper spricht bis 21,9 | Unterschrift bis 23,8 | Zeitungen und Münzen bis 27,7 | Hand schreibt bis 31,1 | Reporter, Schatten bekommt Zylinder bis 35,1 | leere Gasse, nur der Schatten bis 39,9.
+
+Gemessen am fertigen Film: Helligkeit springt im Mittel 0,17 (kein einzelnes helles Bild), −14,4 LUFS, Spitze −1,8 dB, Stimme 11 dB über allem anderen, alle Untertitel im freien TikTok-Bereich.
+
+**Neu bauen:** Bilder je Szene mit `echt/szene.py` (nur `gasse`) und `echt/szenen14.py`, dann `echt/szene_fertig.sh <Szene> <Bilderzahl>` und `echt/film_bauen.sh <Ordner>`. Vorher `umgebung.sh` laden.
+
+## Die erste Szene (aus der Probe)
 Drei Einstellungen in einer Gasse (`echt/szene.py`, Szene `gasse`, 120 Bilder):
 1. 0 bis 2,0 s: Mann mit Zylinder kommt aus dem Nebel, „Jeder kennt seinen NAMEN.“
 2. 2,0 bis 3,3 s: nah, die Hand fasst die Krempe und hebt den Hut, „Niemand kennt sein GESICHT.“

@@ -2,6 +2,8 @@
 
 **Stand 29.12.2026:** 5-Sekunden-Probe, vom Nutzer bestellt („Ja mach die 5 Sekunden Probe mit Jack the Ripper“). Ohne Stimme, 0 Credits. Der ganze Film kommt erst, wenn der Nutzer die Probe gut findet.
 
+Geliefert am 29.12.2026 gegen 01:25 Uhr (`jack-the-ripper-probe.mp4`, nicht im Git). Gemessen: Hand, Hut und Kopf höchstens 2,8 mm ineinander, Mantel und Körper höchstens 5 mm (Stichprobe alle 10 Bilder), Helligkeit springt nirgends. Rechenzeit: Stoff 5 Minuten, 120 Bilder rund 20 Minuten.
+
 Drei Einstellungen in einer Gasse (`echt/szene.py`, Szene `gasse`, 120 Bilder):
 1. 0 bis 2,0 s: Mann mit Zylinder kommt aus dem Nebel, „Jeder kennt seinen NAMEN.“
 2. 2,0 bis 3,3 s: nah, die Hand fasst die Krempe und hebt den Hut, „Niemand kennt sein GESICHT.“

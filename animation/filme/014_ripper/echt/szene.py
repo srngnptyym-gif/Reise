@@ -25,6 +25,12 @@ def fest_machen(D, dz, L):       # Knöpfe und Schnallen bleiben starr: sie gehe
 def starr_setzen(D):
     for o, P in D.starre:
         V = np.empty(len(P) * 3, np.float32); o.data.vertices.foreach_get('co', V); V = V.reshape(-1, 3).astype(float); a, b = P.mean(0), V.mean(0); U, _, Vt = np.linalg.svd((P - a).T @ (V - b)); d = np.sign(np.linalg.det(Vt.T @ U.T)); R = Vt.T @ np.diag([1, 1, d]) @ U.T; o.data.vertices.foreach_set('co', ((P - a) @ R.T + b).astype(np.float32).ravel()); o.data.update()
+def lage(P, V): a, b = P.mean(0), V.mean(0); U, _, Vt = np.linalg.svd((P - a).T @ (V - b)); d = np.sign(np.linalg.det(Vt.T @ U.T)); return Vt.T @ np.diag([1, 1, d]) @ U.T, a, b
+def block_setzen(D, w=.82, vor=.035):       # Halstuch mit Knoten: hängt als ein steifes Stück am Mantel, nur ein kleiner Rest folgt den Falten
+    L = []
+    for o, P in D.block: V = np.empty(len(P) * 3, np.float32); o.data.vertices.foreach_get('co', V); L.append(V.reshape(-1, 3).astype(float))
+    R, a, b = lage(np.concatenate([P for _, P in D.block]), np.concatenate(L)); n = R @ np.array([0, -1., 0])
+    for (o, P), V in zip(D.block, L): o.data.vertices.foreach_set('co', (w * ((P - a) @ R.T + b) + (1 - w) * V + n * vor).astype(np.float32).ravel()); o.data.update()
 class Mann:
     def __init__(s, M, E, HB=None):
         k = s.k = Koerper(MANN_); s.HB = HB; a, r = oberteil(k), rockteil(k); n1 = k.kopf('neck01')[1]; h = lambda v: n1 + (v - 5.39)
@@ -38,12 +44,12 @@ class Mann:
             for v in (.34, -.50): P, F = auflegen(a, [(0, v - .13, v + .13, h(y_) + .13), (1, v - .13, v + .13, h(y_) - .13)], .10, 9, 9); c = P.mean(0); d = P - c; l = np.maximum(np.abs(d[:, 0]), np.abs(d[:, 1])); rr = np.maximum(np.hypot(d[:, 0], d[:, 1]), 1e-6); P[:, 0] = c[0] + d[:, 0] * l / rr; P[:, 1] = c[1] + d[:, 1] * l / rr; P[:, 2] += .035 * (1 - (l / .13) ** 4); dz.append((P, F, kn, 0, .03, 1))
         s.hose = hose(k); hut = zylinder(k, mat('seide', Base_Color=(.0045, .0045, .0060, 1), Roughness=.62, Specular_IOR_Level=.22, Sheen_Weight=.35), tu); s.hut = hut
         haar_ = unter_hut(k, struppig(anlegen(k, bob(k, n=3400, pony=False, kurz=True, farbe=(.026, .017, .012)), .14), .055), ZYLINDER, .13); haar_ = struppig(haar_, .022, 9); s.D = Darsteller(k, M, [(a, E[0], ma, .05), (r, E[1], ma, .05)], dz, [('haut', hand_kopf(k, n1 - .1), hm)], haar_, (hut if HB is None else []) + schuhe(k, mat('leder', Base_Color=(.012, .009, .008, 1), Roughness=.25, Coat_Weight=.5)) + halstuch(k, tu), (0, 0, 0), 0.)
-        fest_machen(s.D, dz, range(len(dz) - 8, len(dz)))
+        fest_machen(s.D, dz, range(len(dz) - 8, len(dz))); s.D.block = [(s.D.dz[i][0], B(np.asarray(dz[i][0], float))) for i in range(len(dz) - 11, len(dz) - 8)]
         for o_, p_, W_ in s.D.ha: o_.data.attributes['dunkel'].data.foreach_set('value', np.where((np.abs(p_[:, 0]) < 2.4) & (p_[:, 1] > 8), 1., 0.).astype(np.float32))       # Hals und Schultern sind auch Schatten, nur die Hände haben Haut
         for o_, _, _ in s.D.dz[1:4]: sm = o_.modifiers.new('steif', 'SMOOTH'); sm.factor = .5; sm.iterations = 12; o_.modifiers.move(len(o_.modifiers) - 1, 0)       # Revers und Kragen sind steifer als der Mantel
         o = netz('hose', B(s.hose.p), s.hose.F, ho_); merke(o, B(s.hose.p)); sub(o, 1); s.ho = o; s.obj = s.D.obj + [o] + [x[0] for x in hut]; s.M = M
     def bild(s, i):
-        i = int(round(i)); s.D.bild(i); starr_setzen(s.D); M = s.D.mi; s.ho.data.vertices.foreach_set('co', B(s.k.beuge(M, s.hose.p, s.hose.W)).astype(np.float32).ravel()); s.ho.data.update()
+        i = int(round(i)); s.D.bild(i); starr_setzen(s.D); block_setzen(s.D); M = s.D.mi; s.ho.data.vertices.foreach_set('co', B(s.k.beuge(M, s.hose.p, s.hose.W)).astype(np.float32).ravel()); s.ho.data.update()
         if s.HB is not None:
             for o, p, _ in s.hut: A = s.HB[i]; o.data.vertices.foreach_set('co', B(np.asarray(p) @ A[:, :3].T + A[:, 3]).astype(np.float32).ravel()); o.data.update()
     def welt(s, b, p): return B(s.k.starr(s.D.mi, b, np.asarray(p, float))[None] if np.asarray(p).ndim == 1 else s.k.starr(s.D.mi, b, p))[0]

@@ -16,8 +16,9 @@ Wie Film 14, dazu `stil/bad.js`: Bad mit Waschmaschinen (`maschine`: `dreh`, `kn
 Reihenfolge wie in `bau/ABLAUF.md`. Aufnahmen: 166 Credits, fertig, nicht noch einmal bezahlen.
 
 ## Stand (29.12.2026)
-Szenen, Ton und Titelbild fertig, der ganze Film wird gerade gerechnet; zu schicken am 29.12.2026 um 18:00 (deutsche Zeit).
-- Geprüft: steht noch aus.
+Fertig gebaut und geprüft am 29.12.2026 vormittags, wird am 29.12.2026 um 18:00 (deutsche Zeit) geschickt: `waesche/film-ohne-musik.mp4`, `waesche/titelbild.jpg`, Text aus `beschreibung.txt`.
+- Geprüft: 1087 Bilder, 36,2 s, kein Flackern, keine schwarzen Stellen, ab dem Lied wirklich still, −14 LUFS, alle Sätze zu verstehen.
+- Das Waschpulver hängt an den Maschinen (`TR.k`, `WM.k`), sonst schneidet die rüttelnde Platte harte Kanten hinein; `puder(…, saum)` lässt den Staub zum Rand hin auslaufen.
 - Liedzeiten: Lied beginnt bei 11,48 s, Sprung bei 13,03 s, Bass bei 14,58 s, letzte Szene ab 33,16 s, Filmende 36,3 s (155 Schläge/min, gleiche Zeiten wie Film 7 bis 14).
 - Credits: 166 (Mama 80,5, Patryk 85,5). Drei Sätze sind schon bezahlte Aufnahmen aus `garten/`, `sofa/` und `bett/`. Prüffassung: das Stück aus `bett/` in f-Moll, wird nicht verschickt.
 - Fehlen die MP4 (nicht im Git, rund 15 Minuten): `cd pov && npm install`, `bash bau/einrichten.sh <werkzeugordner>`, `aufnahme.py <werkzeugordner>` (schneidet nur, Aufnahmen liegen bezahlt in `ton/neu/`), `klang.py`, `node bau/bilder.js waesche waesche/bilder 4` (rund 8 Minuten), `bash bau/film.sh waesche`.

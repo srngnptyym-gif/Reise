@@ -213,6 +213,9 @@ def wachs(b, p):
 def geht(b, p):
     s = bereit(b, p, bel=1.0); himmel(.05, 'night'); v = set(bpy.data.objects); gasse_rom(-60, 34); drehen_setzen(v, 0, (0, -26, 0)); d = Doktor('geht'); R = Ratte(24000); T_ = tod(); k = kamera((0, 12, 6), (0, -20, 9), 34, 2.8); hint = licht((2, -52, 30), (0, -14, 9), 26000, MOND, 5); la = handlampe((5.4, -34, 17.5), 4200, GELB); vorn = licht((-3, 16, 16), (0, -10, 7), 3000, (.62, .74, .95), 5); rl = punkt((0, 0, 3), 420, (1, .74, .48), .5); wand = spot((22, 4, 7.5), (-WL, -14, 9), 300000, (1, .62, .34), 62, .10, .8); nur_in(wand, [T_], (hint, la, vorn, rl)); ohne_licht(wand, d.obj + R.obj)       # in diesem Licht steht nur der Tod
     ne = schleier([(0, -48, 17, 60, 46, (.46, .60, .66), .08), (0, -34, 9, 50, 26, (.44, .58, .46), .11), (0, -22, 4, 46, 12, (.42, .56, .48), .13)])
+    zu = orte_echt.zz.bit_generator.state; v = set(bpy.data.objects); pflaster(-WL - .5, WR + .5, 34.76, 52); drehen_setzen(v, 0, (0, -26, 0)); orte_echt.zz.bit_generator.state = zu       # Anbau: am Anfang sah man sonst den Rand des Pflasters
+    for o in set(bpy.data.objects) - v:
+        if o.name.startswith('wasser'): o.location.y -= .76; o.location.z -= .002
     def f(t):
         d.bild((t + .35) * FPS); wehen(ne, t, (1.3, .7, .30), (1.2, -1.5, 1.8)); y = -float(d.D.mi[d.k.nr['root']][2, 3]); ry = y + 5.2; R.stelle(t, (1.1 + .25 * math.sin(t * 2), ry, .04), 4 * math.sin(t * 2.2), 1., gr=1.15); rl.location = (3.4, ry + 2.6, 3.6); a = z01(t, 1.45, 2.35); L = np.array(wand.location); W_ = np.array([-WL, ry - 13.5, .3]); u = .60; q = L + (W_ - L) * u; T_.location = tuple(q); hh = (1.2 + 12.6 * a) * u; T_.scale = (-hh * 1.65, 1, hh); T_.rotation_euler = (0, 0, math.pi / 2); T_.location.z = .3 * u + L[2] * (1 - u) - .2 - .6 * (1 - a) * 0; T_.hide_render = a <= .01
         u = t / 3.63; kam(k, np.array([3.6 - .6 * u, y + 19.5 + .8 * u, 4.6 + .5 * u]) + wackel(t, .05), (-2.6 - .4 * u, y - 3, 9.2), 30, hoch=.05)

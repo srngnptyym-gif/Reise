@@ -1,5 +1,11 @@
 # Der Schattenfakten-Look in 3D („echter Stil“): so sieht er aus, so wird er gebaut
 
+**Vorgabe des Nutzers seit 29.12.2026, geht allem Folgenden vor (ab Henker Teil 2, für alle Filme):**
+- Personen schlicht: Man erkennt, dass es Personen sind und wer sie sind, mehr nicht. Gesicht schwarz, klare Farbe je Person, ein Erkennungszeichen (Hut, Mantel, rote Hand).
+- Stoff glatt: kein feines Gewebe, keine kleinen Flecken, kein Fell. Haare als glatte Form statt einzelner Strähnen, am einfachsten eine Kopfbedeckung. Feine Fasern flackern und kosten Rechenzeit.
+- Hände einfach: hängen lassen oder eine klare Geste, nichts falten. Kleidung nur dort rechnen, wo man die Bewegung sieht.
+- Der Aufwand geht in Orte, Gegenstände, Schnitt, Verständlichkeit und Spannung. Schwarzer Humor gehört in jeden Film, nie über Opfer und nie albern.
+
 Gespeichert am 28.12.2026 auf Wunsch des Nutzers („speichere den Look, bzw. die Physik und so von den Körpern und wie die aussehen, wie die sich bewegen und die Texturen und alles andere … dass du den nächsten Film in dieser Art gestalten kannst“). Vorbild: **`look/look.jpg`** ansehen, bevor etwas gebaut wird. Erster Film damit: `../filme/027_radium/echt/`.
 
 ## 1. Der Look in einem Absatz

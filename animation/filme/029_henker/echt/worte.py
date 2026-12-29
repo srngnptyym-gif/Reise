@@ -12,7 +12,7 @@ for gr in T.split('|'):
         w.append([' '.join(ZEIG.get(x, x) for x in te), a[2], g])
     t = w[-1][0]; w[-1][0] = t if t[-1] in '?:' else t.rstrip('.,'); O.append(dict(r=int(r), e=e, w=w))
 assert i == len(W), (i, len(W))
-HOCH = {'Beworben hat': -330, 'Schuld ist': -370, 'Und wird': 50, 'Wer einen': -430, 'Andere lernen': 50, '19 Bäcker': 50, 'Franz lernt': -360, 'Köpfen': -360, 'Nur: wozu': -260, 'führt ein': -260}       # hier läge die Schrift sonst genau auf dem Wichtigsten im Bild (Hand, Finger, Brot, Buch)
+HOCH = {'Beworben hat': -330, 'Schuld ist': -370, 'Und wird': 50, 'Wer einen': -430, 'Andere lernen': 50, '19 Bäcker': 50, 'Franz lernt': -360, 'Köpfen': -360, 'Nur: wozu': -260, 'führt ein': -260, 'Das erfährst': -260, 'Teil 2': -260}       # hier läge die Schrift sonst genau auf dem Wichtigsten im Bild (Hand, Finger, Brot, Buch)
 for o in O:
     o['o'] = next((v for a, v in HOCH.items() if ' '.join(x[0] for x in o['w']).startswith(a)), 0)
     if o['r']: o['w'][0][0] = '„' + o['w'][0][0]; o['w'][-1][0] += '“'

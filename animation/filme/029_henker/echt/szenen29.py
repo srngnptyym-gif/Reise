@@ -17,12 +17,12 @@ def franz(b, p, ab=0.):
     return g
 @szene_
 def nie(b, p):
-    B_ = buehne(b, p, 'franz', 1.05, kwatt=16000); f = rolle('steht', 'franz', None); f.roete(2.); e, _ = schwert(); k = B_['k']; k.data.dof.aperture_fstop = 4.
+    B_ = buehne(b, p, 'franz', 1.05, kwatt=16000, versatz=(-10, 4, -16)); f = rolle('steht', 'franz', None); f.roete(2.); e, _ = schwert(); k = B_['k']; k.data.dof.aperture_fstop = 4.
     def g(t): f.bild((t + ST_AB) * FPS); schwert_setzen(e, f, True); u = t / DAU['nie']; kam(k, np.array([-4.6 + .7 * u, -11.6 + .5 * u, 8.6]) + wackel(t, .03), (-.1, -2.0, 11.9 + .2 * u), 34, 9.3, hoch=.02)
     return g
 @szene_
 def koepfen(b, p):
-    B_ = buehne(b, p, 'brot', 1.0, haupt=(-14, -20, 26), auf=(0, -4, 8), kwatt=14000); f = rolle('koepft', 'franz', None); f.roete(2.); e, _ = schwert(); k = B_['k']; k.data.dof.aperture_fstop = 9; hackblock(0, -8.3, 7.6, 2.1); br = Brot()
+    B_ = buehne(b, p, 'franz', 1.0, haupt=(-14, -20, 26), auf=(0, -4, 8), kwatt=14000, versatz=(-22, 0, 22)); f = rolle('koepft', 'franz', None); f.roete(2.); e, _ = schwert(); k = B_['k']; k.data.dof.aperture_fstop = 9; hackblock(0, -8.3, 7.6, 2.1); br = Brot()
     def g(t): f.bild(t * FPS); schwert_setzen(e, f); a = float(kv(t, (KP_T - .02, 0), (KP_T + .26, 1))); br.setze((0, -8.3, 7.6), a); st = .10 * math.exp(-max(t - KP_T, 0) * 9) * math.sin(max(t - KP_T, 0) * 70) * (t > KP_T); u = t / DAU['koepfen']; kam(k, np.array([5.2 - 1.0 * u, -24.5 + 1.6 * u, 11.0 + st]) + wackel(t, .03), (0, -5, 11.0 + st - .6 * u), 38 + 4 * u, 17, hoch=.05)
     return g
 
@@ -43,10 +43,11 @@ def setz(o, P): o.data.vertices.foreach_set('co', np.asarray(P, np.float32).rave
 def faustmitte(f, q='R'): k, M = f.k, f.mi; w = M[k.nr['wrist.' + q]]; o = w[:, :3] @ k.kopf('wrist.' + q) + w[:, 3]; return o + .80 * (w[:, :3] @ k.hand[q][0]) + .28 * (w[:, :3] @ k.hand[q][1])
 @szene_
 def flickt(b, p):
-    B_ = buehne(b, p, 'franz', 1.0, haupt=(-9, -24, 27), auf=(0, 0, 12), kwatt=12000, watt=88000); f = rolle('flickt', 'franz', None); n = rolle('nachbar', 'verletzt', None); f.roete(2.); v = Verband(n); k = B_['k']; k.data.dof.aperture_fstop = 7
+    B_ = buehne(b, p, 'henker', 1.0, haupt=(-9, -24, 27), auf=(0, 0, 12), kwatt=12000, watt=88000); f = rolle('flickt', 'franz', None); n = rolle('nachbar', 'verletzt', None); f.roete(2.); v = Verband(n); k = B_['k']; k.data.dof.aperture_fstop = 7
     def g(t): f.bild(t * FPS); n.i_ = t * FPS; n.bild(t * FPS); r = fl_ruck(t); v.setze(faustmitte(f), min(1, r * 1.5)); u = t / DAU['flickt']; st = .10 * math.exp(-max(t - FL_ZUG, 0) * 8) * math.sin(max(t - FL_ZUG, 0) * 55) * (t > FL_ZUG); kam(k, np.array([.9 - 1.0 * u, -14.2 + 1.7 * u + .5 * r, 13.8 + st]) + wackel(t, .03), (.15, -.8, 12.9 + st), 32, 13, hoch=.10)
     return g
 # ---- Hof, 1553
+VOLK, GASSE = (-38, -50, 90), (14, -44, -90)
 def hofbuehne(b, p, **w): return buehne(b, p, 'hof', **{**dict(bel=1.0, tief=12., haupt=(-16, -22, 27), auf=(0, 0, 9), watt=110000, grad=46, kante=FEUER, kwatt=9000), **w})
 def fesseln(f):       # Strick um die Handgelenke
     s_ = Seil(60, .10)
@@ -66,27 +67,27 @@ def will(b, p):
     return g
 @szene_
 def sofort(b, p):
-    B_ = hofbuehne(b, p, haupt=(-12, -20, 24), auf=(0, 0, 13)); m = rolle('sofort', 'markgraf', None); k = B_['k']
+    B_ = hofbuehne(b, p, versatz=(-6, 0, 16), haupt=(-12, -20, 24), auf=(0, 0, 13)); m = rolle('sofort', 'markgraf', None); k = B_['k']
     def g(t): m.bild(t * FPS); st = .14 * math.exp(-max(t - .20, 0) * 9) * math.sin(max(t - .20, 0) * 60) * (t > .20); u = t / DAU['sofort']; kam(k, np.array([1.6, -13.4 + .9 * u, 12.6 + st]) + wackel(t, .03), (-.05, -1.2, 14.1 + st), 31, 12, hoch=.04)
     return g
 @szene_
 def keiner(b, p):
-    B_ = hofbuehne(b, p, watt=60000); S, sw_ = galgen(); G, gb = gefangene(1.); k = B_['k']; ke = spot((3.5, -17, 34), (0, -9.5, 0), 90000, (1, .92, .78), 11, .12, .12)
+    B_ = hofbuehne(b, p, watt=60000); S, sw_ = galgen(); G, gb = gefangene(1.); k = B_['k']; hackblock(0, -8.6, 7.0, 1.9); e, _ = schwert(); d_ = ein(np.array([.42, .10, .90])); x_ = ein(np.cross([0, 1, 0], d_)); y_ = np.cross(d_, x_); g_ = np.array([3.55, -8.9, 8.55]); e.matrix_world = Matrix([[x_[j], y_[j], -d_[j], [g_[0], g_[1], g_[2]][j]] for j in range(3)] + [[0, 0, 0, 1]])
     def g(t): gb(t); sw_(t + 3.6); u = float(weich((t + .2) / 1.8)); kam(k, np.array([2.6 - 2.0 * u, -27.5 + 2.2 * u, 15.6 - 1.2 * u]) + wackel(t, .04), (0, -4.2, 9.6), 33, 26, hoch=.05)
     return g
 @szene_
 def menge(b, p):
-    B_ = hofbuehne(b, p, tief=18., haupt=(-12, -14, 30), auf=(0, 8, 8), grad=62, watt=150000); m = rolle('menge', 'markgraf', None); L = [Figur(a, [h_duck(i, j / FPS) for j in range(36)], None, haende='haut', leicht=False) for i, (_, _, a) in enumerate(MENGE)]; k = B_['k']; k.data.dof.aperture_fstop = 5.6
+    B_ = hofbuehne(b, p, versatz=(-30, -34, 90), tief=18., haupt=(-12, -14, 30), auf=(0, 8, 8), grad=62, watt=150000); m = rolle('menge', 'markgraf', None); L = [Figur(a, [h_duck(i, j / FPS) for j in range(36)], None, haende='haut', leicht=False) for i, (_, _, a) in enumerate(MENGE)]; k = B_['k']; k.data.dof.aperture_fstop = 5.6
     def g(t): m.bild(t * FPS); [f.bild(t * FPS) for f in L]; u = t / DAU['menge']; kam(k, np.array([4.5 - .3 * u, -10.8 + .9 * u, 16.8]) + wackel(t, .04), (.7, 7.0, 12.4), 26, 17, hoch=.05)
     return g
 @szene_
 def duda(b, p):
-    B_ = hofbuehne(b, p, haupt=(-12, -24, 24), auf=(0, 0, 13)); m = rolle('duda', 'markgraf', None); k = B_['k']; k.data.dof.aperture_fstop = 4.
+    B_ = hofbuehne(b, p, versatz=(8, 0, -14), haupt=(-12, -24, 24), auf=(0, 0, 13)); m = rolle('duda', 'markgraf', None); k = B_['k']; k.data.dof.aperture_fstop = 4.
     def g(t): m.bild(t * FPS); s_ = float(kv(t, (.62, 0), (.80, 1))); u = t / DAU['duda']; st = .10 * math.exp(-max(t - .78, 0) * 9) * math.sin(max(t - .78, 0) * 60) * (t > .78); kam(k, np.array([-1.95 + .1 * u, -9.7 + .6 * s_, 14.1 + st]) + wackel(t, .02), (-.75, 0, 14.5 + st), 21 + 1.5 * s_, 3.6 - 1.3 * s_, hoch=.03)
     return g
 @szene_
 def finger(b, p):
-    B_ = buehne(b, p, 'dunkel', 1.0, haupt=(-9, -15, 21), auf=(0, -4, 14), watt=26000, kwatt=12000, kante=FEUER); m = rolle('zeigend', 'markgraf', None); k = B_['k']; k.data.dof.aperture_fstop = 4.
+    B_ = buehne(b, p, 'hof', 1.0, haupt=(-9, -15, 21), auf=(0, -4, 14), watt=26000, kwatt=12000, kante=FEUER); m = rolle('zeigend', 'markgraf', None); k = B_['k']; k.data.dof.aperture_fstop = 4.
     def g(t): m.bild(t * FPS); u = float(weich((t + .1) / 1.45)); sp_ = m.welt('finger2-3.R', m.k.b['finger2-3.R'][2]); pos = sp_ + mische((-4.2, 1.6, .9), (-.30, -1.9, .22), u); auf = sp_ + mische((.1, 1.5, -.10), (.25, 1.2, .0), u); kam(k, pos + wackel(t, .012), auf, 32 + 6 * u, float(np.linalg.norm(pos - sp_)) + .10, hoch=.05)
     return g
 # ---- der Vater
@@ -99,51 +100,51 @@ def kaefig_an(f, e, t, am=5.): g = B(griffmitte(f, 'L')[None])[0]; e.matrix_worl
 def griffmitte(f, q): k, M = f.k, f.mi; w = M[k.nr['wrist.' + q]]; R = w[:, :3]; return R @ k.kopf('wrist.' + q) + w[:, 3] + .90 * (R @ k.hand[q][0]) + .40 * (R @ k.hand[q][1])
 @szene_
 def vater(b, p):
-    B_ = hofbuehne(b, p, haupt=(-9, -24, 30), auf=(0, 0, 9), grad=24, watt=120000); f = rolle('vater', 'vater', None); L = rand_leute(); e, T, z0 = kaefig(); v = Vogel(); k = B_['k']; k.data.dof.aperture_fstop = 5.6
+    B_ = hofbuehne(b, p, versatz=VOLK, haupt=(-9, -24, 30), auf=(0, 0, 9), grad=24, watt=120000); f = rolle('vater', 'vater', None); L = rand_leute(); e, T, z0 = kaefig(); v = Vogel(); k = B_['k']; k.data.dof.aperture_fstop = 5.6
     def g(t): f.bild(t * FPS); [q.bild(t * FPS) for q in L]; h = kaefig_an(f, e, t); v.bild(t, tuple(h + [.25 * math.sin(t * 5), .2 * math.cos(t * 4), z0 + 1.75 + .25 * math.sin(t * 6)]), 1.2 * math.sin(t * 3)); u = float(weich((t + .2) / 1.9)); kam(k, np.array([.8 - .4 * u, -29 + 6.0 * u, 11.6 + .8 * u]) + wackel(t, .04), (.5, 0, 10.8 + .9 * u), 37, hoch=.07)
     return g
 @szene_
 def kaefig_(b, p):
-    B_ = hofbuehne(b, p, haupt=(11, -17, 22.), auf=(0, 0, 13), grad=34, watt=70000); f = rolle('kaefig', 'vater', None); e, T, z0 = kaefig(); v = Vogel(1.15); k = B_['k']; k.data.dof.aperture_fstop = 6.3
+    B_ = hofbuehne(b, p, versatz=(-30, -52, 100), haupt=(11, -17, 22.), auf=(0, 0, 13), grad=34, watt=70000); f = rolle('kaefig', 'vater', None); e, T, z0 = kaefig(); v = Vogel(1.15); k = B_['k']; k.data.dof.aperture_fstop = 6.3
     def g(t): f.bild(t * FPS); h = kaefig_an(f, e, t, 4.); v.bild(t, tuple(h + [.35 * math.sin(t * 7), .25 * math.cos(t * 6), z0 + 1.75 + .35 * math.sin(t * 8)]), 1.4 * math.sin(t * 4)); u = t / DAU['kaefig']; kam(k, np.array([2.4 - .5 * u, -13.6 + 1.2 * u, 12.8]) + wackel(t, .03), (.75, -1.0, 13.6), 34, 10.6, hoch=.06)
     return g
 SZ['kaefig'] = SZ.pop('kaefig_')
 @szene_
 def nein(b, p):
-    B_ = hofbuehne(b, p, haupt=(-11, -20, 26), auf=(0, 0, 13), grad=34); f = rolle('nein', 'vater', None); e, T, z0 = kaefig(); v = Vogel(); k = B_['k']
+    B_ = hofbuehne(b, p, versatz=(-44, -50, 80), haupt=(-11, -20, 26), auf=(0, 0, 13), grad=34); f = rolle('nein', 'vater', None); e, T, z0 = kaefig(); v = Vogel(); k = B_['k']
     def g(t): f.bild(t * FPS); h = kaefig_an(f, e, t, 7.); v.bild(t, tuple(h + [.25 * math.sin(t * 9), .2 * math.cos(t * 8), z0 + 1.7 + .3 * math.sin(t * 9)]), 1.2 * math.sin(t * 6)); u = t / DAU['nein']; kam(k, np.array([-1.0, -15.6 + .8 * u, 13.2]) + wackel(t, .03), (.2, -.8, 13.6), 32, 14, hoch=.05)
     return g
 @szene_
 def mit(b, p):
-    B_ = hofbuehne(b, p, haupt=(-12, -22, 27), auf=(0, 0, 12)); f = rolle('mit', 'vater', None); balken(-12, 12, 3.4, 23.5); S = [Seil(80, .17) for _ in range(3)]; vier = Seil(110, .19); k = B_['k']; k.data.dof.aperture_fstop = 5.6
+    B_ = hofbuehne(b, p, versatz=(-10, 0, -10), haupt=(-12, -22, 27), auf=(0, 0, 12)); f = rolle('mit', 'vater', None); balken(-12, 12, 3.4, 23.5); S = [Seil(80, .17) for _ in range(3)]; vier = Seil(110, .19); k = B_['k']; k.data.dof.aperture_fstop = 5.6
     def g(t):
         f.bild(t * FPS); [s_.setze(haengend(x, 3.0, 23.1, 15.4, t, .22, .42, i)) for i, (s_, x) in enumerate(zip(S, (-6.4, -4.1, 6.2)))]; T0 = .33; q = max(0, t - T0 + .24); fall = 27 - 60 * q * q; ruh = 13.6; n = max(0, t - T0 - .05); un = max(fall, ruh) if fall > ruh else ruh + .75 * math.exp(-n * 5.5) * abs(math.sin(n * 11)); P = haengend(2.05, -1.6, max(30, un + 14), un, t, .55 * math.exp(-n * 1.2) * (n > 0), .8, .5, 40); vier.setze(P); u = t / DAU['mit']; st = .07 * math.exp(-n * 9) * math.sin(n * 55) * (n > 0); kam(k, np.array([.9 - .3 * u, -16.6 + .9 * u, 13.0 + st]) + wackel(t, .03), (.35, -.6, 13.9 + st), 33, 15.4, hoch=.05)
     return g
 @szene_
 def tut(b, p):
-    B_ = hofbuehne(b, p, haupt=(-11, -19, 26), auf=(0, -3, 14), grad=30); f = rolle('tut', 'vater', None); s_ = Seil(110, .20); k = B_['k']; k.data.dof.aperture_fstop = 5.
+    B_ = hofbuehne(b, p, versatz=(-34, -4, 12), haupt=(-11, -19, 26), auf=(0, -3, 14), grad=30); f = rolle('tut', 'vater', None); s_ = Seil(110, .20); k = B_['k']; k.data.dof.aperture_fstop = 5.
     def g(t): f.bild(t * FPS); G_ = B(griffmitte(f, 'R')[None])[0]; H_ = B(griffmitte(f, 'L')[None])[0]; d = G_ - H_; P = [G_ + [0, 0, 14], G_ + [0, 0, 7], G_ + [0, 0, 2.5], G_ + d * .5, G_, H_, H_ - d * .6, H_ + [.05, .2, -3.0], H_ + [.1, .5, -7]]; s_.setze(np.array(P)); f.roete(-.25 + 1.0 * z_(t, .28, .88)); u = t / DAU['tut']; kam(k, G_ * [.4, .5, .0] + np.array([-3.6 + .5 * u, -9.6 + .9 * u, 14.6 - .8 * u]) + wackel(t, .02), (G_[0] * .8 + .1, G_[1], 14.9 - 1.0 * u), 36, 7.0, hoch=.08)
     return g
 @szene_
 def los(b, p):
-    B_ = hofbuehne(b, p, haupt=(-11, -20, 25), auf=(0, -1, 13), grad=32); f = rolle('los', 'vater', None); k = B_['k']; k.data.dof.aperture_fstop = 6.3
+    B_ = hofbuehne(b, p, versatz=(24, -2, -8), haupt=(-11, -20, 25), auf=(0, -1, 13), grad=32); f = rolle('los', 'vater', None); k = B_['k']; k.data.dof.aperture_fstop = 6.3
     def g(t): f.bild(t * FPS); f.roete(.72 + .75 * z_(t, .25, 1.2)); u = float(weich((t + .1) / 1.7)); kam(k, np.array([-1.5 + .5 * u, -13.8 + 2.0 * u, 14.4 - .1 * u]) + wackel(t, .025), (-.15, -1.8, 13.5 - .1 * u), 34, 9.6 - 1.4 * u, hoch=.06)
     return g
 @szene_
 def hand(b, p):
-    B_ = hofbuehne(b, p, haupt=(-12, -22, 27), auf=(0, 0, 11)); f = rolle('hand', 'vater', None); f.roete(1.6); L = [Figur(a, [h_weg(j / FPS, i) for j in range(36)], None) for i, a in enumerate(('b', 'a'))]; k = B_['k']; k.data.dof.aperture_fstop = 6.3
+    B_ = hofbuehne(b, p, versatz=GASSE, haupt=(-12, -22, 27), auf=(0, 0, 11)); f = rolle('hand', 'vater', None); f.roete(1.6); L = [Figur(a, [h_weg(j / FPS, i) for j in range(36)], None) for i, a in enumerate(('b', 'a'))]; k = B_['k']; k.data.dof.aperture_fstop = 6.3
     def g(t): f.bild(t * FPS); [q.bild(t * FPS) for q in L]; u = t / DAU['hand']; kam(k, np.array([-.5 + .5 * u, -19.5 + 1.0 * u, 13.4]) + wackel(t, .03), (.35, -.6, 12.4), 35, 17, hoch=.09)
     return g
 @szene_
 def ehrlos(b, p):
-    B_ = hofbuehne(b, p, haupt=(-9, -22, 26), auf=(0, 0, 12.5), grad=34); f = rolle('ehr_vater', 'vater', None); f.roete(1.6); n = rolle('ehr_nachbar', 'nachbar', None); k = B_['k']; k.data.dof.aperture_fstop = 5.6
+    B_ = hofbuehne(b, p, versatz=(2, -46, -78), haupt=(-9, -22, 26), auf=(0, 0, 12.5), grad=34); f = rolle('ehr_vater', 'vater', None); f.roete(1.6); n = rolle('ehr_nachbar', 'nachbar', None); k = B_['k']; k.data.dof.aperture_fstop = 5.6
     def hh(i, t): x, z, d = [(7.4, -5.0, -40), (-6.6, -5.4, 34)][i]; r = z_(t, 1.95 + .1 * i, 2.5 + .1 * i); v = np.sign(x); Q = steht(t, x + v * 1.2 * r, z - .6 * r, d, .05, (0, -v * 10, 0), -9 * r, 0, 0, i); return beine(Q)
     L = [Figur(a, [hh(i, j / FPS) for j in range(66)], None) for i, a in enumerate(('c', 'd'))]
     def g(t): f.bild(t * FPS); n.bild(t * FPS); [q.bild(t * FPS) for q in L]; n.roete(None, -.25 + .30 * z_(t, EH_T, EH_T + .12) + 1.5 * z_(t, EH_T + .15, EH_T + .95)); u = float(weich(t / 1.3)); w = float(weich((t - 1.25) / 1.1)); kam(k, mische(mische((-.2, -10.6, 13.6), (.2, -8.8, 13.0), u), (.4, -13.6, 14.2), w) + wackel(t, .025), mische((.15, -1.9, 12.0), (1.4, -1.0, 13.9), w), 36 - 1 * w, float(8.4 - 1.4 * u + 4.2 * w), hoch=.09)
     return g
 @szene_
 def sohn(b, p):
-    B_ = hofbuehne(b, p, haupt=(-10, -20, 24), auf=(0, 0, 9), grad=36); f = rolle('so_vater', 'vater', None); f.roete(1.6); c = rolle('so_kind', 'kind', None); k = B_['k']; k.data.dof.aperture_fstop = 6.3
+    B_ = hofbuehne(b, p, versatz=(26, -42, -102), haupt=(-10, -20, 24), auf=(0, 0, 9), grad=36); f = rolle('so_vater', 'vater', None); f.roete(1.6); c = rolle('so_kind', 'kind', None); k = B_['k']; k.data.dof.aperture_fstop = 6.3
     def g(t): f.bild(t * FPS); c.bild(t * FPS); c.roete(-.25 + 1.75 * z_(t, .85, 1.95)); u = float(weich((t - .1) / 1.6)); kam(k, mische((-.6, -19.0, 10.8), (-.7, -12.6, 11.4), u) + wackel(t, .03), mische((.2, -.4, 10.8), (.2, -.8, 9.9), u), 33, float(18 - 6.2 * u), hoch=.08)
     return g
 @szene_
@@ -153,7 +154,7 @@ def baecker(b, p):
     return g
 # ---- das Tagebuch
 SEITE = HE + '/bilder/seite.png'
-def pultbuehne(b, p, watt=26000, **w): B_ = buehne(b, p, 'dunkel', 1.0, haupt=(-9, -17, 23), auf=(0, -4, 9), watt=watt, kwatt=7000, kante=FEUER, fuell=350, **w); pult(); return B_
+def pultbuehne(b, p, watt=26000, **w): B_ = buehne(b, p, 'dunkel', 1.0, **{**dict(haupt=(-9, -17, 23), auf=(0, -4, 9), watt=watt, kwatt=7000, kante=FEUER, fuell=350, amb=.45), **w}); pult(); return B_
 def ohne_kamera(f, namen=('kopf', 'hut', 'kragen', 'haar')):
     for o in f.obj:
         if o.name.startswith(namen): o.visible_camera = o.visible_shadow = False
@@ -176,7 +177,7 @@ def jahre(b, p):       # 45 Jahre: die Seiten fliegen, die Kerze brennt herunter
     return g
 @szene_
 def frage(b, p):       # er merkt uns, deckt die Seite zu. Hinter ihm der Schatten eines Käfigs
-    B_ = pultbuehne(b, p, 34000, tief=5.); f = rolle('frage', 'franz', None); f.roete(2.); buch(); ti = dunkle_tinte(Tinte(DATUM, .0125)); [setattr(o, 'hide_render', False) for o in ti.O]; [setattr(o.data, 'bevel_factor_end', 1.) for o in ti.O]; fe = Halter(f.k); ks, li, fw = kerze(3.7, -7.4, BLATT - BU_D - .04, hoch=.75); k = B_['k']; k.data.dof.aperture_fstop = 5.6
+    B_ = pultbuehne(b, p, 20000, tief=5., fenster_x=-17., regal=False, amb=.30); f = rolle('frage', 'franz', None); f.roete(2.); buch(); ti = dunkle_tinte(Tinte(DATUM, .0125)); [setattr(o, 'hide_render', False) for o in ti.O]; [setattr(o.data, 'bevel_factor_end', 1.) for o in ti.O]; fe = Halter(f.k); ks, li, fw = kerze(3.7, -7.4, BLATT - BU_D - .04, hoch=.75); k = B_['k']; k.data.dof.aperture_fstop = 5.6
     e, T, z0 = kaefig(); e.scale = (1.25, 1.25, 1.25); e.location = (-1.1, -9.5, 13.9); wa = spot((-1.8, -17, 9.8), (0, 6, 15.5), 60000, (1, .70, .40), 46, .05, .35); nur_in(wa, T, [B_['haupt'], B_['kante'], B_['fuell'], li]); [wa.light_linking.blocker_collection.objects.link(o) for o in f.obj]; rc = bpy.data.collections.new('nurwand'); wa.light_linking.receiver_collection = rc; rc.objects.link(B_['w'])
     ohne_licht(B_['haupt'], [B_['w']])
     def g(t): f.bild(t * FPS); q = z_(t, FR_ZU - .5, FR_ZU - .35); fe.bild(f.mi, FERTIG_.spitze(min(t, .55))) if t < .55 or not hasattr(fe, 'rel') else fe.bild(f.mi); [setattr(o, 'hide_render', q > .5) for o in fe.T]; fl = 1 + .03 * math.sin(t * 7.1) + .02 * math.sin(t * 11.3 + 1); li.data.energy = 380 * fl; ks(.75, t); st = .07 * math.exp(-max(t - FR_ZU, 0) * 9) * math.sin(max(t - FR_ZU, 0) * 60) * (t > FR_ZU); u = float(weich((t + .2) / 3.)); kam(k, np.array([1.3 - 1.1 * u, -19.6 + 3.4 * u, 14.6 - .3 * u + st]) + wackel(t, .03), (.1, -2.2, 11.4 + .7 * u + st), 35, float(18 - 3.2 * u), hoch=.13)

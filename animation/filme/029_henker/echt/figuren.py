@@ -72,8 +72,15 @@ class Kragen:       # Schulterkragen: Ringe um den Hals, liegen auf der Jacke (a
         if s.kette is not None:
             i = np.linspace(0, na, s.kz, False); a = i.astype(int); u = (i - a)[:, None]; c = Q[s.kr, a % na] * (1 - u) + Q[s.kr, (a + 1) % na] * u + (Nn[s.kr, a % na]) * (s.krad + .10); s.kette.data.vertices.foreach_set('co', B((c[:, None] + s.ku[None]).reshape(-1, 3)).astype(np.float32).ravel()); s.kette.data.update()
 # ---- die Rollen
+def brokat(m, gold=(.60, .33, .055), p=1.75, q=2.3):       # goldenes Rankenmuster auf dem Mantel des Markgrafen
+    n = N(m); co = n('SeparateXYZ', n('Attribute', attribute_name='ruhe').outputs[1]); u = n.rechne('ADD', co.outputs[0], n.rechne('MULTIPLY', co.outputs[1], .45)); alt = n.b.inputs['Base Color'].links[0].from_socket; M = None
+    for v in (0., .5):
+        a, b = [n.rechne('SUBTRACT', n.rechne('FRACT', n.rechne('ADD', n.rechne('DIVIDE', x, d), v)), .5) for x, d in ((u, p), (co.outputs[2], q))]; b = n.rechne('MULTIPLY', b, q / p); r = n.rechne('SQRT', n.rechne('ADD', n.rechne('MULTIPLY', a, a), n.rechne('MULTIPLY', b, b))); w = n.rechne('ARCTAN2', b, a); bl = lambda k, ph, s: n.rechne('MULTIPLY', n.rechne('COSINE', n.rechne('ADD', n.rechne('MULTIPLY', w, k), ph)), s)
+        f1 = n.rechne('LESS_THAN', n.rechne('ABSOLUTE', n.rechne('SUBTRACT', r, n.rechne('ADD', .205, bl(4, 0, .075)))), .021); f2 = n.rechne('LESS_THAN', r, n.rechne('ADD', .085, bl(6, .4, .035))); f3 = n.rechne('LESS_THAN', n.rechne('ABSOLUTE', n.rechne('SUBTRACT', r, n.rechne('ADD', .345, bl(4, math.pi, .055)))), .013)
+        for f in (f1, f2, f3): M = f if M is None else n.rechne('MAXIMUM', M, f)
+    n.v(n.misch(M, alt, gold), n.b.inputs['Base Color']); n.v(n.rechne('MULTIPLY', M, .55), n.b.inputs['Metallic']); n.v(n.rechne('SUBTRACT', .92, n.rechne('MULTIPLY', M, .50)), n.b.inputs['Roughness']); return m
 def tuch(n, c1, c2, **w): return gewebe(n, c1, c2, **{**dict(faden=95, rau=.92, sheen=.08, dreck=.45), **w})[0]
-F_ = dict(henker=((.0036, .0036, .0040), (.0080, .0078, .0084)), vater=((.150, .082, .030), (.230, .135, .055)), herr=((.022, .006, .030), (.044, .013, .056)), leinen=((.40, .36, .28), (.52, .47, .38)), grau=((.075, .070, .066), (.115, .108, .100)), moos=((.040, .044, .026), (.066, .070, .042)), rost=((.075, .036, .020), (.115, .058, .032)), blau=((.022, .032, .046), (.040, .054, .074)), braun=((.036, .026, .018), (.062, .046, .032)))
+F_ = dict(henker=((.0036, .0036, .0040), (.0080, .0078, .0084)), vater=((.300, .150, .022), (.420, .230, .045)), herr=((.050, .010, .085), (.085, .020, .135)), leinen=((.40, .36, .28), (.52, .47, .38)), grau=((.130, .120, .105), (.190, .175, .155)), moos=((.045, .085, .030), (.075, .130, .050)), rost=((.200, .070, .025), (.290, .110, .042)), blau=((.020, .060, .120), (.036, .095, .180)), braun=((.036, .026, .018), (.062, .046, .032)))
 ART = dict(
     franz=dict(k='mann', stoff='henker', rock=(4.6, .14), hut='barett', kragen=1, guertel=1),
     vater=dict(k='mann', stoff='vater', rock=(5.4, .16), hut='filz', kragen=0, guertel=1, haar=(.050, .030, .016)),
@@ -89,7 +96,7 @@ class Figur:
         A = s.A = ART[art]; k = s.k = koerper(A['k']); s.t = schnitt(k, A); f = f'{LAGER}/henker_{rolle}.pkl'; s.gerechnet = bool(rolle) and os.path.exists(f) and not os.environ.get('OHNESTOFF')
         if s.gerechnet: s.M, s.E = pickle.load(open(f, 'rb'))
         else: s.M = np.stack([k.pose(p) for p in posen]); s.E = None
-        s.n = len(s.M); m = tuch('stoff_' + art, *F_[A['stoff']]); s.m = m; y0 = k.kopf('root')[1]; le = leder('guertel_' + art, (.028, .015, .008), (.05, .028, .016), .5); s.obj, s.L = [], []
+        s.n = len(s.M); m = tuch('stoff_' + art, *F_[A['stoff']]); m = brokat(m) if art == 'markgraf' else m; s.m = m; y0 = k.kopf('root')[1]; le = leder('guertel_' + art, (.028, .015, .008), (.05, .028, .016), .5); s.obj, s.L = [], []
         for t in s.t: o = netz(t.name, B(t.p), t.F, m); merke(o, B(t.p)); q = o.modifiers.new('g', 'SMOOTH'); q.iterations = 2; q.factor = .4; q = o.modifiers.new('d', 'SOLIDIFY'); q.thickness = .05; q.offset = 1; (leicht or sub(o, 1)); s.obj.append(o); s.L.append(('stoff', o, t))
         if A['guertel']: P, Fg = band(s.t[0], y0 + 1.0, .36, .10)[:2]; h = Haftung(P, s.t[0].p, s.t[0].F); o = netz('guertel', B(P), Fg, le); merke(o, B(P)); q = o.modifiers.new('d', 'SOLIDIFY'); q.thickness = .05; q.offset = 1; sub(o, 1); s.obj.append(o); s.L.append(('haft', o, h))
         s.regler = {}

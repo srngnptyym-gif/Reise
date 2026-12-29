@@ -27,8 +27,8 @@ window.AUFLAGE = (g, t, s, T, f) => { const n = s[0], A = s[1], E = s[2], p = (k
   if (n === 'striche') etikett(g, t, A + .05, E - .03, 'AKTE', 'FRIEDRICH WERNER', 158);
   if (n === 'buch') etikett(g, t, A + .15, E - .05, '11. FEBRUAR', '1585');
   if (n === 'huete') { const a = Z(n, 'Beschwert'); auf(g, t, a, E - .03, 540, 300, () => { const gr = 74, br = breite(g, 'BESCHWERDEN', gr), ges = br + 210; kasten(g, -ges / 2, -66, ges, 132, 16, PAPIER, '#7d1a12', 8); ohne(g); text(g, 'BESCHWERDEN', -ges / 2 + 36, 5, gr, '#1a0f0d'); const u = hopp(t - Z(n, 'nie')); kasten(g, ges / 2 - 138, -50, 116, 100, 10, '#1a0f0d'); g.translate(ges / 2 - 80, 4); g.scale(u, u); text(g, '0', 0, 2, 92, FARBE, 'center'); }, -.02); }
-  if (n === 'bewerbung') etikett(g, t, A + .45, E - .03, 'REFERENZEN', 'KEINE BESCHWERDEN');
-  if (n === 'ehrlos') { stempel(g, t, Z(n, 'ehrlos'), E, p('franz'), 'EHRLOS', 92); stempel(g, t, Z(n, 'auch'), E, p('kind'), 'EHRLOS', 92, .10); }
+  if (n === 'bewerbung') etikett(g, t, A + .10, Z(n, 'Bewerbung') - .02, 'REFERENZEN', 'KEINE BESCHWERDEN');
+  if (n === 'ehrlos') { stempel(g, t, Z(n, 'ehrlos'), Z(n, 'Kinder') + .08, p('franz'), 'EHRLOS', 92); stempel(g, t, Z(n, 'auch'), E, p('kind'), 'EHRLOS', 92, .10); }
   if (n === 'ehre' || n === 'tor') zettel(g, t, ANF.ehre + .02, ANF.tor + .30, 62, 150, 'DER JOB', [['Gehalt', 0, 0, 1], ['Wohnung', 0, 0, 1], ['Freunde', 0, 0, 0], ['Ehre', Z('ehre', 'Ehre'), Z('ehre', 'zurück'), 0]]);
   if (n === 'tor') auf(g, t, Z(n, 'wer') + .25, E + 1, ...p('kaiser'), () => { ohne(g); schrift(g, '?', 0, -70, 230, 800, FARBE, 1, 1.3); });
   g.restore(); };

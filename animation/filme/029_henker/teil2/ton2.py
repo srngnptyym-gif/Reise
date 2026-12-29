@@ -34,7 +34,7 @@ def plopp(a, g, f=520): n, k = K(.10); rein(a, np.sin(2 * np.pi * np.cumsum(f * 
 def zettel_(a, g): n, k = K(.20); rein(a, f_(rausch(n), 900, 6500) * np.sin(np.pi * (k / .20) ** .6) ** 2, g, .4, 'z', -.35); plump(a + .19, g * .9, 130)
 def strich_(a, g): kreide(a, .08, g); kreide(a + .10, .10, g * 1.1)
 def stempel_(a, g): plump(a + .07, g, 82); rein(a + .07, f_(rausch(K(.07)[0]), 700, 4200) * np.exp(-K(.07)[1] * 70), g * .5, .6, 'z')
-[plopp(x, .050, f) for x, f in ((S['tisch'] + .22, 520), (W('tisch', 'Schwager'), 640), (W('stadt', 'Franz') + .10, 560), (W('kerker', 'Schwager'), 600), (S['striche'] + .05, 480), (S['buch'] + .15, 480), (W('huete', 'Beschwert'), 520), (S['bewerbung'] + .45, 560), (W('tor', 'wer') + .25, 420))]
+[plopp(x, .050, f) for x, f in ((S['tisch'] + .22, 520), (W('tisch', 'Schwager'), 640), (W('stadt', 'Franz') + .10, 560), (W('kerker', 'Schwager'), 600), (S['striche'] + .05, 480), (S['buch'] + .15, 480), (W('huete', 'Beschwert'), 520), (S['bewerbung'] + .10, 560), (W('tor', 'wer') + .25, 420))]
 kreide(S['leer'] + .30, .13, .13); zettel_(S['geld'] - .02, .10); zettel_(S['ehre'] - .02, .09); [strich_(x, .10) for x in (W('geld', 'Anwälte') + .15, W('fluss', 'Fluss') + .05, W('bank', 'keiner') + .10, W('ehre', 'zurück'))]
 q = W('rad', 'einunddreißig'); [rein(q + .50 * i / 31, np.sin(2 * np.pi * (900 + 26 * i) * K(.03)[1]) * np.exp(-K(.03)[1] * 170), .030, .3, 'z') for i in range(1, 32, 2)]; stempel_(W('huete', 'nie') - .07, .22); stempel_(W('ehrlos', 'ehrlos'), .42); stempel_(W('ehrlos', 'auch'), .42)
 exec(compile(ENDE, 'ton_ende', 'exec'))

@@ -137,10 +137,11 @@ def zu(b, p):
     return g
 # ---- 14, 16, 17: vor dem Tor
 def h_buch(t, z=0., tief=.05, kopf=(2, 0, 0)):       # hält das Buch flach vor der Brust, eine Hand genügt
-    P = steht(t, 0, z, 0, tief, kopf); return arm(P, 'R', (-1.15, 11.35 + .03 * math.sin(t * 2), z + 2.75), ein((.98, .10, .06)), ein((.02, 0, -1)), (-1, -.9, .1), {'1': .10, '2': .10, '3': .12, '4': .14, '5': .16}, (0, 0), 4.)
+    P = steht(t, 0, z, 0, tief, kopf); return arm(P, 'R', (-1.15, 11.35 + .03 * math.sin(t * 2), z + 3.17), ein((.98, .10, .06)), ein((.02, 0, -1)), (-1, -.9, .1), {'1': .10, '2': .10, '3': .12, '4': .14, '5': .16}, (0, 0), 4.)
 @szene_
 def bewerbung(b, p):
     s, k, T_ = tor(b, p); D = DA['bewerbung']; w = wort('bewerbung', 'Bewerbung'); f = Puppe('franz', lambda t: h_buch(t, 8., kopf=(10 - 12 * z_(t, w - .35, w), 0, 0)), D); f.roete(2.); le = glatt('deckel', (.115, .016, .012), .5, .15, .8, .5); go = metall((.90, .58, .16), .28, name='dgold'); pa = glatt('papier', (.70, .60, .42), .9, .08, 1.); B3 = [quader((.15, -9.75, 11.6), (3.3, .62, 4.2), pa, .04), quader((.10, -10.12, 11.6), (3.6, .14, 4.5), le, .05), quader((.10, -9.40, 11.6), (3.6, .14, 4.5), le, .05)]; tx = goldtext('BEWERBUNG', .50, gt()); tx.location = (.10, -10.21, 12.55); tx.rotation_euler = (math.pi / 2, 0, 0); R_ = [quader((.10, -10.20, 11.6 + q * 1.95), (3.2, .05, .06), go, .01) for q in (-1, 1)] + [quader((.10 + q * 1.6, -10.20, 11.6), (.06, .05, 3.96), go, .01) for q in (-1, 1)]
+    for o in (*B3, *R_, tx): o.location.y -= .42       # vor die Kragenspitze
     spot((-12, -32, 24), (0, -8, 11), 90000, (1, .80, .58), 30, .6, .7); licht((9, 4, 26), (0, -8, 14), 12000, (1, .62, .34), 4)
     def g(t): f.zeit(t); tx.hide_render = t < w; q = 1 + .5 * math.exp(-max(t - w, 0) * 16); tx.scale = (q, q, 1); u = float(weich(t / D)); kam(k, np.array([-1.6 + 1.5 * u, -31.5 + 9.0 * u, 9.6 + 2.6 * u]) + wackel(t, .03), (0, -8, 13.6 - .5 * u), 34, float(22 - 9 * u), hoch=.05 + .07 * u)
     return g

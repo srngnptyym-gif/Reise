@@ -1,0 +1,9 @@
+{
+ "gesamt": 40.0, "tempo": 1.14, "vorlauf": 0.06, "pause_satz": 0.15, "pause_innen": 0.12,
+ "sprecher": {
+  "erzaehler": {"datei": "erzaehler.mp3", "figur": "N"},
+  "fuerst_A": {"datei": "fuerst_A.mp3", "figur": "F"},
+  "fuerst_B": {"datei": "fuerst_B.mp3", "figur": "F", "pegel": 0.86}
+ },
+ "saetze": [["erzaehler",5,{"pause":0.24}],["erzaehler",2],["erzaehler",2],["erzaehler",7],["erzaehler",5],["erzaehler",6],["erzaehler",5,{"pause":0.52}],["erzaehler",3],["erzaehler",4],["erzaehler",6,{"pause":0.34}],["erzaehler",5],["erzaehler",7],["erzaehler",4],["erzaehler",8],["erzaehler",6],["fuerst_A",6],["erzaehler",4],["erzaehler",6],["erzaehler",6,{"pause":0.5}],["fuerst_B",1,{"pause":0.92}]]
+}

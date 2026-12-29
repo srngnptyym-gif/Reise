@@ -1,0 +1,6 @@
+N: Dieser Mann backt Törtchen.
+N: Nachts.
+N: Sankt Petersburg, neunzehnhundertsechzehn.
+N: Doch heute klopft es.
+F: Wer stört?
+N: Das Amt. Törtchen verboten.

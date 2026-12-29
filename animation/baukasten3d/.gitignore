@@ -1,0 +1,4 @@
+node_modules/
+bau.js
+*.wav
+__pycache__/

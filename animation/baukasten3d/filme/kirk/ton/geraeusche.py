@@ -2,7 +2,7 @@
 import os,sys;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../werkzeuge'))
 from klang import *
 O=Bus();put=O.put;amb=lambda a,b,lo,hi,g:raum(O,a,b,lo,hi,g);E=tl['total']
-s=dict(rennen=W(1,0)-.08,zurueck=W(2,0)-.1,zelt=W(3,0)-.1,person=W(4,0)-.1,hoerer=W(4,3)-.08,frage=W(5,0)-.1,stuhl=W(6,0)-.34,dach=W(7,0)-.1,flucht=W(8,0)-.08,foto=W(9,0)-.1,eltern=W(10,0)-.12,erkennen=W(10,7)-.1,haft=W(11,0)-.1,gericht=W(12,0)-.1,strafe=W(14,0)-.1,stadion=W(15,0)-.1,witwe=W(16,0)-.1,urteil=W(18,0)-.1,ende=W(19,0)-.1)
+s=dict(rennen=W(1,0)-.08,zurueck=W(2,0)-.1,zelt=W(3,0)-.1,person=W(4,0)-.1,hoerer=W(4,7)-.08,frage=W(5,0)-.1,stuhl=W(6,0)-.34,dach=W(7,0)-.1,flucht=W(8,0)-.08,foto=W(9,0)-.1,eltern=W(10,0)-.12,erkennen=W(10,7)-.1,haft=W(11,0)-.1,gericht=W(12,0)-.1,strafe=W(14,0)-.1,stadion=W(15,0)-.1,witwe=W(16,0)-.1,urteil=W(18,0)-.1,ende=W(19,0)-.1)
 def knall(t,g,nah=1.):       # trockener Knall, dumpfer Schlag, Echo von den Gebaeuden
     d=1.7;x=T(d);k=flt(nz(d),900,9000)*np.exp(-x*85)+.8*flt(nz(d),120,1400)*np.exp(-x*22)+.9*np.sin(2*np.pi*62*x*(1+.6*np.exp(-x*30)))*np.exp(-x*9);k[:int(.0008*SR)]*=np.linspace(0,1,int(.0008*SR));y=k*nah
     for dt,a,hi in((.115,.34,3800),(.24,.24,2600),(.41,.16,1800),(.66,.10,1200)): i=int(dt*SR);y[i:]+=a*flt(k,None,hi)[:len(y)-i]

@@ -66,3 +66,26 @@ def kerze(x, y, z, r=.26, hoch=2.4):
     wa = mat('wachs', Base_Color=(.72, .60, .40, 1), Roughness=.45, Subsurface_Weight=.5, Subsurface_Scale=.12); e = bpy.data.objects.new('kerze', None); bpy.context.scene.collection.objects.link(e); e.location = (x, y, z); me = metall((.30, .27, .22), .4, name='teller'); dreh('teller', [(.0001, 0), (.62, 0), (.74, .10), (.70, .13), (.34, .07), (.32, .22), (.0001, .22)], me, 40, (x, y, z)); s_ = dreh('stumpf', [(.0001, 0), (r, 0), (r * 1.02, .5), (r, .96), (r * .82, 1.), (.0001, .965)], wa, 28, (x, y, z + .1)); fm, fw = licht_stoff('flamme', (1, .55, .16), 34.); fl = dreh('flamme', [(.0001, 0), (.075, .10), (.10, .24), (.055, .48), (.0001, .72)], fm, 16, (x, y, z)); fl.visible_shadow = False; do = rohr([(0, 0, -.05), (0, .01, .14)], .018, schwarz(), 8); li = punkt((x, y, z), 260, (1, .62, .28), .12)
     def setze(h, t=0.): s_.scale = (1, 1, h); fl.location = (x, y, z + .1 + h + .08); fl.scale = (1, 1, 1 + .06 * math.sin(t * 9)); do.location = (x, y, z + .1 + h); li.location = (x, y, z + .1 + h + .42)
     setze(hoch); return setze, li, fw
+
+# ---- das Tagebuch: aufgeschlagen, zwei gewölbte Seitenblöcke, Ledereinband. Blattfläche liegt auf Schreibhöhe (BLATT), der Tisch entsprechend tiefer
+from reporter import T_OBEN, T_KANTE, BLATT; from szenen_tisch import Tinte, Halter, bildstoff, blatt; import szenen_tisch
+BU_X, BU_Z, BU_B, BU_H, BU_D = 1.05, 4.55, 2.75, 3.7, .34       # Mitte (Falz), Mitte vorn, Seitenbreite, Höhe, Dicke
+def pult(): ti = holz((.030, .015, .008), (.080, .040, .020), .55, .15, 0, 'pult'); return [quader((0, -T_KANTE - 3.75, BLATT - BU_D - .35), (17, 7.5, .6), ti, .10), quader((0, -T_KANTE - 7.0, 3.4), (16, .5, 6.8), ti, .1)]
+def papierstoff(name, datei=None):
+    m = mat(name, Roughness=.9, Specular_IOR_Level=.15); n = N(m); no = n('TexNoise', n('NewGeometry').outputs[0], Scale=1.6, Detail=6.); q = n.misch(n.rampe(no, (.35, (0, 0, 0)), (.75, (1, 1, 1))), (.44, .36, .23), (.52, .44, .30))
+    if datei: b = n('TexImage', n('UVMap').outputs[0]); b.image = bpy.data.images.load(datei, check_existing=True); mi = n('Mix'); mi.data_type = 'RGBA'; mi.blend_type = 'MULTIPLY'; mi.inputs[0].default_value = 1.; n.t.links.new(q, mi.inputs[6]) if hasattr(q, 'is_linked') else None; n.t.links.new(b.outputs[0], mi.inputs[7]); q = mi.outputs[2]
+    n.v(q, n.b.inputs['Base Color']); return m
+def seitenform(u): return -.30 * np.exp(-u / .16) + .0 * u       # Senke am Falz
+def buch(schrift=None):
+    pa, ps = papierstoff('seite'), papierstoff('seite_s', schrift) if schrift else None; le = leder('einband', (.045, .012, .008), (.085, .026, .016), .5); T = [quader((BU_X, -BU_Z, BLATT - BU_D - .01), (2 * BU_B + .36, BU_H + .30, .07), le, .03)]
+    for v in (-1, 1):
+        n = 40; u = np.linspace(0, BU_B, n); V = [(BU_X + v * x, -BU_Z + y, BLATT - .004 + z if o else BLATT - BU_D + .02) for o in (1, 0) for y in (-BU_H / 2, BU_H / 2) for x, z in zip(u, seitenform(u))]; F = [[i, i + 1, n + i + 1, n + i] for i in range(n - 1)] + [[i, i + 1, 2 * n + i + 1, 2 * n + i] for i in range(n - 1)] + [[n + i, n + i + 1, 3 * n + i + 1, 3 * n + i] for i in range(n - 1)] + [[n - 1, 2 * n - 1, 4 * n - 1, 3 * n - 1]]; o = netz('block', V, F, pa, False); T.append(o)
+        for j in range(5): T.append(quader((BU_X + v * (BU_B + .004), -BU_Z, BLATT - .06 - .055 * j), (.012, BU_H * .998, .012), le))       # Blattkanten
+    return T
+class Blaetter:       # umblätternde Seiten: jede Seite dreht um den Falz und biegt sich dabei
+    def __init__(s, zahl, datei=None): s.B = []; m = papierstoff('blatt_f', datei); [s.B.append(blatt('fl', BU_B, BU_H, m, 24, 2, .006)) for _ in range(zahl)]
+    def bild(s, t, takt, dauer, start=0.):       # Seite i beginnt bei start + i * takt; von rechts (-x) nach links (+x)
+        for i, (o, P) in enumerate(s.B):
+            q = (t - start - i * takt) / dauer; o.hide_render = not 0 < q < 1
+            if o.hide_render: continue
+            w = float(weich(q)); u = P[:, 0] + BU_B / 2; th = math.pi * w; bie = 1.15 * math.sin(math.pi * w) * (1 - .3 * q); L = np.linspace(0, BU_B, 25); A = th - bie * (L / BU_B) ** 1.2; x = np.r_[0, np.cumsum(np.cos(A[:-1]) * np.diff(L))]; z = np.r_[0, np.cumsum(np.sin(A[:-1]) * np.diff(L))]; z = np.maximum(z, .012); j = np.rint(u / BU_B * 24).astype(int); szenen_tisch.setze(o, np.stack([BU_X - x[j], -BU_Z - P[:, 1] * -1, BLATT + z[j]], 1))

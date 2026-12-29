@@ -15,8 +15,8 @@ def kittel(k, unten=5.0, weite=.13):       # Rockteil bis zum Knie, rundum gesch
     r.rand(lambda p: p[:, 1] > y1 - 1.05, 3); r.art = dict(masse=1.0, zug=34, scher=14, biege=1.4, guete=8, luft=.2); r.halt = np.maximum(r.halt, .16 * np.clip((9.0 - r.p[:, 1]) / 3., 0, 1)); return r
 def schnitt(k, art): a = oberteil(k); a.art['masse'] = .5; return [a, kittel(k, *art.get('rock', (5.0, .13)))]
 # ---- Haut
-def rothaut(k, name, haut=((.60, .36, .26), (.50, .27, .19)), handschuh=False):       # Hand, die von den Fingerspitzen her rot werden kann. Gibt (Material, Regler): 0 = normal, 1.3 = ganz rot
-    m = mat(name, Roughness=.52, Subsurface_Weight=.0 if handschuh else .25, Subsurface_Scale=.05, Specular_IOR_Level=.35); n = N(m); co = n('Attribute', attribute_name='ruhe').outputs[1]; w = n('Attribute', attribute_name='weg').outputs[2]; kn = n('Attribute', attribute_name='rot').outputs[2]
+def rothaut(k, name, haut=((.46, .27, .19), (.37, .195, .135)), handschuh=False):       # Hand, die von den Fingerspitzen her rot werden kann. Gibt (Material, Regler): 0 = normal, 1.3 = ganz rot
+    m = mat(name, Roughness=.52, Subsurface_Weight=.0 if handschuh else .10, Subsurface_Scale=.03, Specular_IOR_Level=.35); n = N(m); co = n('Attribute', attribute_name='ruhe').outputs[1]; w = n('Attribute', attribute_name='weg').outputs[2]; kn = n('Attribute', attribute_name='rot').outputs[2]
     fl = n('TexNoise', co, Scale=5., Detail=5., Roughness=.6); f = n.misch(n.rampe(fl, (.35, (0, 0, 0)), (.68, (1, 1, 1))), *haut)
     if not handschuh: f = n.misch(n.rechne('MULTIPLY', kn, .4), f, (.55, .19, .14))
     v = n('Value'); v.outputs[0].default_value = 0.; no = n('TexNoise', co, Scale=3.4, Detail=5., Roughness=.65); d = n.rechne('SUBTRACT', n.rechne('ADD', v, n.rechne('MULTIPLY', n.rechne('SUBTRACT', no, .5), .55)), w); an = n.rampe(d, (.0, (0, 0, 0)), (.07, (1, 1, 1))); r = n.misch(fl, tuple(x * .72 for x in BLUTROT), tuple(x * 1.25 for x in BLUTROT)); f = n.misch(an, f, r); n.v(f, n.b.inputs['Base Color'])
@@ -73,7 +73,7 @@ class Kragen:       # Schulterkragen: Ringe um den Hals, liegen auf der Jacke (a
             i = np.linspace(0, na, s.kz, False); a = i.astype(int); u = (i - a)[:, None]; c = Q[s.kr, a % na] * (1 - u) + Q[s.kr, (a + 1) % na] * u + (Nn[s.kr, a % na]) * (s.krad + .10); s.kette.data.vertices.foreach_set('co', B((c[:, None] + s.ku[None]).reshape(-1, 3)).astype(np.float32).ravel()); s.kette.data.update()
 # ---- die Rollen
 def tuch(n, c1, c2, **w): return gewebe(n, c1, c2, **{**dict(faden=95, rau=.92, sheen=.08, dreck=.45), **w})[0]
-F_ = dict(henker=((.0052, .0050, .0052), (.0115, .0110, .0112)), vater=((.150, .082, .030), (.230, .135, .055)), herr=((.040, .010, .052), (.075, .022, .092)), leinen=((.40, .36, .28), (.52, .47, .38)), grau=((.075, .070, .066), (.115, .108, .100)), moos=((.040, .044, .026), (.066, .070, .042)), rost=((.075, .036, .020), (.115, .058, .032)), blau=((.022, .032, .046), (.040, .054, .074)), braun=((.036, .026, .018), (.062, .046, .032)))
+F_ = dict(henker=((.0036, .0036, .0040), (.0080, .0078, .0084)), vater=((.150, .082, .030), (.230, .135, .055)), herr=((.022, .006, .030), (.044, .013, .056)), leinen=((.40, .36, .28), (.52, .47, .38)), grau=((.075, .070, .066), (.115, .108, .100)), moos=((.040, .044, .026), (.066, .070, .042)), rost=((.075, .036, .020), (.115, .058, .032)), blau=((.022, .032, .046), (.040, .054, .074)), braun=((.036, .026, .018), (.062, .046, .032)))
 ART = dict(
     franz=dict(k='mann', stoff='henker', rock=(4.6, .14), hut='barett', kragen=1, guertel=1),
     vater=dict(k='mann', stoff='vater', rock=(5.4, .16), hut='filz', kragen=0, guertel=1, haar=(.050, .030, .016)),

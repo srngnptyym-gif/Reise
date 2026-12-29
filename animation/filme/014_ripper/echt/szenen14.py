@@ -92,11 +92,12 @@ DAU = dict(lampen=4.8, wache=3.52, leer=4.82)
 if __name__ == '__main__':
     from szenen_tisch import *; DAU.update(DAU_T)
     ziel, b, p = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+    import orte_echt; ZZ0 = orte_echt.zz.bit_generator.state       # Zufall je Szene gleich, sonst legt jeder Rechenhelfer Pflaster und Ziegel anders und der Boden flackert
     for a in sys.argv[4:]:
         n, _, w = a.partition(':'); alle = w in ('', 'alle') or w.startswith('halb'); ab_ = int(w[4:] or 0) if w.startswith('halb') else 10 ** 6; n_ = math.ceil(DAU[n] * FPS - 1e-6); L = [i for i in range(n_ + (ab_ < 10 ** 6)) if i <= ab_ or (i - ab_) % 2 == 0] if alle else [int(round(float(x) * FPS)) for x in w.split(',')]; o = f'{ziel}/{n}'; os.makedirs(o, exist_ok=True); L = [i for i in L if not os.path.exists(f'{o}/{i:04d}.png')]
         if alle: L = [i for i in L if not os.path.exists(f'{o}/{i:04d}.nimmt')]
         if not L: continue
-        f = globals()[n](b, p)
+        orte_echt.zz.bit_generator.state = ZZ0; f = globals()[n](b, p)
         for i in L:
             if alle:
                 try: os.close(os.open(f'{o}/{i:04d}.nimmt', os.O_CREAT | os.O_EXCL))

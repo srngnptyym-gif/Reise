@@ -108,9 +108,13 @@ Maße in **Dezimetern**. Figur-Achsen: x = links der Person, y hoch, z vorn. Ble
 - **Kurze Haare:** `buescheln(struppig(anlegen(bob(...))))` aus `014_ripper/echt/szene.py`. Ohne Büschel sieht kurzes Haar nach dem Entrauschen wie eine Kappe aus.
 - **Knöpfe und Schnallen** mit `fest_machen`/`starr_setzen` starr halten, sonst verzieht der Stoff sie.
 - **Feder in der Hand:** `feder.py` sucht den Griff; der Halter liegt über der Daumenbeuge und neigt sich zur rechten Schulter. Schreibbahn und Handbewegung kommen aus derselben Linie, die Tinte wächst an der Spitze.
-- **Fäuste:** Daumen anlegen und messen (`cKDTree` zwischen den Händen). Finger dürfen nach der Stoffrechnung noch geändert werden, Arme nicht.
+- **Keine geballten Fäuste nah zeigen:** Mit diesem Handskelett steht der Daumen immer steif ab, auch nach langer Suche. Besser locker gekrümmte Hände (`ZU` in `reporter.py`: Finger .45/.55/.40, Daumen .0/.15/.30, `daumen=(18, 0)`, 22 mm Luft zwischen den Händen). Finger dürfen nach der Stoffrechnung noch geändert werden, Arme nicht.
+- **Zufall je Szene festlegen, sonst flackert der Boden:** Rechnen mehrere Helfer an einer Szene, muss `orte_echt.zz` vor jeder Szene auf denselben Anfang gesetzt werden (steht in `szenen14.py` unten). Sonst legt jeder Helfer Pflaster und Ziegel anders und der Boden springt von Bild zu Bild. Prüfen: Phasenkorrelation des Bodens zwischen Nachbarbildern, unter .2 ist ein Sprung.
+- **Halstuch als steifer Block:** Enden und Knoten mit `block_setzen` führen, sonst kräuseln sie sich, wenn der Arm hochgeht.
+- **Schatten an schräg gesehener Wand:** mit `breiter()` in die Breite ziehen und die Figur kleiner machen, sonst ist der Zylinder nicht zu erkennen.
+- **5 Proben reichen:** nach dem Beruhigen kaum unruhiger als 7 (2,36 gegen 2,25), spart fast ein Drittel Rechenzeit.
 - **Gegenstände mit echter Physik:** Münzen mit Starrkörpern (`muenzen.py`); der Ton nimmt die Aufschläge aus derselben Datei.
 - **Schatten mit Eigenleben:** zweite Figur nur im Wandlicht. Wechsel (Zylinder wächst) nur am Schatten zeigen, der Mensch davor bleibt gewöhnlich.
-- **Zwischenbilder:** nur für fast stehende Einstellungen (`halb0`, dann `zwischen.py`). An echten Bildern geprüft: bei gehenden Figuren und fallenden Dingen entstehen doppelte Laternen und zerrissene Säume, dort jedes Bild rechnen.
+- **Zwischenbilder:** nur für fast stehende Einstellungen (`halb0`, dann `zwischen.py`). An echten Bildern geprüft: bei gehenden Figuren und fallenden Dingen entstehen doppelte Laternen und zerrissene Säume, dort jedes Bild rechnen. `zwischen.py` warnt bei nassem Pflaster zu oft; dort vergrößert ansehen, meist sind die Zwischenbilder gut.
 - **Ton:** feste Verstärkung statt `loudnorm`, sonst werden Pausen so laut wie die Stimme.
 - **Bildausschnitt:** Schrift im Bild (Brief, Unterschrift) über y 800 legen, Untertitel liegen bei 1050 bis 1300.

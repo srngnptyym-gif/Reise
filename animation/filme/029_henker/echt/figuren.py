@@ -15,12 +15,14 @@ def kittel(k, unten=5.0, weite=.13):       # Rockteil bis zum Knie, rundum gesch
     r.rand(lambda p: p[:, 1] > y1 - 1.05, 3); r.art = dict(masse=1.0, zug=34, scher=14, biege=1.4, guete=8, luft=.2); r.halt = np.maximum(r.halt, .16 * np.clip((9.0 - r.p[:, 1]) / 3., 0, 1)); return r
 def schnitt(k, art): a = oberteil(k); a.art['masse'] = .5; return [a, kittel(k, *art.get('rock', (5.0, .13)))]
 # ---- Haut
-def rothaut(k, name, haut=((.46, .27, .19), (.37, .195, .135)), handschuh=False):       # Hand, die von den Fingerspitzen her rot werden kann. Gibt (Material, Regler): 0 = normal, 1.3 = ganz rot
+def rothaut(k, name, haut=((.46, .27, .19), (.37, .195, .135)), handschuh=False, aermel=None):       # Hand, die von den Fingerspitzen her rot werden kann. Gibt (Material, Regler): 0 = normal, 1.3 = ganz rot
     m = mat(name, Roughness=.52, Subsurface_Weight=.0 if handschuh else .10, Subsurface_Scale=.03, Specular_IOR_Level=.35); n = N(m); co = n('Attribute', attribute_name='ruhe').outputs[1]; w = n('Attribute', attribute_name='weg').outputs[2]; kn = n('Attribute', attribute_name='rot').outputs[2]
     fl = n('TexNoise', co, Scale=5., Detail=5., Roughness=.6); f = n.misch(n.rampe(fl, (.35, (0, 0, 0)), (.68, (1, 1, 1))), *haut)
     if not handschuh: f = n.misch(n.rechne('MULTIPLY', kn, .4), f, (.55, .19, .14))
-    v = n('Value'); v.outputs[0].default_value = 0.; no = n('TexNoise', co, Scale=3.4, Detail=5., Roughness=.65); d = n.rechne('SUBTRACT', n.rechne('ADD', v, n.rechne('MULTIPLY', n.rechne('SUBTRACT', no, .5), .55)), w); an = n.rampe(d, (.0, (0, 0, 0)), (.07, (1, 1, 1))); r = n.misch(fl, tuple(x * .72 for x in BLUTROT), tuple(x * 1.25 for x in BLUTROT)); f = n.misch(an, f, r); n.v(f, n.b.inputs['Base Color'])
-    n.b.inputs['Emission Color'].default_value = (.62, .008, .006, 1); n.v(n.rechne('MULTIPLY', an, .10), n.b.inputs['Emission Strength']); fa = n('TexNoise', co, Scale=26., Detail=5., Roughness=.7); b = n('Bump', Strength=.30, Distance=.012); n.v(fa, b.inputs['Height']); n.v(b.outputs[0], n.b.inputs['Normal']); return m, v.outputs[0]
+    v = n('Value'); v.outputs[0].default_value = 0.; no = n('TexNoise', co, Scale=3.4, Detail=5., Roughness=.65); d = n.rechne('SUBTRACT', n.rechne('ADD', v, n.rechne('MULTIPLY', n.rechne('SUBTRACT', no, .5), .55)), w); an = n.rampe(d, (.0, (0, 0, 0)), (.07, (1, 1, 1))); r = n.misch(fl, tuple(x * .72 for x in BLUTROT), tuple(x * 1.25 for x in BLUTROT)); f = n.misch(an, f, r); em = n.rechne('MULTIPLY', an, .10)
+    if aermel is not None: am = n.rechne('GREATER_THAN', w, 1.72); f = n.misch(am, f, tuple(aermel)); em = n.rechne('MULTIPLY', em, n.rechne('SUBTRACT', 1., am)); n.v(n.rechne('ADD', .52, n.rechne('MULTIPLY', am, .40)), n.b.inputs['Roughness']); n.v(n.rechne('MULTIPLY', n.rechne('SUBTRACT', 1., am), .10), n.b.inputs['Subsurface Weight'])       # weiter oben am Arm ist die Haut Stoff: rutscht der Ärmel hoch, sieht man keinen nackten Ellbogen
+    n.v(f, n.b.inputs['Base Color'])
+    n.b.inputs['Emission Color'].default_value = (.62, .008, .006, 1); n.v(em, n.b.inputs['Emission Strength']); fa = n('TexNoise', co, Scale=26., Detail=5., Roughness=.7); b = n('Bump', Strength=.30, Distance=.012); n.v(fa, b.inputs['Height']); n.v(b.outputs[0], n.b.inputs['Normal']); return m, v.outputs[0]
 def schwarz(): return mat('gesicht', Base_Color=(.0008, .0008, .001, 1), Roughness=1., Specular_IOR_Level=0.)
 # ---- Kopfbedeckungen: jede gibt [(Punkte, Vierecke, Material)] in Ruhelage, sitzt am Kopfknochen
 def kopfmass(k, tief=.62):
@@ -98,12 +100,12 @@ class Figur:
         else: s.M = np.stack([k.pose(p) for p in posen]); s.E = None
         s.n = len(s.M); m = tuch('stoff_' + art, *F_[A['stoff']]); m = brokat(m) if art == 'markgraf' else m; s.m = m; y0 = k.kopf('root')[1]; le = leder('guertel_' + art, (.028, .015, .008), (.05, .028, .016), .5); s.obj, s.L = [], []
         for t in s.t: o = netz(t.name, B(t.p), t.F, m); merke(o, B(t.p)); q = o.modifiers.new('g', 'SMOOTH'); q.iterations = 2; q.factor = .4; q = o.modifiers.new('d', 'SOLIDIFY'); q.thickness = .05; q.offset = 1; (leicht or sub(o, 1)); s.obj.append(o); s.L.append(('stoff', o, t))
-        if A['guertel']: P, Fg = band(s.t[0], y0 + 1.0, .36, .10)[:2]; h = Haftung(P, s.t[0].p, s.t[0].F); o = netz('guertel', B(P), Fg, le); merke(o, B(P)); q = o.modifiers.new('d', 'SOLIDIFY'); q.thickness = .05; q.offset = 1; sub(o, 1); s.obj.append(o); s.L.append(('haft', o, h))
+        if A['guertel']: P, Fg = band(s.t[0], y0 + 1.0, .36, .20)[:2]; h = Haftung(P, s.t[0].p, s.t[0].F); o = netz('guertel', B(P), Fg, le); merke(o, B(P)); q = o.modifiers.new('d', 'SOLIDIFY'); q.thickness = .05; q.offset = 1; sub(o, 1); s.obj.append(o); s.L.append(('haft', o, h))
         s.regler = {}
         for q, v in (('R', -1), ('L', 1)):
             wahl = hand_kopf(k, 99.); w_ = k.kopf('wrist.' + q); fi = k.hand[q][0]; lang = max((k.b[f'finger3-3.{q}'][2] - w_) @ fi, .1)
             if haende == 'schwarz': hm = schwarz()
-            else: hm, s.regler[q] = rothaut(k, 'hand' + q + art)
+            else: hm, s.regler[q] = rothaut(k, 'hand' + q + art, aermel=np.mean(F_[A['stoff']], 0) * .8)
             o, ix = koerper_teil(k, 'hand' + q, lambda c, x: c[0] * v > 0 and wahl(c, x), hm); p = k.v[ix]; W = k.W[ix]; at = lambda n, w: o.data.attributes.new(n, 'FLOAT', 'POINT').data.foreach_set('value', np.asarray(w, np.float32)); at('weg', 1 - (p - w_) @ fi / lang); at('rot', np.asarray(W[:, [i for b, i in k.nr.items() if b.startswith('finger') and b[8] in '23']].sum(1)).ravel()); s.obj.append(o); s.L.append(('haut', o, (p, W)))
         n1 = k.kopf('neck01')[1]; o, ix = koerper_teil(k, 'kopf', lambda c, x: c[1] > n1 - .9 and abs(c[0]) < 1.3, schwarz()); s.obj.append(o); s.L.append(('haut', o, (k.v[ix], k.W[ix]))); s.kopf_o = o
         h = hose(k) if A['k'] != 'kind' else Kleid(k, 'helper-tights', lambda c: .5 < c[1] < 6.5 and abs(c[0]) < 2.4, .08, 2, name='hose'); o = netz('hose', B(h.p), h.F, tuch('bein_' + art, *[tuple(x * .55 for x in c) for c in F_['braun' if A['stoff'] != 'henker' else 'henker']])); merke(o, B(h.p)); s.obj.append(o); s.L.append(('haut', o, (h.p, h.W)))

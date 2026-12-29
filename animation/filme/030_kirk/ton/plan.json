@@ -1,0 +1,914 @@
+{
+"schnitt": [
+[
+"schuss",
+0.0,
+1.7083333333333333
+],
+[
+"rennen",
+1.7083333333333333,
+3.625
+],
+[
+"zurueck",
+3.625,
+6.541666666666667
+],
+[
+"zelt",
+6.541666666666667,
+8.708333333333334
+],
+[
+"person",
+8.708333333333334,
+12.666666666666666
+],
+[
+"frage",
+12.666666666666666,
+15.208333333333334
+],
+[
+"stuhl",
+15.208333333333334,
+16.958333333333332
+],
+[
+"dach",
+16.958333333333332,
+18.416666666666668
+],
+[
+"flucht",
+18.416666666666668,
+19.5
+],
+[
+"foto",
+19.5,
+21.708333333333332
+],
+[
+"eltern",
+21.708333333333332,
+24.833333333333332
+],
+[
+"haft",
+24.833333333333332,
+26.833333333333332
+],
+[
+"gericht",
+26.833333333333332,
+28.25
+],
+[
+"strafe",
+28.25,
+31.25
+],
+[
+"stadion",
+31.25,
+33.541666666666664
+],
+[
+"witwe",
+33.541666666666664,
+36.958333333333336
+],
+[
+"urteil",
+36.958333333333336,
+38.916666666666664
+],
+[
+"ende",
+38.916666666666664,
+42.458333333333336
+]
+],
+"stimme": [
+{
+"quelle": "stimme",
+"von": 0.0,
+"bis": 0.69,
+"ab": 0.95,
+"tempo": 1.14,
+"text": "Ein Schuss."
+},
+{
+"quelle": "stimme",
+"von": 1.12,
+"bis": 2.97,
+"ab": 1.788,
+"tempo": 1.14,
+"text": "Dann rennen dreitausend Menschen."
+},
+{
+"quelle": "stimme",
+"von": 3.84,
+"bis": 6.87,
+"ab": 3.705,
+"tempo": 1.14,
+"text": "Utah, zehnter September zweitausendfünfundzwanzig."
+},
+{
+"quelle": "stimme",
+"von": 7.52,
+"bis": 9.73,
+"ab": 6.622,
+"tempo": 1.14,
+"text": "Charlie Kirk spricht an einer Universität."
+},
+{
+"quelle": "stimme",
+"von": 10.16,
+"bis": 14.42,
+"ab": 8.788,
+"tempo": 1.14,
+"text": "Er ist einunddreißig und einer der bekanntesten konservativen Aktivisten der USA."
+},
+{
+"quelle": "stimme",
+"von": 15.04,
+"bis": 17.75,
+"ab": 12.747,
+"tempo": 1.14,
+"text": "Er beantwortet gerade eine Frage, als der Schuss fällt."
+},
+{
+"quelle": "stimme",
+"von": 18.32,
+"bis": 19.24,
+"ab": 15.548,
+"tempo": 1.14,
+"text": "Charlie Kirk stirbt."
+},
+{
+"quelle": "stimme",
+"von": 20.0,
+"bis": 21.41,
+"ab": 17.038,
+"tempo": 1.14,
+"text": "Geschossen wurde von einem Dach."
+},
+{
+"quelle": "stimme",
+"von": 21.92,
+"bis": 22.93,
+"ab": 18.477,
+"tempo": 1.14,
+"text": "Der Schütze entkommt."
+},
+{
+"quelle": "stimme",
+"von": 23.44,
+"bis": 25.72,
+"ab": 19.58,
+"tempo": 1.14,
+"text": "Die Polizei veröffentlicht Bilder einer Kamera."
+},
+{
+"quelle": "stimme",
+"von": 26.24,
+"bis": 29.42,
+"ab": 21.808,
+"tempo": 1.14,
+"text": "Und laut Anklage erkennen zwei Menschen darauf ihren Sohn."
+},
+{
+"quelle": "stimme",
+"von": 30.08,
+"bis": 32.07,
+"ab": 24.913,
+"tempo": 1.14,
+"text": "Nach dreiunddreißig Stunden ist er in Haft."
+},
+{
+"quelle": "stimme",
+"von": 33.84,
+"bis": 34.27,
+"ab": 26.913,
+"tempo": 1.14,
+"text": "Und sagt:"
+},
+{
+"quelle": "stimme",
+"von": 34.64,
+"bis": 35.35,
+"ab": 27.391,
+"tempo": 1.14,
+"text": "nicht schuldig."
+},
+{
+"quelle": "strafe",
+"von": 0,
+"bis": 3.1,
+"ab": 28.33,
+"tempo": 1.14,
+"text": "Bei einem Schuldspruch will die Anklage die Todesstrafe."
+},
+{
+"quelle": "stimme",
+"von": 36.0,
+"bis": 38.35,
+"ab": 31.33,
+"tempo": 1.14,
+"text": "Zehntausende nehmen in einem Stadion Abschied."
+},
+{
+"quelle": "stimme",
+"von": 38.96,
+"bis": 41.26,
+"ab": 33.622,
+"tempo": 1.14,
+"text": "Dort sagt Kirks Witwe über den Angeklagten:"
+},
+{
+"quelle": "stimme",
+"von": 41.68,
+"bis": 42.46,
+"ab": 35.859,
+"tempo": 1.14,
+"text": "Ich vergebe ihm."
+},
+{
+"quelle": "stimme",
+"von": 42.96,
+"bis": 44.94,
+"ab": 37.038,
+"tempo": 1.14,
+"text": "Ob er es war, muss ein Gericht entscheiden."
+},
+{
+"quelle": "stimme",
+"von": 45.52,
+"bis": 48.37,
+"ab": 38.997,
+"tempo": 1.14,
+"text": "Der Prozess beginnt im Juni zweitausendachtundzwanzig."
+}
+],
+"worte": [
+{
+"wer": "N",
+"worte": [
+[
+"Ein",
+0.95,
+1.161
+],
+[
+"Schuss.",
+1.231,
+1.555
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Dann",
+1.788,
+1.999
+],
+[
+"rennen",
+2.069,
+2.35
+],
+[
+"dreitausend",
+2.42,
+2.981
+],
+[
+"Menschen.",
+3.051,
+3.411
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Utah,",
+3.705,
+4.337
+],
+[
+"zehnter",
+4.372,
+4.617
+],
+[
+"September",
+4.828,
+5.038
+],
+[
+"zweitausendfünfundzwanzig.",
+5.179,
+6.363
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Charlie",
+6.622,
+6.902
+],
+[
+"Kirk",
+6.973,
+7.183
+],
+[
+"spricht",
+7.253,
+7.534
+],
+[
+"an",
+7.604,
+7.674
+],
+[
+"einer",
+7.721,
+7.815
+],
+[
+"Universität.",
+7.885,
+8.56
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Er",
+8.788,
+8.859
+],
+[
+"ist",
+8.929,
+8.999
+],
+[
+"einunddreißig",
+9.069,
+9.63
+],
+[
+"und",
+9.771,
+9.911
+],
+[
+"einer",
+9.981,
+10.122
+],
+[
+"der",
+10.157,
+10.192
+],
+[
+"bekanntesten",
+10.297,
+10.753
+],
+[
+"konservativen",
+10.823,
+11.385
+],
+[
+"Aktivisten",
+11.455,
+11.946
+],
+[
+"der",
+11.981,
+12.016
+],
+[
+"USA.",
+12.087,
+12.525
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Er",
+12.747,
+12.782
+],
+[
+"beantwortet",
+12.817,
+13.238
+],
+[
+"gerade",
+13.308,
+13.519
+],
+[
+"eine",
+13.589,
+13.729
+],
+[
+"Frage,",
+13.799,
+14.361
+],
+[
+"als",
+14.431,
+14.501
+],
+[
+"der",
+14.536,
+14.571
+],
+[
+"Schuss",
+14.641,
+14.852
+],
+[
+"fällt.",
+14.992,
+15.124
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Charlie",
+15.548,
+15.829
+],
+[
+"Kirk",
+15.899,
+16.11
+],
+[
+"stirbt.",
+16.18,
+16.355
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Geschossen",
+17.038,
+17.459
+],
+[
+"wurde",
+17.53,
+17.67
+],
+[
+"von",
+17.74,
+17.81
+],
+[
+"einem",
+17.88,
+18.021
+],
+[
+"Dach.",
+18.091,
+18.275
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Der",
+18.477,
+18.547
+],
+[
+"Schütze",
+18.617,
+18.898
+],
+[
+"entkommt.",
+18.968,
+19.363
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Die",
+19.58,
+19.72
+],
+[
+"Polizei",
+19.791,
+20.141
+],
+[
+"veröffentlicht",
+20.212,
+20.703
+],
+[
+"Bilder",
+20.773,
+20.913
+],
+[
+"einer",
+20.984,
+21.124
+],
+[
+"Kamera.",
+21.194,
+21.58
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Und",
+21.808,
+21.949
+],
+[
+"laut",
+21.984,
+22.159
+],
+[
+"Anklage",
+22.229,
+22.65
+],
+[
+"erkennen",
+22.721,
+23.071
+],
+[
+"zwei",
+23.142,
+23.352
+],
+[
+"Menschen",
+23.387,
+23.633
+],
+[
+"darauf",
+23.703,
+24.054
+],
+[
+"ihren",
+24.089,
+24.264
+],
+[
+"Sohn.",
+24.335,
+24.598
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Nach",
+24.913,
+25.054
+],
+[
+"dreiunddreißig",
+25.089,
+25.615
+],
+[
+"Stunden",
+25.685,
+25.966
+],
+[
+"ist",
+26.036,
+26.176
+],
+[
+"er",
+26.212,
+26.247
+],
+[
+"in",
+26.317,
+26.387
+],
+[
+"Haft.",
+26.422,
+26.659
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Und",
+26.913,
+26.984
+],
+[
+"sagt:",
+27.054,
+27.291
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"nicht",
+27.391,
+27.601
+],
+[
+"schuldig.",
+27.636,
+28.013
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Bei",
+28.33,
+28.47
+],
+[
+"einem",
+28.541,
+28.681
+],
+[
+"Schuldspruch",
+28.751,
+29.312
+],
+[
+"will",
+29.383,
+29.523
+],
+[
+"die",
+29.558,
+29.593
+],
+[
+"Anklage",
+29.663,
+30.084
+],
+[
+"die",
+30.155,
+30.225
+],
+[
+"Todesstrafe.",
+30.295,
+31.049
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Zehntausende",
+31.33,
+32.032
+],
+[
+"nehmen",
+32.102,
+32.312
+],
+[
+"in",
+32.348,
+32.383
+],
+[
+"einem",
+32.453,
+32.593
+],
+[
+"Stadion",
+32.663,
+33.014
+],
+[
+"Abschied.",
+33.084,
+33.391
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Dort",
+33.622,
+33.832
+],
+[
+"sagt",
+33.867,
+34.043
+],
+[
+"Kirks",
+34.113,
+34.323
+],
+[
+"Witwe",
+34.394,
+34.674
+],
+[
+"über",
+34.744,
+34.815
+],
+[
+"den",
+34.885,
+34.955
+],
+[
+"Angeklagten:",
+35.025,
+35.639
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Ich",
+35.859,
+35.929
+],
+[
+"vergebe",
+36.0,
+36.28
+],
+[
+"ihm.",
+36.35,
+36.543
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Ob",
+37.038,
+37.109
+],
+[
+"er",
+37.179,
+37.249
+],
+[
+"es",
+37.319,
+37.459
+],
+[
+"war,",
+37.565,
+37.81
+],
+[
+"muss",
+37.857,
+37.951
+],
+[
+"ein",
+37.986,
+38.021
+],
+[
+"Gericht",
+38.091,
+38.372
+],
+[
+"entscheiden.",
+38.442,
+38.775
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Der",
+38.997,
+39.067
+],
+[
+"Prozess",
+39.137,
+39.488
+],
+[
+"beginnt",
+39.558,
+39.769
+],
+[
+"im",
+39.839,
+39.909
+],
+[
+"Juni",
+39.979,
+40.19
+],
+[
+"zweitausendachtundzwanzig.",
+40.33,
+41.497
+]
+]
+}
+],
+"dauer": 42.458333333333336
+}

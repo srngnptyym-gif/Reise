@@ -13,7 +13,7 @@ def hieb(b, p):
 @szene_
 def franz(b, p, ab=0.):
     B_ = buehne(b, p, 'franz', 1.0, kwatt=14000); f = rolle('steht', 'franz', None); f.roete(2.); e, _ = schwert(); k = B_['k']
-    def g(t): f.bild((t + ab) * FPS); schwert_setzen(e, f, True); u = float(weich((t + .3) / 2.6)); kam(k, np.array([2.0 - 1.8 * u, -26 + 6.5 * u, 8.2 + 2.4 * u]) + wackel(t, .04), (0, -1, 11.0 + 1.0 * u), 42, hoch=.06)
+    def g(t): f.bild((t + ab) * FPS); schwert_setzen(e, f, True); u = float(weich((t + .3) / 2.6)); w = float(kv(t, (-.12, 0), (.46, 1), (2.2, 1))); kam(k, mische((7, -30, 5.5), np.array([2.0 - 1.8 * u, -26 + 6.5 * u, 8.2 + 2.4 * u]), w) + wackel(t, .04), mische((9, 30, 66), (0, -1, 11.0 + 1.0 * u), w), 30 + 10 * w, float(60 - 38 * w), hoch=.06 * w)       # vom Turm herunter auf ihn
     return g
 @szene_
 def nie(b, p):
@@ -58,7 +58,7 @@ def gefangene(blick=0.): G = [Figur('gefangen', [h_gefangen(i, j / FPS, blick) f
 @szene_
 def hof(b, p):
     B_ = hofbuehne(b, p); S, sw_ = galgen(); G, gb = gefangene(); k = B_['k']
-    def g(t): gb(t); sw_(t); u = t / DAU['hof']; kam(k, np.array([-9.5 + 6.5 * u, -25 + 2.0 * u, 6.0 + 1.5 * u]) + wackel(t, .04), (-.6 + .6 * u, 0, 12.0), 27, hoch=.03)
+    def g(t): gb(t); sw_(t); u = t / DAU['hof']; w = float(kv(t, (-.10, 0), (.56, 1), (2., 1))); kam(k, mische((-30, -46, 74), np.array([-9.5 + 6.5 * u, -25 + 2.0 * u, 6.0 + 1.5 * u]), w) + wackel(t, .04), mische((4, 30, 46), (-.6 + .6 * u, 0, 12.0), w), 24 + 3 * w, float(60 - 36 * w), hoch=.03 * w)       # von den Dächern herunter auf den Platz
     return g
 @szene_
 def will(b, p):
@@ -187,6 +187,13 @@ BEW = dict(schreibt=lambda: sitzend(h_schreibt, 'buch'), frage=lambda: sitzend(h
     will=lambda: folge(h_will, 'will'), sofort=lambda: folge(h_sofort, 'sofort', 0., ARME), menge=lambda: folge(h_menge, 'menge', 0., ('armR', 'faustR')), duda=lambda: folge(h_duda, 'duda', 0., ('faustR',)), zeigend=lambda: folge(h_zeigend, 'finger', 0., ARME),
     vater=lambda: folge(h_vater, 'vater', 0., ('armL', 'faustL', 'daumenL')), kaefig=lambda: folge(h_kaefig, 'kaefig', 0., ('armL', 'faustL', 'daumenL')), nein=lambda: folge(h_nein, 'nein', 0., ('armL', 'faustL', 'daumenL')), mit=lambda: folge(h_mit, 'mit'), tut=lambda: folge(h_tut, 'tut', 0., ARME), los=lambda: folge(h_los, 'los', 0., ARME),
     hand=lambda: folge(h_hand, 'hand'), ehr_vater=lambda: folge(h_ehr_vater, 'ehrlos', 0., ARME), ehr_nachbar=lambda: folge(h_ehr_nachbar, 'ehrlos', 0., ('armL',)), so_vater=lambda: folge(h_so_vater, 'sohn', 0., ARME), so_kind=lambda: folge(h_so_kind, 'sohn', 0., ARME), baecker=lambda: folge(h_baecker, 'baecker', 0., ARME))
+SCHNELL = dict(hieb=(.96, 1.42), koepfen=(.54, .80), mit=(.30, .62), sofort=(.06, .24), duda=(.64, .80), flickt=(1.32, 1.46), hof=(0., .50), franz=(0., .42))       # Zeiten mit schnellen Schlägen: dort Bewegungsunschärfe aus fünf Zwischenbildern
+def malen(f, i, ziel, schnell):
+    s = bpy.context.scene; s.cycles.seed = i + 1; t = i / FPS; s.render.filepath = ziel
+    if not schnell or not schnell[0] <= t <= schnell[1]: f(t); bpy.ops.render.render(write_still=True); return
+    from PIL import Image; S_, n, p = 0., 5, s.cycles.samples; s.cycles.samples = max(2, p - 1)
+    for j in range(n): f(max(0., t + (j / (n - 1) - .5) * .62 / FPS)); bpy.ops.render.render(write_still=True); S_ = S_ + (np.asarray(Image.open(ziel).convert('RGB'), np.float32) / 255) ** 2.2
+    s.cycles.samples = p; Image.fromarray(np.uint8(np.round(np.clip(S_ / n, 0, 1) ** (1 / 2.2) * 255))).save(ziel)
 if __name__ == '__main__':
     ziel, b, p = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); ZZ0 = orte_echt.zz.bit_generator.state
     for a in sys.argv[4:]:
@@ -198,5 +205,5 @@ if __name__ == '__main__':
             if alle:
                 try: os.close(os.open(f'{o}/{i:04d}.nimmt', os.O_CREAT | os.O_EXCL))
                 except FileExistsError: continue
-            t0 = time.time(); bpy.context.scene.cycles.seed = i + 1; f(i / FPS); bpy.context.scene.render.filepath = f'{o}/{i:04d}.t.png'; bpy.ops.render.render(write_still=True); os.rename(f'{o}/{i:04d}.t.png', f'{o}/{i:04d}.png'); print('BILD', n, i, round(time.time() - t0, 1), flush=True)
+            t0 = time.time(); malen(f, i, f'{o}/{i:04d}.t.png', SCHNELL.get(n)); os.rename(f'{o}/{i:04d}.t.png', f'{o}/{i:04d}.png'); print('BILD', n, i, round(time.time() - t0, 1), flush=True)
     print('FERTIG', *sys.argv[4:], flush=True)

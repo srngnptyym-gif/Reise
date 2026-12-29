@@ -207,5 +207,5 @@ if __name__ == '__main__':
             if alle:
                 try: os.close(os.open(f'{o}/{i:04d}.nimmt', os.O_CREAT | os.O_EXCL))
                 except FileExistsError: continue
-            t0 = time.time(); malen(f, i, f'{o}/{i:04d}.t.png', SCHNELL.get(n), 11 if n in ('hieb', 'koepfen') and i / FPS > (1.14 if n == 'hieb' else .58) else 5 if n in ('hof', 'franz') else 4, 62 if n in ('hof', 'franz') else 100); os.rename(f'{o}/{i:04d}.t.png', f'{o}/{i:04d}.png'); print('BILD', n, i, round(time.time() - t0, 1), flush=True)
+            t0 = time.time(); malen(f, i, f'{o}/{i:04d}.t.png', SCHNELL.get(n), 11 if n in ('hieb', 'koepfen') and i / FPS > (1.14 if n == 'hieb' else .58) else (13 if 3 <= i <= 11 else 5) if n in ('hof', 'franz') else 4, 62 if n in ('hof', 'franz') else 100); os.rename(f'{o}/{i:04d}.t.png', f'{o}/{i:04d}.png'); print('BILD', n, i, round(time.time() - t0, 1), flush=True)
     print('FERTIG', *sys.argv[4:], flush=True)

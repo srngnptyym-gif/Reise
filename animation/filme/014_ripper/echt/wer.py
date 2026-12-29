@@ -4,7 +4,7 @@ from rollen import *
 from greifen import Hand, fasse, abstand
 from scipy.interpolate import PchipInterpolator
 HE = os.path.dirname(os.path.abspath(__file__))       # rollen bringt sein eigenes HE mit
-MANN_ = CHEM; VOR, DAUER = .8, 5.0       # VOR: Anlauf, damit der Mantel schon schwingt, wenn der Film beginnt
+REIB_ = .1; MANN_ = CHEM; VOR, DAUER = .8, 5.0       # VOR: Anlauf, damit der Mantel schon schwingt, wenn der Film beginnt
 S_, V_ = .58, 5.6; L_S = V_ * S_; Z_ENDE = 11.5; T_BREMS = 1.55       # Schrittdauer, Tempo (dm/s), Halteplatz
 # ---- Hut: wo die Hand ihn an der Krempe fasst (Kopf-Achsen in Ruhe), gerechnet mit greifen.py
 import json; _g = json.load(open(HE + '/griff.json')); GRIFF_W, GRIFF_FI, GRIFF_FL, GRIFF_DAUMEN, GRIFF_FAUST = np.array(_g['w']), np.array(_g['fi']), np.array(_g['fl']), tuple(_g['daumen']), {k: tuple(v) for k, v in _g['faust'].items()}
@@ -69,7 +69,7 @@ def rockteil(k, unten=2.95):       # Schoß des Mantels: hängt an der Taille, v
     y1 = k.v[[a for q in k.f['helper-skirt'] for a, _ in q], 1].max()
     def form(p): u = np.clip((y1 - p[:, 1]) / 7.5, 0, 1); a = np.arctan2(p[:, 0], p[:, 2]); f = 1 + .06 * u * np.sin(a * 9 + .6) * (np.abs(a) > .5) + .12 * u; return np.stack([p[:, 0] * f, p[:, 1], (p[:, 2] - .1) * f * (1 + .10 * u) + .1], -1)
     r = Kleid(k, 'helper-skirt', lambda c: c[1] > unten, lambda p: .06 + .14 * weich((y1 - .6 - p[:, 1]) / 1.6), 2, form, 'schoss'); a = np.arctan2(r.p[:, 0], r.p[:, 2] - .1); m = np.array([not ((abs(a[q].mean()) < .055 and r.p[q, 1].mean() < y1 - 4.4) or (abs(a[q].mean()) > math.pi - .055 and r.p[q, 1].mean() < y1 - 5.0)) for q in r.F]); ix = np.unique(r.F[m]); nr = np.full(len(r.p), -1); nr[ix] = np.arange(len(ix)); r.F = nr[r.F[m]]; r.p = r.p[ix]; r.W = r.W[ix]; r.halt = r.halt[ix]       # ausgeschnittene Teile ganz weglassen
-    r.rand(lambda p: p[:, 1] > y1 - 1.05, 3); r.art = dict(masse=.80, zug=34, scher=14, biege=.9, guete=9, luft=.15); return r
+    r.rand(lambda p: p[:, 1] > y1 - 1.05, 3); r.art = dict(masse=1.5, zug=34, scher=14, biege=1.5, guete=9, luft=.05); r.halt = np.maximum(r.halt, .25 * np.clip((9.5 - r.p[:, 1]) / 3., 0, 1)); return r       # schweres Tuch, unten leicht geführt: der Saum klettert beim Gehen nicht hoch
 def oberteil(k):       # Mantel oben: Jacke, die an der Taille angenäht ist
     n1 = k.kopf('neck01')[1]; y0 = k.kopf('root')[1]; el, wr = (k.kopf(b) * [1, 1, 1] for b in ('lowerarm01.L', 'wrist.L')); ax = ein(wr - el); L = np.linalg.norm(wr - el); ab = lambda p: (np.abs(p[..., 0]) - el[0]) * ax[0] + (p[..., 1] - el[1]) * ax[1] + (p[..., 2] - el[2]) * ax[2]
     wahl = lambda c: ((c[1] > y0 + .5 and abs(c[0]) < 2.3) or abs(c[0]) > 2.3 and c[1] > y0 + .6) and ab(c) < L + .02 and not (c[1] > n1 + .12 + .25 * abs(c[0]) and abs(c[0]) < .9)
@@ -81,6 +81,6 @@ def hose(k):       # Hosenbeine, gehen mit den Beinen mit (nur unter dem Mantel 
     t = Kleid(k, 'helper-tights', lambda c: .75 < c[1] < 8.5 and abs(c[0]) < 3, lambda p: .05 + .15 * weich((4.6 - p[:, 1]) / 3.), 2, name='hose'); return t
 def rechne_mann(nur=None):
     k = Koerper(MANN_); P = haltungen(k)
-    if nur: P = P[int(nur[0] * FPS):int(nur[1] * FPS)]; M, E = simuliere(k, [oberteil(k), rockteil(k)], P, f'{LAGER}/ripper_tmpp', vor=30, ruhe=8, sprich=True, reibung=1.5); pickle.dump((M, [e.astype(np.float32) for e in E]), open(f'{LAGER}/ripper_p.pkl', 'wb')); print('Probe fertig'); return
-    M, E = simuliere(k, [oberteil(k), rockteil(k)], P, f'{LAGER}/ripper_tmp', vor=30, ruhe=10, sprich=True, reibung=1.5); n = int(round(VOR * FPS)); pickle.dump((M[n:], [e[n:].astype(np.float32) for e in E]), open(f'{LAGER}/ripper.pkl', 'wb')); print('ripper fertig', [e.shape for e in E], flush=True)
+    if nur: P = P[int(nur[0] * FPS):int(nur[1] * FPS)]; M, E = simuliere(k, [oberteil(k), rockteil(k)], P, f'{LAGER}/ripper_tmpp', vor=30, ruhe=8, sprich=True, reibung=REIB_); pickle.dump((M, [e.astype(np.float32) for e in E]), open(f'{LAGER}/ripper_p.pkl', 'wb')); print('Probe fertig'); return
+    M, E = simuliere(k, [oberteil(k), rockteil(k)], P, f'{LAGER}/ripper_tmp', vor=30, ruhe=10, sprich=True, reibung=REIB_); n = int(round(VOR * FPS)); pickle.dump((M[n:], [e[n:].astype(np.float32) for e in E]), open(f'{LAGER}/ripper.pkl', 'wb')); print('ripper fertig', [e.shape for e in E], flush=True)
 if __name__ == '__main__': rechne_mann([float(x) for x in sys.argv[1:3]] if len(sys.argv) > 2 else None)

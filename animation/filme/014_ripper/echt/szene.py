@@ -1,6 +1,6 @@
 # Jack the Ripper, 5-Sekunden-Probe: eine Gasse, drei Einstellungen. szene.py <Ordner> <Breite> <Proben> gasse[:Sek,Sek…] | stand[:Bildnr,…]   (drei_d/werkzeug/umgebung.sh vorher laden)
 import wer; from wer import *; from szenen import *; from orte_echt import *
-HIER = os.path.dirname(os.path.abspath(__file__)); ROT = (.50, .012, .010); SEK = 5.0
+HIER = os.path.dirname(os.path.abspath(__file__)); ROT = (.50, .012, .010); SEK = 4.32
 def lade_():
     if os.environ.get('OHNESTOFF'): k = Koerper(MANN_); n0 = int(round(VOR * FPS)); M = np.stack([k.pose(x) for x in haltungen(k)])[n0:]; return M, [np.stack([k.beuge(m, t.p, t.W) for m in M]) for t in (oberteil(k), rockteil(k))]       # nur mitgedrehte Kleidung, um Licht und Kamera zu prüfen
     return pickle.load(open(f'{LAGER}/ripper{"_p" if PROBE else ""}.pkl', 'rb'))
@@ -14,6 +14,17 @@ def halstuch(k, m):       # rotes Halstuch: um den Hals gewickelt, zwei Lagen mi
             for j, w in enumerate(np.linspace(0, 2 * math.pi, 13)): f = 1 + .16 * math.sin(5 * a + 3 * w + ph) + .08 * math.sin(11 * a + ph); V[i, j] = c + d * (r + .05 + dick * .5 * (1 + math.cos(w)) * f) + [0, dy * math.sin(w) * (.9 + .12 * math.sin(4 * a + ph)), 0]
         P = V.reshape(-1, 3); Q = [[i * 13 + j, ((i + 1) % 72) * 13 + j, ((i + 1) % 72) * 13 + j + 1, i * 13 + j + 1] for i in range(72) for j in range(12)]; o = netz('tuch', B(P), Q, m); merke(o, B(P)); sub(o, 1); R.append((o, P, 'neck01'))
     return R
+def struppig(h, a=.05, saat=4):       # Strähnen liegen nicht wie ein Helm: jede geht etwas anders, zur Spitze hin mehr
+    P = h['p'].copy(); n, m = P.shape[:2]; r = np.random.default_rng(saat); u = np.linspace(0, 1, m)[None, :, None] ** 1.4; bü = r.normal(0, 1, (max(1, n // 14), 1, 3))[r.integers(0, max(1, n // 14), n)]; P += a * u * (r.normal(0, .75, (n, 1, 3)) + .8 * bü) + .28 * a * u * np.sin(np.linspace(0, 7, m)[None, :, None] + r.uniform(0, 6.3, (n, 1, 3))); d = h['dicke']; return dict(h, p=P, dicke=d * .72 if np.isscalar(d) else np.asarray(d) * .72)
+def buescheln(h, zahl=170, zug=.8, heben=.05, saat=6):       # kurzes Haar in Büscheln: Nachbarn laufen zur Spitze hin zusammen, manche Büschel stehen etwas höher
+    from scipy.spatial import cKDTree
+    P = h['p'].copy(); n, m = P.shape[:2]; r = np.random.default_rng(saat); g = r.choice(n, zahl, replace=False); w = cKDTree(P[g, 0]).query(P[:, 0])[1]; u = np.linspace(0, 1, m)[None, :, None]; L = P[g][w]; mi = P[:, 0].mean(0); auf = P[g, 0] - mi; auf /= np.linalg.norm(auf, axis=1, keepdims=True); seit = np.cross(auf, r.normal(0, 1, (zahl, 3))); seit /= np.linalg.norm(seit, axis=1, keepdims=True)
+    ziel = L + (heben * r.uniform(-.3, 1.6, (zahl, 1)) * auf + .07 * r.normal(0, 1, (zahl, 1)) * seit)[w][:, None] * u ** 1.3; P += (ziel - P) * zug * u ** .8; return dict(h, p=P)
+def fest_machen(D, dz, L):       # Knöpfe und Schnallen bleiben starr: sie gehen mit dem Stoff mit, verziehen sich aber nicht
+    D.starre = [(D.dz[i][0], B(np.asarray(dz[i][0], float))) for i in L]
+def starr_setzen(D):
+    for o, P in D.starre:
+        V = np.empty(len(P) * 3, np.float32); o.data.vertices.foreach_get('co', V); V = V.reshape(-1, 3).astype(float); a, b = P.mean(0), V.mean(0); U, _, Vt = np.linalg.svd((P - a).T @ (V - b)); d = np.sign(np.linalg.det(Vt.T @ U.T)); R = Vt.T @ np.diag([1, 1, d]) @ U.T; o.data.vertices.foreach_set('co', ((P - a) @ R.T + b).astype(np.float32).ravel()); o.data.update()
 class Mann:
     def __init__(s, M, E, HB=None):
         k = s.k = Koerper(MANN_); s.HB = HB; a, r = oberteil(k), rockteil(k); n1 = k.kopf('neck01')[1]; h = lambda v: n1 + (v - 5.39)
@@ -26,12 +37,13 @@ class Mann:
         for y_ in (3.45, 2.75, 2.05, 1.35):       # Knöpfe
             for v in (.34, -.50): P, F = auflegen(a, [(0, v - .13, v + .13, h(y_) + .13), (1, v - .13, v + .13, h(y_) - .13)], .10, 9, 9); c = P.mean(0); d = P - c; l = np.maximum(np.abs(d[:, 0]), np.abs(d[:, 1])); rr = np.maximum(np.hypot(d[:, 0], d[:, 1]), 1e-6); P[:, 0] = c[0] + d[:, 0] * l / rr; P[:, 1] = c[1] + d[:, 1] * l / rr; P[:, 2] += .035 * (1 - (l / .13) ** 4); dz.append((P, F, kn, 0, .03, 1))
         s.hose = hose(k); hut = zylinder(k, mat('seide', Base_Color=(.0045, .0045, .0060, 1), Roughness=.62, Specular_IOR_Level=.22, Sheen_Weight=.35), tu); s.hut = hut
-        haar_ = unter_hut(k, anlegen(k, bob(k, n=1900, pony=False, kurz=True, farbe=(.026, .017, .012)), .13), ZYLINDER, .13); s.D = Darsteller(k, M, [(a, E[0], ma, .05), (r, E[1], ma, .05)], dz, [('haut', hand_kopf(k, n1 - .1), hm)], haar_, (hut if HB is None else []) + schuhe(k, mat('leder', Base_Color=(.012, .009, .008, 1), Roughness=.25, Coat_Weight=.5)) + halstuch(k, tu), (0, 0, 0), 0.)
+        haar_ = unter_hut(k, struppig(anlegen(k, bob(k, n=3400, pony=False, kurz=True, farbe=(.026, .017, .012)), .14), .055), ZYLINDER, .13); haar_ = struppig(haar_, .022, 9); s.D = Darsteller(k, M, [(a, E[0], ma, .05), (r, E[1], ma, .05)], dz, [('haut', hand_kopf(k, n1 - .1), hm)], haar_, (hut if HB is None else []) + schuhe(k, mat('leder', Base_Color=(.012, .009, .008, 1), Roughness=.25, Coat_Weight=.5)) + halstuch(k, tu), (0, 0, 0), 0.)
+        fest_machen(s.D, dz, range(len(dz) - 8, len(dz)))
         for o_, p_, W_ in s.D.ha: o_.data.attributes['dunkel'].data.foreach_set('value', np.where((np.abs(p_[:, 0]) < 2.4) & (p_[:, 1] > 8), 1., 0.).astype(np.float32))       # Hals und Schultern sind auch Schatten, nur die Hände haben Haut
         for o_, _, _ in s.D.dz[1:4]: sm = o_.modifiers.new('steif', 'SMOOTH'); sm.factor = .5; sm.iterations = 12; o_.modifiers.move(len(o_.modifiers) - 1, 0)       # Revers und Kragen sind steifer als der Mantel
         o = netz('hose', B(s.hose.p), s.hose.F, ho_); merke(o, B(s.hose.p)); sub(o, 1); s.ho = o; s.obj = s.D.obj + [o] + [x[0] for x in hut]; s.M = M
     def bild(s, i):
-        i = int(round(i)); s.D.bild(i); M = s.D.mi; s.ho.data.vertices.foreach_set('co', B(s.k.beuge(M, s.hose.p, s.hose.W)).astype(np.float32).ravel()); s.ho.data.update()
+        i = int(round(i)); s.D.bild(i); starr_setzen(s.D); M = s.D.mi; s.ho.data.vertices.foreach_set('co', B(s.k.beuge(M, s.hose.p, s.hose.W)).astype(np.float32).ravel()); s.ho.data.update()
         if s.HB is not None:
             for o, p, _ in s.hut: A = s.HB[i]; o.data.vertices.foreach_set('co', B(np.asarray(p) @ A[:, :3].T + A[:, 3]).astype(np.float32).ravel()); o.data.update()
     def welt(s, b, p): return B(s.k.starr(s.D.mi, b, np.asarray(p, float))[None] if np.asarray(p).ndim == 1 else s.k.starr(s.D.mi, b, p))[0]
@@ -72,12 +84,15 @@ def drehe_neu(vorher, grad):       # alles, was seit vorher dazukam, um die Hoch
     for o in set(bpy.data.objects) - vorher:
         if o.parent is None: o.matrix_world = R @ o.matrix_world
 WLICHT = (-24, -8.0, 9.5); WR, WL = 9.5, 12.5       # Abstand der rechten und linken Hauswand von der Mitte
-def gasse(b, p):
-    s = bereit(b, p, bel=1.0); himmel(.05, 'night'); pflaster(-WL, WR, -30, 46); ho = holz((.018, .013, .010), (.040, .028, .020), .55); ei = metall((.05, .045, .04), .6, .7, 'rohr'); st = putz((.12, .11, .10)); gl = mat('scheibe', Base_Color=(.004, .005, .007, 1), Roughness=.06)
+def gassenort():       # Häuser, Pflaster, Fenster, Tür (ohne Menschen)
+    himmel(.05, 'night'); pflaster(-WL, WR, -30, 46); ho = holz((.018, .013, .010), (.040, .028, .020), .55); ei = metall((.05, .045, .04), .6, .7, 'rohr'); st = putz((.12, .11, .10)); gl = mat('scheibe', Base_Color=(.004, .005, .007, 1), Roughness=.06)
     v = set(bpy.data.objects); mauer(-48, 34, WR, 52, loch=[(-34, -26, 9, 22), (-12, -4, 9, 22)]);       # rechte Wand: x läuft hier von hinten (-48) nach vorn (34)
     for x0 in (-34, -12): quader((x0 + 4, WR + .1, 9.2), (9.4, 1.5, .7), st); quader((x0 + 4, WR, 22.6), (10.4, 1.5, 1.3), st); fenster(x0 + .4, x0 + 7.6, 9.9, 21.8, WR + .5, 2, 3, ho, .45, .5); netz('gl', [(x0, WR + .7, 9.4), (x0 + 8, WR + .7, 9.4), (x0 + 8, WR + .7, 22), (x0, WR + .7, 22)], [(0, 1, 2, 3)], gl, False)
     quader((-7, WR - 1.2, .22), (82, 1.5, .8), st, .1); rohr([(-20, WR - 1.05, 0), (-20, WR - 1.05, 44)], .42, ei); drehe_neu(v, -90)
     v = set(bpy.data.objects); mauer(-34, 48, WL, 52, loch=[(4, 11, 0, 20), (24, 32, 9, 22)]); quader((7.5, WL + .5, 10), (6.6, .6, 20), holz((.030, .010, .008), (.070, .022, .016), .55, .1, 2, 'tuer'), .08); [quader((x, WL - .1, 10), (.8, 1.5, 20.4), ho, .06) for x in (4.1, 10.9)]; quader((7.5, WL - .1, 20.5), (8.2, 1.6, 1.0), ho, .06); quader((7.5, WL - 1.0, .35), (8.4, 2.4, .9), st, .1); quader((28, WL + .1, 9.2), (9.4, 1.5, .7), st); fenster(24.4, 31.6, 9.9, 21.8, WL + .5, 2, 3, ho, .45, .5); wm, ws = licht_stoff('warm', (1, .55, .20), 1.1); netz('gl2', [(24, WL + .7, 9.4), (32, WL + .7, 9.4), (32, WL + .7, 22), (24, WL + .7, 22)], [(0, 1, 2, 3)], wm, False); quader((7, WL - 1.2, .22), (82, 1.5, .8), st, .1); drehe_neu(v, 90)
+NEBEL_ = [(0, 30, 18, 60, 46, (.62, .66, .80), .09), (0, 11, 12, 50, 34, (.80, .66, .52), .11), (0, 3.5, 6, 46, 20, (.55, .64, .82), .13), (0, -13.5, 2.0, 40, 8, (.50, .60, .78), .16), (0, -10.5, 11, 40, 34, (.60, .66, .82), .10)]
+def gasse(b, p):
+    s = bereit(b, p, bel=1.0); gassenort()
     w, l = laterne((-8.6, 17, 0), 18.5); w.default_value = 60; l.energy = 14000
     MM, E = lade_(); k_ = Koerper(MANN_); P = haltungen(k_); n0 = int(round(VOR * FPS)); P = P[n0:]; HB = hutbahn(k_, np.stack([k_.pose(x) for x in haltungen(k_)]))[n0:]; m = Mann(MM, E, HB); sch = Schatten(P); k = kamera((0, -30, 9), (0, 0, 9), 40, 2.4)
     # Lichter: Mond von hinten oben (blau), Laterne hinter ihm (warm), ein tiefes Licht von vorn links wirft den großen Schatten auf die rechte Wand
@@ -90,7 +105,7 @@ def gasse(b, p):
         c = bpy.data.collections.new('ohne'); li.light_linking.blocker_collection = c
         for o in sch.obj: c.objects.link(o)
         for co_ in c.collection_objects: co_.light_linking.link_state = 'EXCLUDE'
-    ne = [nebel((x, y, z), (g, h), c, 0, sk, name=f'n{i}') for i, (x, y, z, g, h, c, sk) in enumerate([(0, 30, 18, 60, 46, (.62, .66, .80), .09), (0, 11, 12, 50, 34, (.80, .66, .52), .11), (0, 3.5, 6, 46, 20, (.55, .64, .82), .13), (0, -13.5, 2.0, 40, 8, (.50, .60, .78), .16), (0, -10.5, 11, 40, 34, (.60, .66, .82), .10)])]
+    ne = [nebel((x, y, z), (g, h), c, 0, sk, name=f'n{i}') for i, (x, y, z, g, h, c, sk) in enumerate(NEBEL_)]
     def f(i):
         t = i / FPS; m.bild(i); sch.bild(i)
         for (st_, ve, o), g_, a in zip(ne, (1.25, .75, .42, .20, .75 * float(kv(t, (0, 1), (1.35, 0)))), (1.2, -1.5, 1.8, -2.0, 1.6)): st_.default_value = g_; ve[0].default_value = a * t * .5

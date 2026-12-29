@@ -1,0 +1,821 @@
+{
+"schnitt": [
+[
+"gasse",
+0.0,
+4.291666666666667
+],
+[
+"lampen",
+4.291666666666667,
+9.083333333333334
+],
+[
+"wache",
+9.083333333333334,
+12.583333333333334
+],
+[
+"brief",
+12.583333333333334,
+15.416666666666666
+],
+[
+"boss",
+15.416666666666666,
+16.708333333333332
+],
+[
+"spricht",
+16.708333333333332,
+21.916666666666668
+],
+[
+"name",
+21.916666666666668,
+23.791666666666668
+],
+[
+"zeitung",
+23.791666666666668,
+27.708333333333332
+],
+[
+"hand",
+27.708333333333332,
+31.083333333333332
+],
+[
+"rep",
+31.083333333333332,
+35.083333333333336
+],
+[
+"leer",
+35.083333333333336,
+39.875
+]
+],
+"stimme": [
+{
+"quelle": "stimme",
+"von": 0.16,
+"bis": 1.72,
+"ab": 0.14,
+"tempo": 1.07,
+"text": "Jeder kennt seinen Namen."
+},
+{
+"quelle": "stimme",
+"von": 2.16,
+"bis": 3.8,
+"ab": 1.958,
+"tempo": 1.07,
+"text": "Niemand kennt sein Gesicht."
+},
+{
+"quelle": "stimme",
+"von": 4.16,
+"bis": 6.4,
+"ab": 4.432,
+"tempo": 1.07,
+"text": "London, achtzehnhundertachtundachtzig."
+},
+{
+"quelle": "stimme",
+"von": 6.72,
+"bis": 7.96,
+"ab": 6.805,
+"tempo": 1.07,
+"text": "Fünf Frauen sterben."
+},
+{
+"quelle": "stimme",
+"von": 8.16,
+"bis": 9.08,
+"ab": 8.124,
+"tempo": 1.07,
+"text": "Immer nachts."
+},
+{
+"quelle": "stimme",
+"von": 9.349,
+"bis": 11.96,
+"ab": 9.183,
+"tempo": 1.07,
+"text": "Die Polizei befragt über zweitausend Menschen."
+},
+{
+"quelle": "stimme",
+"von": 12.24,
+"bis": 12.88,
+"ab": 11.904,
+"tempo": 1.07,
+"text": "Nichts."
+},
+{
+"quelle": "stimme",
+"von": 13.189,
+"bis": 14.6,
+"ab": 12.723,
+"tempo": 1.07,
+"text": "Dann kommt dieser Brief."
+},
+{
+"quelle": "stimme",
+"von": 14.8,
+"bis": 16,
+"ab": 14.182,
+"tempo": 1.07,
+"text": "In roter Tinte."
+},
+{
+"quelle": "ripper",
+"von": 0.16,
+"bis": 1.16,
+"ab": 15.557,
+"tempo": 1.0,
+"text": "Lieber Boss."
+},
+{
+"quelle": "ripper",
+"von": 1.6,
+"bis": 4.56,
+"ab": 16.808,
+"tempo": 1.0,
+"text": "Ständig höre ich, die Polizei hätte mich geschnappt."
+},
+{
+"quelle": "ripper",
+"von": 4.62,
+"bis": 5.4,
+"ab": 19.828,
+"tempo": 1.0,
+"text": ""
+},
+{
+"quelle": "ripper",
+"von": 5.44,
+"bis": 6.6,
+"ab": 20.648,
+"tempo": 1.0,
+"text": "Ich habe gelacht."
+},
+{
+"quelle": "ripper",
+"von": 7.04,
+"bis": 8.68,
+"ab": 22.017,
+"tempo": 1.0,
+"text": "Jack the Ripper."
+},
+{
+"quelle": "stimme",
+"von": 17.669,
+"bis": 19.147,
+"ab": 23.892,
+"tempo": 1.07,
+"text": "Ganz London hat Angst."
+},
+{
+"quelle": "stimme",
+"von": 19.173,
+"bis": 21.56,
+"ab": 25.373,
+"tempo": 1.07,
+"text": "Und die Zeitungen verkaufen sich wie verrückt."
+},
+{
+"quelle": "stimme",
+"von": 21.66,
+"bis": 23.013,
+"ab": 27.808,
+"tempo": 1.07,
+"text": "Doch die Polizei glaubt:"
+},
+{
+"quelle": "stimme",
+"von": 23.067,
+"bis": 25,
+"ab": 29.193,
+"tempo": 1.07,
+"text": "Den Brief schrieb gar nicht der Mörder."
+},
+{
+"quelle": "stimme",
+"von": 25.107,
+"bis": 26.58,
+"ab": 31.183,
+"tempo": 1.07,
+"text": "Sondern ein Reporter."
+},
+{
+"quelle": "stimme",
+"von": 26.747,
+"bis": 29.16,
+"ab": 32.72,
+"tempo": 1.07,
+"text": "Sogar sein Name ist wohl nur eine Schlagzeile."
+},
+{
+"quelle": "stimme",
+"von": 29.337,
+"bis": 30.6,
+"ab": 35.183,
+"tempo": 1.07,
+"text": "Und der echte Täter?"
+},
+{
+"quelle": "stimme",
+"von": 30.707,
+"bis": 31.84,
+"ab": 36.504,
+"tempo": 1.07,
+"text": "Wurde nie gefasst."
+},
+{
+"quelle": "ripper",
+"von": 9.189,
+"bis": 9.76,
+"ab": 37.763,
+"tempo": 1.0,
+"text": "Fangt mich"
+},
+{
+"quelle": "ripper",
+"von": 10.24,
+"bis": 11.2,
+"ab": 38.494,
+"tempo": 1.0,
+"text": "wenn ihr könnt."
+}
+],
+"worte": [
+{
+"wer": "N",
+"worte": [
+[
+"Jeder",
+0.14,
+0.439
+],
+[
+"kennt",
+0.514,
+0.663
+],
+[
+"seinen",
+0.738,
+0.962
+],
+[
+"Namen.",
+1.037,
+1.598
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Niemand",
+1.958,
+2.332
+],
+[
+"kennt",
+2.407,
+2.556
+],
+[
+"sein",
+2.631,
+2.706
+],
+[
+"Gesicht.",
+2.78,
+3.491
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"London,",
+4.432,
+4.918
+],
+[
+"achtzehnhundertachtundachtzig.",
+5.03,
+6.525
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Fünf",
+6.805,
+7.029
+],
+[
+"Frauen",
+7.104,
+7.328
+],
+[
+"sterben.",
+7.403,
+7.964
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Immer",
+8.124,
+8.348
+],
+[
+"nachts.",
+8.423,
+8.984
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Die",
+9.183,
+9.194
+],
+[
+"Polizei",
+9.268,
+9.642
+],
+[
+"befragt",
+9.717,
+10.016
+],
+[
+"über",
+10.128,
+10.24
+],
+[
+"zweitausend",
+10.315,
+10.913
+],
+[
+"Menschen.",
+10.988,
+11.624
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Nichts.",
+11.904,
+12.502
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Dann",
+12.723,
+12.883
+],
+[
+"kommt",
+13.033,
+13.182
+],
+[
+"dieser",
+13.257,
+13.444
+],
+[
+"Brief.",
+13.481,
+14.042
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"In",
+14.182,
+14.332
+],
+[
+"roter",
+14.406,
+14.705
+],
+[
+"Tinte.",
+14.78,
+15.304
+]
+]
+},
+{
+"wer": "R",
+"worte": [
+[
+"Lieber",
+15.557,
+15.797
+],
+[
+"Boss.",
+15.877,
+16.557
+]
+]
+},
+{
+"wer": "R",
+"worte": [
+[
+"Ständig",
+16.808,
+17.288
+],
+[
+"höre",
+17.368,
+17.608
+],
+[
+"ich,",
+17.688,
+17.888
+],
+[
+"die",
+17.928,
+18.008
+],
+[
+"Polizei",
+18.088,
+18.568
+],
+[
+"hätte",
+18.608,
+18.808
+],
+[
+"mich",
+18.861,
+18.968
+],
+[
+"geschnappt.",
+19.088,
+19.768
+]
+]
+},
+{
+"wer": "R",
+"worte": [
+[
+"Ich",
+20.648,
+20.728
+],
+[
+"habe",
+20.808,
+20.968
+],
+[
+"gelacht.",
+21.048,
+21.808
+]
+]
+},
+{
+"wer": "R",
+"worte": [
+[
+"Jack",
+22.017,
+22.337
+],
+[
+"the",
+22.657,
+22.737
+],
+[
+"Ripper.",
+22.897,
+23.657
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Ganz",
+23.892,
+24.126
+],
+[
+"London",
+24.201,
+24.5
+],
+[
+"hat",
+24.575,
+24.65
+],
+[
+"Angst.",
+24.724,
+25.273
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Und",
+25.373,
+25.398
+],
+[
+"die",
+25.473,
+25.548
+],
+[
+"Zeitungen",
+25.623,
+26.071
+],
+[
+"verkaufen",
+26.146,
+26.52
+],
+[
+"sich",
+26.569,
+26.669
+],
+[
+"wie",
+26.744,
+26.819
+],
+[
+"verrückt.",
+26.894,
+27.604
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Doch",
+27.808,
+27.827
+],
+[
+"die",
+27.902,
+27.977
+],
+[
+"Polizei",
+28.051,
+28.425
+],
+[
+"glaubt:",
+28.463,
+29.073
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Den",
+29.193,
+29.242
+],
+[
+"Brief",
+29.317,
+29.541
+],
+[
+"schrieb",
+29.579,
+29.766
+],
+[
+"gar",
+29.84,
+29.915
+],
+[
+"nicht",
+29.99,
+30.065
+],
+[
+"der",
+30.14,
+30.214
+],
+[
+"Mörder.",
+30.289,
+30.999
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Sondern",
+31.183,
+31.42
+],
+[
+"ein",
+31.495,
+31.569
+],
+[
+"Reporter.",
+32.055,
+32.56
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Sogar",
+32.72,
+32.807
+],
+[
+"sein",
+32.844,
+32.994
+],
+[
+"Name",
+33.069,
+33.293
+],
+[
+"ist",
+33.368,
+33.442
+],
+[
+"wohl",
+33.517,
+33.592
+],
+[
+"nur",
+33.667,
+33.741
+],
+[
+"eine",
+33.791,
+33.891
+],
+[
+"Schlagzeile.",
+33.966,
+34.975
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Und",
+35.183,
+35.205
+],
+[
+"der",
+35.28,
+35.354
+],
+[
+"echte",
+35.429,
+35.653
+],
+[
+"Täter?",
+35.691,
+36.364
+]
+]
+},
+{
+"wer": "N",
+"worte": [
+[
+"Wurde",
+36.504,
+36.665
+],
+[
+"nie",
+36.74,
+36.815
+],
+[
+"gefasst.",
+36.89,
+37.563
+]
+]
+},
+{
+"wer": "R",
+"worte": [
+[
+"Fangt",
+37.763,
+38.014
+],
+[
+"mich",
+38.094,
+38.334
+]
+]
+},
+{
+"wer": "R",
+"worte": [
+[
+"wenn",
+38.494,
+38.574
+],
+[
+"ihr",
+38.654,
+38.814
+],
+[
+"könnt.",
+38.854,
+39.454
+]
+]
+}
+],
+"dauer": 39.875
+}

@@ -62,6 +62,11 @@ class Polizist:
         s.e, s.T, s.v = e, T, v; s.obj = s.D.obj + [s.ho] + T
     def bild(s, i):
         i = int(round(i)); s.D.bild(i); starr_setzen(s.D); M = s.D.mi; s.ho.data.vertices.foreach_set('co', B(s.k.beuge(M, s.hose.p, s.hose.W)).astype(np.float32).ravel()); s.ho.data.update(); m, d, v = griffstelle(s.k, M); m, d, v = [B(np.array([q]))[0] for q in (m, d, v)]; Y = -v; X = np.cross(Y, d); s.e.matrix_world = Matrix([[*(X[j], Y[j], d[j]), m[j]] for j in range(3)] + [[0, 0, 0, 1]]); s.linse = m + v * (s.v + .75) - d * .05; s.nach = v; return M
+def breiter(sch, f, dy=0.):       # die Wand wird schräg gesehen: Schattenfigur entlang der Wand strecken, damit der Zylinder erkennbar bleibt
+    L = []
+    for o in sch.obj: V = np.empty(len(o.data.vertices) * 3, np.float32); o.data.vertices.foreach_get('co', V); L.append((o, V.reshape(-1, 3)))
+    y = np.concatenate([V[:, 1] for _, V in L]); c = (y.min() + y.max()) / 2
+    for o, V in L: V[:, 1] = c + (V[:, 1] - c) * f + dy; o.data.vertices.foreach_set('co', V.ravel()); o.data.update()
 def wache(b, p):
     s = bereit(b, p, bel=1.0); gassenort(); [setattr(o, 'hide_render', True) for o in bpy.data.objects if o.type == 'CURVE' and max(q.co[2] for q in o.data.splines[0].points) > 40]; w, l = laterne((-9.4, 22, 0), 18.5); w.default_value = 60; l.energy = 14000; po = Polizist(); P, HB = ripper_bahn(); sch = SchattenHut(P, HB); k = kamera((0, -30, 9), (0, 0, 9), 40, 3.2)
     mond = licht((3, 26, 44), (0, -8, 9), 9000, (.42, .60, 1), 4); kante = licht((-8.5, 0, 20), (0, -14, 11), 1500, (.45, .62, 1), 3); vorn = licht((-11, -31, 19), (0, -12, 11), 3400, (1, .84, .66), 4); wand = spot((-23, -2.0, 9.0), (WR, -5.5, 15.5), 150000, (1, .60, .32), 46, .16, .9); strahl = spot((0, 0, 0), (0, -1, 0), 60000, (1, .84, .55), 26, .10, .55)
@@ -69,7 +74,7 @@ def wache(b, p):
     for co_ in c0.collection_objects: co_.light_linking.link_state = 'EXCLUDE'
     ne = [nebel((x, y, z), (g, h), c, 0, sk, name=f'w{i}') for i, (x, y, z, g, h, c, sk) in enumerate(NEBEL_[:3])]; ke, kv_, ko = nebel((0, 0, 0), (7, 22), (1, .84, .55), .12, .2, rand=.5, name='kegel', form='strahl')
     def f(t):
-        i = t * FPS; po.bild(i); z = po.D.mi[po.k.nr['root']][2, 3]; j = float(kv(t, (.9, 2.35), (3.45, 4.15))); sch.bild(j * FPS, (0, 0, 4.0), 1.30, 78); strahl.location = tuple(po.linse); ziel_auf(strahl, tuple(po.linse + po.nach * 10)); ge = po.linse + po.nach * 11; ko.location = tuple(ge); a = math.atan2(po.nach[0], -po.nach[1]); ko.hide_render = True
+        i = t * FPS; po.bild(i); z = po.D.mi[po.k.nr['root']][2, 3]; j = float(kv(t, (.9, 2.35), (3.45, 4.15))); sch.bild(j * FPS, (0, 0, 4.0), .97, 78); breiter(sch, 1.9, -1.); strahl.location = tuple(po.linse); ziel_auf(strahl, tuple(po.linse + po.nach * 10)); ge = po.linse + po.nach * 11; ko.location = tuple(ge); a = math.atan2(po.nach[0], -po.nach[1]); ko.hide_render = True
         wand.data.energy = 150000 * float(kv(t, (.55, 0), (1.25, 1)))
         for (st_, ve, o), g_, a_ in zip(ne, (1.25, .75, .42), (1.2, -1.5, 1.8)): st_.default_value = g_; ve[0].default_value = 3 + a_ * t * .5
         zf = -float(po.D.mi[po.k.nr['head']] [2, 3]); u = t / 3.65; hy = float(B(po.k.starr(po.D.mi, 'head', po.k.kopf('head'))[None] if False else np.array([po.k.starr(po.D.mi, 'head', po.k.kopf('head'))]))[0][1]); kam(k, np.array([-6.0 + 1.6 * u, hy - 18.2 + 1.6 * u, 8.6 + .8 * u]) + wackel(t, .05), (2.7 - .5 * u, hy + 3, 13.4 - .2 * u), 26, hoch=.05)

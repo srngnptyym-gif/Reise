@@ -31,6 +31,7 @@ Nicht gewünscht: Dinge als Köpfe, glühende Schädel, Zeichentrick, sichtbare 
 | `werkzeug/` | `einrichten_3d.sh`, `umgebung.sh`, `stoffe.sh`, `helfer.sh`, `flimmer.py`, `paar.py`, `beispiel.py`, Schrift |
 | `../filme/027_radium/echt/szenen.py`, `szenen2.py` | fertige Figuren und Orte zum Übernehmen: `Rolle` (Frau 1917), `chef`, `glocke`, `tod`, `Pinsel`, `geldstoff`, Werkstatt, Straße, Büro, Gericht, Labor, Friedhof |
 | `../filme/027_radium/echt/rollen.py` | Bewegungen zum Übernehmen: stehen und staunen, malen, reden, lachen, gehen, Hammer schlagen, Geld schieben, Messgerät halten; `anzug` |
+| `../filme/014_ripper/echt/wer.py`, `szene.py` | Mann im Gehrock mit Zylinder und Halstuch, Gang mit festen Fußplätzen, Hut ziehen und Verbeugung, Backsteingasse im Nebel, **Schatten mit eigenem Willen** (`Schatten`, `h_schatten`, Klauenfinger) |
 | `../filme/027_radium/echt/film.js`, `fertig.js`, `film.json` | Schein, Randabdunkelung, Untertitel, Schnitt |
 
 Maße in **Dezimetern**. Figur-Achsen: x = links der Person, y hoch, z vorn. Blender: `(x, -z, y)`. 24 Bilder je Sekunde.
@@ -92,3 +93,12 @@ Maße in **Dezimetern**. Figur-Achsen: x = links der Person, y hoch, z vorn. Ble
 | Film flackerte | Licht nicht auf den Schnitt legen, `fern()`, eigener Startwert je Bild (`cycles.seed = i + 1`), `beruhigen.py`, wenig Korn |
 | Monokel steckte in der Braue, Krawattenknoten wanderte mit dem Kiefer | Lage aus der Form rechnen, Kleidungsteile an den Stoff heften statt an Knochen |
 | Absturz beim Kantenrunden (`to_mesh`, `WEIGHTED_NORMAL`) | `new_from_object`, große Flächen flach schalten |
+
+## Was die Probe Jack the Ripper gelehrt hat (29.12.2026)
+- **Griff an dünnen Dingen:** Handgelenk, Finger und Daumen zusammen suchen lassen (`014_ripper/echt/griff_hut.py`), nicht die Hand vorgeben und dann die Finger schließen. Bewertet werden Abstand, Lage der Kuppen und der Knick im Handgelenk (unter 22 Grad).
+- **Vorschau ohne Stoff zuerst:** `vorschau.py` zeigt die ganze Bewegung in 4 Sekunden von vorn und der Seite und misst jede Berührung. Erst wenn das stimmt, den Stoff rechnen.
+- **Lange Mäntel und Röcke:** `simuliere(..., reibung=1.5)`, `luft=.15`, `biege=.9`, Schoß nach unten weiter schneiden. Mit den alten Werten kletterte der Saum beim Gehen hoch wie eine Pumphose.
+- **Säume gerade ziehen** mit `saum()`; Revers und Kragen bekommen ein eigenes Glätten (steifer als der Mantel).
+- **Hals und Schultern** sind immer Schatten, nur Hände haben Hautfarbe. Sonst blitzt am Kragen Haut durch.
+- **Licht für den Wandschatten** weit weg stellen (24 dm), dann bleibt der Schatten klar und passt ins Bild. Erst den Umriss allein ansehen (`szene.py … umriss:Sek`).
+- **Nahaufnahme:** Gesicht über die Untertitel legen (`hoch=.16`).

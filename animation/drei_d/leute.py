@@ -120,7 +120,7 @@ def pc2(datei, folge):
     with open(datei, 'wb') as d: d.write(struct.pack('<12siiffi', b'POINTCACHE2\0', 1, f.shape[1], 0., 1., f.shape[0])); d.write(f.tobytes())
 def tischkasten(kante, unten, oben, breit=12., tief=8.):       # Tischplatte als Hindernis für den Stoff: simuliere(..., hindernis=[tischkasten(...)]); kante = Vorderkante z, liegt vor dem Bauch
     b = breit; h = kante + tief; return [(-b, unten, kante), (b, unten, kante), (b, unten, h), (-b, unten, h), (-b, oben, kante), (b, oben, kante), (b, oben, h), (-b, oben, h)], [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)]
-def simuliere(k, kleider, posen, tmp, vor=36, ruhe=14, hindernis=None, sprich=False):
+def simuliere(k, kleider, posen, tmp, vor=36, ruhe=14, hindernis=None, sprich=False, reibung=8.):       # reibung: wie sehr der Stoff am Körper haftet; lange Mäntel und Röcke beim Gehen 1 bis 2, sonst klettern sie an den Beinen hoch
     """posen: Haltungen je Bild. Erst geht die Figur in vor Bildern von der Ruhehaltung in die erste, dann ruhe Bilder still, dann läuft die Handlung. Gibt je Kleid (Bilder, Punkte, 3) in Dezimetern, MakeHuman-Achsen."""
     M = np.stack([k.pose(P) for P in posen]); M0 = k.pose({'wurzel': posen[0].get('wurzel', (0, 0, 0, 0))}); vl = []
     P0 = posen[0]; w0 = P0.get('wurzel', (0, 0, 0, 0))
@@ -128,7 +128,7 @@ def simuliere(k, kleider, posen, tmp, vor=36, ruhe=14, hindernis=None, sprich=Fa
     alle = np.concatenate([np.stack(vl), np.repeat(M[:1], ruhe, 0), M]); n = len(alle); os.makedirs(tmp, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; s.gravity = (0, 0, -9.81); s.render.fps = FPS; s.frame_start, s.frame_end = 1, n
     def cache(o, folge, name): pc2(f'{tmp}/{name}.pc2', folge); c = o.modifiers.new('mc', 'MESH_CACHE'); c.cache_format = 'PC2'; c.filepath = f'{tmp}/{name}.pc2'; c.frame_start = 1; c.play_mode = 'SCENE'; return c
-    fb = [[a for a, _ in q] for q in k.f['body']]; vb = k.v[:k.nk]; Wb = k.W[:k.nk]; ko = netz('koerper', B(vb) * .1, fb); cache(ko, [B(k.beuge(m, vb, Wb)) * .1 for m in alle], 'koerper'); c = ko.modifiers.new('k', 'COLLISION'); ko.collision.thickness_outer = .004; ko.collision.thickness_inner = .06; ko.collision.cloth_friction = 8
+    fb = [[a for a, _ in q] for q in k.f['body']]; vb = k.v[:k.nk]; Wb = k.W[:k.nk]; ko = netz('koerper', B(vb) * .1, fb); cache(ko, [B(k.beuge(m, vb, Wb)) * .1 for m in alle], 'koerper'); c = ko.modifiers.new('k', 'COLLISION'); ko.collision.thickness_outer = .004; ko.collision.thickness_inner = .06; ko.collision.cloth_friction = reibung
     for (hv, hf) in (hindernis or []): o = netz('hindernis', B(np.asarray(hv)) * .1, hf); o.modifiers.new('k', 'COLLISION'); o.collision.thickness_outer = .004
     O = []
     for t in kleider:

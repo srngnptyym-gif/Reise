@@ -33,4 +33,10 @@ a = S['rein']; [rein(q, sum(h * np.sin(2 * np.pi * f * K(1.6)[1]) * np.exp(-K(1.
 a = S['grab']; glocke(a + .05, 98, .090, .45); glocke(a + 1.15, 98, .060, .45); raunen(a, 1.6, .025)
 a = S['kinder']; [plump(a + t + .02, .16, f) for t, f in ((.10, 150),)]; [(wusch(W('kinder', w) + d - .10, .22, .09, (500, 3000)), plump(W('kinder', w) + d, .20, f)) for w, d, f in (('werden', 0, 135), ('was', .05, 160), ('wollten', .08, 180))]; [pieps(a + t, .012, 2300, .2, p) for t, p in ((.5, -.4), (1.4, .5))]
 a = S['nie']; q = W('nie', 'nie') + .06; wusch(a + .15, .9, .04, raum='z'); stoff(q, .22, .13, 'z', 500, 3500); bumm(q, .46, 42, 1.2, 'z'); klinge(q + .10, .045, .95, 1.5, 'z')
+# ---- Schilder, Zettel, Stempel (Zeiten wie in auflagen.js)
+def plopp(a, g, f=520): n, k = K(.10); rein(a, np.sin(2 * np.pi * np.cumsum(f * (1 + 1.1 * k / .10)) / SR) * np.exp(-k * 42) * np.minimum(1, k * 1500), g, .5, 'z')
+def stempel_(a, g): plump(a + .07, g, 82); rein(a + .07, f_(rausch(K(.07)[0]), 700, 4200) * np.exp(-K(.07)[1] * 70), g * .5, .6, 'z')
+[plopp(x, .050, f) for x, f in ((S['arzt'] + .12, 520), (W('arzt', 'abgeschlagen'), 380), (3.22, 560), (W('henker', 'Henker'), 480), (S['weg'] + .45, 560), (W('kunden', 'Kunden'), 620), (W('brief', 'siebzig'), 520), (W('wartet', 'wartet'), 420), (S['haus'] + .30, 560), (W('antwort', 'Antwort') + .12, 640), (W('grab', 'prächtig'), 480), (S['kinder'] + .10, 560), (W('kinder', 'werden'), 620), (W('kinder', 'was') + .05, 680), (W('kinder', 'wollten') + .08, 760))]
+kreide(W('arzt', 'früher'), .13, .13); stempel_(W('schande', 'ihm'), .42); stempel_(W('schande', 'Kindern'), .42); papier(S['kaiser'], .2, .08, -.4); kreide(W('kaiser', 'Ehre') + .10, .08, .12); kreide(W('kaiser', 'Ehre') + .20, .10, .13)
+[rein(S['schlange'] + .10 + 1.35 * (i / 26) ** 1.4, np.sin(2 * np.pi * (900 + 26 * i) * K(.03)[1]) * np.exp(-K(.03)[1] * 170), .030, .3, 'z') for i in range(1, 27)]; [wusch(W('rein', x) + d, .5, .12) for x, d in (('Ihm', .10), ('Kindern', 0))]
 exec(compile(ENDE, 'ton_ende', 'exec'))

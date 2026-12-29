@@ -28,7 +28,7 @@ GLAS = ((.30, .03, .02), (.02, .20, .13), (.42, .20, .02), (.03, .09, .30), (.16
 def arzt(b, p):
     B_, k = zimmer(b, p); D = DA['arzt']; [stuhl(x, .9, w) for x, w in ((-3.4, -30), (3.4, 30))]; ks, li, fw = kerze(0, -4.6, T_OBEN, hoch=2.4); [flasche(x, y, T_OBEN, c, r, h) for x, y, c, r, h in ((-5.9, -4.6, GLAS[1], .6, 2.6), (-4.6, -5.6, GLAS[2], .5, 1.9), (-1.9, -5.9, GLAS[0], .55, 2.2), (-6.9, -6.2, GLAS[3], .5, 1.7))]
     f = Puppe('franz', lambda t: sitzend2(t, -3.4, 34, (3, 14, 0)), D); f.roete(2.); q = Puppe('krank', lambda t: sitzend2(t, 3.4, -34, (3 - 12 * z_(t, 1.35, 1.8), -14 + 8 * z_(t, 1.35, 1.8), 0), 1.3), D); bi = Binde(q); w = wort('arzt', 'früher')
-    def g(t): f.zeit(t); q.zeit(t); bi.setze(); ks(2.4, t); li.data.energy = 420 * FL(t); u = float(weich((t - w + .05) / .85)); v = t / D; kam(k, mische((-.6, -20.0, 13.0), (0, -27.5, 14.6), u) + np.array([0, 1.2 * v, 0]) + wackel(t, .03), mische((-.2, -1.5, 11.9), (1.2, 0, 16.4), u), 36, float(20 + 6 * u), hoch=.06)
+    def g(t): f.zeit(t); q.zeit(t); bi.setze(); ks(2.4, t); li.data.energy = 420 * FL(t); u = float(weich((t - w + .05) / .85)); v = t / D; kam(k, mische((-.6, -20.0, 13.0), (0, -27.5, 14.6), u) + np.array([0, 1.2 * v, 0]) + wackel(t, .03), mische((-.2, -1.5, 11.9), (1.2, 0, 16.4), u), 36, float(20 + 6 * u), hoch=.06 + .10 * u)
     return g
 @szene_
 def hand(b, p):       # die rote Hand gießt Tropfen für Tropfen ein

@@ -5,6 +5,7 @@
 - Stoff glatt: kein feines Gewebe, keine kleinen Flecken, kein Fell. Haare als glatte Form statt einzelner Strähnen, am einfachsten eine Kopfbedeckung. Feine Fasern flackern und kosten Rechenzeit.
 - Hände einfach: hängen lassen oder eine klare Geste, nichts falten. Kleidung nur dort rechnen, wo man die Bewegung sieht.
 - Der Aufwand geht in Orte, Gegenstände, Schnitt, Verständlichkeit und Spannung. Schwarzer Humor gehört in jeden Film, nie über Opfer und nie albern.
+- Tempo: „Es soll mehr passieren ohne dass irgendwas buggt.“ Je Satz ein Ereignis, Bildwechsel etwa alle 1,6 bis 2 Sekunden. Schilder, Zettel mit Haken, Stempel und Zähler liegen flach über dem gerechneten Bild und kosten fast nichts: Bausteine in `filme/029_henker/teil2/` (`auflagen.js`, `spuren.py`).
 
 Gespeichert am 28.12.2026 auf Wunsch des Nutzers („speichere den Look, bzw. die Physik und so von den Körpern und wie die aussehen, wie die sich bewegen und die Texturen und alles andere … dass du den nächsten Film in dieser Art gestalten kannst“). Vorbild: **`look/look.jpg`** ansehen, bevor etwas gebaut wird. Erster Film damit: `../filme/027_radium/echt/`.
 

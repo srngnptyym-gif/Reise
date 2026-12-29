@@ -19,3 +19,16 @@ Der Nutzer wollte statt der leeren Bühne richtig gebaute, helle, bunte Orte (Vo
 - Untertitel, die auf dem Wichtigsten im Bild lägen, werden in `worte.py` (`HOCH`) verschoben.
 
 **Vorgabe des Nutzers für Teil 2 und 3 (29.12.2026):** Der Look gefällt. Aufwand sparen, wo es geht: keine gefalteten Hände, wenig und einfache Gesten. Also vorhandene Orte und Figuren wieder nutzen, Kleidung nur dort rechnen, wo man sie sich bewegen sieht, Hände hängen lassen oder einfach halten, Spannung über Kamera, Schnitt und Gegenstände.
+
+## Teil 2 (fertig 29.12.2026, Ordner `teil2/`)
+
+35,3 Sekunden, 17 Szenen, Stimme 426 Credits (ein Take). Schlichter Look: glatte Kleidung ohne Stoffrechnung, Haare als Form, Hände hängen. Wochennutzung von 27 auf 30 %, darin steckt auch der gleichzeitig laufende Chat für Teil 3.
+
+**Wunsch des Nutzers (29.12.2026):** „Ja versuche es ein wenig schneller zu machen. Also so wie du gesagt hast. Es soll mehr passieren ohne dass irgendwas buggt.“ Umgesetzt mit flachen Auflagen über dem gerechneten Bild:
+- `auflagen.js`: Etikett, Namensschild mit Strich, Zettel mit Haken, Stempel, Zähler, kurzer Ruck auf ein Wort (`RUECKE`), Wackeln (`STOESSE`), engerer Ausschnitt, wo eine Kulisse im Bild aufhört (`RAND`).
+- `spuren.py` → `spuren.js`: Bildpunkte von Stellen im Raum je Bild, damit Schilder an Figuren mit der Kamera mitwandern (rechnet keine Bilder).
+- `glatte_fahrt.py`: schließt die Stufen in einer schnellen Fahrt.
+
+**Neu bauen:** `ton/plan.py`, `szenen2.py <Ordner> 720 1 <Szene>:alle` (vier Rechner mit `KERNE=1`, rund 45 Minuten), `beruhigen.py` je Szene (huete stattdessen `glatte_fahrt.py`, geld unverändert kopieren), `worte.py`, `film_bauen.sh <Ordner> .`, `../titelbild.py <Bild aus tisch> 2 330`.
+
+**Vor dem Rechnen prüfen:** Ränder aller Kulissen im ersten und letzten Bild (Hügel und Wand hörten im Bild auf), Kragenspitzen hinter Gegenständen vor der Brust (Buch 0.42 weiter vor).

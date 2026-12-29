@@ -54,7 +54,7 @@ def geld(b, p):
 @szene_
 def bank(b, p):
     B_ = buehne(b, p, 'brot', 1.0, haupt=(-9, -20, 24), auf=(0, -3, 9), watt=80000, kwatt=9000, kante=FEUER, fuell=800, amb=.75); tischplatte(48.); D = DA['bank']; w = wort('bank', 'sitzen') + .10; k = B_['k']; G = [(-3.9, 'gast', -1), (3.9, 'gast2', 1), (-7.8, 'gast3', -1), (7.8, 'gast4', 1)]; F = []
-    weg = lambda i, t: float(weich((t - w - .05 * i) / .55)) * (9.5 if i < 2 else 8.)
+    weg = lambda i, t: float(weich((t - w - (.02 * i if i < 2 else -.05 + .02 * (i - 2))) / .55)) * 9.5       # die Äußeren rücken zuerst, so schiebt sich niemand ineinander
     for i, (x, a, v) in enumerate(G):
         def h(t, i=i, x=x, v=v): q = weg(i, t); d = (weg(i, t + .06) - weg(i, t - .06)); return sitzend2(t, x + v * q, -v * 10, (4 - 3 * z_(t, .05, .3), -v * 40 * z_(t, .02 + .04 * i, .28 + .04 * i), v * 2.5 * d), i * .7)
         c = becher(0, 0, 0, ((.30, .14, .05), (.05, .17, .20), (.38, .24, .06), (.10, .20, .08))[i]); F.append((Puppe(a, h, D), c, x, v, i))

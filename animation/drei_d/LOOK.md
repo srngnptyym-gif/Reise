@@ -118,3 +118,15 @@ Maße in **Dezimetern**. Figur-Achsen: x = links der Person, y hoch, z vorn. Ble
 - **Zwischenbilder:** nur für fast stehende Einstellungen (`halb0`, dann `zwischen.py`). An echten Bildern geprüft: bei gehenden Figuren und fallenden Dingen entstehen doppelte Laternen und zerrissene Säume, dort jedes Bild rechnen. `zwischen.py` warnt bei nassem Pflaster zu oft; dort vergrößert ansehen, meist sind die Zwischenbilder gut.
 - **Ton:** feste Verstärkung statt `loudnorm`, sonst werden Pausen so laut wie die Stimme.
 - **Bildausschnitt:** Schrift im Bild (Brief, Unterschrift) über y 800 legen, Untertitel liegen bei 1050 bis 1300.
+
+## Was der Pestdoktor gelehrt hat (29.12.2026)
+Wunsch des Nutzers: Figuren und Orte schlichter halten, nur die wichtigen Dinge ganz genau, dafür mehr Mühe in Schnitt und Spannung.
+- **Maske statt Gesicht:** Haube (`haubenform`, Strahlen auf den Kopf, geglättet), Schnabel (`schnabelform`) und Hut sind starre Teile am Kopfknochen. Das kann nicht zerknittern und braucht keine Mimik; der schiefe Kopf wie bei einem Vogel reicht als Ausdruck.
+- **Schulterkragen nicht an den Stoff kleben,** er zerknittert beim Drehen. Besser Ringe um den Hals mit weich verteilten Körpergewichten, die danach über den Mantel gehoben werden (`Doktor.gugel`).
+- **Stock führt die Hand:** erst Lage des Stocks festlegen, daraus die Hand (`arm_am_stock`). Beim Gehen steht die Spitze fest auf dem Boden (`stockspitze`). Gemessen: Hand liegt überall 2,6 mm vor dem Holz.
+- **Bettdecke als Höhenfläche** (`decke.py`) statt Stoffrechnung: Falten aus Wellen, Delle unter der Stockspitze, nichts kann durchstecken.
+- **Tiere aus Abstandsfeldern** (`tiere.py`): Ratte mit Fell, Floh mit Panzerringen; beide lassen sich in jedem Film wieder benutzen. Flächen müssen nach außen zeigen (`aussen`), sonst wächst das Fell nach innen.
+- **Eine Bewegung, mehrere Einstellungen:** `geht` liefert den Auftritt, die Stiefel neben der Ratte, den schwingenden Mantel und den Abgang. So gibt es 16 Einstellungen aus vier Stoffrechnungen.
+- **Aufschneiden:** `aufschneiden()` macht ein Material auf der Kameraseite durchsichtig, der Rand glimmt. Gut, um Verstecktes zu zeigen.
+- **Wichtiges über die Untertitel legen:** Sitzt das Tier am Boden, das ganze Bild mit `hoch=.2` nach oben schieben.
+- **Todesschatten an schräger Wand:** eigenes Licht, in dem nur die Todesfigur steht, 1,65-mal breiter, 13 dm vor der Hauptfigur.

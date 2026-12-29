@@ -18,6 +18,14 @@ Der TikTok-Kanal heißt **Schattenfakten**. Seit dem 22.12.2026 ist der ganze Ka
 - Sein Beispiel für Videos, die gerade gut laufen (23.12.2026): gezeichnete Figuren, eine wahre Geschichte, 85 Sekunden, rund alle zwei Sekunden ein neues Bild, zwei kurze Untertitelzeilen mit farbigen Schlüsselwörtern. Das bestätigt den Stil hier; Figuren, Bilder und Text von dort nicht nachmachen.
 - Die Fassung **mit eigener Musik** ist die Hauptfassung. Die Fassung **ohne Musik** kommt weiter mit, falls er in TikTok „Matryoshka“ darüberlegt; Sounds aus der TikTok-Bibliothek enden dort nach 60 Sekunden. Keine Fassung mit Musik erst ab der Minute, das hat er für die täglichen Filme abgelehnt.
 
+### Mehrteiler: Teile gehen nahtlos ineinander über (Nutzer, 29.12.2026, nach „Der Henker von Nürnberg“)
+„Die Übergänge von den Teilen müssen schon flüssig sein. Also da wo der erste Teil endet sollte der zweite beginnen. Trotzdem mit einem Cliffhanger.“
+- Teil 2 beginnt genau in dem Moment, in dem Teil 1 aufhört: gleicher Ort, gleiches Bild, gleiche Lage der Figuren, die Handlung läuft weiter. Kein Neuanfang mit anderem Ort oder Zeitsprung.
+- Jeder Teil außer dem letzten bricht mitten in einer spannenden Lage ab. Der nächste Teil löst sie auf, aber nicht im ersten Satz.
+- Trotzdem muss jeder Teil allein verständlich sein: Wer er ist und worum es geht, fällt nebenbei in den ersten Sekunden, ohne „Im letzten Teil“.
+- Darum alle Drehbücher eines Mehrteilers **zusammen** schreiben, bevor Teil 1 gebaut wird. Das letzte Bild eines Teils ist zugleich das erste des nächsten: einmal bauen, zweimal nutzen.
+- So war es beim Henker nicht: Teil 1 endet beim Tagebuch, Teil 2 beginnt am Esstisch; Teil 2 endet am Tor, Teil 3 beginnt beim Arzt.
+
 ## Credits
 - Die Sprachaufnahme ist bis **700 Credits pro Film** dauerhaft freigegeben, **eine** Aufnahme pro Film. Vorher `estimate_only`.
 - Teurer, zweite Aufnahme oder irgendetwas anderes Kostenpflichtiges: erst den Preis nennen und auf das Ja des Nutzers warten.

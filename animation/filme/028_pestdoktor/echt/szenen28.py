@@ -41,6 +41,13 @@ def drehen_setzen(vorher, grad, ort):       # alles seit vorher drehen und versc
 def schleier(L, name='n'): return [nebel((x, y, z), (g, h), c, 0, sk, name=f'{name}{i}') for i, (x, y, z, g, h, c, sk) in enumerate(L)]
 def wehen(ne, t, st, v, vor=0.):
     for (s_, ve, o), g, a in zip(ne, st, v): s_.default_value = g; ve[0].default_value = vor + a * t * .5
+BO_ = {}
+def pfoten(x, y, dreh=0., gr=1.):       # Höhe, auf der die Ratte mit den Füßen auf den Steinen steht (Strahlen von oben auf das Pflaster)
+    if 'o' not in BO_: BO_['o'] = [o for o in bpy.data.objects if o.name.startswith('pflaster')]; BO_['bv'] = []; dg = bpy.context.evaluated_depsgraph_get(); [BO_['bv'].append(BVHTree.FromObject(o, dg)) for o in BO_['o']]
+    c, s_ = math.cos(math.radians(dreh)), math.sin(math.radians(dreh)); H = []
+    for a, b in ((-.24, -.6), (.24, -.6), (-.39, .35), (.39, .35), (0, 0)):
+        X, Y = x + (a * c - b * s_) * gr, y + (a * s_ + b * c) * gr; h = [q[0][2] for q in (bv.ray_cast(o.matrix_world.inverted() @ Vector((X, Y, 5)), Vector((0, 0, -1))) for o, bv in zip(BO_['o'], BO_['bv'])) if q[0] is not None]; H.append(max(h) if h else 0.)
+    return float(np.sort(H)[-2]) - .01
 def handlampe(p, w=2600., f=GELB, r=.35): return punkt(p, w, f, r)
 # ---- 1: Er klopft. Dann dreht er den Schnabel zu uns
 def klopf(b, p):
@@ -51,7 +58,7 @@ def klopf(b, p):
         d.bild(t * FPS); wehen(ne, t, (1.5, .55), (1.2, -1.5)); q = d.kopf()
         ru = sum(math.exp(-(t - a) * 16) * math.sin((t - a) * 60) * (t >= a) for a in KLOPF) * .05
         if t < 29.5 / FPS: kam(k, np.array([11.4 - .9 * t, -1.0 + ru, 14.5 + ru]) + wackel(t, .035), np.array([0, -2.35, 14.4]), 40 + 2.5 * t, hoch=.05)
-        else: u = t - 30 / FPS; kam(k, np.array([8.6 - .55 * u, -3.3 + .25 * u, 15.0]) + wackel(t, .03), q + [.25, -.45, -.25], 46 + 5 * u, hoch=.10)
+        else: u = t - 30 / FPS; kam(k, np.array([8.6 - .55 * u, -3.3 + .25 * u, 15.0]) + wackel(t, .03), q + [.25, .30, -.30], 40 + 4 * u, hoch=.09)
     return f
 # ---- 2: Rom bei Nacht. Rauch über den Dächern, die Fenster verlöschen
 def kuppel(p, r, m, m2, li):       # große Kuppel wie auf dem Petersdom: Trommel mit Säulen, Rippen, Laterne
@@ -70,7 +77,7 @@ def rom(b, p):
             for i in range(int(r.integers(2, 5))):
                 if r.random() < .75: w, l = licht_stoff(f'fe{len(Z)}', (1, .36, .07), 0.); fx, fz = c[0] + (i - 1.5) * bx * .22, h - r.uniform(3.5, 9.5); netz('fenster', [(fx - .85, c[1] - by / 2 - .1, fz - 1.3), (fx + .85, c[1] - by / 2 - .1, fz - 1.3), (fx + .85, c[1] - by / 2 - .1, fz + 1.3), (fx - .85, c[1] - by / 2 - .1, fz + 1.3)], [(0, 1, 2, 3)], w, False); Z.append((l, r.uniform(1.9, 3.35), 1.25 + j * .25))
             x += bx + r.uniform(-1, 3)
-    mond = licht((-160, 520, 300), (0, 200, 0), 2.2e7, (.45, .62, .95), 60); vorn = licht((90, -60, 120), (0, 120, 0), 900000, (.40, .52, .75), 60); glut = licht((40, 300, -5), (14, 420, 60), 800000, GIFT, 60); mo, _ = licht_stoff('mond', (.80, .88, 1.), 2.6); netz('mond', [(-128 + 44 * math.cos(a), 900, 300 + 44 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 48, False)], [list(range(48))], mo, False); k = kamera((0, -30, 30), (0, 200, 30), 30)
+    mond = licht((-160, 520, 300), (0, 200, 0), 2.2e7, (.45, .62, .95), 60); vorn = licht((90, -60, 120), (0, 120, 0), 900000, (.40, .52, .75), 60); glut = licht((40, 300, -5), (14, 420, 60), 260000, GIFT, 60); mo, _ = licht_stoff('mond', (.72, .82, 1.), 1.15); netz('mond', [(-128 + 44 * math.cos(a), 900, 300 + 44 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 48, False)], [list(range(48))], mo, False); k = kamera((0, -30, 30), (0, 200, 30), 30)
     ne = schleier([(0, 760, 130, 1500, 620, (.18, .30, .46), .0050), (0, 350, 34, 760, 150, (.30, .46, .30), .010), (0, 195, 14, 420, 70, (.26, .40, .26), .020), (0, 96, 1, 240, 40, (.24, .38, .24), .035)], 'r'); ra = schleier([(-46, 262, 74, 44, 190, (.42, .48, .40), .020), (58, 210, 66, 36, 170, (.40, .46, .40), .024), (-8, 330, 90, 50, 210, (.40, .46, .42), .016)], 'rauch')
     def f(t):
         for l, a, st_ in Z: l.default_value = st_ * (1 - weich((t - a) / .28)) + .002
@@ -84,7 +91,7 @@ def doktor(b, p):
     hint = licht((-1, 32, 30), (0, -4, 8), 26000, MOND, 5); la = handlampe((-7.6, 10, 17.5), 9000, GELB); vorn = licht((9, -36, 20), (0, -14, 11), 5200, (1, .80, .58), 5); fl = licht((-9, -26, 4), (0, -14, 9), 900, GIFT, 5)
     ne = schleier([(0, 30, 17, 60, 46, (.46, .60, .66), .08), (0, 14, 10, 50, 30, (.46, .58, .46), .11), (0, 3, 6, 46, 18, (.42, .56, .50), .13)])
     def f(t):
-        d.bild((t + .55) * FPS); wehen(ne, t, (1.35, .75, .34), (1.2, -1.5, 1.8)); u = t / 2.62; w = z01(t, .75, 1.62); R.stelle(t, (6.2 - 14.6 * w, 1.5 - 1.5 * w, -.02), -84, 1. if 0 < w < 1 else 0.); zf = float(d.kopf()[1]); kam(k, np.array([-7.9 + .5 * u, -30.0 + .4 * u, 4.4 + .8 * u]) + wackel(t, .05), (.3, zf + 1.2, 10.6 + 1.0 * u), 31 + 3 * u, hoch=.04)
+        d.bild((t + .55) * FPS); wehen(ne, t, (1.35, .75, .34), (1.2, -1.5, 1.8)); u = t / 2.62; w = z01(t, .75, 1.62); R.stelle(t, (6.2 - 14.6 * w, 1.5 - 1.5 * w, .04), -84, 1. if 0 < w < 1 else 0.); zf = float(d.kopf()[1]); kam(k, np.array([-7.9 + .5 * u, -30.0 + .4 * u, 4.4 + .8 * u]) + wackel(t, .05), (.3, zf + 1.2, 10.6 + 1.0 * u), 31 + 3 * u, hoch=.04)
     return f
 # ---- 4: Der Schnabel wird aufgeschnitten: Kräuter. Dann zieht grüner Gestank vorbei
 def kraeuter(X, V, n=1700):       # Blätter, Lavendel, Nelken und Halme, dicht in den Schnabel gestopft
@@ -157,8 +164,8 @@ def ratte(b, p):
     kalt = licht((3, 14, 26), (-2, -8, 4), 9000, MOND, 4); warm = licht((9, -17, 7), (0, -9, 2), 1700, GELB, 2.5); wand = spot((19, -14.0, 1.5), (-WL, -7.4, 6.5), 90000, (1, .62, .34), 40, .10, .8); nur_in(wand, [T_], (kalt, warm)); ohne_licht(wand, d.obj + R.obj); bc = wand.light_linking.blocker_collection; [bc.objects.link(o) for o in R.obj + d.obj]; gr = licht((3, -5, 2.4), (1, -9, .6), 60, GIFT, 1.5)
     ne = schleier([(0, 0, 0, 50, 24, (.34, .50, .42), .11)]); ne[0][2].rotation_euler = (math.pi / 2, 0, math.pi / 2); ne[0][2].location = (-8.6, -8, 8)
     def f(t):
-        d.bild((t + .10) * FPS); [setattr(o, 'location', (-3.4, 0, 0)) for o in d.obj if o.parent is None]; d.e.location = d.e.location + Vector((-3.4, 0, 0)); wehen(ne, t, (.30,), (1.2,)); a = z01(t, .75, 1.25); g = z01(t, 1.95, 2.95); R.stelle(t, RO, 118 - 26 * a * 0, 0., (-10 * a + 2, -34 * (1 - a) + 26 * a, 4 * a)); L = np.array(wand.location); W_ = np.array([-WL, -6.2, .2]); u = .62; q = L + (W_ - L) * u; T_.location = tuple(q); hoe = (1.6 + 13.2 * g) * u; T_.scale = (hoe, 1, hoe); T_.rotation_euler = (0, 0, math.pi / 2 + .12); T_.hide_render = g <= .01; T_.location.z = .2 * u + 1.5 * (1 - u) - .15
-        zo = weich((t - 3.30) / .40) ** 2; kp = R.kopfort; kam(k, np.array([8.2 - .9 * t / 3.7, -10.4 + .4 * t / 3.7, 1.15]) * (1 - zo) + (RO + [3.0, -.3, 1.0]) * zo + wackel(t, .025), np.array([-3.0, -8.6 - .1 * t, 3.3 + .8 * g]) * (1 - zo) + (RO + [0, 0, .62]) * zo, 27 + 25 * zo, fokus=7. * (1 - zo) + 3.0 * zo, hoch=.06 * (1 - zo))
+        d.bild((t + .10) * FPS); [setattr(o, 'location', (-3.4, 0, 0)) for o in d.obj if o.parent is None]; d.e.location = d.e.location + Vector((-3.4, 0, 0)); wehen(ne, t, (.30,), (1.2,)); a = z01(t, .75, 1.25); g = z01(t, 1.95, 2.95); RO[2] = BO_.setdefault('z', None) if BO_.get('z') is not None else BO_.update(z=pfoten(RO[0], RO[1], 118)) or BO_['z']; R.stelle(t, RO, 118, 0., (-10 * a + 2, -34 * (1 - a) + 26 * a, 4 * a)); L = np.array(wand.location); W_ = np.array([-WL, -6.2, .2]); u = .62; q = L + (W_ - L) * u; T_.location = tuple(q); hoe = (1.6 + 10.6 * g) * u; T_.scale = (hoe, 1, hoe); T_.rotation_euler = (0, 0, math.pi / 2 + .12); T_.hide_render = g <= .01; T_.location.z = .2 * u + 1.5 * (1 - u) - .15
+        zo = weich((t - 3.30) / .40) ** 2; kp = R.kopfort; kam(k, np.array([8.2 - .9 * t / 3.7, -10.4 + .4 * t / 3.7, 1.15]) * (1 - zo) + (RO + [3.1, .2, 1.1]) * zo + wackel(t, .025), np.array([-3.0, -8.6 - .1 * t, 3.3 + .8 * g]) * (1 - zo) + (RO + [0, .42, .52]) * zo, 27 + 17 * zo, fokus=7. * (1 - zo) + 3.0 * zo, hoch=.215 * (1 - zo) + .10 * zo)
     return f
 # ---- 8: Tief im Fell sitzt der Floh
 def floh(b, p):
@@ -182,7 +189,7 @@ def spaeter(b, p):
     return f
 # ---- 9b: Und das Verrückte: der glänzende Mantel schwingt vorbei
 def mantel(b, p):
-    s = bereit(b, p, bel=.9); himmel(.05, 'night'); v = set(bpy.data.objects); gasse_rom(-34, 34); drehen_setzen(v, 0, (0, -2, 0)); d = Doktor('geht'); k = kamera((9, -9, 5), (0, -9, 6), 34, 2.4); hint = licht((-7, 9, 20), (0, -11, 7), 9000, MOND, 3); warm = licht((8, -22, 12), (0, -10, 7), 2600, GELB, 2.2); gr = licht((5, -6, 1.5), (0, -11, 5), 300, GIFT, 2); ne = schleier([(0, 10, 10, 50, 30, (.44, .58, .50), .10)])
+    s = bereit(b, p, bel=.9); himmel(.05, 'night'); v = set(bpy.data.objects); gasse_rom(-34, 34); drehen_setzen(v, 0, (0, -2, 0)); d = Doktor('geht'); k = kamera((9, -9, 5), (0, -9, 6), 34, 2.4); hint = licht((-7, 9, 20), (0, -11, 7), 9000, MOND, 3); warm = licht((8, -22, 12), (0, -10, 7), 2600, GELB, 2.2); gr = licht((5, -6, 1.5), (0, -11, 5), 80, GIFT, 2); ne = schleier([(0, 10, 10, 50, 30, (.44, .58, .50), .10)])
     def f(t):
         d.bild((t + 1.5) * FPS); wehen(ne, t, (.7,), (1.2,)); y = -float(d.D.mi[d.k.nr['root']][2, 3]); u = t / 1.2; kam(k, np.array([7.3 - .3 * u, y - 8.6, 3.0 + .9 * u]) + wackel(t, .03), (-.2, y + .2, 5.0 + 1.5 * u), 34 + 2 * u, hoch=.03)
     return f
@@ -204,10 +211,10 @@ def wachs(b, p):
     return f
 # ---- 11: Er geht davon. Hinter ihm die Ratte, an der Wand läuft der Tod mit
 def geht(b, p):
-    s = bereit(b, p, bel=1.0); himmel(.05, 'night'); v = set(bpy.data.objects); gasse_rom(-60, 34); drehen_setzen(v, 0, (0, -26, 0)); d = Doktor('geht'); R = Ratte(24000); T_ = tod(); k = kamera((0, 12, 6), (0, -20, 9), 34, 2.8); hint = licht((2, -52, 30), (0, -14, 9), 26000, MOND, 5); la = handlampe((5.4, -34, 17.5), 4200, GELB); vorn = licht((-3, 16, 16), (0, -10, 7), 3000, (.62, .74, .95), 5); rl = punkt((0, 0, 3), 150, (1, .74, .48), .5); wand = spot((22, 4, 7.5), (-WL, -14, 9), 300000, (1, .62, .34), 62, .10, .8); nur_in(wand, [T_], (hint, la, vorn, rl)); bc = wand.light_linking.blocker_collection; [bc.objects.link(o) for o in d.obj]; ohne_licht(wand, d.obj + R.obj)
+    s = bereit(b, p, bel=1.0); himmel(.05, 'night'); v = set(bpy.data.objects); gasse_rom(-60, 34); drehen_setzen(v, 0, (0, -26, 0)); d = Doktor('geht'); R = Ratte(24000); T_ = tod(); k = kamera((0, 12, 6), (0, -20, 9), 34, 2.8); hint = licht((2, -52, 30), (0, -14, 9), 26000, MOND, 5); la = handlampe((5.4, -34, 17.5), 4200, GELB); vorn = licht((-3, 16, 16), (0, -10, 7), 3000, (.62, .74, .95), 5); rl = punkt((0, 0, 3), 420, (1, .74, .48), .5); wand = spot((22, 4, 7.5), (-WL, -14, 9), 300000, (1, .62, .34), 62, .10, .8); nur_in(wand, [T_], (hint, la, vorn, rl)); ohne_licht(wand, d.obj + R.obj)       # in diesem Licht steht nur der Tod
     ne = schleier([(0, -48, 17, 60, 46, (.46, .60, .66), .08), (0, -34, 9, 50, 26, (.44, .58, .46), .11), (0, -22, 4, 46, 12, (.42, .56, .48), .13)])
     def f(t):
-        d.bild((t + .35) * FPS); wehen(ne, t, (1.3, .7, .30), (1.2, -1.5, 1.8)); y = -float(d.D.mi[d.k.nr['root']][2, 3]); ry = y + 5.2; R.stelle(t, (1.1 + .25 * math.sin(t * 2), ry, .0), 4 * math.sin(t * 2.2), 1., gr=1.15); rl.location = (3.4, ry + 2.6, 3.6); a = z01(t, 1.45, 2.35); L = np.array(wand.location); W_ = np.array([-WL, ry * 1.0 - 1.0, .3]); u = .60; q = L + (W_ - L) * u; T_.location = tuple(q); hh = (1.2 + 12.6 * a) * u; T_.scale = (-hh, 1, hh); T_.rotation_euler = (0, 0, math.pi / 2); T_.location.z = .3 * u + L[2] * (1 - u) - .2 - .6 * (1 - a) * 0; T_.hide_render = a <= .01
+        d.bild((t + .35) * FPS); wehen(ne, t, (1.3, .7, .30), (1.2, -1.5, 1.8)); y = -float(d.D.mi[d.k.nr['root']][2, 3]); ry = y + 5.2; R.stelle(t, (1.1 + .25 * math.sin(t * 2), ry, .04), 4 * math.sin(t * 2.2), 1., gr=1.15); rl.location = (3.4, ry + 2.6, 3.6); a = z01(t, 1.45, 2.35); L = np.array(wand.location); W_ = np.array([-WL, ry - 13.5, .3]); u = .60; q = L + (W_ - L) * u; T_.location = tuple(q); hh = (1.2 + 12.6 * a) * u; T_.scale = (-hh * 1.65, 1, hh); T_.rotation_euler = (0, 0, math.pi / 2); T_.location.z = .3 * u + L[2] * (1 - u) - .2 - .6 * (1 - a) * 0; T_.hide_render = a <= .01
         u = t / 3.63; kam(k, np.array([3.6 - .6 * u, y + 19.5 + .8 * u, 4.6 + .5 * u]) + wackel(t, .05), (-2.6 - .4 * u, y - 3, 9.2), 30, hoch=.05)
     return f
 # ---- 12: Die Tür geht auf. „Der Nächste, bitte.“

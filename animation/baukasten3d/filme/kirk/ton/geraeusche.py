@@ -2,7 +2,7 @@
 import os,sys;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../werkzeuge'))
 from klang import *
 O=Bus();put=O.put;amb=lambda a,b,lo,hi,g:raum(O,a,b,lo,hi,g);E=tl['total']
-s=dict(rennen=W(1,0)-.08,zurueck=W(2,0)-.1,zelt=W(3,0)-.1,person=W(4,0)-.1,hoerer=W(4,7)-.08,frage=W(5,0)-.1,stuhl=W(6,0)-.34,dach=W(7,0)-.1,flucht=W(8,0)-.08,foto=W(9,0)-.1,eltern=W(10,0)-.12,erkennen=W(10,7)-.1,haft=W(11,0)-.1,gericht=W(12,0)-.1,strafe=W(14,0)-.1,stadion=W(15,0)-.1,witwe=W(16,0)-.1,urteil=W(18,0)-.1,ende=W(19,0)-.1)
+s=dict(rennen=W(1,0)-.08,zurueck=W(2,0)-.1,zelt=W(3,0)-.1,person=W(4,0)-.1,hoerer=W(4,7)-.08,frage=W(5,0)-.1,dach=W(6,0)-.1,stuhl=W(7,0)-.55,flucht=W(8,0)-.08,foto=W(9,0)-.1,eltern=W(10,0)-.12,erkennen=W(10,7)-.1,haft=W(11,0)-.1,gericht=W(12,0)-.1,strafe=W(14,0)-.1,stadion=W(15,0)-.1,witwe=W(16,0)-.1,urteil=W(18,0)-.1,ende=W(19,0)-.1)
 def knall(t,g,nah=1.):       # trockener Knall, dumpfer Schlag, Echo von den Gebaeuden
     d=1.7;x=T(d);k=flt(nz(d),900,9000)*np.exp(-x*85)+.8*flt(nz(d),120,1400)*np.exp(-x*22)+.9*np.sin(2*np.pi*62*x*(1+.6*np.exp(-x*30)))*np.exp(-x*9);k[:int(.0008*SR)]*=np.linspace(0,1,int(.0008*SR));y=k*nah
     for dt,a,hi in((.115,.34,3800),(.24,.24,2600),(.41,.16,1800),(.66,.10,1200)): i=int(dt*SR);y[i:]+=a*flt(k,None,hi)[:len(y)-i]
@@ -15,13 +15,20 @@ def rufe(a,d,g):       # aufgeregtes Stimmengewirr ohne Worte
 KN=2/3;amb(0,KN,200,1500,-36);put(fade(crowd(KN,12,300,1500),.02,.02),0,-31);knall(KN,-1.5);rufe(KN+.14,s['rennen']-KN+.3,-21);put(flt(nz(1.0),900,6000)*np.exp(-T(1.0)*3)*(.5+.5*np.sin(2*np.pi*17*T(1.0))),KN+.1,-27,.2);put(thump(140,.2,.7),KN+.62,-15,.3);put(ting(1700,14,.3),KN+.63,-26,.3)
 schritte(s['rennen']-.2,s['zurueck'],19,-24);rufe(s['rennen'],s['zurueck']-s['rennen'],-26)
 x=crowd(1.4,18,300,2400);put(fade((x*np.linspace(.2,1,len(x))[:,None])[::-1],.05,.1),s['zurueck'],-21);put(sweep(1.25,2600,240,1),s['zurueck'],-16);put(thump(64,.5,.2),s['zurueck']+1.2,-16)
-for a,b in(('zelt','stuhl'),): amb(s[a],s[b],200,1400,-42);put(crowd(s[b]-s[a],12),s[a],-41)
-put(wind(s['stuhl']-s['zelt']),s['zelt'],-42)
+h=W(5,7)-.02;amb(s['zelt'],h,200,1400,-42);put(fade(crowd(h-s['zelt'],12),.05,.04),s['zelt'],-41);put(wind(h-s['zelt']),s['zelt'],-42)
 for i in range(2): put(click(2900,.05,.6),s['hoerer']+.42+.3*i,-25,.5-i)
-h=W(5,7)+.04;knall(h,-13);rufe(h+.3,.6,-26);put(thump(140,.2,.7),h+.6,-19,.3)
-put(wind(s['dach']-s['stuhl']),s['stuhl'],-27);put(rumble(1.6,30,80)*np.hanning(int(1.6*SR)),s['stuhl'],-22)
+# die Zeit bleibt stehen: ein Sog, dann fast Stille mit Herzschlag
+put(fade(rumble(.5,150,900)*np.linspace(0,1,int(.5*SR))**2,.02,.01),h-.55,-37);put(flt(thump(50,.5,.02),None,120),h+.02,-17);put(flt(thump(46,.4,.02),None,120),h+.62,-18)
+# Dach, Schuss, Kugel in Zeitlupe, Weiss mit Pfeifen in den Ohren
+KD=WE(6)+.14;ZW=s['stuhl'];put(wind(KD-s['dach']),s['dach'],-32);put(click(1900,.06,.8),s['dach']+.06,-21,.3);put(click(1300,.07,.8),s['dach']+.2,-20,.3)
+knall(KD,-1.5)
+d=ZW-KD-.12;x=T(d);put(fade(norm(np.sin(2*np.pi*np.cumsum(46+18*x/d)/SR)),.15,.03),KD+.12,-17)
+y=flt(nz(d),300,2600)*(.55+.45*np.sin(2*np.pi*np.cumsum(13+11*x/d)/SR))*(x/d)**1.4;put(pan2(fade(norm(y),.1,.02),np.linspace(-.5,.1,len(y))),KD+.12,-14)
+put(fade(sweep(.5,300,5200,1),.05,.01),ZW-.5,-13)
+put(room(thump(38,1.1,.35),1.6,.3),ZW-.02,-6);d=2.0;x=T(d);put(fade(norm(np.sin(2*np.pi*4150*x)+.5*np.sin(2*np.pi*4163*x)+.3*np.sin(2*np.pi*6240*x))*np.exp(-x*1.7),.03,.3),ZW+.03,-25)
+put(wind(s['flucht']-s['stuhl']),s['stuhl'],-30)
 for i in(0,1,2): put(paper(.2),s['stuhl']+.3+.42*i,-33,(-.5,.2,.6)[i])
-put(sweep(.4,300,2600),s['dach']-.2,-19);t=W(7,4)-.4;put(sweep(.42,900,5200,1),t,-22);put(thump(52,.7,.15),W(7,4),-10);put(wind(1.6),s['dach'],-36)
+put(sweep(.4,300,2600),s['dach']-.2,-21)
 schritte(s['flucht'],s['flucht']+.8,9,-14);put(swish(.35,300,1500),s['flucht']+.72,-20,.5);put(wind(1.1),s['flucht'],-35)
 amb(s['foto'],s['eltern'],90,300,-38)
 for i in range(6): put(room(thump(150,.09,.8),.9,.45,2200),s['foto']+.2+i*.37,-19,.2)

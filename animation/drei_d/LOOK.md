@@ -111,6 +111,6 @@ Maße in **Dezimetern**. Figur-Achsen: x = links der Person, y hoch, z vorn. Ble
 - **Fäuste:** Daumen anlegen und messen (`cKDTree` zwischen den Händen). Finger dürfen nach der Stoffrechnung noch geändert werden, Arme nicht.
 - **Gegenstände mit echter Physik:** Münzen mit Starrkörpern (`muenzen.py`); der Ton nimmt die Aufschläge aus derselben Datei.
 - **Schatten mit Eigenleben:** zweite Figur nur im Wandlicht. Wechsel (Zylinder wächst) nur am Schatten zeigen, der Mensch davor bleibt gewöhnlich.
-- **Zwischenbilder:** ruhige Einstellungen mit `halb0` nur jedes zweite Bild rechnen, `zwischen.py` füllt den Rest aus der Bewegung.
+- **Zwischenbilder:** nur für fast stehende Einstellungen (`halb0`, dann `zwischen.py`). An echten Bildern geprüft: bei gehenden Figuren und fallenden Dingen entstehen doppelte Laternen und zerrissene Säume, dort jedes Bild rechnen.
 - **Ton:** feste Verstärkung statt `loudnorm`, sonst werden Pausen so laut wie die Stimme.
 - **Bildausschnitt:** Schrift im Bild (Brief, Unterschrift) über y 800 legen, Untertitel liegen bei 1050 bis 1300.

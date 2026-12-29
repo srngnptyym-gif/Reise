@@ -91,7 +91,7 @@ Nicht noch einmal: Jack the Ripper, Pestdoktor, Henker, Radium Girls, Al Capone,
 
 ## 9b. Lehren aus dem Rasputin-Film (29.12.2026, vom Nutzer zum Speichern bestellt)
 Rasputin war im Titanic-Stil und nach Einschätzung stärker als der Henker: ein neues Bild etwa alle 1,5 Sekunden, Gefühle im Gesicht, Witze, die man ohne Ton versteht. Beim nächsten Film besser machen:
-1. **Bewegung ab dem ersten Bild.** In den ersten 2 Sekunden darf nichts stillstehen. Etwas kracht, fällt oder knallt sofort hin, und die Figur reagiert.
+1. **Bewegung ab dem ersten Bild.** In den ersten 2 Sekunden darf nichts stillstehen. Etwas kracht, fällt oder knallt sofort hin, und die Figur reagiert. Geht es um eine bekannte Person, ist ihr Gesicht mit Namen das allererste Bild, das Ereignis kommt nach etwa 2/3 Sekunde mit dem Schnitt.
 2. **Gesichter größer.** Bei Figuren soll der Kopf rund ein Viertel bis ein Drittel der Bildhöhe füllen. Keine leere Holzwand darunter.
 3. **Kein Ort mehr als zweimal gleich zeigen,** vor allem nach Sekunde 20. Dazwischen ganz nah heran: Hand, Gegenstand, Auge.
 4. **Erstes Bild mit wenig Text:** Titel und Untertitel, sonst nichts daneben.

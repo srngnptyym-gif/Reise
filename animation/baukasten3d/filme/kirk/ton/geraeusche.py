@@ -12,7 +12,7 @@ def schritte(a,b,rate,g):
     while t<b: put(thump(rg.uniform(85,150),.10,.9)*rg.uniform(.5,1),t,g,rg.uniform(-.8,.8));t+=rg.uniform(.4,1.6)/rate
 def rufe(a,d,g):       # aufgeregtes Stimmengewirr ohne Worte
     x=crowd(d,18,350,2600);put(fade(x,.08,.35),a,g)
-KN=.33;amb(0,KN,200,1500,-40);knall(KN,-1.5);rufe(KN+.14,s['rennen']-KN+.3,-21);put(flt(nz(1.0),900,6000)*np.exp(-T(1.0)*3)*(.5+.5*np.sin(2*np.pi*17*T(1.0))),KN+.1,-27,.2);put(thump(140,.2,.7),KN+.62,-15,.3);put(ting(1700,14,.3),KN+.63,-26,.3)
+KN=2/3;amb(0,KN,200,1500,-36);put(fade(crowd(KN,12,300,1500),.02,.02),0,-31);knall(KN,-1.5);rufe(KN+.14,s['rennen']-KN+.3,-21);put(flt(nz(1.0),900,6000)*np.exp(-T(1.0)*3)*(.5+.5*np.sin(2*np.pi*17*T(1.0))),KN+.1,-27,.2);put(thump(140,.2,.7),KN+.62,-15,.3);put(ting(1700,14,.3),KN+.63,-26,.3)
 schritte(s['rennen']-.2,s['zurueck'],19,-24);rufe(s['rennen'],s['zurueck']-s['rennen'],-26)
 x=crowd(1.4,18,300,2400);put(fade((x*np.linspace(.2,1,len(x))[:,None])[::-1],.05,.1),s['zurueck'],-21);put(sweep(1.25,2600,240,1),s['zurueck'],-16);put(thump(64,.5,.2),s['zurueck']+1.2,-16)
 for a,b in(('zelt','stuhl'),): amb(s[a],s[b],200,1400,-42);put(crowd(s[b]-s[a],12),s[a],-41)

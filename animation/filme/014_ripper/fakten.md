@@ -1,4 +1,21 @@
-# Jack the Ripper: Fakten zur Probe (Stand 29.12.2026)
+# Jack the Ripper: Fakten zum Film (Stand 29.12.2026)
+
+Gelesen wurden die Auszüge der Websuche zu den verlinkten Seiten, nicht jede Seite ganz.
+
+| Satz im Film | Stimmt? | Quelle |
+|---|---|---|
+| „London, 1888. Fünf Frauen sterben. Immer nachts.“ | Ja: die fünf ihm meist zugeschriebenen Taten liegen zwischen Ende August und dem 9. November 1888, nachts oder am ganz frühen Morgen. Ob es genau fünf waren, ist umstritten | [Wikipedia: Whitechapel murders](https://en.wikipedia.org/wiki/Whitechapel_murders) |
+| „Die Polizei befragt über 2.000 Menschen. Nichts.“ | Ja: über 2.000 befragt, etwa 300 überprüft, 80 festgehalten; niemand wurde für die Taten verurteilt | [Wikipedia: Whitechapel murders](https://en.wikipedia.org/wiki/Whitechapel_murders) |
+| „Dann kommt dieser Brief. In roter Tinte.“ „Lieber Boss“ | Ja: „Dear Boss“, datiert 25.09.1888, am 27.09. bei der Nachrichtenagentur, am 29.09. bei der Polizei | [Wikipedia: Dear Boss letter](https://en.wikipedia.org/wiki/Dear_Boss_letter), [Casebook](https://wiki.casebook.org/dear_boss_letter.html) |
+| „Ständig höre ich, die Polizei hätte mich geschnappt. Ich habe gelacht.“ | Frei übersetzt und gekürzt aus dem Brief: „I keep on hearing the police have caught me … I have laughed when they look so clever“ | [Wikipedia: Dear Boss letter](https://en.wikipedia.org/wiki/Dear_Boss_letter) |
+| „Jack the Ripper“ | Ja: der Name taucht in diesem Brief zum ersten Mal auf | [History.com](https://www.history.com/this-day-in-history/september-27/jack-the-ripper-name) |
+| „Die Zeitungen verkaufen sich wie verrückt“ | Ja: die Auflagen stiegen stark, eine Zeitung bis 300.000 am Tag | [History Today](https://www.historytoday.com/archive/history-matters/how-press-created-jack-ripper) |
+| „Doch die Polizei glaubt: Den Brief schrieb gar nicht der Mörder. Sondern ein Reporter.“ | **Als Vermutung erzählt.** Hohe Polizeibeamte und die meisten Forschenden halten einen Journalisten für den Schreiber; bewiesen ist es nicht | [National Archives](https://www.nationalarchives.gov.uk/explore-the-collection/stories/hoax-letter-signed-by-jack-the-ripper/), [Wikipedia](https://en.wikipedia.org/wiki/Dear_Boss_letter) |
+| „Fangt mich, wenn ihr könnt“ | Angelehnt an „Catch me when you can“ aus einem **anderen** Brief, „From Hell“ (Poststempel 15.10.1888, Echtheit umstritten) | [Wikipedia: From Hell letter](https://en.wikipedia.org/wiki/From_Hell_letter) |
+| Zeitung „The Evening Lantern“ | Erfunden, damit keine echte Zeitung beschuldigt wird | |
+| Handschrift und Anordnung des Briefs | Nachempfunden, kein Abbild des Originals | |
+
+## Bild und Kleidung
 
 | Aussage im Bild | Stimmt? | Quelle |
 |---|---|---|
@@ -7,5 +24,4 @@
 | Zylinder | **Sinnbild, kein Fakt.** In den Zeugenaussagen kommt kein Zylinder vor, das Bild stammt vor allem aus Theater und Film | [Jack the Ripper Tour: Top Hat](https://www.jack-the-ripper-tour.com/?p=19382) |
 | Nebel | Stimmung, nicht belegt | keine Quelle gefunden |
 
-Für den ganzen Film: Zylinder als Legende auflösen (zum Beispiel „So sah er NICHT aus“), das wäre gleich ein starker Fakt.
-Umgang: kein Blut, kein Messer, keine Opfer im Bild. Vor dem Film alle Aussagen noch einmal mit geöffneten Quellen prüfen.
+Umgang: kein Blut, kein Messer, keine Opfer im Bild. Die fünf Frauen stehen als fünf verlöschende Laternen.

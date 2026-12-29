@@ -102,3 +102,15 @@ Maße in **Dezimetern**. Figur-Achsen: x = links der Person, y hoch, z vorn. Ble
 - **Hals und Schultern** sind immer Schatten, nur Hände haben Hautfarbe. Sonst blitzt am Kragen Haut durch.
 - **Licht für den Wandschatten** weit weg stellen (24 dm), dann bleibt der Schatten klar und passt ins Bild. Erst den Umriss allein ansehen (`szene.py … umriss:Sek`).
 - **Nahaufnahme:** Gesicht über die Untertitel legen (`hoch=.16`).
+
+## Was der ganze Film Jack the Ripper gelehrt hat (29.12.2026)
+- **Mantel:** schwerer Stoff statt leichter (`masse=1.5, zug=34, scher=14, biege=1.5, guete=9, luft=.05`, Reibung .1) und eine leichte Führung am unteren Rand (`r.halt` bis .25). Saum beim Gehen jetzt 2,8 bis 3,8 dm statt bis 4,9.
+- **Kurze Haare:** `buescheln(struppig(anlegen(bob(...))))` aus `014_ripper/echt/szene.py`. Ohne Büschel sieht kurzes Haar nach dem Entrauschen wie eine Kappe aus.
+- **Knöpfe und Schnallen** mit `fest_machen`/`starr_setzen` starr halten, sonst verzieht der Stoff sie.
+- **Feder in der Hand:** `feder.py` sucht den Griff; der Halter liegt über der Daumenbeuge und neigt sich zur rechten Schulter. Schreibbahn und Handbewegung kommen aus derselben Linie, die Tinte wächst an der Spitze.
+- **Fäuste:** Daumen anlegen und messen (`cKDTree` zwischen den Händen). Finger dürfen nach der Stoffrechnung noch geändert werden, Arme nicht.
+- **Gegenstände mit echter Physik:** Münzen mit Starrkörpern (`muenzen.py`); der Ton nimmt die Aufschläge aus derselben Datei.
+- **Schatten mit Eigenleben:** zweite Figur nur im Wandlicht. Wechsel (Zylinder wächst) nur am Schatten zeigen, der Mensch davor bleibt gewöhnlich.
+- **Zwischenbilder:** ruhige Einstellungen mit `halb0` nur jedes zweite Bild rechnen, `zwischen.py` füllt den Rest aus der Bewegung.
+- **Ton:** feste Verstärkung statt `loudnorm`, sonst werden Pausen so laut wie die Stimme.
+- **Bildausschnitt:** Schrift im Bild (Brief, Unterschrift) über y 800 legen, Untertitel liegen bei 1050 bis 1300.

@@ -62,4 +62,13 @@ if MUSIK:
     from melodie14 import melodie; me = melodie(N, SR, S, LA) * (MUSIK * (1 - .40 * np.clip(hk / .05, 0, 1)))[:, None]; x += me; m = np.abs(st + ri) > .02; print('Stimme gegen Melodie dB', round(20 * np.log10(np.sqrt(((st + ri)[m] ** 2).mean()) / np.sqrt((me[m] ** 2).mean())), 1))
 m = np.abs(st + ri) > .02; g_ = (x - stimme - hs); print('Stimme gegen alles andere dB', round(20 * np.log10(np.sqrt(((st + ri)[m] ** 2).mean()) / np.sqrt((g_[m] ** 2).mean())), 1), 'Erzähler/Ripper dB', round(20 * np.log10(pegel(st) / pegel(ri)), 1))
 x *= np.interp(T, [0, .015, P['dauer'] - .28, P['dauer']], [0, 1, 1, 0])[:, None]
-p_ = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'alimiter=limit=0.85:level=false,loudnorm=I=-14:TP=-1.5:LRA=9', '-ar', str(SR), sys.argv[1]], stdin=subprocess.PIPE); p_.communicate(x.astype(np.float32).tobytes()); print('Ton', round(P['dauer'], 2), 's ->', sys.argv[1])
+# Feste Verstärkung statt automatischer Regelung: Pausen bleiben leiser als die Stimme
+def laut(y): o = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'ebur128=framelog=quiet', '-f', 'null', '-'], input=y.astype(np.float32).tobytes(), capture_output=True).stderr.decode(); return float(o.split('I:')[-1].split('LUFS')[0])
+def begrenzen(y, g=.80, vor=.004, ab=.09):       # Spitzen weich abfangen
+    from scipy.ndimage import maximum_filter1d, uniform_filter1d; p = maximum_filter1d(np.abs(y).max(1), int(2 * vor * SR) + 1); z = np.minimum(1, g / np.maximum(p, 1e-9)); z = -maximum_filter1d(-z, int(ab * SR)); z = uniform_filter1d(z, int(.012 * SR)); return np.clip(y * np.minimum(z, 1)[:, None], -g * 1.03, g * 1.03)
+for _ in range(3): x = begrenzen(x * 10 ** ((-14.2 - laut(x)) / 20))
+W_ = np.zeros(N, bool)
+for b in P['worte']: W_[int(b['worte'][0][1] * SR):int(b['worte'][-1][2] * SR)] = True
+r_ = lambda y: 20 * np.log10(np.sqrt((y ** 2).mean()) + 1e-9); print('beim Sprechen', round(r_(x[W_]), 1), 'dB, in den Pausen', round(r_(x[~W_]), 1), 'dB, Lautheit', laut(x))
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', sys.argv[1]], input=x.astype(np.float32).tobytes(), check=True); print('Ton', round(P['dauer'], 2), 's ->', sys.argv[1])
+if len(sys.argv) > 2: json.dump([[round(i * .25, 2), round(r_(x[int(i * .25 * SR):int((i + 1) * .25 * SR)]), 1)] for i in range(int(P['dauer'] * 4))], open(sys.argv[2], 'w'))

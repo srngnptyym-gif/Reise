@@ -6,7 +6,7 @@ while offen:
         if not all(da(s, i) for i in range(0, n + (n % 2 == 0), 2)): continue
         P = f'{Z}/../zw3/{s}'; shutil.rmtree(P, ignore_errors=True); os.makedirs(P); [shutil.copy(f'{Z}/{s}/{i:04d}.png', P) for i in range(n + 1) if da(s, i)]
         a = subprocess.run([sys.executable, HE + '/zwischen.py', P, str(n)], capture_output=True, text=True).stdout; L = [int(x) for x in a.split('RECHNEN ' + s)[1].strip().split(',') if x]; L = [i for i in L if i < n]; print(s, 'echt nachrechnen', L, flush=True); offen.remove((s, n))
-        if L: subprocess.run([sys.executable, HE + '/szenen14.py', Z, '540', '7', s + ':' + ','.join(f'{i / 24:.4f}' for i in L)], stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT, cwd=HE)
+        if L: subprocess.run([sys.executable, HE + '/szenen14.py', Z, '540', '5', s + ':' + ','.join(f'{i / 24:.4f}' for i in L)], stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT, cwd=HE)
         print(s, 'fertig', flush=True)
     time.sleep(8)
 print('NACHZUG FERTIG', flush=True)

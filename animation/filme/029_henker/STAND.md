@@ -10,4 +10,4 @@ Der Nutzer wollte statt der leeren Bühne richtig gebaute, helle, bunte Orte (Vo
 - `dinge29.py`: Schwert, Seile, Galgenbalken, Käfig mit Vogel, Hackblock, Brot, Kerze, Pult, Tagebuch, fliegende Seiten.
 - `bewegung29.py`, `szenen29.py`: Bewegungen und Einstellungen.
 
-**Neu bauen:** `umgebung.sh` laden, `echt/stoff29.py <Rolle>…` (Kleidung, je Rolle rund fünf Minuten), `echt/szenen29.py <Ordner> 720 3 <Szene>:alle`, `echt/szene_fertig.sh <Szene>`, `echt/worte.py`, `echt/film_bauen.sh <Ordner>`, `titelbild.py <Bild> 1`.
+**Neu bauen:** `umgebung.sh` laden, `echt/stoff29.py <Rolle>…` (Kleidung, je Rolle rund fünf Minuten), `echt/szenen29.py <Ordner> 720 1 <Szene>:alle`, `echt/szene_fertig.sh <Szene>`, `echt/worte.py`, `echt/film_bauen.sh <Ordner>`, `titelbild.py <Bild> 1`.

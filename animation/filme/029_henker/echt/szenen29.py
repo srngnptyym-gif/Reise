@@ -188,12 +188,14 @@ BEW = dict(schreibt=lambda: sitzend(h_schreibt, 'buch'), frage=lambda: sitzend(h
     vater=lambda: folge(h_vater, 'vater', 0., ('armL', 'faustL', 'daumenL')), kaefig=lambda: folge(h_kaefig, 'kaefig', 0., ('armL', 'faustL', 'daumenL')), nein=lambda: folge(h_nein, 'nein', 0., ('armL', 'faustL', 'daumenL')), mit=lambda: folge(h_mit, 'mit'), tut=lambda: folge(h_tut, 'tut', 0., ARME), los=lambda: folge(h_los, 'los', 0., ARME),
     hand=lambda: folge(h_hand, 'hand'), ehr_vater=lambda: folge(h_ehr_vater, 'ehrlos', 0., ARME), ehr_nachbar=lambda: folge(h_ehr_nachbar, 'ehrlos', 0., ('armL',)), so_vater=lambda: folge(h_so_vater, 'sohn', 0., ARME), so_kind=lambda: folge(h_so_kind, 'sohn', 0., ARME), baecker=lambda: folge(h_baecker, 'baecker', 0., ARME))
 SCHNELL = dict(hieb=(.96, 1.42), koepfen=(.54, .80), mit=(.30, .62), sofort=(.06, .24), duda=(.64, .80), flickt=(1.32, 1.46), hof=(0., .50), franz=(0., .42))       # Zeiten mit schnellen Schlägen: dort Bewegungsunschärfe aus fünf Zwischenbildern
-def malen(f, i, ziel, schnell, viel=5):
-    s = bpy.context.scene; s.cycles.seed = i + 1; t = i / FPS; s.render.filepath = ziel
+def malen(f, i, ziel, schnell, viel=4, klein=100):
+    s = bpy.context.scene; s.cycles.seed = i + 1; t = i / FPS
+    if os.environ.get('KERNE'): s.render.threads_mode = 'FIXED'; s.render.threads = int(os.environ['KERNE'])
+    s.render.filepath = ziel
     if not schnell or not schnell[0] <= t <= schnell[1]: f(t); bpy.ops.render.render(write_still=True); return
-    from PIL import Image; S_, n, p = 0., viel, s.cycles.samples; s.cycles.samples = max(2, p - 1)
-    for j in range(n): f(max(0., t + (j / (n - 1) - .5) * .5 / FPS)); bpy.ops.render.render(write_still=True); S_ = S_ + (np.asarray(Image.open(ziel).convert('RGB'), np.float32) / 255) ** 2.2
-    s.cycles.samples = p; Image.fromarray(np.uint8(np.round(np.clip(S_ / n, 0, 1) ** (1 / 2.2) * 255))).save(ziel)
+    from PIL import Image; S_, n, p = 0., viel, s.cycles.samples; s.cycles.samples = max(1, p - 1); s.render.resolution_percentage = klein; g = (s.render.resolution_x, s.render.resolution_y)       # bei reinen Kamerafahrten reichen kleinere Zwischenbilder, sie werden ohnehin verwischt
+    for j in range(n): f(max(0., t + (j / (n - 1) - .5) * .5 / FPS)); bpy.ops.render.render(write_still=True); S_ = S_ + (np.asarray(Image.open(ziel).convert('RGB').resize(g, Image.LANCZOS), np.float32) / 255) ** 2.2
+    s.cycles.samples = p; s.render.resolution_percentage = 100; Image.fromarray(np.uint8(np.round(np.clip(S_ / n, 0, 1) ** (1 / 2.2) * 255))).save(ziel)
 if __name__ == '__main__':
     ziel, b, p = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); ZZ0 = orte_echt.zz.bit_generator.state
     for a in sys.argv[4:]:
@@ -205,5 +207,5 @@ if __name__ == '__main__':
             if alle:
                 try: os.close(os.open(f'{o}/{i:04d}.nimmt', os.O_CREAT | os.O_EXCL))
                 except FileExistsError: continue
-            t0 = time.time(); malen(f, i, f'{o}/{i:04d}.t.png', SCHNELL.get(n), 11 if n in ('hieb', 'koepfen') and i / FPS > (1.14 if n == 'hieb' else .58) else 5); os.rename(f'{o}/{i:04d}.t.png', f'{o}/{i:04d}.png'); print('BILD', n, i, round(time.time() - t0, 1), flush=True)
+            t0 = time.time(); malen(f, i, f'{o}/{i:04d}.t.png', SCHNELL.get(n), 11 if n in ('hieb', 'koepfen') and i / FPS > (1.14 if n == 'hieb' else .58) else 5 if n in ('hof', 'franz') else 4, 62 if n in ('hof', 'franz') else 100); os.rename(f'{o}/{i:04d}.t.png', f'{o}/{i:04d}.png'); print('BILD', n, i, round(time.time() - t0, 1), flush=True)
     print('FERTIG', *sys.argv[4:], flush=True)

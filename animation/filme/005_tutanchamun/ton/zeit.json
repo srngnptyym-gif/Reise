@@ -1,0 +1,89 @@
+{
+"dauer": 75.02,
+"bpm": 136,
+"takt0": 0.14706,
+"stille": [
+[
+4.5,
+4.999
+]
+],
+"stimme_db": 5,
+"saetze": [
+{
+"id": "grab",
+"t": "Neunzehnhundertzweiundzwanzig öffneten sie dieses Grab.",
+"k": [
+"Grab."
+],
+"von": 0.0,
+"bis": 3.44,
+"film": 0.06,
+"tempo": 1.08,
+"a": 0.06,
+"b": 2.838,
+"w": [
+[
+"Neunzehnhundertzweiundzwanzig",
+0.06,
+1.356
+],
+[
+"öffneten",
+1.541,
+2.023
+],
+[
+"sie",
+2.06,
+2.171
+],
+[
+"dieses",
+2.282,
+2.467
+],
+[
+"Grab.",
+2.504,
+2.838
+]
+]
+},
+{
+"id": "tot",
+"t": "Dann starb der Erste.",
+"k": [
+"starb"
+],
+"von": 3.44,
+"bis": 5.12,
+"film": 2.98,
+"tempo": 1.08,
+"a": 2.98,
+"b": 4.202,
+"w": [
+[
+"Dann",
+2.98,
+3.314
+],
+[
+"starb",
+3.425,
+3.758
+],
+[
+"der",
+3.795,
+3.906
+],
+[
+"Erste.",
+3.943,
+4.202
+]
+]
+}
+]
+}

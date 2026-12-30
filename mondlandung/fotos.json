@@ -1,0 +1,261 @@
+{
+ "start11": {
+  "id": "a296846f884eff56",
+  "titel": "Missile Saturn V of apollo 11 liftoff",
+  "autor": "Marc Van Norden",
+  "seite": "https://www.flickr.com/photos/mvannorden/8276135800",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "voll",
+  "aus": [
+   0.2,
+   0,
+   0.8,
+   1
+  ],
+  "kontrast": 1.5,
+  "plus": 0.05,
+  "breit": 1300
+ },
+ "aldrin": {
+  "id": "b8c7a21dd264ff70",
+  "titel": "Apollo 11 - Aldrin carries experiments 2",
+  "autor": "Marc Van Norden",
+  "seite": "https://www.flickr.com/photos/mvannorden/8275050735",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "voll",
+  "aus": [
+   0.38,
+   0.0,
+   0.92,
+   1
+  ],
+  "kontrast": 1.35,
+  "plus": 0.08,
+  "breit": 1500
+ },
+ "mitchell": {
+  "id": "906c49fb39b90deb",
+  "titel": "Apollo 14 - Edgar Mitchell with camera",
+  "autor": "Marc Van Norden",
+  "seite": "https://www.flickr.com/photos/mvannorden/8275047185",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "voll",
+  "aus": [
+   0.3,
+   0,
+   1,
+   1
+  ],
+  "kontrast": 1.35,
+  "plus": 0.05,
+  "breit": 1500
+ },
+ "stiefel": {
+  "id": "3f213164e920e4c1",
+  "titel": "Lunar surface with Astronaut boot",
+  "autor": "NASA Goddard Space Flight Center",
+  "seite": "https://www.flickr.com/photos/gsfc/4812251745",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "voll",
+  "kontrast": 1.4,
+  "plus": 0.05,
+  "breit": 1200
+ },
+ "faehre": {
+  "id": "625fd6ac10e4504d",
+  "titel": "Lunar Module 2",
+  "autor": "Public.Resource.Org",
+  "seite": "https://www.flickr.com/photos/publicresourceorg/493785156",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "voll",
+  "aus": [
+   0.05,
+   0.0,
+   1,
+   0.9
+  ],
+  "kontrast": 1.5,
+  "plus": 0.1,
+  "breit": 1200
+ },
+ "helm": {
+  "id": "6e568825871d7735",
+  "titel": "Buzz Aldrin's Space Suit, Science Museum, London",
+  "autor": "Scott Wylie",
+  "seite": "https://www.flickr.com/photos/scotbot/7753949576",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "voll",
+  "aus": [
+   0.1,
+   0.0,
+   0.95,
+   0.8
+  ],
+  "kontrast": 1.2,
+  "breit": 1200
+ },
+ "helm2": {
+  "id": "fd80693155149e73",
+  "titel": "USA Space Suit",
+  "autor": "Cristiano Betta",
+  "seite": "https://www.flickr.com/photos/cristiano_betta/1186046598",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "voll",
+  "aus": [
+   0.3,
+   0,
+   1,
+   1
+  ],
+  "kontrast": 1.4,
+  "plus": 0.08,
+  "breit": 1300
+ },
+ "spule": {
+  "id": "db7214690d834ed5",
+  "titel": "Film Reel ~ Squared Circle",
+  "autor": "Sally Hunter",
+  "seite": "https://www.flickr.com/photos/gingermaddy/4267356010",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "oval",
+  "kontrast": 1.6,
+  "plus": 0.12,
+  "breit": 1100,
+  "weich": 0.12
+ },
+ "projektor": {
+  "id": "67134e3a9409fe74",
+  "titel": "Film reels on a old school movie projector",
+  "autor": "Thomas Galvez",
+  "seite": "https://www.flickr.com/photos/togawanderings/14382343796",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "voll",
+  "kontrast": 1.6,
+  "plus": 0.1,
+  "breit": 1200
+ },
+ "tvwand": {
+  "id": "b8d6517c6fd8102a",
+  "titel": "Old TVs on display @ National History Museum Smithsonian",
+  "autor": "m01229",
+  "seite": "https://www.flickr.com/photos/39908901@N06/6831784358",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "voll",
+  "kontrast": 1.5,
+  "plus": 0.12,
+  "aus": [
+   0,
+   0.0,
+   1,
+   0.8
+  ],
+  "breit": 1200
+ },
+ "flagge": {
+  "id": "c42b09ad4ef8cfca",
+  "titel": "USA Flag, US Flag,",
+  "autor": "Mike Mozart",
+  "seite": "https://www.flickr.com/photos/jeepersmedia/14325839070",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "voll",
+  "kontrast": 1.5,
+  "plus": 0.05,
+  "breit": 1400
+ },
+ "falten": {
+  "id": "03a641c16b3946c6",
+  "titel": "American Flag",
+  "autor": "Sam Howzit",
+  "seite": "https://www.flickr.com/photos/aloha75/9282798555",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "voll",
+  "kontrast": 1.6,
+  "plus": 0.05,
+  "breit": 1500
+ },
+ "kamera": {
+  "id": "c3e8663e862c4f2c",
+  "titel": "Lunar Hasselblad. Apollo 14.",
+  "autor": "Christopher Michel",
+  "seite": "https://www.flickr.com/photos/cmichel67/16720410679",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "voll",
+  "kontrast": 1.7,
+  "plus": 0.1,
+  "aus": [
+   0,
+   0,
+   1,
+   0.8
+  ],
+  "breit": 1200
+ },
+ "sterne": {
+  "id": "87a5a0f615fdf900",
+  "titel": "Milky Way 03",
+  "autor": "Roanish",
+  "seite": "https://www.flickr.com/photos/roanish/5968120649/",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "voll",
+  "kontrast": 1.6,
+  "plus": 0.1,
+  "breit": 1500
+ },
+ "parkes": {
+  "id": "92b54bbbed4c2dad",
+  "titel": "Parkes dish",
+  "autor": "Tracy Sorensen",
+  "seite": "https://www.flickr.com/photos/squawkingalah/4393878697",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "oval",
+  "kontrast": 1.6,
+  "plus": 0.1,
+  "breit": 1300,
+  "weich": 0.3
+ },
+ "basilius": {
+  "id": "8f09cbc66933a31e",
+  "titel": "Saint Basil's Cathedral and the GUM in Red Square",
+  "autor": "Jorge Láscar",
+  "seite": "https://www.flickr.com/photos/jlascar/19345522243",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "voll",
+  "kontrast": 1.7,
+  "plus": 0.1,
+  "aus": [
+   0.2,
+   0,
+   1,
+   1
+  ],
+  "breit": 1300
+ },
+ "vollmond": {
+  "id": "e1c2d575458d111b",
+  "titel": "#4thofJuly 2012, Full Moon rising with tree silhouvette",
+  "autor": "PsJeremy",
+  "seite": "https://www.flickr.com/photos/psjeremy/7500033180",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "voll",
+  "kontrast": 1.7,
+  "plus": 0.1,
+  "aus": [
+   0.05,
+   0,
+   0.75,
+   1
+  ],
+  "breit": 1200
+ },
+ "sternwarte": {
+  "id": "2235fb48413d1162",
+  "titel": "Dominion Astrophysical Observatory",
+  "autor": "Jeff Hitchcock",
+  "seite": "https://www.flickr.com/photos/arbron/19639273064",
+  "lizenz": "https://creativecommons.org/licenses/by/2.0/",
+  "rand": "voll",
+  "kontrast": 1.5,
+  "plus": 0.08,
+  "breit": 1400
+ }
+}

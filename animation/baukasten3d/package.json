@@ -1,0 +1,10 @@
+{
+  "name": "schattenfakten-3d-baukasten",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "opentype.js": "^2.0.2",
+    "three": "^0.188.0"
+  }
+}

@@ -1,0 +1,13 @@
+{
+ "vor": 0.06,
+ "ende": 0,
+ "nach": {"grab": -0.265},
+ "tempo": {"grab": 1.08, "tot": 1.08},
+ "handlung": "grab",
+ "bpm": 136,
+ "stimme_db": 5,
+ "frei": 1,
+ "takt0": 0.14706,
+ "stille": [[4.5, 4.999]],
+ "dauer": 75.02
+}

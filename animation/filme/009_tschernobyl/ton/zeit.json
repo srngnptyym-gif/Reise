@@ -1,0 +1,84 @@
+{
+"dauer": 67.06,
+"bpm": 136,
+"stimme_db": 5,
+"kino": 1,
+"stil": 2,
+"saetze": [
+{
+"id": "knopf",
+"t": "Dieser Knopf sollte Tschernobyl retten.",
+"k": [
+"Tschernobyl"
+],
+"von": 0.0,
+"bis": 2.42,
+"film": 0.03,
+"tempo": 1.1,
+"a": 0.03,
+"b": 2.103,
+"w": [
+[
+"Dieser",
+0.03,
+0.285
+],
+[
+"Knopf",
+0.394,
+0.794
+],
+[
+"sollte",
+0.757,
+1.012
+],
+[
+"Tschernobyl",
+1.048,
+1.594
+],
+[
+"retten.",
+1.775,
+2.103
+]
+]
+},
+{
+"id": "explodiert",
+"t": "Er ließ es explodieren.",
+"k": [
+"explodieren"
+],
+"von": 2.42,
+"bis": 4.4,
+"film": 2.23,
+"tempo": 1.1,
+"a": 2.43,
+"b": 3.703,
+"w": [
+[
+"Er",
+2.43,
+2.539
+],
+[
+"ließ",
+2.648,
+2.903
+],
+[
+"es",
+2.939,
+3.048
+],
+[
+"explodieren.",
+3.085,
+3.703
+]
+]
+}
+]
+}

@@ -1,0 +1,5 @@
+// node werkzeuge/bild.js <film> liste                          zeigt alle Einstellungen mit Anfang, Ende, Dauer
+// node werkzeuge/bild.js <film> <breite> <ordner> <was> ...    was = Sekunde (12.4) | s7@.5 (Einstellung 7, Mitte) | titelbild
+const {fs,oeffnen,frisch}=require('./gemeinsam.js');(async()=>{const[film,w,out,...was]=process.argv.slice(2);frisch(film);const li=w==='liste',B=li?200:+w;const{b,p,liste}=await oeffnen(film,B,Math.round(B*16/9));
+if(li){liste.forEach((s,i)=>console.log(String(i+1).padStart(2),s[0].padEnd(14),s[1].toFixed(2).padStart(6),s[2].toFixed(2).padStart(6),(s[2]-s[1]).toFixed(2)));await b.close();return}
+fs.mkdirSync(out,{recursive:true});let bad=0;for(const x of was){let t=x;if(/^s\d/.test(x)){const[n,k]=x.slice(1).split('@'),q=liste[+n-1];t=q[1]+(q[2]-q[1])*(+(k??.5))}else if(!isNaN(x))t=+x;try{const u=await p.evaluate(t=>window.frame(t,.93),t);fs.writeFileSync(`${out}/${x.replace('@','_')}.jpg`,Buffer.from(u.split(',')[1],'base64'))}catch(e){bad=1;console.log(x,'GEHT NICHT',String(e).slice(0,600))}}await b.close();process.exit(bad)})();

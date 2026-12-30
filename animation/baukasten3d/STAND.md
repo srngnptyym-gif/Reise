@@ -12,3 +12,7 @@ Neu dazugekommen beim Kirk-Film: Kleidung `outfit:'shirt'` (Pullover, mit `hood:
 
 ## Echte bekannte Personen
 Der Nutzer möchte sie am Gesicht erkennen. Muster `KI` in `filme/kirk/film.js`: Kopfform verbreitern, Haar aus Strähnen, Augen und Brauen versetzen, dazu Kleidung und Umgebung wie an dem Tag und ein Namensschild. Gezeichnete Figur, keine Karikatur.
+
+## Neu durch den Napoleon-Film (30.12.2026)
+In `filme/napoleon/film.js` zum Mitnehmen: Zweispitz `zweispitz()` und Tschako `tschako()` (über `hatM` aufsetzen), Napoleon `NA`, König Ludwig `LU`, Marschall Ney `NE`, britischer Offizier `CA`, Soldaten `SOL` (blau) und `ENG` (rot), Gewehr mit Zielhaltung `gewehr` und `zielt`, Berglandschaft `tal`, Strand `strand` (auch düster), Meer bei Tag `meer`, Liegestuhl, Segelschiff, Käfig, Thron, Kutsche, Schlachtfeld `feld`, Urteilsblatt mit Stempel `blatt`.
+Der Nutzer (30.12.2026) glaubt, dass Filme mit Mord gebremst werden, und will vorerst Themen ohne Mord, mit schwarzem Humor.

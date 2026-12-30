@@ -17,6 +17,7 @@ Im `film.js` einschalten mit `export const KINO=1,SCHILD_Y=330;` und `export con
 - Ton: `signatur(…,licht_aus=True)` lässt die Melodie beim Klick abbrechen und spielt dann die vier Töne genau zu den Augen. `ton/einstellungen.sh` stellt Lautstärken nur für einen Film ein. `ton/stimme_bauen.py` von Petrow hebt leise Wörter von selbst an, `plan_bauen.py` kann zwei Sprecher und findet die Satzkanten selbst.
 - Verstehen prüfen, ohne zu hören: `animation/einrichten.sh <ordner>` holt eine Spracherkennung, damit die Aufnahme und den fertigen Film abschreiben lassen.
 - Nichts Wichtiges zwischen y 628 und 717 (600er-Maß), dort liegen die Untertitel, und nicht unter dem Schild bei y 183. Formulare und Schilder im Bild also höher oder tiefer setzen.
+- Ausgeben mit `RATE=13M werkzeuge/ausgeben.sh …`, sonst wird der Film wegen des Filmkorns über 160 MB groß (so rund 64 MB). Rechnen in voller Größe: rund 8 Minuten für 39 Sekunden.
 - Bei Regen `S.post.dof=0`, sonst wird er körnig. Papier auf dem Tisch rund .17 über die Platte legen, es ist gewellt.
 - Muster für alles: `filme/petrow/film.js`. Neue Teile dort: Bunker im Wald, Dienstplan, Weltkarte mit Flugbahn, Computer mit Spulenaugen, Raketensilo, Stempel (`stempelt`), Münze, Uhr, Schalter, Weltall, Satellit, Wolken.
 - Gesichter hell genug halten (Hauptlicht um 3,5, `fill` um .5), damit man sie auch auf einem dunklen Handy erkennt.

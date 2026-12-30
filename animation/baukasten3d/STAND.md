@@ -22,6 +22,9 @@ Im `film.js` einschalten mit `export const KINO=1,SCHILD_Y=330;` und `export con
 - Muster für alles: `filme/petrow/film.js`. Neue Teile dort: Bunker im Wald, Dienstplan, Weltkarte mit Flugbahn, Computer mit Spulenaugen, Raketensilo, Stempel (`stempelt`), Münze, Uhr, Schalter, Weltall, Satellit, Wolken.
 - Gesichter hell genug halten (Hauptlicht um 3,5, `fill` um .5), damit man sie auch auf einem dunklen Handy erkennt.
 
+## Neue Melodien (31.12.2026, Nutzer: „Ich würde eine andere Melodie und bisschen lauter nehmen“)
+`werkzeuge/melodien.py`: drei eigene Stücke, `marsch` (frech, schleichend), `puls` (Spannung), `walzer` (Akkordeon, Balalaika). Alle stoppen hart vor der Stille, setzen mit der Auflösung neu ein, machen nach dem letzten Satz „dum-dum“ und enden mit den vier Tönen des Kanals zu den Augen. Muster: `filme/petrow/ton/melodie.py`, Lautstärke in `ton/einstellungen.sh` (rund 4 dB lauter als vorher, `MELODIE_PLATZ` macht beim Sprechen nur den Bereich der Stimme frei). **Der Nutzer hat alle drei zum Vergleich bekommen, seine Wahl hier eintragen** und dann für neue Filme benutzen. Die vier Töne am Schluss bleiben.
+
 ## Erkennungsmelodie (Nutzer, 30.12.2026: „eine deutlichere Melodie, die man mehr hört und durchgängig ist und vor allem wiedererkennbar, also Signature“)
 **In jedem neuen Film dieselbe Melodie**, nicht pro Film eine neue (das ersetzt den Rat in `LIES_MICH_ZUERST.md`). `werkzeuge/signatur.py`: die feste Melodie des Kanals (Anfang D A Gis F auf „Schat-ten-fak-ten“, aus `gemeinsam/erkennung.py`) in ruhiger Fassung, passt sich der Filmlänge an und endet mit den vier Tönen. Muster: `filme/kirk/ton/melodie.py`. Lautstärke in `mischen.py` (`MELODIE=-22`, beim Sprechen 4,5 dB leiser).
 

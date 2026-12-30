@@ -8,6 +8,8 @@ Schattenmann: Augen in Sekunde 0, versteckt auf dem Bunkerdach bei Sekunde 4 bis
 
 Geprüft: Spracherkennung versteht jeden Satz richtig, auch mit Akzent. Kein Flackern, keine doppelten Bilder. Den Ton hat Claude nur gemessen, nicht gehört.
 
+**Melodie:** Die erste (alte Erkennungsmelodie) wollte der Nutzer anders und lauter. Jetzt Marsch, dazu Spannung und Walzer als Vorschau geschickt. Wechseln: `MELODIE_ART=walzer werkzeuge/ton.sh petrow`, dann nur den Ton im fertigen Film tauschen, die Bilder bleiben.
+
 ## Drehbuch (Erzähler: Stimme bYLHvvEYUtmnW7UgbUcU, eleven_v4; „Fehlalarm.“ und der letzte Satz kommen im Film von Petrow)
 Der Computer meldet den Weltuntergang. Und Stanislaw Petrow hat Nachtschicht.
 Sowjetunion, neunzehnhundertdreiundachtzig. Eigentlich hätte er heute frei.

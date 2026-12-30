@@ -1,3 +1,5 @@
+**Erledigt am 31.12.2026.** Look, Schattenmann und Film `filme/032_petrow` sind fertig, die Regeln stehen in `baukasten3d/STAND.md`.
+
 # Auftrag: neuer Look, neuer Film, deutliches Erkennungszeichen (30.12.2026)
 
 Vom Nutzer (Kanal „Schattenfakten“, TikTok), wörtlich: „Ja dann setze mal alle deine Punkte um. Erstelle dabei einen neuen Film der dazu passt. Ich brauche irgendeinen deutlichen Signatur“. Und: „Mach das in einen neuen Chat und stelle auf extra hoch“.

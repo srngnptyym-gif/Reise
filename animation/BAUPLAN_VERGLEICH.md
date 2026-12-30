@@ -73,6 +73,8 @@ Beispiele aus den bisherigen Filmen:
 7. **Schilder und Stempel:** oben ein dunkles Schild mit zwei Teilen (IM AMT | SEIT 1578), Namensschilder an Figuren, Stempel, Zettel mit Haken, laufende Zähler.
 8. **Titelbild:** großes klares Motiv, Thema in ein bis drei Wörtern, rot und weiß. Kein Kanalname.
 
+9. **Der Schattenmann** (seit 31.12.2026): Augen im Dunkeln als erstes Bild, einmal je Film versteckt, am Ende macht er das Licht aus. Technik in `baukasten3d/STAND.md`.
+
 ## 7. Bild und Ton
 - Vorbild für die Zeichnung ist das Titanic-Video des Nutzers. Lass es dir zeigen, falls du es nicht hast.
 - Man erkennt jede Figur sofort an Farbe, Kleidung und einem Gegenstand.

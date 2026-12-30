@@ -1,8 +1,14 @@
 # 032 Fehlalarm 1983 (Stanislaw Petrow), Nr. 017 im Themenplan
 
-Stand 31.12.2026: neuer Look und Schattenmann gebaut und dem Nutzer gezeigt. Drehbuch geschrieben, Preis abgefragt (361 Credits, 9.327 waren noch da). **Es wartet auf das Ja des Nutzers, vorher nichts aufnehmen.** Code: `../../baukasten3d/filme/petrow/film.js` (Szenen `auf`, `alarm`, `aus` fertig, `beide` und `verhoer` als Standbild angelegt; `tl.json` ist noch ein Platzhalter mit 3,65 s).
+**Fertig in der Nacht zum 31.12.2026**, 39,4 Sekunden, 25 Einstellungen, erster Film im Kino-Look, mit Schattenmann. Code: `../../baukasten3d/filme/petrow/film.js`, Ton in `../../baukasten3d/filme/petrow/ton/`. Titelbild `titelbild.jpg`, Text zum Posten `beschreibung.txt`. Die Filme selbst liegen nicht im Repository.
 
-## Drehbuch (Sprechertext, genau so aufnehmen: Stimme bYLHvvEYUtmnW7UgbUcU, eleven_v4, eine Aufnahme)
+Der Nutzer hat das Drehbuch freigegeben („Ja guter Film“) und sich gewünscht, dass Petrow einmal mit russischem Akzent spricht. Er sagt „Fehlalarm.“ ins Telefon und am Schluss „Ich hatte keine Hand frei.“ Stimme „Grigorij - Deadpan Russian Accent“ (`LHRqPC87uHa77HDPRfkd`), eleven_v4. Kosten: Erzähler 361, Petrow 54 Credits. **Nicht neu aufnehmen.**
+
+Schattenmann: Augen in Sekunde 0, versteckt auf dem Bunkerdach bei Sekunde 4 bis 6 (nur Hut und Augen), festes Ende.
+
+Geprüft: Spracherkennung versteht jeden Satz richtig, auch mit Akzent. Kein Flackern, keine doppelten Bilder. Den Ton hat Claude nur gemessen, nicht gehört.
+
+## Drehbuch (Erzähler: Stimme bYLHvvEYUtmnW7UgbUcU, eleven_v4; „Fehlalarm.“ und der letzte Satz kommen im Film von Petrow)
 Der Computer meldet den Weltuntergang. Und Stanislaw Petrow hat Nachtschicht.
 Sowjetunion, neunzehnhundertdreiundachtzig. Eigentlich hätte er heute frei.
 Eine amerikanische Atomrakete ist im Anflug. Dann noch eine. Dann sind es fünf.

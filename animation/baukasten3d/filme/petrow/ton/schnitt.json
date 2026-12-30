@@ -1,0 +1,860 @@
+{
+ "stimme": [
+  {
+   "quelle": "stimme",
+   "von": 0.042,
+   "bis": 2.09,
+   "ab": 0.06,
+   "tempo": 1.17,
+   "text": "Der Computer meldet den Weltuntergang."
+  },
+  {
+   "quelle": "stimme",
+   "von": 2.599,
+   "bis": 4.72,
+   "ab": 1.956,
+   "tempo": 1.17,
+   "text": "Und Stanislaw Petrow hat Nachtschicht."
+  },
+  {
+   "quelle": "stimme",
+   "von": 5.284,
+   "bis": 7.568,
+   "ab": 3.995,
+   "tempo": 1.17,
+   "text": "Sowjetunion, neunzehnhundertdreiundachtzig."
+  },
+  {
+   "quelle": "stimme",
+   "von": 8.148,
+   "bis": 9.712,
+   "ab": 6.092,
+   "tempo": 1.17,
+   "text": "Eigentlich hätte er heute frei."
+  },
+  {
+   "quelle": "stimme",
+   "von": 10.28,
+   "bis": 12.729,
+   "ab": 7.694,
+   "tempo": 1.17,
+   "text": "Eine amerikanische Atomrakete ist im Anflug."
+  },
+  {
+   "quelle": "stimme",
+   "von": 13.226,
+   "bis": 13.863,
+   "ab": 9.974,
+   "tempo": 1.17,
+   "text": "Dann noch eine."
+  },
+  {
+   "quelle": "stimme",
+   "von": 14.311,
+   "bis": 15.415,
+   "ab": 10.824,
+   "tempo": 1.17,
+   "text": "Dann sind es fünf."
+  },
+  {
+   "quelle": "stimme",
+   "von": 15.971,
+   "bis": 17.47,
+   "ab": 12.053,
+   "tempo": 1.17,
+   "text": "Der Computer ist sich ganz sicher."
+  },
+  {
+   "quelle": "stimme",
+   "von": 17.937,
+   "bis": 20.836,
+   "ab": 13.52,
+   "tempo": 1.17,
+   "text": "Meldet Petrow das weiter, schießt Moskau vielleicht zurück."
+  },
+  {
+   "quelle": "stimme",
+   "von": 21.401,
+   "bis": 22.74,
+   "ab": 16.284,
+   "tempo": 1.17,
+   "text": "Doch nur fünf Raketen?"
+  },
+  {
+   "quelle": "stimme",
+   "von": 23.221,
+   "bis": 25.597,
+   "ab": 17.594,
+   "tempo": 1.17,
+   "text": "Für einen Weltuntergang ist das ziemlich geizig."
+  },
+  {
+   "quelle": "stimme",
+   "von": 26.089,
+   "bis": 26.95,
+   "ab": 19.89,
+   "tempo": 1.17,
+   "text": "Also meldet er:"
+  },
+  {
+   "quelle": "petrow",
+   "von": 0.094,
+   "bis": 1.087,
+   "ab": 20.852,
+   "tempo": 1.02,
+   "text": "Fehlalarm."
+  },
+  {
+   "quelle": "stimme",
+   "von": 28.501,
+   "bis": 29.804,
+   "ab": 22.155,
+   "tempo": 1.17,
+   "text": "Sicher ist er sich nicht."
+  },
+  {
+   "quelle": "stimme",
+   "von": 30.234,
+   "bis": 31.411,
+   "ab": 23.494,
+   "tempo": 1.17,
+   "text": "Entweder er hat recht."
+  },
+  {
+   "quelle": "stimme",
+   "von": 31.757,
+   "bis": 33.34,
+   "ab": 24.766,
+   "tempo": 1.17,
+   "text": "Oder es beschwert sich keiner mehr."
+  },
+  {
+   "quelle": "stimme",
+   "von": 33.895,
+   "bis": 34.755,
+   "ab": 27.295,
+   "tempo": 1.17,
+   "text": "Nichts passiert."
+  },
+  {
+   "quelle": "stimme",
+   "von": 35.225,
+   "bis": 36.708,
+   "ab": 28.395,
+   "tempo": 1.17,
+   "text": "Der Angreifer war die Sonne."
+  },
+  {
+   "quelle": "stimme",
+   "von": 37.157,
+   "bis": 38.412,
+   "ab": 29.808,
+   "tempo": 1.17,
+   "text": "Sie schien auf ein paar Wolken."
+  },
+  {
+   "quelle": "stimme",
+   "von": 38.979,
+   "bis": 39.965,
+   "ab": 31.206,
+   "tempo": 1.17,
+   "text": "Und der Retter der Welt?"
+  },
+  {
+   "quelle": "stimme",
+   "von": 40.354,
+   "bis": 41.28,
+   "ab": 32.215,
+   "tempo": 1.17,
+   "text": "Bekommt eine Rüge."
+  },
+  {
+   "quelle": "stimme",
+   "von": 41.711,
+   "bis": 43.376,
+   "ab": 33.212,
+   "tempo": 1.17,
+   "text": "Er hat das Protokoll nicht ausgefüllt."
+  },
+  {
+   "quelle": "stimme",
+   "von": 43.832,
+   "bis": 44.644,
+   "ab": 34.901,
+   "tempo": 1.17,
+   "text": "Seine Ausrede:"
+  },
+  {
+   "quelle": "petrow",
+   "von": 1.535,
+   "bis": 2.855,
+   "ab": 36.041,
+   "tempo": 1.02,
+   "text": "Ich hatte keine Hand frei."
+  }
+ ],
+ "worte": [
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Der",
+     0.06,
+     0.375
+    ],
+    [
+     "Computer",
+     0.4,
+     0.682
+    ],
+    [
+     "meldet",
+     0.708,
+     0.956
+    ],
+    [
+     "den",
+     0.982,
+     1.093
+    ],
+    [
+     "Weltuntergang.",
+     1.118,
+     1.836
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Und",
+     1.956,
+     2.137
+    ],
+    [
+     "Stanislaw",
+     2.162,
+     2.615
+    ],
+    [
+     "Petrow",
+     2.641,
+     3.06
+    ],
+    [
+     "hat",
+     3.085,
+     3.265
+    ],
+    [
+     "Nachtschicht.",
+     3.291,
+     3.795
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Sowjetunion,",
+     3.995,
+     4.752
+    ],
+    [
+     "neunzehnhundertdreiundachtzig.",
+     4.778,
+     5.972
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Eigentlich",
+     6.092,
+     6.521
+    ],
+    [
+     "hätte",
+     6.547,
+     6.727
+    ],
+    [
+     "er",
+     6.752,
+     6.829
+    ],
+    [
+     "heute",
+     6.855,
+     7.103
+    ],
+    [
+     "frei.",
+     7.128,
+     7.454
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Eine",
+     7.694,
+     7.84
+    ],
+    [
+     "amerikanische",
+     7.865,
+     8.558
+    ],
+    [
+     "Atomrakete",
+     8.583,
+     9.139
+    ],
+    [
+     "ist",
+     9.165,
+     9.276
+    ],
+    [
+     "im",
+     9.301,
+     9.412
+    ],
+    [
+     "Anflug.",
+     9.438,
+     9.814
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Dann",
+     9.974,
+     10.131
+    ],
+    [
+     "noch",
+     10.156,
+     10.268
+    ],
+    [
+     "eine.",
+     10.293,
+     10.544
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Dann",
+     10.824,
+     11.148
+    ],
+    [
+     "sind",
+     11.173,
+     11.285
+    ],
+    [
+     "es",
+     11.31,
+     11.421
+    ],
+    [
+     "fünf.",
+     11.447,
+     11.793
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Der",
+     12.053,
+     12.121
+    ],
+    [
+     "Computer",
+     12.146,
+     12.531
+    ],
+    [
+     "ist",
+     12.556,
+     12.644
+    ],
+    [
+     "sich",
+     12.67,
+     12.804
+    ],
+    [
+     "ganz",
+     12.83,
+     13.101
+    ],
+    [
+     "sicher.",
+     13.127,
+     13.36
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Meldet",
+     13.52,
+     13.856
+    ],
+    [
+     "Petrow",
+     13.882,
+     14.164
+    ],
+    [
+     "das",
+     14.189,
+     14.369
+    ],
+    [
+     "weiter,",
+     14.394,
+     14.813
+    ],
+    [
+     "schießt",
+     14.839,
+     15.121
+    ],
+    [
+     "Moskau",
+     15.147,
+     15.394
+    ],
+    [
+     "vielleicht",
+     15.42,
+     15.702
+    ],
+    [
+     "zurück.",
+     15.728,
+     16.024
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Doch",
+     16.284,
+     16.428
+    ],
+    [
+     "nur",
+     16.454,
+     16.634
+    ],
+    [
+     "fünf",
+     16.659,
+     16.975
+    ],
+    [
+     "Raketen?",
+     17.001,
+     17.454
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Für",
+     17.594,
+     17.687
+    ],
+    [
+     "einen",
+     17.712,
+     17.892
+    ],
+    [
+     "Weltuntergang",
+     17.917,
+     18.541
+    ],
+    [
+     "ist",
+     18.567,
+     18.644
+    ],
+    [
+     "das",
+     18.67,
+     18.849
+    ],
+    [
+     "ziemlich",
+     18.875,
+     19.191
+    ],
+    [
+     "geizig.",
+     19.217,
+     19.65
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Also",
+     19.89,
+     20.164
+    ],
+    [
+     "meldet",
+     20.19,
+     20.404
+    ],
+    [
+     "er:",
+     20.429,
+     20.652
+    ]
+   ]
+  },
+  {
+   "wer": "P",
+   "worte": [
+    [
+     "Fehlalarm.",
+     20.852,
+     21.855
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Sicher",
+     22.155,
+     22.522
+    ],
+    [
+     "ist",
+     22.547,
+     22.692
+    ],
+    [
+     "er",
+     22.718,
+     22.761
+    ],
+    [
+     "sich",
+     22.787,
+     22.966
+    ],
+    [
+     "nicht.",
+     22.992,
+     23.294
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Entweder",
+     23.494,
+     23.884
+    ],
+    [
+     "er",
+     23.909,
+     24.021
+    ],
+    [
+     "hat",
+     24.046,
+     24.157
+    ],
+    [
+     "recht.",
+     24.183,
+     24.526
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Oder",
+     24.766,
+     25.016
+    ],
+    [
+     "es",
+     25.042,
+     25.255
+    ],
+    [
+     "beschwert",
+     25.281,
+     25.529
+    ],
+    [
+     "sich",
+     25.555,
+     25.7
+    ],
+    [
+     "keiner",
+     25.725,
+     25.973
+    ],
+    [
+     "mehr.",
+     25.999,
+     26.145
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Nichts",
+     27.295,
+     27.666
+    ],
+    [
+     "passiert.",
+     27.692,
+     28.055
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Der",
+     28.395,
+     28.485
+    ],
+    [
+     "Angreifer",
+     28.51,
+     29.1
+    ],
+    [
+     "war",
+     29.126,
+     29.237
+    ],
+    [
+     "die",
+     29.263,
+     29.374
+    ],
+    [
+     "Sonne.",
+     29.399,
+     29.688
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Sie",
+     29.808,
+     29.922
+    ],
+    [
+     "schien",
+     29.948,
+     30.161
+    ],
+    [
+     "auf",
+     30.187,
+     30.298
+    ],
+    [
+     "ein",
+     30.324,
+     30.401
+    ],
+    [
+     "paar",
+     30.426,
+     30.538
+    ],
+    [
+     "Wolken.",
+     30.563,
+     30.906
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Und",
+     31.206,
+     31.302
+    ],
+    [
+     "der",
+     31.327,
+     31.438
+    ],
+    [
+     "Retter",
+     31.464,
+     31.644
+    ],
+    [
+     "der",
+     31.669,
+     31.78
+    ],
+    [
+     "Welt?",
+     31.806,
+     32.075
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Bekommt",
+     32.215,
+     32.469
+    ],
+    [
+     "eine",
+     32.494,
+     32.708
+    ],
+    [
+     "Rüge.",
+     32.734,
+     33.032
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Er",
+     33.212,
+     33.297
+    ],
+    [
+     "hat",
+     33.322,
+     33.399
+    ],
+    [
+     "das",
+     33.425,
+     33.502
+    ],
+    [
+     "Protokoll",
+     33.527,
+     33.946
+    ],
+    [
+     "nicht",
+     33.972,
+     34.117
+    ],
+    [
+     "ausgefüllt.",
+     34.143,
+     34.661
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Seine",
+     34.901,
+     35.088
+    ],
+    [
+     "Ausrede:",
+     35.113,
+     35.621
+    ]
+   ]
+  },
+  {
+   "wer": "P",
+   "worte": [
+    [
+     "Ich",
+     36.041,
+     36.271
+    ],
+    [
+     "hatte",
+     36.301,
+     36.507
+    ],
+    [
+     "keine",
+     36.536,
+     36.82
+    ],
+    [
+     "Hand",
+     36.85,
+     37.095
+    ],
+    [
+     "frei.",
+     37.124,
+     37.365
+    ]
+   ]
+  }
+ ],
+ "dauer": 39.4,
+ "heben": []
+}

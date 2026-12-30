@@ -13,6 +13,12 @@ Im `film.js` einschalten mit `export const KINO=1,SCHILD_Y=330;` und `export con
 - `src/kinoleute.js`: `mensch({haar,kleid,farbe,alter,dick,muede,stoppel,hatM,orden,…})`. Arme mit `c.arm('L',punkt,{pose,finger,flaeche,pol,welt})`, Handhaltungen in `POSE`, `misch(a,b,k)` dazwischen, `amOhr(c,'L',hoerer())` Telefon am Ohr. Gesicht `setFace` wie früher.
 - `src/kinodinge.js`: Telefon, Hörer, Mikrofon, Teeglas, Formular, Stempel, Pult, Röhrenschirm, Weltkarte, Leuchttafel, Alarmlampe, Hängelampe, Stuhl, Beton.
 - `src/schattenmann.js`: `schattenmann()` als Figur. **Fest in jedem Film:** erste Einstellung `shot('auf',()=>0,augenAuf)` (0,3 s Augen im Dunkeln, Klick, Licht an), letzte `shot('aus',()=>TOT()-AUS,lichtAus)` (1,25 s: Profilbild, zieht an der Schnur, Klick, schwarz, Augen blinzeln zu den vier Tönen). Dazwischen einmal irgendwo versteckt, Frage im Text: „Hast du den Schatten gefunden?“ Zeiten der Töne in `TOENE`.
+- Weitere Schalter im `film.js`: `SCHLUSS=AUS+.02` (Untertitel enden vor dem Schattenmann), `TITELBILD={zeilen:[…]}` (Schrift aufs Titelbild).
+- Ton: `signatur(…,licht_aus=True)` lässt die Melodie beim Klick abbrechen und spielt dann die vier Töne genau zu den Augen. `ton/einstellungen.sh` stellt Lautstärken nur für einen Film ein. `ton/stimme_bauen.py` von Petrow hebt leise Wörter von selbst an, `plan_bauen.py` kann zwei Sprecher und findet die Satzkanten selbst.
+- Verstehen prüfen, ohne zu hören: `animation/einrichten.sh <ordner>` holt eine Spracherkennung, damit die Aufnahme und den fertigen Film abschreiben lassen.
+- Nichts Wichtiges zwischen y 628 und 717 (600er-Maß), dort liegen die Untertitel, und nicht unter dem Schild bei y 183. Formulare und Schilder im Bild also höher oder tiefer setzen.
+- Bei Regen `S.post.dof=0`, sonst wird er körnig. Papier auf dem Tisch rund .17 über die Platte legen, es ist gewellt.
+- Muster für alles: `filme/petrow/film.js`. Neue Teile dort: Bunker im Wald, Dienstplan, Weltkarte mit Flugbahn, Computer mit Spulenaugen, Raketensilo, Stempel (`stempelt`), Münze, Uhr, Schalter, Weltall, Satellit, Wolken.
 - Gesichter hell genug halten (Hauptlicht um 3,5, `fill` um .5), damit man sie auch auf einem dunklen Handy erkennt.
 
 ## Erkennungsmelodie (Nutzer, 30.12.2026: „eine deutlichere Melodie, die man mehr hört und durchgängig ist und vor allem wiedererkennbar, also Signature“)
@@ -25,9 +31,9 @@ Der Nutzer möchte sie am Gesicht erkennen. Muster `KI` in `filme/kirk/film.js`:
 In `filme/napoleon/film.js` zum Mitnehmen: Zweispitz `zweispitz()` und Tschako `tschako()` (über `hatM` aufsetzen), Napoleon `NA`, König Ludwig `LU`, Marschall Ney `NE`, britischer Offizier `CA`, Soldaten `SOL` (blau) und `ENG` (rot), Gewehr mit Zielhaltung `gewehr` und `zielt`, Berglandschaft `tal`, Strand `strand` (auch düster), Meer bei Tag `meer`, Liegestuhl, Segelschiff, Käfig, Thron, Kutsche, Schlachtfeld `feld`, Urteilsblatt mit Stempel `blatt`.
 Der Nutzer (30.12.2026) glaubt, dass Filme mit Mord gebremst werden, und will vorerst Themen ohne Mord, mit schwarzem Humor.
 
-## Vor dem nächsten Film umstellen
+## Oben frei halten (im Kino-Look schon eingebaut)
 **Oben muss frei bleiben (Nutzer, 30.12.2026, mit Bild aus der App: „oben am Rand darf auch nichts sein“):** kein Titel und kein Schild über y 270. Dort liegt in der App die Leiste „Community, Gefolgt, Shop, Für dich“ mit der Lupe (im Film etwa y 180 bis 250). Die alten Filme bleiben, wie sie sind.
-Noch im Code zu ändern, sobald der nächste Film gebaut wird:
+Nur wichtig, falls noch einmal ein Film ohne `KINO` gebaut wird:
 - Schilder: `src/overlay.js`, `c.translate(540,192-…)` auf etwa y 320 setzen (zeichnet für alle Filme, deshalb den Wert je Film einstellbar machen).
 - Titel im Film: `titles(S,…)` von y 103 und 163 auf etwa y 170 und 230 (600er-Maß). Beim Titelbild ebenfalls nichts über y 150.
 - Köpfe und Hüte darunter: etwa ab y 215 statt y 135 (600er-Maß), Figuren also tiefer oder kleiner.

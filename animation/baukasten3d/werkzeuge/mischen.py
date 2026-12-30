@@ -13,7 +13,7 @@ V=np.stack([v,v],1)
 save(p+'_t.wav',V);lv,_=lufs(p+'_t.wav');V=V*(0 if ohne else db(-15-lv))                 # voice to -15
 save(p+'_t.wav',m);lm,_=lufs(p+'_t.wav');os.remove(p+'_t.wav');m=m*db(float(os.environ.get('MELODIE',-22))-lm)                  # melody 15 dB below, and lower still while someone speaks
 e=np.sqrt(np.maximum(0,uniform_filter1d(V[:,0]**2,int(.05*SR))));act=np.clip((20*np.log10(e+1e-9)+40)/12,0,1);act=uniform_filter1d(maximum_filter1d(act,int(.16*SR)),int(.12*SR))
-s=s*db(-1.0)*db(-4.5*act)[:,None];m=m*db(-float(os.environ.get('MELODIE_LEISER',4.5))*act)[:,None]
+s=s*db(-1.0)*db(-float(os.environ.get('GERAEUSCHE_LEISER',4.5))*act)[:,None];m=m*db(-float(os.environ.get('MELODIE_LEISER',4.5))*act)[:,None]
 def limit(x,c=db(-1.6)):
     pk=np.abs(x).max(1);g=np.minimum(1,c/(maximum_filter1d(pk,int(.006*SR))+1e-9));g=uniform_filter1d(g,int(.004*SR));return np.clip(x*g[:,None],-c,c)
 out={}

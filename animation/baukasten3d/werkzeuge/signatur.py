@@ -12,7 +12,8 @@ def singt(noten,S):       # Leitstimme: hohl und warm, Toene gleiten ineinander
         x0=int(a*S*SR);x1=int(noten[i+1][0]*S*SR) if i+1<len(noten) else n;s=t[x0:x1]-t[x0];z[x0:x1]=m;e[x0:x1]=(1-.45*np.exp(-s*26))*np.exp(-np.maximum(0,s-l*S)*9)*(1.05-.25*np.minimum(1,s/.9));v[x0:x1]=.16*np.clip((s-.2)/.3,0,1)
     k=np.ones(int(.045*SR))/int(.045*SR);z=np.convolve(np.pad(z,(len(k),len(k)),'edge'),k,'same')[len(k):-len(k)];k=np.ones(int(.012*SR))/int(.012*SR);e=np.convolve(e,k,'same')
     p=2*np.pi*np.cumsum(hz(z-12+v*np.sin(2*np.pi*5.2*t)))/SR;return fade(sum(np.sin(p*k+k*.4)*g for k,g in enumerate((1,.45,.42,.16,.14,.06,.05),1))*e,.01,.2)
-def signatur(bpm=90.,ruhig=(),voll=(),name='melodie.wav'):
+AUS,KLICK,TOENE=1.25,.28,(.36,.57,.78,.99)      # festes Ende mit dem Schattenmann, gleiche Zahlen wie in src/schattenmann.js
+def signatur(bpm=90.,ruhig=(),voll=(),name='melodie.wav',licht_aus=False):       # licht_aus: Melodie bricht beim Klick ab, dann nur noch die vier Toene
     n4=max(1,round(DUR*bpm/60/16));S=DUR/n4/64;B=S*4;K,C,L,G,Z=Bus(),Bus(),Bus(),Bus(),Bus();drin=lambda t,X:any(a<=t<b for a,b in X);hu=lambda:rg.normal(0,.004)       # ganze Strophen, die genau in den Film passen
     for i in range(n4):
         t0=i*64*S;no=list(LIED[i%2])
@@ -27,4 +28,9 @@ def signatur(bpm=90.,ruhig=(),voll=(),name='melodie.wav'):
                 if q%2==0 and not drin(u,ruhig): Z.put(pizz((GRUND[b]+12,ch[1],ch[2],ch[3],ch[2],ch[1],ch[3],ch[2])[q//2],.62 if q%8==0 else .42),u+hu(),-15,(-.35,.35)[q//2%2])
                 if q%4==0 and not drin(u,ruhig): Z.put(thump(58,.22,.12),u,-15 if q%8==0 else -20)
     ir=hall(rg,2.2,3600);y=sum(reverb(b.y,ir,w) for b,w in((K,.30),(C,.42),(L,.40),(G,.40),(Z,.20)))[:N]
-    y=flt(flt(y,42,None,1),None,8500,1);e=np.minimum(1,np.arange(N)/(.01*SR))*np.minimum(1,(N-np.arange(N))/(.25*SR));y=y*e[:,None];speichern(name,y/np.abs(y).max()*.5);return S,n4
+    y=flt(flt(y,42,None,1),None,8500,1);e=np.minimum(1,np.arange(N)/(.01*SR))*np.minimum(1,(N-np.arange(N))/(.25*SR));y=y*e[:,None];y=y/np.abs(y).max()*.5
+    if licht_aus:
+        t0=DUR-AUS;y*=np.clip((t0+KLICK-np.arange(N)/SR)/.04,0,1)[:,None];R=Bus()
+        for i,(d,m) in enumerate(zip(TOENE,RUF)): R.put(piano(m-12,.30,.95),t0+d,-6,(-.25,-.1,.1,.25)[i]);R.put(celesta(m,.8),t0+d,-10,.1);R.put(singt([(0,1.2 if i<3 else 1.6,m)],S),t0+d,-15)
+        r=reverb(R.y,hall(rg,1.2,3600),.30)[:N];r*=np.minimum(1,(N-np.arange(N))/(.10*SR))[:,None];y=y+r/np.abs(r).max()*.62
+    speichern(name,y);return S,n4

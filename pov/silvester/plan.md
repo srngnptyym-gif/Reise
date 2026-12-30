@@ -16,7 +16,7 @@ Wie Film 15, dazu `stil/silvester.js`: Wohnzimmer mit Tür (`auf`), Wanduhr (`st
 Reihenfolge wie in `bau/ABLAUF.md`. Aufnahmen: 173 Credits, fertig, nicht noch einmal bezahlen.
 
 ## Stand (30.12.2026)
-Fertig gebaut und geprüft am 30.12.2026 mittags, liefern am 30.12.2026 um 18:00 (deutsche Zeit): `silvester/film-ohne-musik.mp4`, `silvester/titelbild.jpg`, Text aus `beschreibung.txt`.
+Fertig gebaut und geprüft am 30.12.2026 mittags, geschickt am 30.12.2026 um 18:00 (deutsche Zeit), Rückmeldung offen: `silvester/film-ohne-musik.mp4`, `silvester/titelbild.jpg`, Text aus `beschreibung.txt`.
 - Geprüft: 1087 Bilder, 36,2 s, kein Flackern, keine schwarzen Stellen, ab dem Lied wirklich still, −14 LUFS, alle Sätze zu verstehen, letztes Bild passt ans erste.
 - Der Zeigefinger aus `stil/puppe.js` sitzt mitten auf der Faust und sieht von hinten wie ein Mittelfinger aus. In `szenen.js` (oben bei `LEUTE.forEach`) sitzt er jetzt neben dem Daumen, die anderen Finger sind als Knöchel zu sehen. Für neue Filme übernehmen.
 - Liedzeiten: Lied beginnt bei 11,48 s, Sprung bei 13,03 s, Bass bei 14,58 s, letzte Szene ab 33,16 s, Filmende 36,3 s (155 Schläge/min, gleiche Zeiten wie Film 7 bis 15).

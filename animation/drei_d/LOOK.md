@@ -77,7 +77,7 @@ Maße in **Dezimetern**. Figur-Achsen: x = links der Person, y hoch, z vorn. Ble
 
 ## 8. Nachbearbeitung und Text
 - `film.js`: weicher Schein, Randabdunkelung, Korn nur `.06` (mehr flimmert). Untertitel mittig bei x 515, Unterkante y 1300, ein großes Wort in Signalfarbe (150 px), Rest weiß (70 px).
-- Lesbares nie rechts von x 915 unterhalb y 800, nie unter y 1350, nie über y 130 (TikTok-Knöpfe). Schrift im Bild (Schilder) muss über den Untertiteln liegen, sonst Szene mit dem sechsten Wert in `film.json` größer ziehen.
+- Lesbares nie rechts von x 915 unterhalb y 800, nie unter y 1350, nie über y 270 (TikTok-Knöpfe, oben die Leiste „Für dich“). Schrift im Bild (Schilder) muss über den Untertiteln liegen, sonst Szene mit dem sechsten Wert in `film.json` größer ziehen.
 
 ## 9. Ablauf für einen neuen Film
 1. `werkzeug/einrichten_3d.sh <Arbeitsordner>`, dann `source werkzeug/umgebung.sh <Arbeitsordner>`. Zum Ausprobieren: `$PY3D werkzeug/beispiel.py <Bild.png>`.

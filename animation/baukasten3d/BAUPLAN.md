@@ -77,7 +77,7 @@ Beispiele aus den bisherigen Filmen:
 - Vorbild für die Zeichnung ist das Titanic-Video des Nutzers. Lass es dir zeigen, falls du es nicht hast.
 - Man erkennt jede Figur sofort an Farbe, Kleidung und einem Gegenstand.
 - Nichts steckt ineinander, nichts springt, nichts flackert, nichts verdeckt Gesichter oder Schrift.
-- Wichtiges und jede Schrift nur im freien Bereich: nicht über y 130, nicht rechts von x 915, nicht unter y 1350. Dort liegen die TikTok-Knöpfe. Untertitel etwa zwischen y 1050 und 1340.
+- Wichtiges und jede Schrift nur im freien Bereich: nicht über y 270, nicht rechts von x 915, nicht unter y 1350. Dort liegen die TikTok-Knöpfe. Untertitel etwa zwischen y 1050 und 1340. Oben stehen „Gefolgt | Shop | Für dich“ und die Lupe über dem Bild.
 - Zu jeder Handlung ein passendes Geräusch. Stimme immer deutlich vor allem anderen. Zwei Fassungen: mit leiser Melodie und ohne.
 
 ## 8. Fakten und Grenzen

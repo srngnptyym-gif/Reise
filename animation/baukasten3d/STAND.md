@@ -16,3 +16,11 @@ Der Nutzer möchte sie am Gesicht erkennen. Muster `KI` in `filme/kirk/film.js`:
 ## Neu durch den Napoleon-Film (30.12.2026)
 In `filme/napoleon/film.js` zum Mitnehmen: Zweispitz `zweispitz()` und Tschako `tschako()` (über `hatM` aufsetzen), Napoleon `NA`, König Ludwig `LU`, Marschall Ney `NE`, britischer Offizier `CA`, Soldaten `SOL` (blau) und `ENG` (rot), Gewehr mit Zielhaltung `gewehr` und `zielt`, Berglandschaft `tal`, Strand `strand` (auch düster), Meer bei Tag `meer`, Liegestuhl, Segelschiff, Käfig, Thron, Kutsche, Schlachtfeld `feld`, Urteilsblatt mit Stempel `blatt`.
 Der Nutzer (30.12.2026) glaubt, dass Filme mit Mord gebremst werden, und will vorerst Themen ohne Mord, mit schwarzem Humor.
+
+## Vor dem nächsten Film umstellen
+**Oben muss frei bleiben (Nutzer, 30.12.2026, mit Bild aus der App: „oben am Rand darf auch nichts sein“):** kein Titel und kein Schild über y 270. Dort liegt in der App die Leiste „Community, Gefolgt, Shop, Für dich“ mit der Lupe (im Film etwa y 180 bis 250). Die alten Filme bleiben, wie sie sind.
+Noch im Code zu ändern, sobald der nächste Film gebaut wird:
+- Schilder: `src/overlay.js`, `c.translate(540,192-…)` auf etwa y 320 setzen (zeichnet für alle Filme, deshalb den Wert je Film einstellbar machen).
+- Titel im Film: `titles(S,…)` von y 103 und 163 auf etwa y 170 und 230 (600er-Maß). Beim Titelbild ebenfalls nichts über y 150.
+- Köpfe und Hüte darunter: etwa ab y 215 statt y 135 (600er-Maß), Figuren also tiefer oder kleiner.
+- Auf dem Handy des Nutzers wird der Film außerdem links und rechts um je rund 50 Bildpunkte (von 1080) abgeschnitten: Schrift nicht näher als 90 an den linken Rand.

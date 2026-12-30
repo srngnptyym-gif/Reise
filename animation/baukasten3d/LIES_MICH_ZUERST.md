@@ -78,7 +78,7 @@ shot('kuchen', ()=>W(3,0)-.1, S=>{                 // Name, Anfang (Sekunde), Sz
 ```
 
 **Maße.** Das Bild ist 600 breit und 1067 hoch gedacht. `Q(x,y,z)` macht daraus einen Punkt im Raum, z zeigt zum Zuschauer. Bei z = 0 ist 1 Bildpunkt = 0,018 Einheiten. Mal 1,8 ergibt die echten 1080 × 1920.
-**Freier Bereich** (wegen der TikTok-Knöpfe), in 600er-Maß: Wichtiges zwischen y 72 und 750, nicht rechts von x 508. Untertitel liegen bei y 585 bis 745, dort nichts Wichtiges hinstellen. Schilder oben liegen bei y 107, Köpfe also ab etwa y 135.
+**Freier Bereich** (wegen der TikTok-Knöpfe), in 600er-Maß: Wichtiges zwischen y 150 und 750, nicht rechts von x 508. Untertitel liegen bei y 585 bis 745, dort nichts Wichtiges hinstellen. Schilder oben liegen bei y 107, Köpfe also ab etwa y 135.
 
 **Zeit.** `W(satz,wort)` Anfang, `WE(satz,wort)` Ende eines Wortes, gezählt ab 0, `-1` ist das letzte. `TOT()` Gesamtlänge, `say(satz,t)` Mundöffnung nach Lautstärke.
 **Verläufe.** `ss(a,b,t)` weich von 0 nach 1, `lerp(a,b,k)`, `outBack(k)` mit Überschwung, `pop(t,start,dauer)` Aufploppen, `clamp(k)`, `noise(x,y)` ruhiges Zittern.

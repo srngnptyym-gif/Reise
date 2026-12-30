@@ -9,3 +9,5 @@ if art=='signatur':
 else:
     from melodien import spiele
     spiele(art,.30,WE(15)+.10,W(17,0)-.10,WE(23)+.10,hiebe=[.31,W(2,0)-.12,W(4,0)-.12,W(6,3)-.02,W(8,4)-.08,W(10,6)+.02,W(11,0)-.10,W(13,0)-.10,W(15,0)-.10])       # Start mit dem Licht, Stopp vor der Stille, neu mit der Sonne, „dum-dum“ nach „Hand frei“
+    # kurz vor dem Stopp ist die Musik am dichtesten: dort waehrend der zwei Saetze etwas zuruecknehmen, damit man die Pointe versteht
+    f=FILM+'/ton/melodie.wav';m,_=sf.read(f);t=np.arange(len(m))/SR;a,b=W(14,0)-.05,WE(15)+.02;m*=db(-2.5*np.clip(np.minimum((t-a)/.2,(b-t)/.08)+1,0,1))[:,None];sf.write(f,m,SR,subtype='FLOAT')

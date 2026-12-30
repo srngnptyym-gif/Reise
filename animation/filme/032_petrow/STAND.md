@@ -8,7 +8,7 @@ Schattenmann: Augen in Sekunde 0, versteckt auf dem Bunkerdach bei Sekunde 4 bis
 
 Geprüft: Spracherkennung versteht jeden Satz richtig, auch mit Akzent. Kein Flackern, keine doppelten Bilder. Den Ton hat Claude nur gemessen, nicht gehört.
 
-**Melodie:** Die erste (alte Erkennungsmelodie) wollte der Nutzer anders und lauter. Marsch, Spannung und Walzer geschickt, danach: „Ich brauch mehr Spannung wenn es geht“. **Jetzt `thriller`.** Wechseln: `MELODIE_ART=walzer werkzeuge/ton.sh petrow`, dann nur den Ton im fertigen Film tauschen, die Bilder bleiben.
+**Melodie:** Die erste (alte Erkennungsmelodie) wollte der Nutzer anders und lauter. Marsch, Spannung und Walzer geschickt, danach: „Ich brauch mehr Spannung wenn es geht“. **Jetzt `thriller`.** Danach noch einmal „ruhig ein bisschen lauter“: rund 3 dB mehr (`MELODIE=-15`), bei den Sätzen 14 und 15 etwas zurückgenommen. Wechseln: `MELODIE_ART=walzer werkzeuge/ton.sh petrow`, dann nur den Ton im fertigen Film tauschen, die Bilder bleiben.
 
 ## Drehbuch (Erzähler: Stimme bYLHvvEYUtmnW7UgbUcU, eleven_v4; „Fehlalarm.“ und der letzte Satz kommen im Film von Petrow)
 Der Computer meldet den Weltuntergang. Und Stanislaw Petrow hat Nachtschicht.

@@ -16,7 +16,9 @@ Wie Film 15, dazu `stil/silvester.js`: Wohnzimmer mit Tür (`auf`), Wanduhr (`st
 Reihenfolge wie in `bau/ABLAUF.md`. Aufnahmen: 173 Credits, fertig, nicht noch einmal bezahlen.
 
 ## Stand (30.12.2026)
-In Arbeit: Ton fertig, Szenen fertig, Bilder werden gerechnet. Liefern am 30.12.2026 um 18:00 (deutsche Zeit).
+Fertig gebaut und geprüft am 30.12.2026 mittags, liefern am 30.12.2026 um 18:00 (deutsche Zeit): `silvester/film-ohne-musik.mp4`, `silvester/titelbild.jpg`, Text aus `beschreibung.txt`.
+- Geprüft: 1087 Bilder, 36,2 s, kein Flackern, keine schwarzen Stellen, ab dem Lied wirklich still, −14 LUFS, alle Sätze zu verstehen, letztes Bild passt ans erste.
+- Der Zeigefinger aus `stil/puppe.js` sitzt mitten auf der Faust und sieht von hinten wie ein Mittelfinger aus. In `szenen.js` (oben bei `LEUTE.forEach`) sitzt er jetzt neben dem Daumen, die anderen Finger sind als Knöchel zu sehen. Für neue Filme übernehmen.
 - Liedzeiten: Lied beginnt bei 11,48 s, Sprung bei 13,03 s, Bass bei 14,58 s, letzte Szene ab 33,16 s, Filmende 36,3 s (155 Schläge/min, gleiche Zeiten wie Film 7 bis 15).
 - Credits: 173 (74 + 99). Mamas erster Satz und „Nix springen!“ sind schon bezahlte Aufnahmen aus `garten/` und `sofa/`. Prüffassung: das Stück aus `bett/` in a-Moll, wird nicht verschickt.
 - Fehlen die MP4 (nicht im Git, rund 15 Minuten): `cd pov && npm install`, `bash bau/einrichten.sh <werkzeugordner>`, `aufnahme.py <werkzeugordner>` (schneidet nur, Aufnahmen liegen bezahlt in `ton/neu/`), `klang.py`, `node bau/bilder.js silvester silvester/bilder 4`, `bash bau/film.sh silvester`.

@@ -107,6 +107,12 @@ Anlass: Der Nutzer hat am 24.12.2026 drei Videos geschickt („So Videos gehen m
     | 012 Ballon | 35 s | 1,5 h | 297 | 6,8 s | 8,0 % | 51 | 37 | 31 | 21 | 15 | 6 | 8 | 0 |
     | 027 Radium Girls, gezeichnete Fassung (`radium-girls-schatten.mp4`), 28.12. | 36 s | 1,7 h | 1.855 | 4,9 s | 3,4 % | 62 | 38 | 18 | 9 | 7 | 4 | 14 | 0 |
 
+    | 029 Henker Teil 1, 31.12. 10:00 | 41 s | 9 h | 2.879 | 20,9 s | 30,3 % | 67 | 61 | 52 | 44 | 40 | 34 | 92 | 5 |
+    | 029 Henker Teil 2, 31.12. 13:00 | 35 s | 6 h | 660 | 20,0 s | 36,2 % | 69 | 62 | 55 | 50 | 47 | 40 | 15 | 1 |
+    | 029 Henker Teil 3, 31.12. 16:00 | 37 s | 3 h | 530 | 19,6 s | 39,4 % | 76 | 69 | 58 | 50 | 46 | 36 | 24 | 0 |
+
+    **Henker (Bildschirmfotos vom 31.12.2026, 18:58 Uhr): bisher bester Film.** Der Anfang ist nicht besser als bei Sarajevo (61 % bei 3 s), aber danach bleibt die Kurve fast gerade: 40 % bei 12 s statt 26 %. Beide Zielwerte (über 60 % bei 3 s, über 30 % bei 12 s) erstmals erreicht. Teil 1 kam zu 95,4 % über „Für dich“, erste Stunde 969 Aufrufe, ab 15 Uhr eine zweite Welle (264, 300, 505, 411 je Stunde). Teil 2: 60 % „Für dich“, 37,5 % Profil. Teil 3: 75 % „Für dich“, 22,9 % Profil. Also: Der Cliffhanger schickt Leute aufs Profil, aber „Für dich“ zeigt Teil 2 und 3 viel weniger (erste Stunde 357 und 364). Für viele Aufrufe lieber einzelne Filme. Der dunkle Look allein ist es nicht (Pestdoktor 784, Ripper 823), eher Thema, Hauptfigur und durchgehende Fragen. Kein einziges Mal geteilt. Ziel des Nutzers: 70.000 Aufrufe bis 18. Januar.
+
     Radium Girls: 75,5 % der Aufrufe (rund 1.400) kamen über die **Suche**, nur 23,3 % (rund 430) über „Für dich“. Das Thema wird also gesucht, die Fassung hält aber schlechter als alle Puppenfilme. Welche Suchwörter es waren, ist noch offen.
 
   - Was daraus folgt (fünf Filme, wenige Aufrufe, also Hinweise und keine Beweise): (1) **Kürzer hat nicht geholfen**, die Leute gehen in den ersten 3 Sekunden, bevor die Länge eine Rolle spielt. (2) **Bester Anfang ist Sarajevo:** eine Person groß im Bild, ein einfacher Satz über einen kleinen Fehler, sofort die riesige Folge („Dieser Fahrer bog falsch ab. Einen Monat später war Weltkrieg.“). Schlechtester ist der Ballon: kleine Figuren weit weg. (3) Zwischen 5 und 8 s, also wenn die Stimme aufhört und die Jahreszahl kommt, geht in jedem Film noch einmal rund ein Drittel der Übrigen.

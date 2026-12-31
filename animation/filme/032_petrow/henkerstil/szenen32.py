@@ -50,8 +50,10 @@ def gehen(t, x, z0, dreh, T=1.06, a=1.75, ph=0.):       # schlichter Gang: v = S
     return P
 @szene_
 def bunker(b, p):
-    s, k, so = gelaende(b, p); D = DA['bunker']; f = Mann('petrow', lambda t: gehen(t, -3.4, 21., 178), D); sb = sonnenball(6, 172, 112, 13., 4., (1., .72, .22)); [wolke3(x, y, z, g_, i) for i, (x, y, z, g_) in enumerate(((-36, 150, 80, 5.0), (16, 160, 72, 4.2), (56, 165, 104, 4.4)))]; sm = Schattenmann(-15.5, 19.5, 21.2, 1.15, 0)
-    def g(t): f.zeit(t); sm.zu(z_(t, 1.0, 1.05) - z_(t, 1.12, 1.18)); u = float(weich((t + .2) / (D + .2))); kam(k, mische((-9, -50, 5.0), (4, -43, 8.2), u) + wackel(t, .05), mische((0, 0, 17.5), (0, 0, 16.0), u), 27, 40, hoch=.04)
+    s, k, so = gelaende(b, p); D = DA['bunker']; f = Mann('petrow', lambda t: gehen(t, -3.4, 21., 178), D); sb = sonnenball(6, 172, 112, 13., 4., (1., .72, .22)); [wolke3(x, y, z, g_, i) for i, (x, y, z, g_) in enumerate(((-36, 150, 80, 5.0), (16, 160, 72, 4.2), (56, 165, 104, 4.4)))]
+    LE = [Mann(a, lambda t, x=x, y=y, d=d, i=i: steht(t, x, -y, d + 14 * z_(t, .2 + .1 * i, .9 + .1 * i) * (-1 if d > 0 else 1), kopf=(2, 6 * math.sin(t * 1.4 + i), 0), ph=i), D) for i, (a, x, y, d) in enumerate((('tech1', -20.5, 5, 52), ('tech3', -16.0, 6.5, -30), ('tech5', 7.4, 4.8, 38), ('chef', 17.6, 6.2, -48), ('tech2', 21.4, 4.2, -40), ('tech4', -11.6, 8.5, 40)))]; sm = SchattenFigur(lambda t: steht(t, 12.5, -7.2, -10, kopf=(0, -4, 6 * z_(t, .9, 1.2)), ph=3), D)       # Schichtwechsel: alle sehen zu Petrow, der Schattenmann sieht uns an
+    def g(t):
+        f.zeit(t); sm.zu(z_(t, 1.0, 1.05) - z_(t, 1.12, 1.18)); sm.zeit(t); [q.zeit(t) for q in LE]; u = float(weich((t + .2) / (D + .2))); kam(k, mische((-9, -46, 5.6), (3, -39, 8.2), u) + wackel(t, .05), mische((0, 0, 17.0), (0, 0, 15.6), u), 28, 40, hoch=.13)
     return g
 # ---- 4: Dienstplan, sein Schild rutscht von FREI zu DIENST
 @szene_

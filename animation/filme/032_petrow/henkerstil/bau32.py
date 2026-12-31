@@ -163,3 +163,18 @@ class Schattenmann:       # Erkennungszeichen, klein im Hintergrund: Hut mit rot
         for v in (-1, 1): e = leer('auge', dreh('w', [(.0001, -.12), (.40, -.06), (.42, 0), (.40, .06), (.0001, .12)], a, 28), dreh('i', [(.0001, .10), (.24, .10), (.24, .15), (.0001, .16)], q, 24), dreh('p', [(.0001, .15), (.13, .15), (.13, .19), (.0001, .19)], pu, 20), ort=(v * .50, -1.12, .02)); e.rotation_euler = (math.pi / 2, 0, 0); T.append(e); s.A.append(e)
         s.e = leer('schattenmann', *T, ort=(x, y, z)); s.e.scale = (gr,) * 3; s.e.rotation_euler = (0, 0, math.radians(dreh_))
     def zu(s, u): [setattr(e, 'scale', (1, max(.04, 1 - u), 1)) for e in s.A]
+# ---- der Schattenmann als ganze Figur: langer schwarzer Mantel, Hut mit rotem Band, leuchtende Augen (Erkennungszeichen, zwischen den Leuten versteckt)
+FARBE.update(rostrot=(.40, .16, .05), petrolhemd=(.03, .22, .23), sand=(.46, .34, .17)); F_.update({k: (FARBE[k],) * 2 for k in ('rostrot', 'petrolhemd', 'sand')})
+ART.update(tech3=dict(k='mann', stoff='rostrot', rock=(8.2, .06), hut=None, kragen=0, guertel=1), tech4=dict(k='mann', stoff='petrolhemd', rock=(8.2, .06), hut=None, kragen=0, guertel=1), tech5=dict(k='mann', stoff='sand', rock=(8.2, .06), hut='kappe', kragen=0, guertel=1), schatten=dict(k='mann', stoff='henker', rock=(1.6, .20), hut=None, kragen=1, guertel=0)); HAAR.update(tech3=(.02, .014, .01), tech4=(.22, .10, .03))
+class SchattenFigur(Puppe):
+    def __init__(s, h, dauer=0., gr=1.):
+        super().__init__('schatten', h, dauer); k = s.k; hm, rot_, gold = glattstoff('sm_hut', (.012, .012, .017), .7), lack('sm_band', (.78, .02, .025), .5, .25), lack('sm_gold', (1., .55, .06), .4, .5); T = []
+        V, F = ringe([(1.0, -.02), (1.35, -.04), (2.0, .02), (2.06, .06), (2.0, .10), (1.35, .06), (1.08, .10), (1.04, .75), (.96, 1.22), (.62, 1.34), (.001, 1.22)], 84, .10, 4); T.append((V, F, hm)); V, F = ringe([(1.10, .10), (1.12, .12), (1.09, .46), (1.06, .48)], 72); T.append((V, F, rot_)); V, F = ringe([(2.03, .03), (2.12, .06), (2.03, .09)], 84, .10, 4); T.append((V, F, gold))
+        for V, F, m in T: V = auf_kopf(k, V, .72, (-4, 0, 5), .10); o = netz('sm_hut', B(V), F, m, True); merke(o, B(V)); s.obj.append(o); s.L.append(('starr', o, (V, 'head')))
+        v = k.v[:k.nk]; y0 = v[:, 1].max(); ya = y0 - 1.22; s.aug = []; we, ir, pu = licht_stoff('sm_auge', (1., .95, .84), 3.2)[0], licht_stoff('sm_iris', (1., .50, .02), 2.4)[0], schwarz()
+        for x in (-.40, .40):
+            z = v[(np.abs(v[:, 0] - x) < .15) & (np.abs(v[:, 1] - ya) < .2), 2].max() + .06
+            for r, d, m in ((.36, 0, we), (.21, .04, ir), (.11, .07, pu)): A = np.linspace(0, 2 * math.pi, 28, False); V = np.array([(x + r * math.sin(a), ya + r * math.cos(a), z + d - .10 * abs(x + r * math.sin(a)) ** 2) for a in A]); o = netz('sm_auge', B(V), [list(range(28))[::-1]], m, False); merke(o, B(V)); s.obj.append(o); e = [V.copy(), 'head']; s.L.append(('starr', o, tuple(e))); s.aug.append((len(s.L) - 1, V))
+        s.ya = ya
+    def zu(s, u):       # blinzeln
+        for i, V in s.aug: W = V.copy(); W[:, 1] = s.ya + (V[:, 1] - s.ya) * max(.06, 1 - u); s.L[i] = ('starr', s.L[i][1], (W, 'head'))

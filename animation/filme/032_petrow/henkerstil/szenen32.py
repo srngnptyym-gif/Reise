@@ -62,8 +62,8 @@ def frei_(b, p):
     def text(t_, x, z, g_, c, y=2.05, name='sch'): o = schrift3(t_, g_, glatt(name, c, .8, .02)); o.location = (x, y, z); o.rotation_euler = (math.pi / 2, 0, 0); return o
     text('FREI', -3.05, 20.4, 1.9, (.35, .75, .40)); text('DIENST', 3.05, 20.4, 1.9, (.90, .62, .12), name='s2'); quader((0, 2.08, 19.0), (11.2, .05, .10), glatt('strich2', (.7, .7, .6), .8), 0.)
     def tafel(n, x, z, c, w): e = leer('tafel_', quader((0, 0, 0), (5.0, .28, 1.75), glatt('ts' + n, c, .6, .04), .08), ort=(x, 1.85, z)); o = text(n, 0, 0, 1.35, (.05, .04, .05), -.16, 'st' + n); o.parent = e; e.rotation_euler = (0, math.radians(w), 0); return e
-    tafel('IWANOW', -3.0, 17.3, (.80, .74, .56), 1); tafel('ORLOW', 3.0, 17.3, (.80, .74, .56), -1.5); tafel('BELOW', 3.1, 14.9, (.80, .74, .56), 1); T_ = tafel('PETROW', -3, 14.6, (.95, .60, .08), 0); a = wort('frei', 'er') - .10; e_ = a + .30
-    def g(t): u = float(weich((t - a) / .30)); T_.location = (-3.0 + 6.05 * u, 1.85 - 1.3 * math.sin(math.pi * u), 14.7 - 2.3 * u + 1.1 * math.sin(math.pi * u)); T_.rotation_euler = (0, math.radians(14 * math.sin(math.pi * u) - 3 * u) + stoss(t, e_, .12, 45), 0); v = t / D; kam(k, np.array([-3.4 + 3.2 * v, -15.4 + 1.6 * v, 14.6 + stoss(t, e_, .10)]) + wackel(t, .03), (-.2 + .3 * v, 2, 16.6), 36, 17.5, hoch=.115)
+    tafel('IWANOW', -3.0, 17.3, (.80, .74, .56), 1); tafel('ORLOW', 3.0, 17.3, (.80, .74, .56), -1.5); T_ = tafel('PETROW', -3, 14.6, (.95, .60, .08), 0); a = wort('frei', 'er') - .10; e_ = a + .30
+    def g(t): u = float(weich((t - a) / .30)); T_.location = (-3.0 + 6.05 * u, 1.85 - 1.3 * math.sin(math.pi * u), 14.7 + 1.1 * math.sin(math.pi * u)); T_.rotation_euler = (0, math.radians(14 * math.sin(math.pi * u) - 3 * u) + stoss(t, e_, .12, 45), 0); v = t / D; kam(k, np.array([-3.4 + 3.2 * v, -17.8 + 1.4 * v, 14.6 + stoss(t, e_, .10)]) + wackel(t, .03), (.1 + .3 * v, 2, 16.4), 36, 19.5, hoch=.115)
     return g
 # ---- 5: Weltkarte, die erste Rakete
 @szene_
@@ -228,7 +228,7 @@ def vor_(P, w): [P.__setitem__(a, (P[a][0] + w * q, *P[a][1:])) for a, q in (('s
 @szene_
 def ruege(b, p):
     s, k = bau(b, p, -.75); D = DA['ruege']; zentrale(karte_x=None, watt=54000, auf=(0, -6, 8)); tischplatte(26, 12, y0=-2.5, c=(.24, .10, .036)); k.data.dof.aperture_fstop = 9.; e = formular('BESCHEID', [('PETROW, S.', 1.75, .80, 0), ('WELT GERETTET:', .60, .62, -2.7), ('BELOHNUNG:', -.45, .62, -2.7)], 6.4, 7.6, kopf=1.15); papier(e, 0, -6.4, -1.5); o = schrift3('JA', .82, glatt('ti3', (.02, .06, .30), .8)); o.location = (2.15, .60, .045); o.parent = e; ro = lack('ro3', ROT, .6, .15); st_ = [schrift3('RÜGE', 1.75, ro)]; st_[0].location = (.2, -1.75, .05); st_ += [quader((.2 + x, -1.75 + y, .05), g_, ro, .01) for x, y, g_ in ((0, .88, (4.1, .13, .03)), (0, -.88, (4.1, .13, .03)), (2.0, 0, (.13, 1.8, .03)), (-2.0, 0, (.13, 1.8, .03)))]; dr = leer('druck', *st_); dr.parent = e; dr.rotation_euler = (0, 0, .10); T = wort('ruege', 'Rüge'); sp = stempelding(1.2)
-    def lage(t): h_ = float(kv(t, (T - .42, 6.5), (T - .16, 7.2))) if t < T - .16 else 7.2 * (1 - float(np.clip((t - T + .16) / .16, 0, 1)) ** 2) if t < T else 9.0 * float(weich((t - T - .10) / .28)); return np.array([.25 + .55 * h_ * .55, T_OBEN + .1 + h_, 8.05 - .25 * h_])
+    def lage(t): h_ = float(kv(t, (T - .42, 6.5), (T - .16, 7.2))) if t < T - .16 else 7.2 * (1 - float(np.clip((t - T + .16) / .16, 0, 1)) ** 2) if t < T else 9.0 * float(np.clip((t - T - .05) / .17, 0, 1)) ** 1.5; return np.array([.25 + .55 * h_ * .55, T_OBEN + .1 + h_, 8.05 - .25 * h_])
     def g(t): q = lage(t); sp.location = (q[0], -q[2], q[1]); sp.rotation_euler = (0, 0, .10); zeige(dr, t >= T); v = t / D; kam(k, np.array([-1.6 + .8 * v, -19.6 + .8 * v, 20.6]) + wackel(t, .02) + [0, 0, stoss(t, T, .26)], (0, -6.3, 8.8), 38, 17, hoch=.125)
     return g
 # ---- 24: das leere Protokoll

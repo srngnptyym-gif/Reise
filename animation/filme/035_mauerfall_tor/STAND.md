@@ -9,3 +9,7 @@
 **Film:** 59,3 Sekunden, 17 Einstellungen. Schattenmann: Sekunde 16 bis 19 in der Gasse hinter dem Tor, blinzelt einmal. Festes Lichtaus am Schluss.
 
 **Aufbau:** `ton/plan.py` (Sätze, Pausen, Schnitt), `bau35.py` (lädt `bau34` und `szenen34`; `Tor`, `Regen`, `nebel`, `Turm`, `fernseher`, `Zulauf` = Menge, die nach und nach ankommt, `druckkurve` = Druck über den ganzen Film), `szenen35.py`, `auflagen.js`, `worte.py`, `spuren.py`, `film35.js`, Ton in `ton/`. Neu bauen wie in `../034_mauerfall/STAND.md`, mit `bogen35.sh`, `szenen35.py`, `ton/ton35.sh`.
+
+**Geprüft (01.01.2027):** 1423 Bilder, Sprünge nur an Schnitten und Stößen, doppelte Bilder nur im Lichtaus, -14,0 LUFS mit und ohne Musik, Spitze -0,9/-0,8 dB, Spracherkennung versteht Erzähler und Chef. Nicht geprüft: selbst gehört hat den Ton niemand außer dem Nutzer. Fakten nur über Websuche.
+
+**Lehre:** In `strom` liefen zwei Läufer durcheinander hindurch (22 und 25). Vor dem Rechnen Abstände der Läufer durchrechnen (unter 1,9 dm nahe an der Kamera = einen ausblenden).

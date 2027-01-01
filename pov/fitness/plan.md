@@ -15,7 +15,8 @@ Die Anzeige vom Laufband hängt absichtlich hoch (y 2,16), sonst verdeckt Patryk
 Reihenfolge wie in `bau/ABLAUF.md`. Aufnahmen: 113 Credits, fertig, nicht noch einmal bezahlen.
 
 ## Stand (01.01.2027)
-Alle Bilder werden gerade gerendert, Prüfung und Versand stehen noch aus.
+Fertig gebaut, geprüft und geschickt am 01.01.2027 mittags (deutsche Zeit), Rückmeldung offen: `fitness/film-ohne-musik.mp4`, `fitness/titelbild.jpg`, Text aus `beschreibung.txt`.
+- Geprüft: 1087 Bilder, 36,2 s, kein Flackern, keine schwarzen Stellen, ab dem Lied wirklich still, −14 LUFS, alle Sätze zu verstehen, letztes Bild passt ans erste.
 - Liedzeiten: Lied beginnt bei 11,48 s, Sprung bei 13,03 s, Bass bei 14,58 s, letzte Szene ab 33,16 s, Filmende 36,3 s (155 Schläge/min, gleiche Zeiten wie Film 7 bis 16).
 - Credits: 113 (84 + 29). Der Satz für 29 (Mama: „Das ist ein Laufband“) ist nicht im Film, das letzte Wort kam buchstabiert; der Grund steht jetzt auf der Anzeige. Alle anderen Sätze waren schon bezahlt. Prüffassung: das Stück aus `bett/` in h-Moll, wird nicht verschickt.
 - Fehlen die MP4 (nicht im Git, rund 15 Minuten): `cd pov && npm install`, `bash bau/einrichten.sh <werkzeugordner>`, `aufnahme.py <werkzeugordner>` (schneidet nur, Aufnahmen liegen bezahlt in `ton/neu/`), `klang.py`, `node bau/bilder.js fitness fitness/bilder 4`, `bash bau/film.sh fitness`.

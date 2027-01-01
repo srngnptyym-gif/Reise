@@ -27,6 +27,8 @@ Der TikTok-Kanal heißt **Schattenfakten**. Seit dem 22.12.2026 ist der ganze Ka
 - So war es beim Henker nicht: Teil 1 endet beim Tagebuch, Teil 2 beginnt am Esstisch; Teil 2 endet am Tor, Teil 3 beginnt beim Arzt.
 
 ## Credits
+- **Plan seit dem 01.01.2027 (Nutzer: „ich möchte 2 Filme am Tag“, „Ja zweiter Film fast stumm“):** täglich ein Film mit Erzähler (höchstens rund 220 Credits, also rund 220 Zeichen) und ein fast stummer (höchstens rund 70 bis 90 Credits, nur kurze Rufe, sonst Schrift im Bild). Der andere Account bekommt höchstens 120 am Tag. Stand 01.01.2027: 8.237 Credits bis zum 22.01.2027, 13 Uhr. Seit dem 01.01. kostet ein Zeichen 1 Credit statt einem halben.
+- **Claude-Woche:** Ein Film braucht rund 2 bis 3 %. Den Stand kann man auslesen: `list_events` der eigenen Sitzung mit `kinds: ["rate_limit_event"]`, dort `seven_day.utilization`. Neue Woche immer montags 16 Uhr deutscher Zeit.
 - Die Sprachaufnahme ist bis **700 Credits pro Film** dauerhaft freigegeben, **eine** Aufnahme pro Film. Vorher `estimate_only`.
 - Teurer, zweite Aufnahme oder irgendetwas anderes Kostenpflichtiges: erst den Preis nennen und auf das Ja des Nutzers warten.
 - Reicht das Guthaben nicht (`account_get_usage`), nichts aufnehmen, sondern Bescheid sagen. Skript, Fakten und Szenen trotzdem vorbereiten.

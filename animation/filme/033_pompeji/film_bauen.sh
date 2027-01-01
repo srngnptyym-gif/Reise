@@ -6,5 +6,5 @@ S = json.load(open('film.json'))['schnitt']; f = [(s, i) for s, a, b, *_ in S fo
 P
 # Diese Szenen unverändert lassen: Zeichen am Schluss (hartes Lichtaus) und das Blinken im Alarm bleibt ohnehin erhalten
 python3 -c "import json; print('\n'.join(x[0] for x in json.load(open('film.json'))['schnitt']))" | while read s; do [ -f "$O/ruhig/$s/fertig" ] || echo "$s"; done | xargs -P4 -I{} sh -c 'if [ {} = aus ]; then mkdir -p "'"$O"'/ruhig/aus"; cp "'"$O"'/roh/aus/"*.png "'"$O"'/ruhig/aus/"; else "$PY3D" "$D3/beruhigen.py" "'"$O"'/roh/{}" "'"$O"'/ruhig/{}"; fi && touch "'"$O"'/ruhig/{}/fertig"'
-FILM="$PWD/film.html" node ../../029_henker/echt/fertig.js "$O/ruhig" film.json "$O/stumm.mp4"
+FILM="$PWD/film.html" node ../029_henker/echt/fertig.js "$O/ruhig" film.json "$O/stumm.mp4"
 for v in mit ohne; do ffmpeg -v error -y -i "$O/stumm.mp4" -i "$O/bk/filme/pompeji/ton/fertig_$v.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -movflags +faststart "$O/fertig/pompeji-79-$v-musik.mp4"; ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate -of compact "$O/fertig/pompeji-79-$v-musik.mp4"; done

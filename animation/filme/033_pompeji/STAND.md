@@ -1,6 +1,6 @@
 # 033 Pompeji in der Ich-Sicht (Nr. 016 im Themenplan)
 
-**Erster Film in der Ich-Sicht.** 35,8 Sekunden, 16 Einstellungen, 1080×1920, 24 Bilder je Sekunde, im Henker-Stil. Drehbuch, Wunsch des Nutzers und Fakten: `DREHBUCH.md`. Text zum Posten: `beschreibung.txt`.
+**Fertig und geliefert am 01.01.2027, erster Film in der Ich-Sicht.** 35,8 Sekunden, 16 Einstellungen, 1080×1920, 24 Bilder je Sekunde, im Henker-Stil. Drehbuch, Wunsch des Nutzers und Fakten: `DREHBUCH.md`. Text zum Posten: `beschreibung.txt`.
 
 **Stimme:** Erzähler 500 Credits, Gehilfe „Wally“ (`aHb0rsWUX1Fsr1L8EX7f`) 62 Credits, eleven_v4, je eine Aufnahme. **Nicht neu aufnehmen.** Seit dem 01.01.2027 kostet ein Zeichen 1 Credit statt einem halben.
 
@@ -16,3 +16,7 @@
 - Hände brauchen Abstand zur Kamera (rund 3 dm) und stehen am besten zwischen 40 und 65 % der Bildhöhe.
 - Wiederverwenden: `strasse` (römische Straße, Häuser frei wählbar), `backstube`, `ofen`, `eisentuer`, `vesuv`, `pinie` (Ausbruchswolke), `Steine` (fallende Steine), `Himmel.dunkel(u)` (Tag wird Nacht), `kissen_auf`, `rennt`, `laib`, `grabung`.
 - Kein schwarzes Bild stehen lassen: Vor 1862 laufen die Jahre als große Zahl durch.
+
+**Geprüft:** 859 Bilder, kein Aufblitzen, keine doppelten Bilder vor dem Schluss, Lautheit -14 LUFS, Spitze unter -1 dB. Die Spracherkennung versteht jeden Satz, auch mit nachgestelltem Handylautsprecher. Ton nur gemessen, nicht gehört.
+
+**Fehler, die beim Ansehen in voller Größe auffielen:** schwarze Ecken am Brotrand (Kerbe tiefer als der nächste Ring) und zwei Ofensteine genau auf derselben Fläche. Deshalb immer ein Bild je Szene in voller Größe ansehen, bevor alles gerechnet wird.

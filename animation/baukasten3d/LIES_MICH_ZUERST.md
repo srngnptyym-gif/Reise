@@ -139,6 +139,7 @@ Hat ein Teil `.upd`, in jedem Bild `teil.upd(…)` aufrufen. Welche Werte hinein
 - **Melodie:** `piano celesta pizz strings`, dazu `hall` und `reverb`. Für jeden Film eine **neue** eigene Melodie, die zum Thema passt. Taktlänge so wählen, dass wichtige Schnitte auf einen Takt fallen
 - **Geräusche:** `sweep thump stamp click paper pop ting rumble swish crowd clap wind projector`, mit `room()` klingt es nach Raum. Zeiten immer über `W(satz,wort)` oder die Einstellung
 - `mischen.py` bringt alles auf −14 LUFS, senkt die Melodie beim Sprechen und zeigt für jedes Wort den Abstand zu allem anderen
+- **Erzählerfilme: in `ton/einstellungen.sh` `export SENKEN_HALTEN=1.1` setzen.** Sonst springen Musik und Geräusche in jeder kurzen Sprechpause hoch, der Nutzer hörte das als Stottern (035 Mauerfall). Stimme nicht mit `atempo` schneller machen, siehe `filme/035_mauerfall_tor/STAND.md`
 
 ## 7. Lehren aus den letzten Filmen
 - Der Titel muss fast 3 Sekunden stehen. Liegt der erste Schnitt früher, lieber eine durchgehende Kamerafahrt daraus machen.

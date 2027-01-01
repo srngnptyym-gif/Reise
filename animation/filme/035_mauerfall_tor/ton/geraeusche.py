@@ -22,8 +22,8 @@ def jubel(a,d,g,dichte=26,hi=5200,auf=.35):       # viele Freudenschreie, Klatsc
     y=y/np.sqrt((y[:int(d*SR)]**2).mean());c=clap(d+.9,150);c=c/np.sqrt((c**2).mean());n=min(len(c),L);y[:n]+=.55*c[:n];y+=.9*np.pad(masse(d,70,200,3400),((0,L-int(d*SR)),(0,0)));y=flt(y,150,hi,1);y=y[:int(d*SR)]*np.clip(T(d)/auf,0,1)[:int(d*SR),None];put(fade(y/np.sqrt((y**2).mean()),.01,.10),a,g)
 def knarz(t,d,g,f=210,p=0.):       # Holz und Scharnier unter Spannung
     x=np.zeros(int(d*SR));z=0.
-    while z<d-.02: q=click(f*rg.uniform(1.6,3.2),.03,.8)*rg.uniform(.3,1);j=int(z*SR);x[j:j+len(q)]+=q[:len(x)-j];z+=rg.uniform(.010,.032)*(1+1.2*abs(np.sin(z*5)))
-    put(room(fade(flt(x,f,3800),.03,.06),.35,.35),t,g,p)
+    while z<d-.02: q=click(f*rg.uniform(1.6,3.2),.03,.8)*rg.uniform(.3,1);j=int(z*SR);x[j:j+len(q)]+=q[:len(x)-j];z+=rg.uniform(.005,.010)       # dicht, sonst klingt es wie ein stotternder Ton
+    put(room(fade(flt(x,f,2200),.12,.20),.35,.35),t,g-5,p)
 def krach(t,g): put(click(950,.10,1),t,g);put(click(2100,.06,1),t+.018,g-3,.2);put(thump(72,.55,.9),t,g-1);put(fade(flt(nz(.5),700,6500)*np.exp(-T(.5)*11),.001,.1),t+.01,g-9);[put(click(1500+2200*rg.random(),.03,1),t+.06+.30*rg.random(),g-13-6*rg.random(),rg.uniform(-.6,.6)) for _ in range(10)]
 def wusch(t,g=-15,d=.30): put(swish(d,300,2100),t,g)
 def herz(t,g): put(thump(56,.26,.08),t,g);put(thump(112,.16,.2),t,g-7);put(thump(48,.26,.06),t+.17,g-4)
@@ -53,7 +53,7 @@ for a,b,g,f in((.3,4.2,-22,190),(s['druck']+.3,s['anruf3'],-16,170),(s['bricht']
     while t<b-.4: d=rg.uniform(.5,.9);knarz(t,d,g,f*rg.uniform(.9,1.2));t+=d+rg.uniform(.1,.5)
 [schraube(t) for t in(S1,S2,S3)];[knarz(t-.85,.8,-12,420) for t in(S1,S3)]
 # Fernseher: Gemurmel aus kleinem Lautsprecher, dann das stumme Telefon
-a,b=s['fern'],wo('fern','Nur');x=flt(masse(b-a,7,500,2400).mean(1),600,2300);put(fade(x/np.sqrt((x**2).mean()),.1,.2),a+.1,-31);put(fade(flt(nz(b-a),3000,9000),.05,.1),a+.05,-44);[put(click(1700,.03,1),b+.95+.16*i,-20,.2) for i in range(5)]
+a,b=s['fern'],wo('fern','Nur');x=flt(masse(b-a,26,500,2400).mean(1),600,2300);put(fade(x/np.sqrt((x**2).mean()),.1,.2),a+.1,-31);put(fade(flt(nz(b-a),3000,9000),.05,.1),a+.05,-44);[put(click(1700,.03,1),b+.95+.16*i,-20,.2) for i in range(5)]
 for n,t0 in(('anruf1',.58),('anruf2',.40),('anruf3',.22)): a=s[n];put(click(1500,.05,1),a+t0,-12);put(ting(1250,7,.5),a+t0+.01,-21);put(ting(1660,7,.5),a+t0+.03,-23);put(thump(150,.08,.8),a+t0+.05,-17)
 for i,t in enumerate((wo('anruf3','Ja')-.1,wo('anruf3','Ja')+.55)): herz(t,-8)
 # die Hand am Riegel: fast still, nur das Herz und der Regen

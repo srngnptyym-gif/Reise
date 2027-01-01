@@ -13,6 +13,8 @@ V=np.stack([v,v],1)
 save(p+'_t.wav',V);lv,_=lufs(p+'_t.wav');V=V*(0 if ohne else db(-15-lv))                 # voice to -15
 save(p+'_t.wav',m);lm,_=lufs(p+'_t.wav');os.remove(p+'_t.wav');m=m*db(float(os.environ.get('MELODIE',-22))-lm)                  # melody 15 dB below, and lower still while someone speaks
 e=np.sqrt(np.maximum(0,uniform_filter1d(V[:,0]**2,int(.05*SR))));act=np.clip((20*np.log10(e+1e-9)+40)/12,0,1);act=uniform_filter1d(maximum_filter1d(act,int(.16*SR)),int(.12*SR))
+hl=float(os.environ.get('SENKEN_HALTEN',0))                 # Sekunden: kurze Sprechpausen bleiben leise, sonst pumpen Musik und Geraeusche in jeder Pause hoch (klingt wie Stottern)
+if hl: from scipy.ndimage import minimum_filter1d; n=int(hl*SR);q=np.pad(act,(n,n));q=minimum_filter1d(maximum_filter1d(q,n),n)[n:-n];act=uniform_filter1d(maximum_filter1d(q,int(.30*SR)),int(.40*SR))
 s=s*db(-1.0)*db(-float(os.environ.get('GERAEUSCHE_LEISER',4.5))*act)[:,None];m=m*db(-float(os.environ.get('MELODIE_LEISER',4.5))*act)[:,None]
 pl=float(os.environ.get('MELODIE_PLATZ',0))                 # nimmt der Melodie beim Sprechen nur den Bereich der Stimme weg (dB), Bass und Hoehen bleiben
 if pl: from scipy.signal import sosfiltfilt; mi=sosfiltfilt(butter(1,[450,3200],'band',fs=SR,output='sos'),m,axis=0);m=m-mi*((1-db(-pl))*act)[:,None]

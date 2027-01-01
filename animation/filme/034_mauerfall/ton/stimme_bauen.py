@@ -8,7 +8,7 @@ def ton(x,r): n=int(len(x)/r);return np.interp(np.arange(n)*r,np.arange(len(x)),
 for q in P['stimme']:
     x=lade(q['quelle'],q['von'],q['bis']);i=int((q['ab']-.02)*SR)
     if q['wer']=='C':       # Telefon: schmal, leicht übersteuert, etwas Rauschen
-        t=np.arange(len(x))/SR;z=bp(x,420,3000,3);e=np.sqrt(np.convolve(z**2,np.ones(1800)/1800,'same'));z=z/(e+.12*e.max())**.55;z=np.tanh(z/np.abs(z).max()*3.2);z=bp(z,380,3400,2)+.012*rg.standard_normal(len(x));z*=.125/np.sqrt((z[np.abs(z)>.05]**2).mean());y[i:i+len(z)]+=z[:N-i]
+        t=np.arange(len(x))/SR;z=bp(x,420,3000,3);e=np.sqrt(np.convolve(z**2,np.ones(1800)/1800,'same'));z=z/(e+.12*e.max())**.55;z=np.tanh(z/np.abs(z).max()*3.2);z=bp(z+.02*rg.standard_normal(len(x)),380,3300,3);z*=.125/np.sqrt((z[np.abs(z)>.05]**2).mean());y[i:i+len(z)]+=z[:N-i]
     else:
         y[i:i+len(x)]+=.055*x[:N-i]       # ein Rufer vorn, damit man die Worte versteht
         for k in range(16): z=ton(x,rg.uniform(.90,1.14));j=i+int(rg.uniform(0,.045)*SR);e=min(len(z),N-j);y[j:j+e]+=.017*z[:e]

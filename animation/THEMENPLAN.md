@@ -30,7 +30,7 @@ Akten 001 (Radium Girls, kommt am 28.12.2026 neu als Nr. 027) und 002 (Tanzwut) 
 | 013 | Zweiter Weltkrieg | Eine Leiche mit falschen Papieren täuscht die Wehrmacht | DER TOTE / DER HITLER REINLEGTE | fertig am 27.12.2026 (abends, vom Nutzer für 20 Uhr bestellt), 35 s, Ordner `filme/013_leiche`. Zwei Fassungen, mit und ohne Musik |
 | 014 | Rätsel | Jack the Ripper (echte Opfer, sehr zurückhaltend) | JACK THE RIPPER / NIEMAND KENNT SEIN GESICHT | **fertig 29.12.2026** (nachts, vom Nutzer bestellt), Ordner `filme/014_ripper`, 40 s im echten Stil, Erzähler und Ripper sprechen, mit leiser Melodie und ohne |
 | 015 | Weltall | Mondlandung: die Rede für den Fall, dass sie sterben | WAS NIXON 1969 / NIE VORLESEN MUSSTE | offen; nur die Rede erzählen, die Fälschungsfrage hat der Extrafilm `mondlandung/` |
-| 016 | Katastrophe | Pompeji: die letzten Stunden | WIE POMPEJI / AN EINEM TAG VERSCHWAND | offen |
+| 016 | Katastrophe | Pompeji: die letzten Stunden | POMPEJI 79 / DU BIST DABEI | **Drehbuch-Entwurf 01.01.2027**, erster Film in der Ich-Sicht, wartet auf das Ja des Nutzers: `filme/033_pompeji/DREHBUCH.md` |
 | 017 | Zeitgeschichte | Fehlalarm 1983: Stanislaw Petrow | ATOMALARM 1983 / WAHRE GESCHICHTE | **31.12.2026**, erster Film im Kino-Look mit Schattenmann, 39 s, Ordner `filme/032_petrow` und `baukasten3d/filme/petrow`. **Zum Posten am 1.1.2027, 10 Uhr: neue Fassung im Henker-Stil**, Ordner `filme/032_petrow/henkerstil` |
 | 018 | Täter | Victor Lustig verkauft den Eiffelturm | WIE EIN MANN 1925 / DEN EIFFELTURM VERKAUFTE | fertig, Einzelfilm im rot-schwarzen Stil in `eiffelturm/` |
 | 019 | Düsterer Fakt | Die Pest in Europa | WIE DIE PEST 1348 / EUROPA LEERTE | offen |

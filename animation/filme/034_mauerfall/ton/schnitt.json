@@ -1,0 +1,205 @@
+{
+ "stimme": [
+  {
+   "wer": "M",
+   "quelle": "menge",
+   "von": 0.03,
+   "bis": 0.65,
+   "ab": 0.22,
+   "tempo": 1.0,
+   "text": "Tor auf!"
+  },
+  {
+   "wer": "M",
+   "quelle": "menge",
+   "von": 1.03,
+   "bis": 1.72,
+   "ab": 2.2,
+   "tempo": 1.0,
+   "text": "Tor auf!"
+  },
+  {
+   "wer": "C",
+   "quelle": "chef",
+   "von": 0.02,
+   "bis": 0.73,
+   "ab": 7.25,
+   "tempo": 1.0,
+   "text": "Abwarten!"
+  },
+  {
+   "wer": "M",
+   "quelle": "menge",
+   "von": 0.03,
+   "bis": 0.65,
+   "ab": 8.75,
+   "tempo": 1.0,
+   "text": "Tor auf!"
+  },
+  {
+   "wer": "M",
+   "quelle": "menge",
+   "von": 2.11,
+   "bis": 3.34,
+   "ab": 9.62,
+   "tempo": 1.0,
+   "text": "Macht das Tor auf!"
+  },
+  {
+   "wer": "C",
+   "quelle": "chef",
+   "von": 1.08,
+   "bis": 2.41,
+   "ab": 12.0,
+   "tempo": 1.0,
+   "text": "Abwarten, hab ich gesagt!"
+  },
+  {
+   "wer": "C",
+   "quelle": "chef",
+   "von": 2.81,
+   "bis": 3.19,
+   "ab": 25.75,
+   "tempo": 1.0,
+   "text": "Hallo?"
+  },
+  {
+   "wer": "C",
+   "quelle": "chef",
+   "von": 3.73,
+   "bis": 4.15,
+   "ab": 27.0,
+   "tempo": 1.0,
+   "text": "Hallo?"
+  }
+ ],
+ "worte": [
+  {
+   "wer": "M",
+   "worte": [
+    [
+     "Tor",
+     0.22,
+     0.5
+    ],
+    [
+     "auf!",
+     0.52,
+     0.84
+    ]
+   ]
+  },
+  {
+   "wer": "M",
+   "worte": [
+    [
+     "Tor",
+     2.2,
+     2.51
+    ],
+    [
+     "auf!",
+     2.53,
+     2.89
+    ]
+   ]
+  },
+  {
+   "wer": "C",
+   "worte": [
+    [
+     "Abwarten!",
+     7.25,
+     7.96
+    ]
+   ]
+  },
+  {
+   "wer": "M",
+   "worte": [
+    [
+     "Tor",
+     8.75,
+     9.03
+    ],
+    [
+     "auf!",
+     9.05,
+     9.37
+    ]
+   ]
+  },
+  {
+   "wer": "M",
+   "worte": [
+    [
+     "Macht",
+     9.62,
+     9.88
+    ],
+    [
+     "das",
+     9.9,
+     10.21
+    ],
+    [
+     "Tor",
+     10.23,
+     10.54
+    ],
+    [
+     "auf!",
+     10.56,
+     10.85
+    ]
+   ]
+  },
+  {
+   "wer": "C",
+   "worte": [
+    [
+     "Abwarten,",
+     12.0,
+     12.64
+    ],
+    [
+     "hab",
+     12.66,
+     12.74
+    ],
+    [
+     "ich",
+     12.76,
+     12.84
+    ],
+    [
+     "gesagt!",
+     12.86,
+     13.33
+    ]
+   ]
+  },
+  {
+   "wer": "C",
+   "worte": [
+    [
+     "Hallo?",
+     25.75,
+     26.13
+    ]
+   ]
+  },
+  {
+   "wer": "C",
+   "worte": [
+    [
+     "Hallo?",
+     27.0,
+     27.42
+    ]
+   ]
+  }
+ ],
+ "dauer": 29.5,
+ "heben": []
+}

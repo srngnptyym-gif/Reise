@@ -20,7 +20,7 @@ def tor(b, p):
     s, k = bau(b, p); D = DA['tor']; R = grenze(west=False); sb = Schlagbaum(); L = menschen_vorn(sb, D, ruck=ruck1); wo = menge(Masse()); sp = splitter(2.)
     def h(t): sb.b, sb.w, sb.riss = ruck1(t); return haende_am_baum(t, sb, 0, -.45 * sb.b)
     I = Ich(h, D, 'ich34')
-    def g(t): q = ruck1(t); sb.setze(*q); [f.zeit(t) for f in L]; I.zeit(t); wo(t, 1.2, .8 * (q[0] - .5)); sp(t - KR, sb.p(2.)); sicht(k, 0, -.45 * q[0], 2.5 * math.sin(t * 1.3), -20 + 2.5 * t / D, t, roll=2.2 * math.sin(t * 2.1), dazu=beben(t, KR, .5) + [0, 0, .12 * math.sin(t * 5.3)])
+    def g(t): q = ruck1(t); sb.setze(*q); [f.zeit(t) for f in L]; I.zeit(t); wo(t, 1.2, .8 * (q[0] - .5)); sp(t - KR, sb.p(2.)); sicht(k, 0, -.45 * q[0], 2.5 * math.sin(t * 1.3), -20 + 2.5 * t / D, t, roll=2.2 * math.sin(t * 2.1), dazu=beben(t, KR, .5) + [0, 0, .12 * math.sin(t * 5.3)], vor=VOR + (.75 * math.exp(-(t - KR) * 6) if t >= KR else 0))
     return g
 # ---- 2: Blick zurück: eine Handvoll Kollegen. Dann wieder nach vorn: Tausende
 @szene_

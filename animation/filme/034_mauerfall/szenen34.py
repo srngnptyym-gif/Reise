@@ -118,10 +118,10 @@ def auf_(b, p):
     def g(t):
         q = ru(t); sb.setze(*q); [f.zeit(t) for f in L]; I.zeit(t); ju = z_(t, AUF + .1, AUF + .5); wo(t, .25 + 1.3 * ju, 0, .55 * ju)
         for o, a, c, f in J: o.data = c if t > AUF + .15 + .45 * f else a
-        if t < TF: halte(ho, I, 'L', tuple(r_(.15, -1, 0)))
+        if t < 4.5 / 24: halte(ho, I, 'L', tuple(r_(.15, -1, 0)))
         elif t < X:
             if not hp: I.zeit(4 / 24); halte(ho, I, 'L', tuple(r_(.15, -1, 0))); hp[:] = [ho.matrix_world.copy()]; I.zeit(t)
-            n = t - TF; fa = min(49 * n * n, 5.0) - .5 * math.sin(math.pi * min(1, max(0, n - .32) / .14)); ho.matrix_world = Matrix.Translation((.5 * min(1, n * 5), 0, -fa)) @ hp[0] @ Matrix.Rotation(1.7 * min(1, n * 5), 4, 'Z')
+            n = max(t - TF, 0); fa = min(49 * n * n, 5.0) - .5 * math.sin(math.pi * min(1, max(0, n - .32) / .14)); ho.matrix_world = Matrix.Translation((.5 * min(1, n * 5), 0, -fa)) @ hp[0] @ Matrix.Rotation(1.7 * min(1, n * 5), 4, 'Z')
         zeige(ho, t < X); zeige(sn.o, t < X); bpy.context.view_layer.update(); sn.setze(ho.matrix_world @ Vector((0, 0, -1.32)), (TX + .3, TY - 1.38, TH + .5), .8); li = z_(t, AUF + .15, AUF + .8); hell_(R, .25 * li); go.data.energy = 7000 * li; s.view_settings.exposure = -.08 + .16 * li
         sicht(k, 0, 0, dreht(t, (0, 0), (.16, -95), (X - .11, -95), (X + .12, 0), (D, -3)), -14 - 17 * z_(t, TF, TF + .2) * (t < X) - 2 * (t >= X) + 20 * z_(t, AUF + .1, AUF + .75) - 8 * z_(t, AUF + .9, D), t, roll=-4 * math.sin(math.pi * z_(t, 0, .16)) + 5 * math.sin(math.pi * z_(t, X - .11, X + .12)), dazu=[0, 0, .5 * math.sin(math.pi * z_(t, AUF - .2, AUF + .6))], vor=1.95 if t < X else VOR)
     return g

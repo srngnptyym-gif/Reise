@@ -6,4 +6,4 @@ def zeile(im, t, y, br, c, mx=300, rand=12):
     g = mx
     while f(g).getlength(t) > br: g -= 2
     ImageDraw.Draw(im).text((540, y), t, font=f(g), fill=c, anchor='mm', stroke_width=rand, stroke_fill=(14, 8, 8)); return im
-im = zeile(im, 'POMPEJI', 1185, 880, (255, 58, 38), 300); im = zeile(im, 'DU BIST DABEI', 1356, 760, (255, 255, 255), 150); d = ImageDraw.Draw(im); t = 'JAHR 79'; mx = 300; l = f(104).getlength(t); d.rounded_rectangle((mx - l / 2 - 44, 296, mx + l / 2 + 44, 432), 26, fill=(255, 58, 38), outline=(14, 8, 8), width=9); d.text((mx, 363), t, font=f(104), fill=(255, 255, 255), anchor='mm', stroke_width=5, stroke_fill=(14, 8, 8)); im.save(sys.argv[2])
+im = zeile(im, 'POMPEJI', 1158, 880, (255, 58, 38), 300); im = zeile(im, 'DU BIST DABEI', 1366, 760, (255, 255, 255), 150); d = ImageDraw.Draw(im); t = 'JAHR 79'; mx = 300; l = f(104).getlength(t); d.rounded_rectangle((mx - l / 2 - 44, 296, mx + l / 2 + 44, 432), 26, fill=(255, 58, 38), outline=(14, 8, 8), width=9); d.text((mx, 363), t, font=f(104), fill=(255, 255, 255), anchor='mm', stroke_width=5, stroke_fill=(14, 8, 8)); im.save(sys.argv[2])

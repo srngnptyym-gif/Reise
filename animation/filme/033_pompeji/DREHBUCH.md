@@ -1,6 +1,6 @@
-# 033 Pompeji in der Ich-Sicht (Nr. 016 im Themenplan) – ENTWURF, 01.01.2027
+# 033 Pompeji in der Ich-Sicht (Nr. 016 im Themenplan) (01.01.2027)
 
-**Stand:** Drehbuch liegt beim Nutzer, noch kein Ja. Nichts aufgenommen, nichts gebaut. Erst nach seinem Ja genau eine Aufnahme.
+**Stand:** Vom Nutzer freigegeben („Ja Bau noch den Schatten Mann bei zwischen Sekunde 15-25 ein. Wegen der watchtime“), aufgenommen und gebaut. Was beim Bau anders wurde, steht in `STAND.md`.
 
 **Wunsch des Nutzers (01.01.2027):** „So mitten in einer Situation in einer bestimmten Zeit der Geschichte. Irgendwo taucht versteckt der schattenmann auf und man versteht aber worum es gehen soll und wo man ist. Man ist in ich Perspektive dann kann man sich direkt identifizieren.“ Der Henker von Paris ist verworfen.
 

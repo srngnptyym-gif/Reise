@@ -1,0 +1,1204 @@
+{
+ "stimme": [
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 0.054,
+   "bis": 2.047,
+   "ab": 0.25,
+   "tempo": 1.13,
+   "text": "Hinter diesem Tor stehen Tausende."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 2.45,
+   "bis": 3.666,
+   "ab": 2.233,
+   "tempo": 1.13,
+   "text": "Und es hält nicht mehr lange."
+  },
+  {
+   "wer": "M",
+   "quelle": "menge",
+   "von": 0.03,
+   "bis": 0.65,
+   "ab": 3.51,
+   "tempo": 1.0,
+   "text": "Tor auf!"
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 4.484,
+   "bis": 7.461,
+   "ab": 4.59,
+   "tempo": 1.13,
+   "text": "Berlin, neunter November neunzehnhundertneunundachtzig."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 8.074,
+   "bis": 8.904,
+   "ab": 7.365,
+   "tempo": 1.13,
+   "text": "Du bist Grenzer."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 9.495,
+   "bis": 12.424,
+   "ab": 8.44,
+   "tempo": 1.13,
+   "text": "Im Fernsehen hieß es gerade: Die Grenze ist offen."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 13.017,
+   "bis": 14.516,
+   "ab": 11.272,
+   "tempo": 1.13,
+   "text": "Nur dir hat das keiner gesagt."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 15.129,
+   "bis": 16.189,
+   "ab": 12.899,
+   "tempo": 1.13,
+   "text": "Du rufst deinen Chef an."
+  },
+  {
+   "wer": "C",
+   "quelle": "chef",
+   "von": 0.02,
+   "bis": 0.73,
+   "ab": 14.257,
+   "tempo": 1.0,
+   "text": "Abwarten!"
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 16.734,
+   "bis": 17.588,
+   "ab": 15.367,
+   "tempo": 1.13,
+   "text": "Also wartest du."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 18.178,
+   "bis": 19.706,
+   "ab": 16.482,
+   "tempo": 1.13,
+   "text": "Erst sind es hundert."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 19.706,
+   "bis": 20.986,
+   "ab": 18.034,
+   "tempo": 1.13,
+   "text": "Dann tausend."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 20.986,
+   "bis": 22.187,
+   "ab": 19.367,
+   "tempo": 1.13,
+   "text": "Dann siehst du kein Ende mehr."
+  },
+  {
+   "wer": "M",
+   "quelle": "menge",
+   "von": 2.11,
+   "bis": 3.34,
+   "ab": 20.669,
+   "tempo": 1.0,
+   "text": "Macht das Tor auf!"
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 22.746,
+   "bis": 24.228,
+   "ab": 22.299,
+   "tempo": 1.13,
+   "text": "Die erste Schraube fliegt raus."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 24.664,
+   "bis": 25.532,
+   "ab": 24.011,
+   "tempo": 1.13,
+   "text": "Du rufst wieder an."
+  },
+  {
+   "wer": "C",
+   "quelle": "chef",
+   "von": 1.08,
+   "bis": 2.41,
+   "ab": 25.118,
+   "tempo": 1.0,
+   "text": "Abwarten, hab ich gesagt!"
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 26.025,
+   "bis": 27.98,
+   "ab": 26.788,
+   "tempo": 1.13,
+   "text": "Vorne drücken sie gegen das Gitter."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 27.98,
+   "bis": 29.23,
+   "ab": 28.639,
+   "tempo": 1.13,
+   "text": "Hinten schieben sie weiter."
+  },
+  {
+   "wer": "C",
+   "quelle": "angst",
+   "von": 0.0,
+   "bis": 2.08,
+   "ab": 30.425,
+   "tempo": 1.0,
+   "text": "Oder haben Sie etwa Angst?"
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 29.797,
+   "bis": 30.123,
+   "ab": 32.845,
+   "tempo": 1.13,
+   "text": "Ja."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 30.63,
+   "bis": 31.083,
+   "ab": 33.393,
+   "tempo": 1.13,
+   "text": "Hast du."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 31.636,
+   "bis": 34.77,
+   "ab": 34.155,
+   "tempo": 1.13,
+   "text": "Denn wenn das Tor bricht, trampeln sie sich gegenseitig nieder."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 35.311,
+   "bis": 36.184,
+   "ab": 37.348,
+   "tempo": 1.13,
+   "text": "Noch eine Schraube."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 36.652,
+   "bis": 38.026,
+   "ab": 38.58,
+   "tempo": 1.13,
+   "text": "Jetzt hängt alles an dir."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 38.547,
+   "bis": 40.321,
+   "ab": 40.096,
+   "tempo": 1.13,
+   "text": "A: Du hörst auf deinen Chef."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 40.82,
+   "bis": 42.186,
+   "ab": 42.006,
+   "tempo": 1.13,
+   "text": "B: Du machst auf."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 42.539,
+   "bis": 43.997,
+   "ab": 44.015,
+   "tempo": 1.13,
+   "text": "Deine Hand liegt am Riegel…"
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 44.566,
+   "bis": 45.88,
+   "ab": 46.355,
+   "tempo": 1.13,
+   "text": "Du machst auf."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 45.88,
+   "bis": 48.2,
+   "ab": 49.618,
+   "tempo": 1.13,
+   "text": "Der echte Grenzer hieß Harald Jäger."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 48.2,
+   "bis": 50.5,
+   "ab": 51.871,
+   "tempo": 1.13,
+   "text": "Er öffnete die Grenze ohne Befehl."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 50.5,
+   "bis": 51.126,
+   "ab": 54.287,
+   "tempo": 1.13,
+   "text": "Und sein Chef?"
+  },
+  {
+   "wer": "C",
+   "quelle": "chef",
+   "von": 2.81,
+   "bis": 3.19,
+   "ab": 55.461,
+   "tempo": 1.0,
+   "text": "Hallo?"
+  },
+  {
+   "wer": "C",
+   "quelle": "chef",
+   "von": 3.73,
+   "bis": 4.15,
+   "ab": 56.761,
+   "tempo": 1.0,
+   "text": "Hallo?"
+  }
+ ],
+ "worte": [
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Hinter",
+     0.25,
+     0.506
+    ],
+    [
+     "diesem",
+     0.532,
+     0.813
+    ],
+    [
+     "Tor",
+     0.839,
+     1.096
+    ],
+    [
+     "stehen",
+     1.123,
+     1.415
+    ],
+    [
+     "Tausende.",
+     1.441,
+     2.013
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Und",
+     2.233,
+     2.376
+    ],
+    [
+     "es",
+     2.402,
+     2.553
+    ],
+    [
+     "hält",
+     2.579,
+     2.706
+    ],
+    [
+     "nicht",
+     2.732,
+     2.871
+    ],
+    [
+     "mehr",
+     2.898,
+     2.977
+    ],
+    [
+     "lange.",
+     3.004,
+     3.31
+    ]
+   ]
+  },
+  {
+   "wer": "M",
+   "worte": [
+    [
+     "Tor",
+     3.51,
+     3.79
+    ],
+    [
+     "auf!",
+     3.81,
+     4.13
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Berlin,",
+     4.59,
+     5.197
+    ],
+    [
+     "neunter",
+     5.224,
+     5.481
+    ],
+    [
+     "November",
+     5.507,
+     5.905
+    ],
+    [
+     "neunzehnhundertneunundachtzig.",
+     5.932,
+     7.225
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Du",
+     7.365,
+     7.461
+    ],
+    [
+     "bist",
+     7.488,
+     7.627
+    ],
+    [
+     "Grenzer.",
+     7.653,
+     8.1
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Im",
+     8.44,
+     8.577
+    ],
+    [
+     "Fernsehen",
+     8.603,
+     8.955
+    ],
+    [
+     "hieß",
+     8.981,
+     9.143
+    ],
+    [
+     "es",
+     9.17,
+     9.285
+    ],
+    [
+     "gerade:",
+     9.311,
+     9.922
+    ],
+    [
+     "Die",
+     9.948,
+     10.099
+    ],
+    [
+     "Grenze",
+     10.125,
+     10.524
+    ],
+    [
+     "ist",
+     10.55,
+     10.736
+    ],
+    [
+     "offen.",
+     10.763,
+     11.032
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Nur",
+     11.272,
+     11.513
+    ],
+    [
+     "dir",
+     11.54,
+     11.69
+    ],
+    [
+     "hat",
+     11.717,
+     11.832
+    ],
+    [
+     "das",
+     11.859,
+     11.974
+    ],
+    [
+     "keiner",
+     12.0,
+     12.257
+    ],
+    [
+     "gesagt.",
+     12.283,
+     12.599
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Du",
+     12.899,
+     12.982
+    ],
+    [
+     "rufst",
+     13.008,
+     13.183
+    ],
+    [
+     "deinen",
+     13.209,
+     13.431
+    ],
+    [
+     "Chef",
+     13.457,
+     13.643
+    ],
+    [
+     "an.",
+     13.67,
+     13.837
+    ]
+   ]
+  },
+  {
+   "wer": "C",
+   "worte": [
+    [
+     "Abwarten!",
+     14.257,
+     14.967
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Also",
+     15.367,
+     15.646
+    ],
+    [
+     "wartest",
+     15.673,
+     15.965
+    ],
+    [
+     "du.",
+     15.991,
+     16.122
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Erst",
+     16.482,
+     16.769
+    ],
+    [
+     "sind",
+     16.796,
+     16.935
+    ],
+    [
+     "es",
+     16.961,
+     17.041
+    ],
+    [
+     "hundert.",
+     17.067,
+     17.834
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Dann",
+     18.034,
+     18.197
+    ],
+    [
+     "tausend.",
+     18.223,
+     19.167
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Dann",
+     19.367,
+     19.494
+    ],
+    [
+     "siehst",
+     19.52,
+     19.706
+    ],
+    [
+     "du",
+     19.733,
+     19.812
+    ],
+    [
+     "kein",
+     19.839,
+     19.954
+    ],
+    [
+     "Ende",
+     19.981,
+     20.166
+    ],
+    [
+     "mehr.",
+     20.193,
+     20.429
+    ]
+   ]
+  },
+  {
+   "wer": "M",
+   "worte": [
+    [
+     "Macht",
+     20.669,
+     20.929
+    ],
+    [
+     "das",
+     20.949,
+     21.259
+    ],
+    [
+     "Tor",
+     21.279,
+     21.589
+    ],
+    [
+     "auf!",
+     21.609,
+     21.899
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Die",
+     22.299,
+     22.391
+    ],
+    [
+     "erste",
+     22.418,
+     22.674
+    ],
+    [
+     "Schraube",
+     22.701,
+     23.028
+    ],
+    [
+     "fliegt",
+     23.055,
+     23.312
+    ],
+    [
+     "raus.",
+     23.338,
+     23.611
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Du",
+     24.011,
+     24.069
+    ],
+    [
+     "rufst",
+     24.095,
+     24.388
+    ],
+    [
+     "wieder",
+     24.414,
+     24.6
+    ],
+    [
+     "an.",
+     24.626,
+     24.778
+    ]
+   ]
+  },
+  {
+   "wer": "C",
+   "worte": [
+    [
+     "Abwarten,",
+     25.118,
+     25.758
+    ],
+    [
+     "hab",
+     25.778,
+     25.858
+    ],
+    [
+     "ich",
+     25.878,
+     25.958
+    ],
+    [
+     "gesagt!",
+     25.978,
+     26.448
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Vorne",
+     26.788,
+     27.165
+    ],
+    [
+     "drücken",
+     27.191,
+     27.448
+    ],
+    [
+     "sie",
+     27.475,
+     27.554
+    ],
+    [
+     "gegen",
+     27.581,
+     27.731
+    ],
+    [
+     "das",
+     27.758,
+     27.873
+    ],
+    [
+     "Gitter.",
+     27.899,
+     28.519
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Hinten",
+     28.639,
+     28.984
+    ],
+    [
+     "schieben",
+     29.01,
+     29.267
+    ],
+    [
+     "sie",
+     29.294,
+     29.409
+    ],
+    [
+     "weiter.",
+     29.435,
+     29.745
+    ]
+   ]
+  },
+  {
+   "wer": "C",
+   "worte": [
+    [
+     "Oder",
+     30.425,
+     30.965
+    ],
+    [
+     "haben",
+     30.985,
+     31.285
+    ],
+    [
+     "Sie",
+     31.305,
+     31.445
+    ],
+    [
+     "etwa",
+     31.465,
+     31.765
+    ],
+    [
+     "Angst?",
+     31.785,
+     32.505
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Ja.",
+     32.845,
+     33.133
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Hast",
+     33.393,
+     33.659
+    ],
+    [
+     "du.",
+     33.685,
+     33.795
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Denn",
+     34.155,
+     34.273
+    ],
+    [
+     "wenn",
+     34.3,
+     34.45
+    ],
+    [
+     "das",
+     34.477,
+     34.592
+    ],
+    [
+     "Tor",
+     34.618,
+     34.804
+    ],
+    [
+     "bricht,",
+     34.831,
+     35.441
+    ],
+    [
+     "trampeln",
+     35.468,
+     35.795
+    ],
+    [
+     "sie",
+     35.822,
+     35.913
+    ],
+    [
+     "sich",
+     35.939,
+     36.078
+    ],
+    [
+     "gegenseitig",
+     36.105,
+     36.609
+    ],
+    [
+     "nieder.",
+     36.636,
+     36.928
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Noch",
+     37.348,
+     37.541
+    ],
+    [
+     "eine",
+     37.568,
+     37.718
+    ],
+    [
+     "Schraube.",
+     37.745,
+     38.12
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Jetzt",
+     38.58,
+     38.897
+    ],
+    [
+     "hängt",
+     38.923,
+     39.18
+    ],
+    [
+     "alles",
+     39.206,
+     39.463
+    ],
+    [
+     "an",
+     39.49,
+     39.64
+    ],
+    [
+     "dir.",
+     39.667,
+     39.796
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "A:",
+     40.096,
+     40.647
+    ],
+    [
+     "Du",
+     40.673,
+     40.788
+    ],
+    [
+     "hörst",
+     40.815,
+     41.001
+    ],
+    [
+     "auf",
+     41.027,
+     41.107
+    ],
+    [
+     "deinen",
+     41.134,
+     41.355
+    ],
+    [
+     "Chef.",
+     41.381,
+     41.666
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "B:",
+     42.006,
+     42.563
+    ],
+    [
+     "Du",
+     42.59,
+     42.669
+    ],
+    [
+     "machst",
+     42.696,
+     42.953
+    ],
+    [
+     "auf.",
+     42.979,
+     43.215
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Deine",
+     44.015,
+     44.29
+    ],
+    [
+     "Hand",
+     44.316,
+     44.538
+    ],
+    [
+     "liegt",
+     44.564,
+     44.785
+    ],
+    [
+     "am",
+     44.812,
+     44.927
+    ],
+    [
+     "Riegel…",
+     44.953,
+     45.305
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Du",
+     46.355,
+     46.465
+    ],
+    [
+     "machst",
+     46.492,
+     46.748
+    ],
+    [
+     "auf.",
+     46.775,
+     47.518
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Der",
+     49.618,
+     49.769
+    ],
+    [
+     "echte",
+     49.795,
+     49.981
+    ],
+    [
+     "Grenzer",
+     50.008,
+     50.406
+    ],
+    [
+     "hieß",
+     50.432,
+     50.618
+    ],
+    [
+     "Harald",
+     50.645,
+     50.972
+    ],
+    [
+     "Jäger.",
+     50.999,
+     51.671
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Er",
+     51.871,
+     52.022
+    ],
+    [
+     "öffnete",
+     52.048,
+     52.305
+    ],
+    [
+     "die",
+     52.331,
+     52.411
+    ],
+    [
+     "Grenze",
+     52.438,
+     52.836
+    ],
+    [
+     "ohne",
+     52.862,
+     53.084
+    ],
+    [
+     "Befehl.",
+     53.11,
+     53.907
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Und",
+     54.287,
+     54.384
+    ],
+    [
+     "sein",
+     54.41,
+     54.596
+    ],
+    [
+     "Chef?",
+     54.623,
+     54.841
+    ]
+   ]
+  },
+  {
+   "wer": "C",
+   "worte": [
+    [
+     "Hallo?",
+     55.461,
+     55.841
+    ]
+   ]
+  },
+  {
+   "wer": "C",
+   "worte": [
+    [
+     "Hallo?",
+     56.761,
+     57.181
+    ]
+   ]
+  }
+ ],
+ "dauer": 59.291666666666664,
+ "heben": []
+}

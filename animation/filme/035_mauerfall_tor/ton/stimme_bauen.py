@@ -3,7 +3,7 @@ import json,subprocess,os,numpy as np,soundfile as sf
 from scipy.signal import butter,sosfilt,fftconvolve
 H=os.path.dirname(os.path.abspath(__file__));P=json.load(open(H+'/schnitt.json'));SR=44100;N=int(P['dauer']*SR);y=np.zeros(N);chor=np.zeros((N+2*SR,2));rg=np.random.default_rng(5)
 bp=lambda x,lo,hi,o=2: sosfilt(butter(o,[lo,hi],'band',fs=SR,output='sos'),x)
-def lade(q,a,b,tempo=1.): x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'{H}/{q}.mp3','-af',f'atempo={tempo}','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).astype(float);rd=(.005,.025) if q=='erzaehler' else (.02,.10);x=x[int(max(0,a-rd[0])/tempo*SR):int((b+rd[1])/tempo*SR)].copy();n=int(.008*SR);x[:n]*=np.linspace(0,1,n);x[-4*n:]*=np.linspace(1,0,4*n);return x/np.sqrt((x[np.abs(x)>.02]**2).mean())
+def lade(q,a,b,tempo=1.): x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'{H}/{q}.mp3','-af',f'atempo={tempo}','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).astype(float);rd=(.035,.025) if q=='erzaehler' else (.02,.10);x=x[int(max(0,a-rd[0])/tempo*SR):int((b+rd[1])/tempo*SR)].copy();n=int(.008*SR);x[:n]*=np.linspace(0,1,n);x[-4*n:]*=np.linspace(1,0,4*n);return x/np.sqrt((x[np.abs(x)>.02]**2).mean())
 def ton(x,r): n=int(len(x)/r);return np.interp(np.arange(n)*r,np.arange(len(x)),x)
 for q in P['stimme']:
     x=lade(q['quelle'],q['von'],q['bis'],q['tempo']);i=int((q['ab']-.02)*SR)

@@ -1,6 +1,6 @@
-# 034 Mauerfall in der Ich-Sicht, fast stumm – ENTWURF, 01.01.2027
+# 034 Mauerfall in der Ich-Sicht, fast stumm (01.01.2027)
 
-**Stand:** Drehbuch liegt beim Nutzer, noch kein Ja. Nichts aufgenommen, nichts gebaut. Erst nach seinem Ja genau eine Aufnahme je Stimme.
+**Stand:** Vom Nutzer freigegeben („Ja“, 01.01.2027). Stimmen aufgenommen (87 Credits), **nicht neu aufnehmen**. Gebaut wird in einem eigenen Chat.
 
 **Warum:** Der Nutzer will ab jetzt zwei Filme am Tag, einen mit Erzähler und einen **fast stummen** (siehe `../../ABLAUF.md`, Credits). Das ist der erste fast stumme. Look und Bausteine wie `../033_pompeji/` (Ich-Sicht, schwarze Gesichter, Rot als einzige Signalfarbe: hier der Schlagbaum). Kein Erzähler: Kästen und Schilder im Bild sagen, was passiert, die Figuren rufen nur kurz.
 
@@ -21,8 +21,9 @@
 
 Frage zum Posten: „A: warten oder B: aufmachen? Was hättest du gemacht?“
 
-## Kosten (nur abgefragt, 01.01.2027)
-Chef 51, Menge 36, zusammen rund **87 Credits**. Die Menge wird aus einer Stimme vervielfacht.
+## Stimmen (aufgenommen am 01.01.2027, eleven_v4, zusammen 87 Credits)
+- `ton/chef.mp3`: „Erich Steiner“ (`FZI9WIiKSX4Tc340NLfq`). Sekunden: „Abwarten!“ 0,02–0,73 | „Abwarten, hab ich gesagt!“ 1,08–2,41 | „Hallo?“ 2,81–3,19 | „Hallo?“ 3,73–4,15. Klingt im Film wie aus dem Telefon (dünn, leicht verzerrt).
+- `ton/menge.mp3`: „Philipp“ (`FFxOzjvwsscARJlhbn9n`). Sekunden: „Tor auf!“ 0,03–0,65 | „Tor auf!“ 1,03–1,72 | „Macht das Tor auf!“ 2,11–3,34. Zur Menge vervielfachen: viele Kopien mit anderer Tonhöhe, anderem Tempo und leicht versetzt. Die Spracherkennung versteht beide Dateien Wort für Wort.
 
 ## Fakten (über die Websuche, Seiten selbst nicht geöffnet)
 - Harald Jäger leitete in der Nacht die Passkontrolle an der Bornholmer Straße und öffnete den Übergang unter dem Druck der Menge ohne Befehl. ([Wikipedia](https://en.wikipedia.org/wiki/Harald_J%C3%A4ger), [NPR](https://www.npr.org/sections/parallels/2014/11/06/361785478/the-man-who-disobeyed-his-boss-and-opened-the-berlin-wall))

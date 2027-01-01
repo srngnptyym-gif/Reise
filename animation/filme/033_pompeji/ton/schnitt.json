@@ -1,0 +1,762 @@
+{
+ "stimme": [
+  {
+   "quelle": "stimme",
+   "von": 0.06,
+   "bis": 1.546,
+   "ab": 0.06,
+   "tempo": 1.17,
+   "text": "Du bist Bäcker in Pompeji."
+  },
+  {
+   "quelle": "stimme",
+   "von": 1.936,
+   "bis": 2.551,
+   "ab": 1.496,
+   "tempo": 1.17,
+   "text": "Und heute…"
+  },
+  {
+   "quelle": "gehilfe",
+   "von": 0.022,
+   "bis": 0.498,
+   "ab": 2.967,
+   "tempo": 1.06,
+   "text": "Chef?"
+  },
+  {
+   "quelle": "gehilfe",
+   "von": 0.898,
+   "bis": 2.185,
+   "ab": 3.564,
+   "tempo": 1.06,
+   "text": "Der Berg ist kaputt."
+  },
+  {
+   "quelle": "stimme",
+   "von": 3.089,
+   "bis": 4.313,
+   "ab": 5.226,
+   "tempo": 1.17,
+   "text": "Jahr neunundsiebzig."
+  },
+  {
+   "quelle": "stimme",
+   "von": 4.856,
+   "bis": 7.21,
+   "ab": 6.518,
+   "tempo": 1.17,
+   "text": "Dass das ein Vulkan ist, ahnt hier kaum jemand."
+  },
+  {
+   "quelle": "stimme",
+   "von": 7.764,
+   "bis": 9.085,
+   "ab": 8.835,
+   "tempo": 1.17,
+   "text": "Dann regnet es Steine."
+  },
+  {
+   "quelle": "stimme",
+   "von": 9.574,
+   "bis": 11.406,
+   "ab": 10.17,
+   "tempo": 1.17,
+   "text": "Die Leute binden sich Kissen auf den Kopf."
+  },
+  {
+   "quelle": "stimme",
+   "von": 11.748,
+   "bis": 12.4,
+   "ab": 11.961,
+   "tempo": 1.17,
+   "text": "Kein Witz."
+  },
+  {
+   "quelle": "gehilfe",
+   "von": 2.597,
+   "bis": 3.409,
+   "ab": 12.964,
+   "tempo": 1.06,
+   "text": "Und das Brot?"
+  },
+  {
+   "quelle": "stimme",
+   "von": 12.802,
+   "bis": 13.615,
+   "ab": 14.219,
+   "tempo": 1.17,
+   "text": "Gute Frage."
+  },
+  {
+   "quelle": "stimme",
+   "von": 14.006,
+   "bis": 15.673,
+   "ab": 15.219,
+   "tempo": 1.17,
+   "text": "Im Ofen liegen einundachtzig Stück."
+  },
+  {
+   "quelle": "stimme",
+   "von": 16.105,
+   "bis": 17.751,
+   "ab": 16.87,
+   "tempo": 1.17,
+   "text": "Draußen wird der Tag zur Nacht."
+  },
+  {
+   "quelle": "stimme",
+   "von": 18.18,
+   "bis": 18.562,
+   "ab": 18.702,
+   "tempo": 1.17,
+   "text": "Bleiben?"
+  },
+  {
+   "quelle": "stimme",
+   "von": 18.907,
+   "bis": 19.428,
+   "ab": 19.313,
+   "tempo": 1.17,
+   "text": "Oder rennen?"
+  },
+  {
+   "quelle": "stimme",
+   "von": 19.946,
+   "bis": 20.958,
+   "ab": 20.125,
+   "tempo": 1.17,
+   "text": "Du machst den Ofen zu."
+  },
+  {
+   "quelle": "stimme",
+   "von": 21.287,
+   "bis": 21.928,
+   "ab": 21.156,
+   "tempo": 1.17,
+   "text": "Und rennst."
+  },
+  {
+   "quelle": "stimme",
+   "von": 22.248,
+   "bis": 24.007,
+   "ab": 22.25,
+   "tempo": 1.17,
+   "text": "Wer jetzt geht, hat eine Chance."
+  },
+  {
+   "quelle": "stimme",
+   "von": 24.575,
+   "bis": 26.693,
+   "ab": 24.218,
+   "tempo": 1.17,
+   "text": "Am nächsten Morgen ist Pompeji verschwunden."
+  },
+  {
+   "quelle": "stimme",
+   "von": 27.137,
+   "bis": 30.116,
+   "ab": 27.205,
+   "tempo": 1.17,
+   "text": "Erst achtzehnhundertzweiundsechzig öffnet jemand deinen Ofen."
+  },
+  {
+   "quelle": "stimme",
+   "von": 30.547,
+   "bis": 32.578,
+   "ab": 29.977,
+   "tempo": 1.17,
+   "text": "Alle einundachtzig Brote sind noch da."
+  },
+  {
+   "quelle": "gehilfe",
+   "von": 3.873,
+   "bis": 4.288,
+   "ab": 32.358,
+   "tempo": 1.06,
+   "text": "Chef?"
+  },
+  {
+   "quelle": "gehilfe",
+   "von": 4.747,
+   "bis": 5.714,
+   "ab": 33.038,
+   "tempo": 1.06,
+   "text": "Die sind durch."
+  }
+ ],
+ "worte": [
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Du",
+     0.06,
+     0.189
+    ],
+    [
+     "bist",
+     0.214,
+     0.394
+    ],
+    [
+     "Bäcker",
+     0.419,
+     0.667
+    ],
+    [
+     "in",
+     0.693,
+     0.77
+    ],
+    [
+     "Pompeji.",
+     0.795,
+     1.356
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Und",
+     1.496,
+     1.628
+    ],
+    [
+     "heute…",
+     1.653,
+     2.047
+    ]
+   ]
+  },
+  {
+   "wer": "G",
+   "worte": [
+    [
+     "Chef?",
+     2.967,
+     3.444
+    ]
+   ]
+  },
+  {
+   "wer": "G",
+   "worte": [
+    [
+     "Der",
+     3.564,
+     3.745
+    ],
+    [
+     "Berg",
+     3.774,
+     4.123
+    ],
+    [
+     "ist",
+     4.151,
+     4.274
+    ],
+    [
+     "kaputt.",
+     4.302,
+     4.806
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Jahr",
+     5.226,
+     5.501
+    ],
+    [
+     "neunundsiebzig.",
+     5.526,
+     6.298
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Dass",
+     6.518,
+     6.649
+    ],
+    [
+     "das",
+     6.675,
+     6.786
+    ],
+    [
+     "ein",
+     6.812,
+     6.889
+    ],
+    [
+     "Vulkan",
+     6.914,
+     7.333
+    ],
+    [
+     "ist,",
+     7.359,
+     7.641
+    ],
+    [
+     "ahnt",
+     7.666,
+     7.857
+    ],
+    [
+     "hier",
+     7.883,
+     7.983
+    ],
+    [
+     "kaum",
+     8.008,
+     8.188
+    ],
+    [
+     "jemand.",
+     8.213,
+     8.555
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Dann",
+     8.835,
+     9.148
+    ],
+    [
+     "regnet",
+     9.174,
+     9.456
+    ],
+    [
+     "es",
+     9.482,
+     9.558
+    ],
+    [
+     "Steine.",
+     9.584,
+     9.99
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Die",
+     10.17,
+     10.235
+    ],
+    [
+     "Leute",
+     10.26,
+     10.543
+    ],
+    [
+     "binden",
+     10.568,
+     10.713
+    ],
+    [
+     "sich",
+     10.739,
+     10.919
+    ],
+    [
+     "Kissen",
+     10.944,
+     11.192
+    ],
+    [
+     "auf",
+     11.218,
+     11.329
+    ],
+    [
+     "den",
+     11.354,
+     11.466
+    ],
+    [
+     "Kopf.",
+     11.491,
+     11.761
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Kein",
+     11.961,
+     12.219
+    ],
+    [
+     "Witz.",
+     12.245,
+     12.544
+    ]
+   ]
+  },
+  {
+   "wer": "G",
+   "worte": [
+    [
+     "Und",
+     12.964,
+     13.051
+    ],
+    [
+     "das",
+     13.08,
+     13.278
+    ],
+    [
+     "Brot?",
+     13.306,
+     13.759
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Gute",
+     14.219,
+     14.465
+    ],
+    [
+     "Frage.",
+     14.491,
+     14.939
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Im",
+     15.219,
+     15.325
+    ],
+    [
+     "Ofen",
+     15.351,
+     15.599
+    ],
+    [
+     "liegen",
+     15.624,
+     15.872
+    ],
+    [
+     "einundachtzig",
+     15.898,
+     16.351
+    ],
+    [
+     "Stück.",
+     16.376,
+     16.67
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Draußen",
+     16.87,
+     17.267
+    ],
+    [
+     "wird",
+     17.292,
+     17.438
+    ],
+    [
+     "der",
+     17.463,
+     17.574
+    ],
+    [
+     "Tag",
+     17.6,
+     17.814
+    ],
+    [
+     "zur",
+     17.839,
+     17.985
+    ],
+    [
+     "Nacht.",
+     18.01,
+     18.302
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Bleiben?",
+     18.702,
+     19.053
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Oder",
+     19.313,
+     19.47
+    ],
+    [
+     "rennen?",
+     19.496,
+     19.785
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Du",
+     20.125,
+     20.214
+    ],
+    [
+     "machst",
+     20.24,
+     20.351
+    ],
+    [
+     "den",
+     20.376,
+     20.488
+    ],
+    [
+     "Ofen",
+     20.513,
+     20.761
+    ],
+    [
+     "zu.",
+     20.787,
+     21.016
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Und",
+     21.156,
+     21.329
+    ],
+    [
+     "rennst.",
+     21.355,
+     21.73
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Wer",
+     22.25,
+     22.422
+    ],
+    [
+     "jetzt",
+     22.448,
+     22.695
+    ],
+    [
+     "geht,",
+     22.721,
+     23.106
+    ],
+    [
+     "hat",
+     23.131,
+     23.208
+    ],
+    [
+     "eine",
+     23.234,
+     23.379
+    ],
+    [
+     "Chance.",
+     23.405,
+     23.778
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Am",
+     24.218,
+     24.317
+    ],
+    [
+     "nächsten",
+     24.342,
+     24.624
+    ],
+    [
+     "Morgen",
+     24.65,
+     24.932
+    ],
+    [
+     "ist",
+     24.958,
+     25.103
+    ],
+    [
+     "Pompeji",
+     25.129,
+     25.479
+    ],
+    [
+     "verschwunden.",
+     25.505,
+     26.055
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Erst",
+     27.205,
+     27.438
+    ],
+    [
+     "achtzehnhundertzweiundsechzig",
+     27.464,
+     28.669
+    ],
+    [
+     "öffnet",
+     28.695,
+     28.977
+    ],
+    [
+     "jemand",
+     29.002,
+     29.216
+    ],
+    [
+     "deinen",
+     29.242,
+     29.49
+    ],
+    [
+     "Ofen.",
+     29.515,
+     29.777
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Alle",
+     29.977,
+     30.236
+    ],
+    [
+     "einundachtzig",
+     30.261,
+     30.851
+    ],
+    [
+     "Brote",
+     30.877,
+     31.159
+    ],
+    [
+     "sind",
+     31.184,
+     31.364
+    ],
+    [
+     "noch",
+     31.389,
+     31.569
+    ],
+    [
+     "da.",
+     31.595,
+     31.738
+    ]
+   ]
+  },
+  {
+   "wer": "G",
+   "worte": [
+    [
+     "Chef?",
+     32.358,
+     32.778
+    ]
+   ]
+  },
+  {
+   "wer": "G",
+   "worte": [
+    [
+     "Die",
+     33.038,
+     33.135
+    ],
+    [
+     "sind",
+     33.163,
+     33.399
+    ],
+    [
+     "durch.",
+     33.428,
+     33.978
+    ]
+   ]
+  }
+ ],
+ "dauer": 35.791666666666664,
+ "heben": []
+}

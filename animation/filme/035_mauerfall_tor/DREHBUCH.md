@@ -1,4 +1,4 @@
-# 034 Mauerfall, zweite Fassung mit Erzähler (Entwurf vom 01.01.2027, noch nicht freigegeben, nichts aufgenommen)
+# 035 Mauerfall, zweite Fassung mit Erzähler (vom Nutzer mit „Ja“ freigegeben am 01.01.2027, aufgenommen für 813 Credits, nicht neu aufnehmen)
 
 **Nutzer zur ersten Fassung (01.01.2027):** „Ne das ist nicht gut mit wenig Stimme. Mach bisschen spannendere Location und mehr Stimme mehr erzählt und bisschen spannender erzählt und mehr in die Länge gezogen … Dass die Leute immer mehr drängen und es droht dass das Tor kaputt geht und du es retten kannst indem du das Tor aufmachst … Würde man dann auf den Chef hören oder es aufmachen“
 

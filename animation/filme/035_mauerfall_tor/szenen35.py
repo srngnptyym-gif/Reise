@@ -139,7 +139,7 @@ def strom(b, p):
     def h(t): P = ichhaltung(t, 0, 0, 2); W = welt_(0, 0, 2); u = z_(t, TU - .7, TU - .1); [arm(P, q, W(v * (2.0 + .5 * u), 2.7 + .8 * u, 12.0 + 1.9 * u), ein(W(v * .15, .8, .45) - W(0, 0, 0)), ein(W(-v * .5, .25, .8) - W(0, 0, 0)), None, OFFEN, None, 9.) for q, v in (('L', -1), ('R', 1))]; return reicht(P)
     I = Ich(h, D, 'ich34')
     def g(t):
-        for o, a, x, y, v, ph in A: yy = y - v * t; e = 5.9 if x > 0 else 5.8; LF.setze(o, a, t, x + math.copysign(max(0, e - abs(x)), x) * float(weich(np.clip((11.5 - yy) / 6.5, 0, 1))), yy, 0, ph); o.hide_render = yy < -1
+        for o, a, x, y, v, ph in A: yy = y - v * t; e = 5.9 if x > 0 else 5.8; LF.setze(o, a, t, x + math.copysign(max(0, e - abs(x)), x) * float(weich(np.clip((11.5 - yy) / 6.5, 0, 1))), yy, 0, ph); o.hide_render = yy < -1 or o is A[22][0]       # 22 liefe durch 25 hindurch
         F.zeit(t); I.zeit(t); mn.setze(t, 1.4, None, .6); we.setze(t); q = z_(t, TU - .05, TU + .12); sicht(k, 0, 0, dreht(t, (0, -2), (1.2, -7), (TU - .1, 2), (TU + .1, 3), (D, 4)), -4 + 3 * q, t, roll=3.0 * q * math.sin((t - TU) * 4.5), dazu=np.array([0, -.5 * q, 0]) + beben(t, TU, .22))
     return g
 # ---- 16: der Hörer baumelt

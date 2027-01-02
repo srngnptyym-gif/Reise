@@ -138,7 +138,7 @@ def tuerkisch(b, p):       # Hand aufs Herz, ein Gruß, die Wache grüßt zurüc
 def geisel(b, p):       # er bleibt stehen: sein Schatten wird zu zwei Jungen, Hand in Hand, daneben zwei Wachen
     s, k, L, so = wandbuehne(b, p, -.34); D = DA['geisel']; TB = w_('geisel', 'Mit') - .1; TK = w_('geisel', 'Kind') - .05; y = WAND['y'] - .75; S_ = Schattenform(y, rand=.20, dunkel=.90); S2 = Schattenform(y, rand=.20, dunkel=.90); WA = [Schattenform(y - .02, rand=.16, dunkel=.70) for _ in (0, 1)]
     def h(t): P = steht(t, -9.4, 3.0, 150 - 50 * (1 - z_(t, -.1, .5)), .05, (-10 * z_(t, .2, .9), 0, 3)); return P
-    v = vlad(h, D, 'turban', auf=lambda t: 134.); A, B1, B2 = u_dracula(.2), u_kind(13.2, 1), u_kind(10.2, -1); A2 = A[:, :] * [1, 1]; WU = u_wache()
+    v = vlad(h, D, 'turban', auf=lambda t: 134.); A, B1, B2 = u_dracula(.2), u_kind(13.2, 1, 0., -.35), u_kind(10.2, -1, 0., .95); A2 = A[:, :] * [1, 1]; WU = u_wache()
     def g(t):
         v.zeit(t); u = z_(t, TK, TK + .62); q = np.roll(A, 0, 0) * (1 - u) + passend(A, B1) * u; S_.setze(q, (mi((-2.6,), (-.9,), u)[0], .2 + .25 * math.sin(math.pi * u)), float(mi((1.0,), (1.16,), u)[0])); w = z_(t, TB, TB + .42); S2.setze(B2, (7.2 + 3 * (1 - w), .2), 1.16, w); z = z_(t, TK + .5, TK + 1.0)
         for i, (x, S) in enumerate(zip((-7.2, 14.6), WA)): S.setze(WU * [1 if i else -1, 1], (x + (5 if i else -5) * (1 - z), .2), 1.0, z)
@@ -150,7 +150,7 @@ def u_wache(): L = [(0, 18.9), (.95, 18.6), (1.05, 16.6), (1.15, 16.2), (1.05, 1
 @szene_
 def bruder(b, p):       # nur noch der Kleine
     s, k, L, so = wandbuehne(b, p, -.34); D = DA['bruder']; y = WAND['y'] - .75; S_ = Schattenform(y, rand=.20, dunkel=.90); S2 = Schattenform(y, rand=.20, dunkel=.90)
-    def g(t): S_.setze(u_kind(13.2, 1), (-.9, .2), 1.16); S2.setze(u_kind(10.2, -1), (7.2, .2 + .12 * math.sin(t * 3)), 1.16); u = z_(t, 0, .35); kam(k, (4.2 + 2.2 * u, -20 + 6.5 * u + t, 11.6 - 2.6 * u), (4.6 + 2.2 * u, 9, 11.2 - 3.4 * u), 30, 24, .10)
+    def g(t): S_.setze(u_kind(13.2, 1, 0., -.35), (-.9, .2), 1.16); S2.setze(u_kind(10.2, -1, 0., .95), (7.2, .2 + .12 * math.sin(t * 3)), 1.16); u = z_(t, 0, .35); kam(k, (4.2 + 2.2 * u, -20 + 6.5 * u + t, 11.6 - 2.6 * u), (4.6 + 2.2 * u, 9, 11.2 - 3.4 * u), 30, 24, .10)
     return g
 ZA, ZB = np.array([-3., 92.]), np.array([58., 128.])       # das größte Zelt (falsch) und dahinter das des Sultans
 def zweizelte(L, glut=False): a = L.gross(*ZA, 34., 'gold', 'blau', 0, 23., 33.); c = L.gross(*ZB, 30., 'creme', 'tuerkis', -16, 21., 28.); return a, c
@@ -427,7 +427,7 @@ def leer_(b, p):       # er sitzt allein in der leeren Halle
 @szene_
 def hand(b, p):       # die Brüder stehen sich gegenüber; an der Wand gehen zwei Jungen Hand in Hand
     s, k = bau(b, p, -.32); himmelsbild(amb=(1., .92, .82), ambst=.54); halle(c=(.84, .63, .33), so=(.18, .40, .40)); hallenlicht(1.1); D = DA['hand']; TF = w_('hand', 'früher') - .25; y = 21.2; X = 9.0
-    v = vlad(lambda t: steht(t, -X, -4.0, 82, .05, tuple(mi((2, 0, 0), (14, 0, 0), z_(t, TF + .6, TF + 1.3)))), D, 'kappe', auf=lambda t: 132.); R_ = RADU(lambda t: steht(t, X, -4.0, -82, .05, tuple(mi((-2, 0, 0), (12, 0, 0), z_(t, TF + .7, TF + 1.4))), 0, 0, 0, 2), D); S1_, S2_ = Schattenform(y, rand=.22, dunkel=.86), Schattenform(y, rand=.22, dunkel=.86); A = glaetten(u_wache()); M1, M2 = u_mann(1), u_mann(-1); B1, B2 = u_kind(13.2, 1), u_kind(10.2, -1)
+    v = vlad(lambda t: steht(t, -X, -4.0, 82, .05, tuple(mi((2, 0, 0), (14, 0, 0), z_(t, TF + .6, TF + 1.3)))), D, 'kappe', auf=lambda t: 132.); R_ = RADU(lambda t: steht(t, X, -4.0, -82, .05, tuple(mi((-2, 0, 0), (12, 0, 0), z_(t, TF + .7, TF + 1.4))), 0, 0, 0, 2), D); S1_, S2_ = Schattenform(y, rand=.22, dunkel=.86), Schattenform(y, rand=.22, dunkel=.86); A = glaetten(u_wache()); M1, M2 = u_mann(1), u_mann(-1); B1, B2 = u_kind(13.2, 1, 0., -.35), u_kind(10.2, -1, 0., .95)
     def g(t): v.zeit(t); R_.zeit(t); u = z_(t, TF, TF + .75); S1_.setze(M1 * (1 - u) + passend(M1, B1) * u, (float(mi((-5.0,), (-4.9,), u)[0]), .9 + .5 * math.sin(math.pi * u)), float(mi((1.0,), (1.42,), u)[0])); S2_.setze(M2 * (1 - u) + passend(M2, B2) * u, (float(mi((5.0,), (5.05,), u)[0]), .9 + .5 * math.sin(math.pi * u)), float(mi((1.0,), (1.42,), u)[0])); w = z_(t, 0, D); kam(k, (.0, -32 + 9 * w, 13.6), (0, 16, 12.9 - .3 * w), 27, 36, .09)
     return g
 def u_mann(s_): L = [(0, 18.6), (.9, 18.3), (1.12, 17.2), (1.0, 16.0), (.7, 15.0), (1.9, 14.3), (2.6, 13.0), (3.1, 9.0), (3.6, 3.0), (3.4, 2.2), (1.2, 2.2), (1.1, .4), (1.6, 0), (0, 0)]; return glaetten(spiegel(L))

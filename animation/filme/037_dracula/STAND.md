@@ -1,6 +1,8 @@
 # 037 Dracula: das falsche Zelt (Zweiteiler im Henker-Stil)
 
-**Teil 1 geliefert am 02.01.2027.** Teil 2 wird gerechnet.
+**Beide Teile geliefert am 02.01.2027**, je mit und ohne Musik, Titelbild (`titelbild-teil-1.png`, `titelbild-teil-2.png`) und Text zum Posten. Noch keine Rückmeldung.
+
+**Gemessen:** Lautheit -13,9 und -14,2 LUFS, Spitze unter -1 dB, kleinster Abstand eines Wortes zu Musik und Geräuschen 3,4 dB („tot.“, 42,4 s). Die Spracherkennung liest beide Teile mit Musik vollständig, auch den Satz über die Naht. Gehört hat den Ton hier niemand. **Ehrlich gesagt wurde:** Schritte, Szene am Bett und im Saal sind nachgestellt, Zahl der Toten ist umstritten.
 
 **Bestellt am 02.01.2027**, Auftrag: `AUFTRAG.md`. Drehbuch, Fakten und Quellen: `DREHBUCH.md`. Texte zum Posten: `texte/`. Teil 1: 41,7 s, 26 Einstellungen. Teil 2: 41,0 s, 20 Einstellungen und Lichtaus.
 
@@ -27,3 +29,7 @@
 - Nachtszenen mit Feuer brauchen 2 Abtastungen, sonst krisselt der Boden. Alles andere reicht mit 1.
 - Pferde feiner als .40 rechnen, sonst fehlen die dünnen Beine.
 - Erst alle Bilder in 198 Breite durchrechnen (sechs Minuten), Bewegungen und Schilder ansehen, dann in 720.
+- Schattenjungen dürfen keinen ausgestellten Rock und keine Haarkerbe haben, sonst sehen sie wie Mädchen aus. Die Hände beider Kinder müssen auf gleicher Höhe liegen (`u_kind(…, hoch)`).
+- Leise Wörter: `platz()` und `_LEISE` in `ton/zeiten37.py` nehmen Musik und Geräusche nur dort und nur im Bereich der Stimme zurück.
+- Prüfen: `pruefe37.py <Film> <film1.json>` (Bildzahl, Sprünge, Lautheit), `naht37.py <fertig-Ordner>` (Bild und Ton an der Naht).
+- Spracherkennung: Der Download in `einrichten.sh` kann abbrechen, dann ist `encoder.int8.weights` zu klein (richtig sind rund 611 MB). Mit `curl -C -` fortsetzen.

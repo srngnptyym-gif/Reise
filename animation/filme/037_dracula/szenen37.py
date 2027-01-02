@@ -303,7 +303,7 @@ def dreissig(b, p):       # so sieht der Sultan aus: dreißig, schwarzer Bart
 def falsch(b, p):       # Kamera steigt aus dem Lager auf: daneben steht noch ein Zelt, davor der Sultan
     s, k = bau(b, p, -.05); wetter(NACHT); feld(NACHT, weg=0); D = DA['falsch']; L = Lager(.62, 4.); zweizelte(L); r = np.random.default_rng(6); [L.zelt(x, y, i, r.uniform(-20, 20), r.uniform(.9, 1.1), float(hoehe37(x, y))) for i, (x, y) in enumerate(((-52, 70), (-60, 98), (-50, 128), (-34, 50), (0, 154), (18, 160), (-80, 80), (-78, 130), (112, 120), (-30, 180), (110, 170), (80, 190), (-70, 190), (96, 90), (40, 200), (0, 200), (-100, 160), (130, 150)))]
     f = SULTAN(lambda t: steht(t, 0, 0, 0, .05, (-4, 0, 0)), 0); me = frieren(f, 'sultan_klein', 0); weg_damit(f); obj('sultan', me, (48.0, 90, 0), -10, 1.8); V = Volk(KAFTAN[:2], ('fackel',)); P_ = ((38, 90, 10), (59, 92, -20), (-12, 54, 0), (8, 55, 10)); [V.stelle(KAFTAN[i % 2], 'fackel', x, y, d, 1.15) for i, (x, y, d) in enumerate(P_)]; fu = Funken(4, 1.4); [punkt((x - 2.4, y - 2, 24), 9000, (1, .5, .16), 1.) for x, y, d in P_]; dunst(NACHT['luft'], 150, 700, .6)
-    def g(t): [fu.setze(i, (x - 2.9, y - 2.0, 24.2), t) for i, (x, y, d) in enumerate(P_)]; u = float(weich(z01_(t, .0, .85))); kam(k, mi((-3, -14, 15), (30, -20, 32), u), mi((-3, 92, 28), (31, 104, 19), u), 25, 120, .12)
+    def g(t): [fu.setze(i, (x - 2.9, y - 2.0, 24.2), t) for i, (x, y, d) in enumerate(P_)]; u = float(weich(z01_(t, .0, .62))); n = float(weich(z01_(t, .34, 1.05))); q = mi((-3, -14, 15), (30, -18, 30), u); kam(k, mi(q, (41, 22, 25), n), mi((-3, 92, 28), mi((31, 104, 19), (40, 100, 17.5), n), u), 25 + 2 * n, 120, .12)
     return g
 @szene_
 def minister(b, p):       # der alte Mann winkt vorsichtig
@@ -374,10 +374,10 @@ def kehrt(b, p):       # der Sultan weicht zurück, dreht sich um, geht
     s, k = bau(b, p, -.30); wetter(GRAU); feld(GRAU, weg=7); D = DA['kehrt']; TK = w_('kehrt', 'kehrt') - .30; pfahlwald(150, y0=-22., y1=70., gasse=9.5, saat=12, frei=((0, 24, 15),)); V = Volk(KAFTAN[:4], ('steht', 'speer')); [V.stelle(a, h_, x, y, d) for a, h_, x, y, d in (('k_gruen', 'speer', -7.8, 30, 4), ('k_blau', 'speer', 7.6, 31, -6), ('k_ocker', 'steht', -3.8, 40, 0), ('k_lila', 'steht', 3.6, 42, 0), ('k_gruen', 'steht', 11.5, 40, -10), ('k_blau', 'steht', -12, 41, 10))]
     def h(t):
         u = z_(t, .25, 1.0); z = -13 - 2.2 * u; w = z_(t, TK, TK + .5)
-        if t < TK + .5: P = steht(t, 0, z, 180 * w, .05 + .15 * math.sin(math.pi * w), tuple(mi((-14, 0, 0), (4, 20 * (1 - w), 0), z_(t, TK - .1, TK + .2))), -6 * u * (1 - w)); return P
+        if t < TK + .5: P = steht(t, 0, z, 180 * w, .05 + .15 * math.sin(math.pi * w), tuple(mi((-9, -30 * puls(t, .28, .48, .70, .90) + 28 * puls(t, .84, 1.02, 1.22, TK), 0), (4, 20 * (1 - w), 0), z_(t, TK - .1, TK + .2))), -6 * u * (1 - w)); return P
         return gehen(t - TK - .5, 0, z, 180, 1.05, 1.75)
     f = SULTAN(h, D); f.um.w = lambda t: (2.0 * puls(t, TK, TK + .25, TK + .4, TK + .8), 0, 1.6 * z_(t, TK + .4, TK + .8)); dunst(GRAU['luft'], 24, 150, .95)
-    def g(t): f.zeit(t); u = t / D; kam(k, (.9, -14 + 1.2 * u, 12.5), (0, 20, 14.0), 29, 30, .10)
+    def g(t): f.zeit(t); u = t / D; kam(k, (.9 - .9 * u, -14 - 1.2 * u + 3.2 * z_(t, .0, TK), 12.5), (0, 20, 14.0), 29, 30, .10)
     return g
 # ---- Draculas Halle
 SITZ37 = dict(x=0., y=9.5)

@@ -40,7 +40,7 @@ def hand(F, t): ku, ro, ni, ho = (f(t) for f in F.f); F.c.kn = np.array((ro * .0
 def meer(b, p):
     s, k = bau(b, p); D = DA['meer']; TS = w_('meer', 'Sprit'); TU = w_('meer', 'unter'); roll = lambda t: float(kv(t, (-.1, -4), (.6, -13), (TS - .3, -16), (TS + .3, -3), (D, 2))); F = Flug(k, TAG, D, lambda t: 8 - 3 * t, roll, lambda t: -2 + 1.5 * math.sin(t), lambda t: 340 - 14 * t, 1.1, staffel=(('28', (16, 250, 24)), ('36', (-195, 92, -4)), ('3', (210, 430, 50)), ('117', (-330, 235, 20))), wolken=rundum(np.random.default_rng(6), 12), T0=4.4); I = wir(F, D)
     def g(t):
-        F.setze(t, .5); I.zeit(t); sicht(k, dreht(t, (0, 2), (.34, -62), (TU - .1, -58), (TU + .8, -40), (TS - .12, -38), (TS + .24, 22), (D, 24)), dreht(t, (0, -13), (.34, -15), (TU - .1, -17), (TU + .8, -33), (TS - .12, -34), (TS + .24, -25), (D, -27)), t, mm=21 + 6 * z_(t, TS + .05, D), roll=6 * math.sin(math.pi * z_(t, 0, .34)) - 5 * math.sin(math.pi * z_(t, TS - .12, TS + .24)), vor=VOR + .5 * (1 - z_(t, TS - .12, TS + .24)), dazu=zittern(t, .012))
+        F.setze(t, .5); I.zeit(t); sicht(k, dreht(t, (0, 2), (.34, -62), (TU - .1, -58), (TU + .8, -40), (TS - .12, -38), (TS + .24, 22), (D, 24)), dreht(t, (0, -13), (.34, -8), (TU - .1, -10), (TU + .8, -33), (TS - .12, -34), (TS + .24, -25), (D, -27)), t, mm=21 + 6 * z_(t, TS + .05, D), roll=6 * math.sin(math.pi * z_(t, 0, .34)) - 5 * math.sin(math.pi * z_(t, TS - .12, TS + .24)), vor=VOR + .5 * (1 - z_(t, TS - .12, TS + .24)), dazu=zittern(t, .012))
     return g
 # ---- 3: dein Kompass geht noch. Dann „Alle nach Osten!“
 @szene_
@@ -139,12 +139,20 @@ POS = (-78.75, 29.0)
 def karte(b, p):
     s, k = bau(b, p, -.34); D = DA['karte']; himmelsbild(amb=(1., .93, .82), ambst=.52); K = Seekarte(); ko = Kompass(.95, sockel=False); ko.e.rotation_euler = (math.radians(-90), 0, 0); P0 = K.p(*POS, .60); TF = w_('karte', 'Im') - .05; spot((-9, -2, 24), (0, 7, 10), 15000, (1, .90, .72), 64, 1.0, .7); licht((10, 12, 20), (0, 6, 10), 1300, (.70, .86, 1.), 6); ro = lack('pfeilrot', KOMPROT, .4, .25); a = P0 + [-1.30, 0, -.36]; e = K.p(-80.78, 29.0, .24); L = leer('pfeil', quader((-.5, 0, 0), (1, .30, .12), ro, .015)); sp_ = netz('spitze', [(0, .44, .06), (0, -.44, .06), (-.74, 0, .06), (0, .44, -.06), (0, -.44, -.06), (-.74, 0, -.06)], [(0, 2, 1), (3, 4, 5), (0, 1, 4, 3), (1, 2, 5, 4), (2, 0, 3, 5)], ro, False); quader((0, 24, 6), (80, 1, 50), glattstoff('wandk', (.07, .27, .30), .9, 0.), .1); netz('bodenk', [(-60, -40, 0), (60, -40, 0), (60, 32, 0), (-60, 32, 0)], [(0, 1, 2, 3)], glattstoff('bodenk', (.24, .12, .05), .7, 0.)); bl = lack('bleistift', (.92, .55, .04), .4); o = rohr([(0, 0, 0), (2.9, 0, 0)], .10, bl, 6); o.location = tuple(K.p(-77.6, 31.6, .18)); o.rotation_euler = (0, 0, -.35)
     def h(t):       # die Hand stellt den Kompass ab und zieht sich zurück
-        P = ichhaltung(t, 1.5, .35, 0); u = z_(t, -.05, .40); v = z_(t, .60, 1.10); c = P0 + np.array([.7, -1.5, 1.3]) * (1 - u); g_ = st(c + np.array([1.05, -1.30, 1.05]) + np.array([2.4, -3.0, .6]) * v); return arm(P, 'R', g_, ein((-.50, -.42, -1)), ein((-.55, -1, .15)), (1, -.6, .4), faust_mix({'1': (.35, .25, .1), '2': (.55, .45, .2), '3': (.55, .5, .25), '4': (.6, .5, .3), '5': (.65, .5, .3)}, LOCKER, v), (24, 6), 9.)
-    I = Ich(h, D, 'ich36'); J = I.obj[0]; p_ = I.t[0].p; bm = bmesh.new(); bm.from_mesh(J.data); bmesh.ops.delete(bm, geom=[f for f in bm.faces if any(p_[v.index][0] > -1.2 for v in f.verts)], context='FACES_ONLY'); bm.to_mesh(J.data); bm.free(); [setattr(o, 'hide_render', True) for o in I.obj if o.name.startswith(('hose', 'schoss', 'schuh', 'handL', 'kragen'))]
-    def g(t): I.zeit(t); u = z_(t, -.05, .40); c = P0 + np.array([.7, -1.5, 1.3]) * (1 - u); ko.e.location = tuple(c); ko.kurs(18 * math.exp(-t * 2.2) * math.sin(t * 7.) - 24 * (1 - u)); q = z_(t, TF, TF + .55); l = (a[0] - e[0]) * q; L.location = tuple(a); L.scale = (max(l - .6, .001), 1, 1); zeige(L, l > .62); sp_.location = (a[0] - max(l - .74, 0), a[1], a[2]); sp_.hide_render = q <= .05; v = z_(t, .2, D); kam(k, np.array([-.2 - .5 * v, 1.9 + .5 * v, 18.4 - .9 * v]) + wackel(t, .03), (-.75 - .55 * v, 6.4, 10), 21 + 1.5 * v, 9.5, hoch=.115)
+        P = ichhaltung(t, 1.5, .35, 0); u = z_(t, -.05, .40); v = z_(t, .60, 1.10); c = P0 + np.array([.7, -1.5, 1.3]) * (1 - u); g_ = st(c + np.array([1.05, -1.30, 1.05]) + np.array([4.6, -3.4, .6]) * v); return arm(P, 'R', g_, ein((-.50, -.42, -1)), ein((-.55, -1, .15)), (1, -.6, .4), faust_mix({'1': (.35, .25, .1), '2': (.55, .45, .2), '3': (.55, .5, .25), '4': (.6, .5, .3), '5': (.65, .5, .3)}, LOCKER, v), (24, 6), 9.)
+    I = Ich(h, D, 'ich36'); J = I.obj[0]; p_ = I.t[0].p; bm = bmesh.new(); bm.from_mesh(J.data); bmesh.ops.delete(bm, geom=[f for f in bm.faces if any(p_[v.index][0] > -1.95 for v in f.verts)], context='FACES_ONLY'); bm.to_mesh(J.data); bm.free(); [setattr(o, 'hide_render', True) for o in I.obj if o.name.startswith(('hose', 'schoss', 'schuh', 'handL', 'kragen'))]
+    def g(t): I.zeit(t); [setattr(o, 'hide_render', t > 1.04) for o in I.obj if o.name.startswith(('jacke', 'handR'))]; u = z_(t, -.05, .40); c = P0 + np.array([.7, -1.5, 1.3]) * (1 - u); ko.e.location = tuple(c); ko.kurs(18 * math.exp(-t * 2.2) * math.sin(t * 7.) - 24 * (1 - u)); q = z_(t, TF, TF + .55); l = (a[0] - e[0]) * q; L.location = tuple(a); L.scale = (max(l - .6, .001), 1, 1); zeige(L, l > .62); sp_.location = (a[0] - max(l - .74, 0), a[1], a[2]); sp_.hide_render = q <= .05; v = z_(t, .2, D); kam(k, np.array([-.2 - .5 * v, 1.9 + .5 * v, 18.4 - .9 * v]) + wackel(t, .03), (-.75 - .55 * v, 6.4, 10), 21 + 1.5 * v, 9.5, hoch=.115)
     return g
 # ---- Titelbild (kein Teil des Films)
 DA['titel'] = 1.
+@szene_
+def titel(b, p):
+    s, k = bau(b, p, -.22, 9.); Z = dict(GOLD, o=GOLD['w'], w=GOLD['w'], schein=0., ball=0, ambst=.36, sonne=(.5, (1, .6, .35))); himmel36(Z); sonne((30, 80, 34), 4.5, (1, .50, .20), 2.); so = sonnenball(5200, 30000, 3300, 1300., 9., (1., .74, .32)); M = flugstoffe(); m = Meer(Z, 1.1, saat=3); m.setze(3., (0., 0.), 210.); W = [((-66, 320, 92), 62, 12), ((60, 330, 100), 40, 9), ((-8, 620, 190), 50, 6)]; [Flieger(M, z).setze(o, ku, ro) for (o, ku, ro), z in zip(W, ('28', '36', '3'))]; wolkenfeld([(-900, 2600, 420, 60), (1000, 3000, 520, 70), (300, 3600, 780, 60)], (.86, .58, .52), .22, (1., .46, .26)); ko = Kompass(1.02, sockel=False, leucht=.2); C = np.array([-1.42, 15.20, 3.3]); ko.e.location = tuple(B(np.array([C]))[0]); ko.e.rotation_euler = (math.radians(4), math.radians(-7), math.radians(-6)); ko.kurs(270)
+    licht((-7, -13, 22), (0, 0, 14), 1250, (1, .84, .66), 4); licht((9, 4, 19), (0, 0, 15), 2600, (1, .42, .14), 3); licht((-9, 4, 20), (0, 0, 15), 1500, (.50, .58, 1.), 3)
+    def h(t): P = steht(t, .85, 0, 4, .05, (4, -6, -6)); arm(P, 'R', C + np.array([.10, -2.05, -.95]), ein((-.05, 1, .16)), ein((.10, -.10, 1)), (-1, -.9, -.2), {'1': (.25, .2, .1), '2': .12, '3': .10, '4': .14, '5': .20}, (26, 4), 9.); return P
+    HAAR['kombi'] = (.13, .045, .014); f = Pilot('kombi', h, 0); [setattr(q, 'iterations', 40) for o in f.obj if o.name.startswith('weste') for q in o.modifiers if q.type == 'SMOOTH']
+    def g(t): f.zeit(0); kam(k, (.0, -10.2, 14.7), (.1, 4, 13.95), 32, 8.5, hoch=.08)
+    return g
 if __name__ == '__main__':
     ziel, b, p = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); ZZ0 = orte_echt.zz.bit_generator.state
     for a in sys.argv[4:]:
@@ -152,7 +160,7 @@ if __name__ == '__main__':
         if alle: L = [i for i in L if not os.path.exists(f'{o}/{i:04d}.nimmt')]
         if not L: continue
         try:
-            t1 = time.time(); orte_echt.zz.bit_generator.state = ZZ0; f = SZ[n](b, p); print('AUFBAU', n, round(time.time() - t1, 1), flush=True)
+            t1 = time.time(); orte_echt.zz.bit_generator.state = ZZ0; f = SZ[n](b, p); [setattr(m.cycles, 'emission_sampling', 'NONE') for m in bpy.data.materials]; print('AUFBAU', n, round(time.time() - t1, 1), flush=True)
             for i in L:
                 if alle:
                     try: os.close(os.open(f'{o}/{i:04d}.nimmt', os.O_CREAT | os.O_EXCL))

@@ -79,4 +79,4 @@ k=wo('hand','früher')-.25;put(sweep(.9,260,1100,1.1),k,-18);put(reverb(np.pad(p
 # Festes Ende: Schnur, Klick, Augen blinzeln
 a=A['aus'];put(sweep(.25,900,300),a-.03,-22);put(click(1500,.08,1),a+.28,-3);put(thump(82,.28,.5),a+.285,-6)
 for q in(.36,.57,.78,.99): put(pop(1200,.035),a+q,-30)
-speichern('geraeusche.wav',O.y[:N])
+speichern('geraeusche.wav',platz(O.y[:N],leise(1)))

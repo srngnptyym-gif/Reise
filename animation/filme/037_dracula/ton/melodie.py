@@ -48,4 +48,4 @@ a=A['bleibt']+.05;z=AU+.26;be=(wo('hand','ging')-a)/15.;ME=((0,1.5,69),(1.5,.5,6
 for b_,l,p in ME: k=min(1.,b_/10);L.put(piano(p,l*be*.95,.85),a+b_*be,-10,-.1);L.put(celesta(p+12,.55),a+b_*be,-18,.3);L.put(piano(p-12 if b_<12 else p-(8 if p==61 else 9 if p==64 else 12),l*be*.9,.6),a+b_*be+.02,-16,.25);b_>=6 and S.put(strings([p,p+12],l*be*.95,att=.12),a+b_*be,-24+5*k)
 for j,(b_,ch) in enumerate(AK): e_=AK[j+1][0] if j+1<len(AK) else 18;l=min((e_-b_)*be,z-a-b_*be);S.put(strings(list(ch),l*.98,att=.25),a+b_*be,-19+4*min(1,b_/12));B.put(bass(ch[0]-12 if ch[0]>40 else ch[0],l*.9,.7),a+b_*be,-15)
 ir=hall(rg,2.0,4200);y=(reverb(S.y,ir,.30)+reverb(L.y,ir,.35)+reverb(K.y,ir,.10)+B.y)[:N];y*=(t>STOP+.55)[:,None]*np.clip((AU+.28-t)/.04,0,1)[:,None];y/=np.abs(y).max();m+=y*pk*.92
-speichern('melodie.wav',m)
+speichern('melodie.wav',platz(m,leise(0)))

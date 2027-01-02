@@ -37,7 +37,7 @@ Akten 001 (Radium Girls, kommt am 28.12.2026 neu als Nr. 027) und 002 (Tanzwut) 
 | 019 | Düsterer Fakt | Die Pest in Europa | WIE DIE PEST 1348 / EUROPA LEERTE | offen |
 | 020 | Zweiter Weltkrieg | Die Enigma wird geknackt | WIE EIN RÄTSEL / DEN KRIEG VERKÜRZTE | offen |
 | 021 | Rätsel | Bermudadreieck: Flug 19 | BERMUDADREIECK / FLUG 19, SPURLOS VERSCHWUNDEN | **fertig 02.01.2027** in der Ich-Sicht mit Erzähler und Funk, 50,6 s, Wahl A oder B, Ordner `filme/036_flug19` (700 Credits) |
-| 037 | Zweiteiler | Dracula 1462: der Nachtangriff auf das Zelt des Sultans | DRACULA / WAHRE GESCHICHTE, 1462 | **geliefert 02.01.2027**, Teil 1 und 2 zu je 41 s im Henker-Stil, gehen mitten im Satz ineinander über, Ordner `filme/037_dracula` (1.388 Credits) |
+| 037 | Zweiteiler | Dracula 1462: der Nachtangriff auf das Zelt des Sultans | DRACULA / WAHRE GESCHICHTE, 1462 | **geliefert 02.01.2027**, Teil 1 (45 s) endet mit erhobenem Schwert und Hinweis auf Teil 2, Teil 2 (43 s) macht im selben Bild weiter, Ordner `filme/037_dracula` (1.440 Credits) |
 | 022 | Täter | Al Capone fällt über seine Steuern | AL CAPONE / DIE UNTERHOSEN-FALLE | fertig am 27.12.2026 (nachts, für den Morgen des 28.12. bestellt), 30 s, Ordner `filme/022_capone`. Auf Wunsch nur eine Fassung, ohne Musik |
 | 023 | Was wäre, wenn | Der Supervulkan Yellowstone bricht aus | WAS WÄRE, WENN / YELLOWSTONE AUSBRICHT | offen |
 | 024 | Düsterer Fakt | Napoleons Marsch nach Moskau | WIE NAPOLEON 1812 / SEINE ARMEE VERLOR | offen |

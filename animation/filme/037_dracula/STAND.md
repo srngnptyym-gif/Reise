@@ -1,22 +1,23 @@
 # 037 Dracula: das falsche Zelt (Zweiteiler im Henker-Stil)
 
-**Beide Teile geliefert am 02.01.2027**, je mit und ohne Musik, Titelbild (`titelbild-teil-1.png`, `titelbild-teil-2.png`) und Text zum Posten. Noch keine Rückmeldung.
+**Beide Teile geliefert am 02.01.2027**, je mit und ohne Musik, Titelbild (`titelbild-teil-1.png`, `titelbild-teil-2.png`) und Text zum Posten. **Rückmeldung des Nutzers:** „Ja das ist sehr gut“, aber Teil 1 soll nicht mitten im Satz enden, sondern mit einem Hinweis auf Teil 2. Darum zweite Fassung am selben Tag: Teil 1 endet mit „Ein einziger Schlag. Ob er zuschlägt, erfährst du in Teil 2.“, Teil 2 beginnt noch einmal mit „Ein einziger Schlag. Und der Sultan ist tot.“
 
-**Gemessen:** Lautheit -13,9 und -14,2 LUFS, Spitze unter -1 dB, kleinster Abstand eines Wortes zu Musik und Geräuschen 3,4 dB („tot.“, 42,4 s). Die Spracherkennung liest beide Teile mit Musik vollständig, auch den Satz über die Naht. Gehört hat den Ton hier niemand. **Ehrlich gesagt wurde:** Schritte, Szene am Bett und im Saal sind nachgestellt, Zahl der Toten ist umstritten.
+**Gemessen:** GEMESSEN_ **Ehrlich gesagt wurde:** Schritte, Szene am Bett und im Saal sind nachgestellt, Zahl der Toten ist umstritten.
 
-**Bestellt am 02.01.2027**, Auftrag: `AUFTRAG.md`. Drehbuch, Fakten und Quellen: `DREHBUCH.md`. Texte zum Posten: `texte/`. Teil 1: 41,7 s, 26 Einstellungen. Teil 2: 41,0 s, 20 Einstellungen und Lichtaus.
+**Bestellt am 02.01.2027**, Auftrag: `AUFTRAG.md`. Drehbuch, Fakten und Quellen: `DREHBUCH.md`. Texte zum Posten: `texte/`. Teil 1: 44,6 s, 27 Einstellungen. Teil 2: 42,6 s, 20 Einstellungen und Lichtaus.
 
-**Stimme (nicht neu aufnehmen):** `ton/teil1.mp3` (692 Credits), `ton/teil2.mp3` (696), je eine Aufnahme.
+**Stimme (nicht neu aufnehmen):** `ton/teil1.mp3` (692 Credits), `ton/teil2.mp3` (696), `ton/teil1b.mp3` (der Satz mit Teil 2, 52 Credits, vom Nutzer ausdrücklich erlaubt), je eine Aufnahme. Zusammen 1.440.
 
 **Idee:** Rot gehört Dracula. Sein Schatten ist der Kino-Dracula, er selbst nicht. Derselbe Schatten wird zu zwei Jungen, Hand in Hand, und löst am Ende alles auf. Anzeige ZUM SULTAN in Schritten, in Teil 2 DRACULAS LEUTE 6 bis 0.
 
 ## Der Übergang (für jeden Mehrteiler so machen)
 - **Beide Teile liegen auf einer Zeitleiste** (`ton/plan.py`, Feld `naht`): Bilder, Untertitel, Musik und Geräusche werden zusammen gerechnet und gemischt, erst `film_bauen.sh` trennt genau auf einer Bildgrenze. Darum merkt man die Naht hintereinander nicht.
-- Die Einstellung `naht` läuft über den Schnitt weiter (Teil 1 endet, kurz bevor die Klinge fällt).
-- Der Satz an der Naht („Ein einziger Schlag. Und | der Sultan ist tot.“) ist ein Satz aus **einer** Aufnahme, geschnitten in der Lautlücke. Er steht am Anfang der Aufnahme von Teil 2, sein erstes Stück gehört zu Teil 1.
-- Teil 1 endet ohne Lichtaus. Der Titel von Teil 2 schlägt 0,1 s nach der Naht ein.
+- **Nie mitten im Satz enden** (Wunsch des Nutzers). Teil 1 endet mit einem ganzen Satz und dem Hinweis auf Teil 2, im letzten Augenblick saust die Klinge los. Teil 2 wiederholt den letzten Satz davor („Ein einziger Schlag.“) im selben Bild und löst dann auf. So versteht man Teil 2 auch allein.
+- Umgesetzt am Ende von `ton/plan.py`: Ab „Ein einziger Schlag.“ rückt alles um ganze Bilder nach hinten (`versatz`). Neue Einstellung `warte` (nah an Dracula), `naht2` ist `naht` ab Bild 30, die Bilder werden nur kopiert.
+- Musik und Herzschlag wachsen bis zum Ende von Teil 1 und setzen in Teil 2 schon gespannt wieder ein (`schwell(…, ab)` in `ton/melodie.py`).
+- Teil 1 endet ohne Lichtaus. Der Titel von Teil 2 schlägt 0,1 s nach dem Anfang ein.
 
-**Schattenmann:** Teil 1 bei Sekunde 16,5 bis 18,4 zwischen den Leuten hinter der linken Wache, blinzelt bei 17,6. Teil 2 ab Sekunde 15,3 vor dem Stadttor links neben dem Sultan, blinzelt bei 16,4.
+**Schattenmann:** Teil 1 bei Sekunde 16,5 bis 18,4 zwischen den Leuten hinter der linken Wache, blinzelt bei 17,6. Teil 2 ab Sekunde 16,9 vor dem Stadttor links neben dem Sultan, blinzelt bei 18,0.
 
 **Aufbau:** `bau37.py` (Figuren, Umhang, Kopfbedeckungen, Zelte, Himmel, Wandschatten), `orte37.py` (Mengen, Pferde, Reiterei, Zelt von innen, Bett, Kartentisch, Tor, Pfahlwald, Halle), `szenen37.py` (alle Einstellungen), `auflagen.js`, `worte.py`, `spuren.py`, `film37.js`, `fertig37.js` (wie `fertig.js`, aber mit Anfangszeit), `ton/` (`worte_roh.py`, `plan.py`, `stimme_bauen.py`, `melodie.py`, `geraeusche.py`, `zeiten37.py`), `titelbild.py`.
 

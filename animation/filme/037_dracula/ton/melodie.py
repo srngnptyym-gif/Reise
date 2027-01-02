@@ -9,12 +9,15 @@ f=FILM+'/ton/melodie.wav';m,_=sf.read(f);t=np.arange(len(m))/SR;pk=np.abs(m[t<ST
 u=np.clip((t-A['geisel']+.05)/.15,0,1)*np.clip((A['groesstes']+.05-t)/.15,0,1);d=flt(m,90,700,1);m=m*(1-u)[:,None]+d*u[:,None]*.95       # Erinnerung: die Musik klingt wie hinter einer Wand
 S,B,K,L=Bus(),Bus(),Bus(),Bus();ein=lambda x,a,b:fade(x,a,b)
 # ---- über die Naht: tiefer Grundton, darüber klettern zittrige Streicher, bis die Klinge steht
-a=A['bett']+.25;z=A['haelt']+.30;n=z-a;tt=T(n);g=(tt/n)
-for i,(p,von) in enumerate(((38,0.),(45,0.),(50,.0),(57,.25),(62,.42),(63,.55),(69,.68),(70,.80))):
-    d0=n*(1-von);x=strings([p],d0,trem=9 if p>55 else 0,att=min(1.2,d0*.5));x=x[:int(d0*SR)];w=np.linspace(.25 if p<55 else .15,1.,len(x))**1.5;x=x*w[:,None];x[-400:]*=np.linspace(1,0,400)[:,None];S.put(x,a+n*von,-13 if p<55 else -17)
-x=np.zeros(len(tt))
-for o in range(6): ph=(tt/n*1.3+o/6)%1;x+=np.sin(2*np.pi*np.cumsum(60*2**(ph*5))/SR)*np.sin(np.pi*ph)**2
-S.put(fade(x*g**1.8,.3,.006),a,-17);K.put(pauke(49),z,-6);K.put(thump(40,1.4,.4),z,-7);S.put(strings([38,44],1.6,att=.01),z,-16)
+def schwell(a,z,ab=0.):       # ab: wie weit der Klang am Anfang schon gewachsen ist
+    n=z-a;tt=T(n);g=ab+(1-ab)*(tt/n)
+    for i,(p,von) in enumerate(((38,0.),(45,0.),(50,.0),(57,.25),(62,.42),(63,.55),(69,.68),(70,.80))):
+        von=max(0.,(von-ab)/(1-ab));d0=n*(1-von);x=strings([p],d0,trem=9 if p>55 else 0,att=min(1.2 if ab==0 else .25,d0*.5));x=x[:int(d0*SR)];w=np.linspace(max(ab,.25 if p<55 else .15),1.,len(x))**1.5;x=x*w[:,None];x[-400:]*=np.linspace(1,0,400)[:,None];S.put(x,a+n*von,-13 if p<55 else -17)
+    x=np.zeros(len(tt))
+    for o in range(6): ph=(tt/n*1.3+o/6)%1;x+=np.sin(2*np.pi*np.cumsum(60*2**(ph*5))/SR)*np.sin(np.pi*ph)**2
+    S.put(fade(x*g**1.8,.3 if ab==0 else .05,.006),a,-17)
+schwell(A['bett']+.25,NAHT);k=bis('warte','2')+.03;K.put(pauke(49),k,-8);z=A['haelt']+.30;schwell(NAHT,z,.45);K.put(pauke(49),NAHT+.02,-12)       # einmal bis zum Ende von Teil 1, am Anfang von Teil 2 gleich wieder hoch gespannt
+K.put(pauke(49),z,-6);K.put(thump(40,1.4,.4),z,-7);S.put(strings([38,44],1.6,att=.01),z,-16)
 S.put(fade(np.sin(2*np.pi*2950*T(3.2))*np.exp(-T(3.2)*.9),.05,.4),z+.05,-36)       # Pfeifen im Ohr
 # ---- Licht, grauer Bart: einzelne Zupftöne, dann „Falsches Zelt“
 for w,p in((wo('licht_','Licht'),50),(wo('licht_','Grauer'),57),(bis('licht_','Bart')+.05,56)): L.put(pizz(p,1),w,-9);L.put(pizz(p+12,.8),w,-14,.3)

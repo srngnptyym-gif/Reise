@@ -2,7 +2,7 @@
 const DUNKEL = 'rgba(16,9,9,.94)', PAPIER = '#f3e6c8', Z = (s, w) => ZEIT[s][w];
 const hopp = v => { const u = kl(v / .20); return u <= 0 ? 0 : 1 + 2.4 * Math.pow(u - 1, 3) + 1.4 * Math.pow(u - 1, 2); };       // springt leicht über das Ziel hinaus
 const RUECKE = [['lager', 'Todfeinds', 1.05, 540, 620], ['plan', 'Sultan', 1.06, 560, 560], ['sultan', 'Konstantinopel', 1.05, 560, 560], ['heer', 'alle', 1.04, 540, 620], ['groesstes', 'merkt', 1.05, 560, 620], ['dreissig', 'dreißig', 1.06, 540, 560], ['kehrt', 'kehrt', 1.04, 540, 700], ['sieger', 'Denkt', 1.07, 540, 640], ['radu', 'Bruder', 1.05, 540, 600]];       // [Szene, Wort, Vergrößerung, um welchen Punkt]
-const STOESSE = [[.0, 8], [ZEIT.koenig.kein + .30, 11], [ANF.beben_ + .10, 6], [ANF.beben_ + .48, 7], [ANF.beben_ + .86, 9], [ANF.beben_ + 1.16, 10], [ANF.reiter, 8], [ANF.zehn + .05, 9], [ANF.schlitz + .18, 9], [ANF.haelt + .30, 14], [ZEIT.falsch.Falsches, 11], [ANF.wach, 7], [ZEIT.flucht.Gerade - .06, 9]];
+const STOESSE = [[.0, 8], [ZEIT.koenig.kein + .30, 11], [ANF.beben_ + .10, 6], [ANF.beben_ + .48, 7], [ANF.beben_ + .86, 9], [ANF.beben_ + 1.16, 10], [ANF.reiter, 8], [ANF.zehn + .05, 9], [ANF.schlitz + .18, 9], [ZEIT.warte['2'], 9], [ANF.haelt + .30, 14], [ZEIT.falsch.Falsches, 11], [ANF.wach, 7], [ZEIT.flucht.Gerade - .06, 9]];
 const RAND = {};
 window.TEXT = s => s;
 const zahl = n => String(Math.round(n)).replace(/(\d)(?=(\d{3})+$)/g, '$1.');
@@ -47,7 +47,7 @@ window.AUFLAGE = (g, t, s, T, f) => { const n = s[0], A = s[1], E = s[2], p = (k
   if (n === 'zehn') SCHRITT(g, t, A - 1, V, '10 SCHRITTE');
   if (n === 'schlitz') SCHRITT(g, t, A - 1, E - .25, '10 SCHRITTE');
   if (n === 'bett') SCHRITT(g, t, A + .25, V, '3 SCHRITTE');
-  if (n === 'naht') { SCHRITT(g, t, A - 1, Z(n, 'einziger') - .30, '3 SCHRITTE'); SCHRITT(g, t, Z(n, 'einziger') - .28, Math.max(NAHT + .05, A), '1 SCHRITT'); }
+  if (n === 'naht') { SCHRITT(g, t, A - 1, Z(n, 'einziger') - .30, '3 SCHRITTE'); SCHRITT(g, t, Z(n, 'einziger') - .28, V, '1 SCHRITT'); }
   if (n === 'licht_') pfeil(g, t, Z(n, 'Grauer') + .05, V, p('bart'), 'GRAU!');
   if (n === 'dreissig') etikett(g, t, A + .14, E - .03, 'SULTAN MEHMED', '30 JAHRE', H);
   if (n === 'falsch') { pfeil(g, t, A + .55, V, p('sultan'), 'SULTAN'); stempel(g, t, Z(n, 'Zelt') - .02, V, [360, 620], 'FALSCH', 150, -.14); }

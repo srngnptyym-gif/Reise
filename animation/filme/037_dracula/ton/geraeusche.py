@@ -54,7 +54,11 @@ a=A['still'];put(thump(60,.5,.3),a+.02,-9);luft(a,E['still'],-41);[herz(a+d,g) f
 a=A['bett'];[herz(a+d,g) for d,g in((.35,-11),(1.05,-10))];stoff(wo('bett','richtet')-.25,.55,-17);stoff(wo('bett','richtet')+.35,.7,-15);x=flt(nz(.6),150,700,1)*(.5+.5*np.sin(2*np.pi*38*T(.6)))**3;put(fade(x/np.abs(x).max(),.08,.2),wo('bett','richtet')-.1,-22)       # Bett knarrt
 # ---- Naht: Herzschlag wird schneller und läuft über den Schnitt weiter
 a=A['naht'];q=a+.12;dt=.66
-while q<A['haelt']+.22: herz(q,-10+2.2*(q-a)/4);q+=dt;dt=max(.34,dt*.915)
+while q<NAHT-.30: herz(q,-10+2.2*(q-a)/6);q+=dt;dt=max(.36,dt*.94)
+k=bis('warte','2')+.03;put(room(thump(52,.5,.5),.5,.3),k,-3);stoff(A['warte'],.5,-20);put(sweep(.30,500,2900,1.6),NAHT-.31,-14);put(ting(4200,6,.5),A['warte']+.30,-25,.2)       # Teil 1 endet: ein Schlag nach „Teil 2“, dann saust die Klinge los und das Bild ist weg
+q=NAHT+.04;dt=.50;put(room(thump(54,.5,.4),.5,.3),NAHT+.02,-7)
+while q<A['haelt']+.22: herz(q,-9+1.5*(q-NAHT)/3);q+=dt;dt=max(.34,dt*.93)
+a=A['naht']
 ziehen(a+.05,.45,-24);stahl(a+.55,-19,1.2);stoff(a+.1,.9,-18);a=A['haelt'];put(sweep(.62,2400,420,1.5),a-.34,-12,-.2);put(room(ting(2700,5,1.4),.7,.3),a+.30,-11);x=ting(3900,3.2,1.5)*(.5+.5*np.sin(2*np.pi*27*T(1.5)));put(x,a+.30,-17,.2);put(thump(70,.5,.6),a+.30,-4)
 # ================= Teil 2
 a=A['licht_'];k=wo('licht_','Licht')-.1;put(sweep(.45,300,1500,1.3),k,-15);feuer(k,E['licht_'],-29);stoff(k+.05,.35,-17);put(pop(520,.06),wo('licht_','Grauer')+.05,-15);a=A['dreissig'];wusch(a-.02,-16);feuer(a,E['dreissig'],-40)

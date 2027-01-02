@@ -268,10 +268,19 @@ def h_naht(t):
     u = z_(t, 2.9, 4.1); P = steht(t, VX, -VY, VD, .10 + .30 * u, (14 - 2 * z_(t, 0, 1.) + 4 * u, 0, 0), -6 * z_(t, .1, 1.1) + 14 * u, 0); q, r_ = relativ(P); g, d, v = [b_(t) for b_ in NB]; d = ein(d); g = q(*g); d = r_(*d); v = r_(*v); am_stab(P, 'R', g, d, v, r_(-1, -.45, -.25)); am_stab(P, 'L', g + d * ZWEI, d, v, r_(1, -.45, -.25)); return P
 @szene_
 def naht(b, p):       # das Schwert ist oben und beginnt zu fallen
-    s, k, R, kl, d = zeltnacht(b, p, .12); D = DA['naht']; kl(1., 0.); d.setze(0); ge = Gestalt(BX + 4.4, BY); v = vlad(h_naht, D, 'kappe', arm_=5.4, wind=lambda t: (.5 * math.sin(t * 2), 0, -1.2 * z_(t, 2.8, 4.)), auf=lambda t: 138 - 34 * z_(t, 0, 1.), hang=lambda t: 1 - .6 * z_(t, 0, 1.)); e = schwert37(1.12); li = spot((18, -12, 10), (VX, VY, 16), 26000, (1., .78, .54), 30, .6, .6); fl = licht((-12, 4, 24), (VX, VY, 16), 2600, (.6, .78, 1.), 4)
+    s, k, R, kl, d = zeltnacht(b, p, .12); D = DA['naht']; kl(1., 0.); d.setze(0); ge = Gestalt(BX + 4.4, BY); v = vlad(h_naht, max(D, 4.), 'kappe', arm_=5.4, wind=lambda t: (.5 * math.sin(t * 2), 0, -1.2 * z_(t, 2.8, 4.)), auf=lambda t: 138 - 34 * z_(t, 0, 1.), hang=lambda t: 1 - .6 * z_(t, 0, 1.)); e = schwert37(1.12); li = spot((18, -12, 10), (VX, VY, 16), 26000, (1., .78, .54), 30, .6, .6); fl = licht((-12, 4, 24), (VX, VY, 16), 2600, (.6, .78, 1.), 4)
     def g(t): v.zeit(t); schwert_setzen(e, v); rolle(e, 78); ge.setze(1., t, .5 * z_(t, .2, 1.)); u = t / D; w = float(weich(z01_(t, -.3, 3.6))); kam(k, (9.2 - 2.6 * w, -8.2 + 5.4 * w, 8.4 - 2.2 * w), (2.7 - 1.0 * w, VY, 15.4 + 2.7 * w), 24 + 1.5 * w, 20, .03); k.rotation_euler.rotate_axis('Z', math.radians(4.5 * w - 1.5))
     return g
+@szene_
+def warte(b, p):       # Schluss von Teil 1: nah an Dracula, das Schwert zittert, im letzten Augenblick saust es los
+    s, k, R, kl, d = zeltnacht(b, p, .12); D = DA['warte']; kl(1., 0.); d.setze(0); ge = Gestalt(BX + 4.4, BY); TF = D - .40; tau = lambda t: 2.05 + .10 * t + .07 * math.sin(t * 23) * z_(t, .3, 1.6) if t < TF else 2.05 + .10 * TF + 1.95 * ((t - TF) / .40) ** 1.6
+    v = vlad(lambda t: h_naht(tau(t)), D, 'kappe', arm_=5.4, wind=lambda t: (.5 * math.sin(t * 2), 0, -.3), auf=lambda t: 104., hang=lambda t: .4); e = schwert37(1.12); spot((18, -12, 10), (VX, VY, 16), 26000, (1., .78, .54), 30, .6, .6); licht((-12, 4, 24), (VX, VY, 16), 2600, (.6, .78, 1.), 4)
+    def g(t): v.zeit(t); schwert_setzen(e, v); rolle(e, 78 - 16 * z_(t, .25, 1.0)); ge.setze(1., t, .5); u = t / D; kam(k, np.array([5.6 - 1.5 * u, 3.3 - .2 * u, 12.3 + 1.2 * u]), (.9, VY, 17.6), 29 + 6 * u, 12, .13); k.rotation_euler.rotate_axis('Z', math.radians(-2.5 + 4 * u))
+    return g
 # ================= TEIL 2 =================
+@szene_
+def naht2(b, p):       # dieselbe Einstellung wie naht, ab Bild 30: Teil 2 beginnt noch einmal mit „Ein einziger Schlag“. Die Bilder können aus roh/naht kopiert werden
+    f = naht(b, p); return lambda t: f(t + 30 / 24)
 @szene_
 def haelt(b, p):       # von der Seite: die Klinge fällt und bleibt eine Handbreit über dem Kopf stehen
     s, k, R, kl, d = zeltnacht(b, p, .12); D = DA['haelt']; kl(1., 0.); d.setze(0); ge = Gestalt(BX + 4.4, BY); TS = .30

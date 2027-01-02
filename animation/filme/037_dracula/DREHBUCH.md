@@ -1,6 +1,6 @@
 # 037 Dracula: das falsche Zelt (Zweiteiler im Henker-Stil): Drehbuch (02.01.2027, aufgenommen, nicht neu aufnehmen)
 
-Teil 1: 41,7 s. Teil 2: 41,0 s. Beide liegen auf einer gemeinsamen Zeitleiste (`ton/plan.py`), erst der fertige Film wird an der Naht getrennt. **Rot gehört Dracula** (Umhang, Kappe, Handschuhe). Anzeige im Bild: ZUM SULTAN 400, 60, 200, 100, 50, 10, 3, 1 SCHRITTE. In Teil 2 zählt sie anders: FEINDE WACH, EINWOHNER 0, DRACULAS LEUTE 6 bis 0.
+Teil 1: 44,6 s. Teil 2: 42,6 s. Beide liegen auf einer gemeinsamen Zeitleiste (`ton/plan.py`), erst der fertige Film wird an der Naht getrennt. **Rot gehört Dracula** (Umhang, Kappe, Handschuhe). Anzeige im Bild: ZUM SULTAN 400, 60, 200, 100, 50, 10, 3, 1 SCHRITTE. In Teil 2 zählt sie anders: FEINDE WACH, EINWOHNER 0, DRACULAS LEUTE 6 bis 0.
 
 ## Teil 1
 | Szene | Was du siehst | Text |
@@ -26,7 +26,8 @@ Teil 1: 41,7 s. Teil 2: 41,0 s. Beide liegen auf einer gemeinsamen Zeitleiste (`
 | schlitz | Von innen: die Klinge fährt durch die Wand | Er schlitzt die Plane auf. |
 | still | Er steht im Spalt, Musik aus | Stille. |
 | bett | Unter der Decke richtet sich jemand auf. 3 SCHRITTE | Im Bett richtet sich jemand auf. |
-| naht | Von unten: das Schwert ganz oben. 1 SCHRITT | Das Schwert ist oben. Ein einziger Schlag. Und **(Schnitt)** |
+| naht | Von unten: das Schwert ganz oben. 1 SCHRITT | Das Schwert ist oben. Ein einziger Schlag. |
+| warte | Nah an Dracula, das Schwert zittert, im letzten Augenblick saust es los **(Schnitt)** | Ob er zuschlägt, erfährst du in Teil 2. |
 
 ## Teil 2
 | Szene | Was du siehst | Text |
@@ -49,7 +50,7 @@ Teil 1: 41,7 s. Teil 2: 41,0 s. Beide liegen auf einer gemeinsamen Zeitleiste (`
 | aus | Festes Lichtaus mit den vier Tönen | |
 
 ## Stimme
-„Schattenfakten“ (`bYLHvvEYUtmnW7UgbUcU`), eleven_v4, je eine Aufnahme: `ton/teil1.mp3` 692 Credits, `ton/teil2.mp3` 696 Credits. Die Wortzeiten lagen kostenlos bei (`ton/worte_roh.py`). „Ein einziger Schlag. Und der Sultan ist tot.“ ist **ein** Satz aus `teil2.mp3`; der Schnitt liegt in der Lautlücke zwischen „Und“ und „der“ (1,89 s).
+„Schattenfakten“ (`bYLHvvEYUtmnW7UgbUcU`), eleven_v4, je eine Aufnahme: `ton/teil1.mp3` 692 Credits, `ton/teil2.mp3` 696 Credits. Die Wortzeiten lagen kostenlos bei (`ton/worte_roh.py`). Dazu `ton/teil1b.mp3` (52 Credits): „Ob er zuschlägt, erfährst du in Teil 2.“ Der Satz „Ein einziger Schlag.“ aus `teil2.mp3` kommt zweimal vor, am Ende von Teil 1 und am Anfang von Teil 2.
 
 ## Fakten (Websuche am 02.01.2027, Seiten nicht selbst geöffnet)
 - Vlad III. unterschrieb als „Dragulya“/„Drakulya“, Sohn des „Dracul“. ([Wikipedia](https://en.wikipedia.org/wiki/Vlad_the_Impaler))

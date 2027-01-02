@@ -32,7 +32,7 @@ Teil 1: 44,6 s. Teil 2: 42,6 s. Beide liegen auf einer gemeinsamen Zeitleiste (`
 ## Teil 2
 | Szene | Was du siehst | Text |
 |---|---|---|
-| naht | Dieselbe Einstellung läuft weiter, die Klinge fällt | der Sultan ist tot. |
+| naht2 | Dieselbe Einstellung läuft weiter, die Klinge fällt | Ein einziger Schlag. Und der Sultan ist tot. |
 | haelt | Die Klinge bleibt eine Handbreit über dem Kopf stehen | So hat es der echte Dracula geplant. |
 | licht_ | Fackelschein: ein alter Mann mit grauem Bart, Hände hoch | Dann fällt Licht aufs Bett. Grauer Bart. |
 | dreissig | So sieht der Sultan aus: schwarzer Bart, 30 JAHRE | Der Sultan ist erst dreißig. |

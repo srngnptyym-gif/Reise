@@ -2,6 +2,8 @@
 
 **Beide Teile geliefert am 02.01.2027**, je mit und ohne Musik, Titelbild (`titelbild-teil-1.png`, `titelbild-teil-2.png`) und Text zum Posten. **Rückmeldung des Nutzers:** „Ja das ist sehr gut“, aber Teil 1 soll nicht mitten im Satz enden, sondern mit einem Hinweis auf Teil 2. Darum zweite Fassung am selben Tag: Teil 1 endet mit „Ein einziger Schlag. Ob er zuschlägt, erfährst du in Teil 2.“, Teil 2 beginnt noch einmal mit „Ein einziger Schlag. Und der Sultan ist tot.“
 
+Die Texte zum Posten wollte er kürzer: eine Zeile zum Anlocken, eine Zeile „Wahre Geschichte“, eine Frage, fünf Hashtags.
+
 **Gemessen:** GEMESSEN_ **Ehrlich gesagt wurde:** Schritte, Szene am Bett und im Saal sind nachgestellt, Zahl der Toten ist umstritten.
 
 **Bestellt am 02.01.2027**, Auftrag: `AUFTRAG.md`. Drehbuch, Fakten und Quellen: `DREHBUCH.md`. Texte zum Posten: `texte/`. Teil 1: 44,6 s, 27 Einstellungen. Teil 2: 42,6 s, 20 Einstellungen und Lichtaus.

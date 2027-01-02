@@ -12,6 +12,7 @@ for gr in T.split('|'):
         w.append([' '.join(te), a[2], g])
     t = w[-1][0]; w[-1][0] = t if t[-1] in '?…' or t[-1] == ':' and w[-1][2] != 'gross' else t.rstrip('.,'); O.append(dict(r=0, e=e, w=w))
 assert i == len(W), (i, len(W))
+for o in O: o['r'] = 2 if o['w'][0][0] in ('Ob er', 'Ob', 'erfährst') else 0       # große Wörter weiß, weil dahinter der rote Umhang ist
 HOCH = {}
 for o in O: o['o'] = next((v for a, v in HOCH.items() if ' '.join(x[0] for x in o['w']).startswith(a)), 0)
 open(H + '/worte.js', 'w').write('// Untertitel beider Teile auf einer Zeitleiste: w = [Wort, Zeit, gross/neue Zeile]. Erzeugt von worte.py\nconst WORTE = ' + json.dumps(O, ensure_ascii=False) + ';\n' + '// Wortzeiten je Szene, Szenenanfänge, Naht zwischen den Teilen\nconst ZEIT = ' + json.dumps({x[0]: {w[1].strip('.,:?!…'): w[2] for w in reversed(WA) if x[1] - 1e-6 <= w[2] < x[2]} for x in P['schnitt']}, ensure_ascii=False) + ', ANF = ' + json.dumps({x[0]: x[1] for x in P['schnitt']}) + ', ENDE = ' + json.dumps({x[0]: x[2] for x in P['schnitt']}) + ', NAHT = ' + json.dumps(P['naht']) + ';\n')

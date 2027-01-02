@@ -1,4 +1,4 @@
-# pruefe.py <film.mp4> <film.json>: Bildzahl, doppelte Bilder, Sprünge innerhalb von Einstellungen, Lautheit
+# pruefe37.py <film.mp4> <film.json>: Bildzahl, doppelte Bilder, Sprünge innerhalb von Einstellungen, Lautheit
 import sys,json,subprocess,re,numpy as np
 f,j=sys.argv[1:3];F=json.load(open(j));ab=F.get('ab',0);d=subprocess.run(['ffmpeg','-v','error','-i',f,'-vf','scale=108:192','-f','rawvideo','-pix_fmt','gray','-'],capture_output=True).stdout
 x=np.frombuffer(d,np.uint8).reshape(-1,192,108).astype(np.float32);n=len(x);print('Bilder',n,'Soll',round(F['dauer']*24));D=np.abs(np.diff(x,axis=0)).mean((1,2));cut={round((a-ab)*24) for _,a,*_ in F['schnitt']}

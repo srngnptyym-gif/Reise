@@ -90,7 +90,7 @@ class Reiterei:       # Reiter mit Fackel in acht Galoppstellungen, oft hingeste
             if P.um: P.um.w = lambda t: (0, 1.5, -8.); P.um.auf = lambda t: 112.; P.um.hang = lambda t: .25
             e = leer('fa', *fackelstab()) if i in fackel else None
             for j in range(s.N_):
-                t = j * T_ / s.N_; Q, _ = pferdnetz(j / s.N_, f, h=.5); D = list(Q); P.zeit(t)
+                t = j * T_ / s.N_; Q, _ = pferdnetz(j / s.N_, f, h=.36); D = list(Q); P.zeit(t)
                 if e: in_hand(e, P, 'R'); D += list(e.children); bpy.context.view_layer.update(); s.K[i, j] = np.array(e.matrix_world @ Vector((0, 0, 3.3)))
                 s.N[i, j] = frieren(P, f'reiter_{i}_{j}', t, D); [bpy.data.objects.remove(o) for o in Q]
             weg_damit(P, list(e.children) if e else ())

@@ -4,7 +4,7 @@
 
 Die Texte zum Posten wollte er kürzer: eine Zeile zum Anlocken, eine Zeile „Wahre Geschichte“, eine Frage, fünf Hashtags.
 
-**Gemessen:** GEMESSEN_ **Ehrlich gesagt wurde:** Schritte, Szene am Bett und im Saal sind nachgestellt, Zahl der Toten ist umstritten.
+**Gemessen:** zweite Fassung: Lautheit -13,9 und -14,2 LUFS, Spitze -0,7 und -1,2 dB, kleinster Abstand eines Wortes zu Musik und Geräuschen 3,7 dB. Die Spracherkennung liest beide Teile mit Musik vollständig, auch den neuen Satz. Der nachträglich aufgenommene Satz liegt etwas tiefer (95 statt 107 Hz) und wurde sanft dunkler gemacht, weil er heller klang. Gehört hat den Ton hier niemand. **Ehrlich gesagt wurde:** Schritte, Szene am Bett und im Saal sind nachgestellt, Zahl der Toten ist umstritten.
 
 **Bestellt am 02.01.2027**, Auftrag: `AUFTRAG.md`. Drehbuch, Fakten und Quellen: `DREHBUCH.md`. Texte zum Posten: `texte/`. Teil 1: 44,6 s, 27 Einstellungen. Teil 2: 42,6 s, 20 Einstellungen und Lichtaus.
 
@@ -17,7 +17,7 @@ Die Texte zum Posten wollte er kürzer: eine Zeile zum Anlocken, eine Zeile „W
 - **Nie mitten im Satz enden** (Wunsch des Nutzers). Teil 1 endet mit einem ganzen Satz und dem Hinweis auf Teil 2, im letzten Augenblick saust die Klinge los. Teil 2 wiederholt den letzten Satz davor („Ein einziger Schlag.“) im selben Bild und löst dann auf. So versteht man Teil 2 auch allein.
 - Umgesetzt am Ende von `ton/plan.py`: Ab „Ein einziger Schlag.“ rückt alles um ganze Bilder nach hinten (`versatz`). Neue Einstellung `warte` (nah an Dracula), `naht2` ist `naht` ab Bild 30, die Bilder werden nur kopiert.
 - Musik und Herzschlag wachsen bis zum Ende von Teil 1 und setzen in Teil 2 schon gespannt wieder ein (`schwell(…, ab)` in `ton/melodie.py`).
-- Teil 1 endet ohne Lichtaus. Der Titel von Teil 2 schlägt 0,1 s nach dem Anfang ein.
+- Teil 1 endet ohne Lichtaus. Der Titel steht in beiden Teilen schon im ersten Bild.
 
 **Schattenmann:** Teil 1 bei Sekunde 16,5 bis 18,4 zwischen den Leuten hinter der linken Wache, blinzelt bei 17,6. Teil 2 ab Sekunde 16,9 vor dem Stadttor links neben dem Sultan, blinzelt bei 18,0.
 
@@ -36,3 +36,6 @@ Die Texte zum Posten wollte er kürzer: eine Zeile zum Anlocken, eine Zeile „W
 - Leise Wörter: `platz()` und `_LEISE` in `ton/zeiten37.py` nehmen Musik und Geräusche nur dort und nur im Bereich der Stimme zurück.
 - Prüfen: `pruefe37.py <Film> <film1.json>` (Bildzahl, Sprünge, Lautheit), `naht37.py <fertig-Ordner>` (Bild und Ton an der Naht).
 - Spracherkennung: Der Download in `einrichten.sh` kann abbrechen, dann ist `encoder.int8.weights` zu klein (richtig sind rund 611 MB). Mit `curl -C -` fortsetzen.
+- Nach einer Änderung an der Naht das **erste Bild von Teil 2 einzeln ansehen**: Dort stand noch ein Untertitel aus Teil 1.
+- Große Wörter vor dem roten Umhang weiß setzen (`r` = 2 in `worte.py`), Rot auf Rot liest man nicht.
+- Aufnahmen herunterladen: `elevenlabsusercontent.com` ist hier gesperrt, die zweite mitgelieferte Adresse (`fallback_download_url`) geht.

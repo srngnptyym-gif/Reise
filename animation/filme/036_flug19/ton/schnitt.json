@@ -1,0 +1,989 @@
+{
+ "stimme": [
+  {
+   "wer": "A",
+   "quelle": "funk",
+   "von": 0.03,
+   "bis": 1.6,
+   "ab": 0.2,
+   "tempo": 1.0,
+   "text": "Meine Kompasse sind kaputt!"
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 0.035,
+   "bis": 1.214,
+   "ab": 1.97,
+   "tempo": 1.1,
+   "text": "Das war dein Anführer."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 1.538,
+   "bis": 2.605,
+   "ab": 3.182,
+   "tempo": 1.1,
+   "text": "Du fliegst ihm hinterher."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 3.128,
+   "bis": 4.4,
+   "ab": 4.552,
+   "tempo": 1.1,
+   "text": "Bermudadreieck."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 4.4,
+   "bis": 6.95,
+   "ab": 5.828,
+   "tempo": 1.1,
+   "text": "Fünf Flugzeuge, unter euch nur Meer."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 6.95,
+   "bis": 8.266,
+   "ab": 8.326,
+   "tempo": 1.1,
+   "text": "Sprit für vier Stunden."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 8.667,
+   "bis": 9.703,
+   "ab": 9.943,
+   "tempo": 1.1,
+   "text": "Dein Kompass geht noch."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 9.968,
+   "bis": 11.774,
+   "ab": 11.045,
+   "tempo": 1.1,
+   "text": "Er zeigt nach Hause: nach Westen."
+  },
+  {
+   "wer": "A",
+   "quelle": "funk",
+   "von": 1.84,
+   "bis": 2.74,
+   "ab": 13.027,
+   "tempo": 1.0,
+   "text": "Alle nach Osten!"
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 12.188,
+   "bis": 13.69,
+   "ab": 14.687,
+   "tempo": 1.1,
+   "text": "Eigentlich nur eine Übung."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 13.69,
+   "bis": 15.056,
+   "ab": 16.232,
+   "tempo": 1.1,
+   "text": "Thema: Orientierung."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 15.41,
+   "bis": 16.401,
+   "ab": 17.974,
+   "tempo": 1.1,
+   "text": "Also weg vom Land."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 16.625,
+   "bis": 17.584,
+   "ab": 19.015,
+   "tempo": 1.1,
+   "text": "Noch drei Stunden."
+  },
+  {
+   "wer": "K",
+   "quelle": "funk",
+   "von": 3.1,
+   "bis": 4.62,
+   "ab": 20.367,
+   "tempo": 1.0,
+   "text": "Verdammt, nach Westen!"
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 18.014,
+   "bis": 19.72,
+   "ab": 22.187,
+   "tempo": 1.1,
+   "text": "Das hat wirklich einer gefunkt."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 19.72,
+   "bis": 20.97,
+   "ab": 23.937,
+   "tempo": 1.1,
+   "text": "Und ihr dreht um!"
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 20.97,
+   "bis": 22.24,
+   "ab": 25.374,
+   "tempo": 1.1,
+   "text": "Noch zwei Stunden."
+  },
+  {
+   "wer": "A",
+   "quelle": "funk",
+   "von": 4.92,
+   "bis": 6.56,
+   "ab": 27.048,
+   "tempo": 1.0,
+   "text": "Umdrehen! Nach Osten!"
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 22.24,
+   "bis": 23.45,
+   "ab": 28.948,
+   "tempo": 1.1,
+   "text": "Raus in die Nacht."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 23.45,
+   "bis": 24.86,
+   "ab": 30.208,
+   "tempo": 1.1,
+   "text": "Noch eine Stunde."
+  },
+  {
+   "wer": "A",
+   "quelle": "funk",
+   "von": 7.04,
+   "bis": 9.5,
+   "ab": 31.99,
+   "tempo": 1.0,
+   "text": "Geht einem der Sprit aus, gehen wir alle runter."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 24.86,
+   "bis": 26.7,
+   "ab": 34.89,
+   "tempo": 1.1,
+   "text": "A: Du bleibst bei ihm."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 26.7,
+   "bis": 28.187,
+   "ab": 36.982,
+   "tempo": 1.1,
+   "text": "B: Du drehst allein ab."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 28.744,
+   "bis": 29.431,
+   "ab": 39.414,
+   "tempo": 1.1,
+   "text": "Dann Stille."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 29.93,
+   "bis": 31.056,
+   "ab": 40.639,
+   "tempo": 1.1,
+   "text": "Ob einer abgedreht ist?"
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 31.464,
+   "bis": 32.097,
+   "ab": 41.902,
+   "tempo": 1.1,
+   "text": "Weiß keiner."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 32.484,
+   "bis": 34.33,
+   "ab": 43.018,
+   "tempo": 1.1,
+   "text": "Bis heute fehlt jede Spur."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 34.33,
+   "bis": 35.95,
+   "ab": 45.276,
+   "tempo": 1.1,
+   "text": "Nur dein Kompass hatte recht."
+  },
+  {
+   "wer": "N",
+   "quelle": "erzaehler",
+   "von": 35.95,
+   "bis": 37.29,
+   "ab": 47.169,
+   "tempo": 1.1,
+   "text": "Im Westen lag Florida."
+  }
+ ],
+ "worte": [
+  {
+   "wer": "A",
+   "worte": [
+    [
+     "Meine",
+     0.2,
+     0.47
+    ],
+    [
+     "Kompasse",
+     0.49,
+     0.95
+    ],
+    [
+     "sind",
+     0.97,
+     1.21
+    ],
+    [
+     "kaputt!",
+     1.23,
+     1.77
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Das",
+     1.97,
+     2.202
+    ],
+    [
+     "war",
+     2.229,
+     2.311
+    ],
+    [
+     "dein",
+     2.338,
+     2.493
+    ],
+    [
+     "Anführer.",
+     2.52,
+     3.042
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Du",
+     3.182,
+     3.284
+    ],
+    [
+     "fliegst",
+     3.311,
+     3.538
+    ],
+    [
+     "ihm",
+     3.566,
+     3.623
+    ],
+    [
+     "hinterher.",
+     3.65,
+     4.152
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Bermudadreieck.",
+     4.552,
+     5.708
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Fünf",
+     5.828,
+     6.055
+    ],
+    [
+     "Flugzeuge,",
+     6.083,
+     6.928
+    ],
+    [
+     "unter",
+     6.955,
+     7.074
+    ],
+    [
+     "euch",
+     7.101,
+     7.328
+    ],
+    [
+     "nur",
+     7.355,
+     7.546
+    ],
+    [
+     "Meer.",
+     7.574,
+     8.146
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Sprit",
+     8.326,
+     8.672
+    ],
+    [
+     "für",
+     8.699,
+     8.89
+    ],
+    [
+     "vier",
+     8.917,
+     9.072
+    ],
+    [
+     "Stunden.",
+     9.099,
+     9.523
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Dein",
+     9.943,
+     10.109
+    ],
+    [
+     "Kompass",
+     10.137,
+     10.437
+    ],
+    [
+     "geht",
+     10.464,
+     10.618
+    ],
+    [
+     "noch.",
+     10.646,
+     10.885
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Er",
+     11.045,
+     11.229
+    ],
+    [
+     "zeigt",
+     11.256,
+     11.386
+    ],
+    [
+     "nach",
+     11.413,
+     11.52
+    ],
+    [
+     "Hause:",
+     11.547,
+     12.113
+    ],
+    [
+     "nach",
+     12.141,
+     12.283
+    ],
+    [
+     "Westen.",
+     12.311,
+     12.687
+    ]
+   ]
+  },
+  {
+   "wer": "A",
+   "worte": [
+    [
+     "Alle",
+     13.027,
+     13.247
+    ],
+    [
+     "nach",
+     13.267,
+     13.407
+    ],
+    [
+     "Osten!",
+     13.427,
+     13.927
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Eigentlich",
+     14.687,
+     15.095
+    ],
+    [
+     "nur",
+     15.122,
+     15.216
+    ],
+    [
+     "eine",
+     15.243,
+     15.398
+    ],
+    [
+     "Übung.",
+     15.425,
+     16.052
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Thema:",
+     16.232,
+     16.741
+    ],
+    [
+     "Orientierung.",
+     16.769,
+     17.474
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Also",
+     17.974,
+     18.265
+    ],
+    [
+     "weg",
+     18.292,
+     18.411
+    ],
+    [
+     "vom",
+     18.438,
+     18.556
+    ],
+    [
+     "Land.",
+     18.583,
+     18.875
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Noch",
+     19.015,
+     19.183
+    ],
+    [
+     "drei",
+     19.21,
+     19.438
+    ],
+    [
+     "Stunden.",
+     19.465,
+     19.887
+    ]
+   ]
+  },
+  {
+   "wer": "K",
+   "worte": [
+    [
+     "Verdammt,",
+     20.367,
+     21.107
+    ],
+    [
+     "nach",
+     21.127,
+     21.307
+    ],
+    [
+     "Westen!",
+     21.327,
+     21.887
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Das",
+     22.187,
+     22.365
+    ],
+    [
+     "hat",
+     22.392,
+     22.51
+    ],
+    [
+     "wirklich",
+     22.537,
+     22.837
+    ],
+    [
+     "einer",
+     22.865,
+     23.092
+    ],
+    [
+     "gefunkt.",
+     23.119,
+     23.737
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Und",
+     23.937,
+     24.092
+    ],
+    [
+     "ihr",
+     24.119,
+     24.237
+    ],
+    [
+     "dreht",
+     24.265,
+     24.565
+    ],
+    [
+     "um!",
+     24.592,
+     25.074
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Noch",
+     25.374,
+     25.592
+    ],
+    [
+     "zwei",
+     25.619,
+     25.846
+    ],
+    [
+     "Stunden.",
+     25.874,
+     26.528
+    ]
+   ]
+  },
+  {
+   "wer": "A",
+   "worte": [
+    [
+     "Umdrehen!",
+     27.048,
+     27.848
+    ],
+    [
+     "Nach",
+     27.868,
+     28.088
+    ],
+    [
+     "Osten!",
+     28.108,
+     28.688
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Raus",
+     28.948,
+     29.248
+    ],
+    [
+     "in",
+     29.275,
+     29.357
+    ],
+    [
+     "die",
+     29.384,
+     29.527
+    ],
+    [
+     "Nacht.",
+     29.554,
+     30.048
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Noch",
+     30.208,
+     30.463
+    ],
+    [
+     "eine",
+     30.49,
+     30.681
+    ],
+    [
+     "Stunde.",
+     30.708,
+     31.49
+    ]
+   ]
+  },
+  {
+   "wer": "A",
+   "worte": [
+    [
+     "Geht",
+     31.99,
+     32.17
+    ],
+    [
+     "einem",
+     32.19,
+     32.43
+    ],
+    [
+     "der",
+     32.45,
+     32.57
+    ],
+    [
+     "Sprit",
+     32.59,
+     32.99
+    ],
+    [
+     "aus,",
+     33.01,
+     33.31
+    ],
+    [
+     "gehen",
+     33.33,
+     33.57
+    ],
+    [
+     "wir",
+     33.59,
+     33.81
+    ],
+    [
+     "alle",
+     33.83,
+     34.05
+    ],
+    [
+     "runter.",
+     34.07,
+     34.45
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "A:",
+     34.89,
+     35.353
+    ],
+    [
+     "Du",
+     35.381,
+     35.463
+    ],
+    [
+     "bleibst",
+     35.49,
+     35.826
+    ],
+    [
+     "bei",
+     35.853,
+     35.972
+    ],
+    [
+     "ihm.",
+     35.999,
+     36.562
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "B:",
+     36.982,
+     37.446
+    ],
+    [
+     "Du",
+     37.473,
+     37.519
+    ],
+    [
+     "drehst",
+     37.546,
+     37.846
+    ],
+    [
+     "allein",
+     37.873,
+     38.137
+    ],
+    [
+     "ab.",
+     38.164,
+     38.334
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Dann",
+     39.414,
+     39.656
+    ],
+    [
+     "Stille.",
+     39.683,
+     40.039
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Ob",
+     40.639,
+     40.796
+    ],
+    [
+     "einer",
+     40.823,
+     40.966
+    ],
+    [
+     "abgedreht",
+     40.993,
+     41.511
+    ],
+    [
+     "ist?",
+     41.539,
+     41.662
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Weiß",
+     41.902,
+     42.144
+    ],
+    [
+     "keiner.",
+     42.171,
+     42.478
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Bis",
+     43.018,
+     43.205
+    ],
+    [
+     "heute",
+     43.232,
+     43.496
+    ],
+    [
+     "fehlt",
+     43.523,
+     43.751
+    ],
+    [
+     "jede",
+     43.778,
+     44.005
+    ],
+    [
+     "Spur.",
+     44.032,
+     44.696
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Nur",
+     45.276,
+     45.421
+    ],
+    [
+     "dein",
+     45.449,
+     45.603
+    ],
+    [
+     "Kompass",
+     45.63,
+     45.967
+    ],
+    [
+     "hatte",
+     45.994,
+     46.258
+    ],
+    [
+     "recht.",
+     46.285,
+     46.749
+    ]
+   ]
+  },
+  {
+   "wer": "N",
+   "worte": [
+    [
+     "Im",
+     47.169,
+     47.332
+    ],
+    [
+     "Westen",
+     47.359,
+     47.696
+    ],
+    [
+     "lag",
+     47.723,
+     47.914
+    ],
+    [
+     "Florida.",
+     47.941,
+     48.387
+    ]
+   ]
+  }
+ ],
+ "dauer": 50.583333333333336,
+ "heben": []
+}

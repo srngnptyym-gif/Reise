@@ -16,4 +16,5 @@ for a,p,l in((.15,69,.8),(1.0,74,.8),(1.95,72,.6),(2.55,70,1.1),(3.75,69,.7),(4.
 for p,d_ in((74,0),(78,.16),(81,.32)): S.put(piano(p,1.2,.95),NEU+T4+d_,-10,.1);S.put(celesta(p+12,.7),NEU+T4+d_,-16,-.2)
 S.put(pauke(73.4),NEU+T4,-10)
 y=reverb(S.y,hall(rg,2.0,4200),.35)[:N];y=y/np.abs(y).max()*np.clip((AU+.28-t)/.04,0,1)[:,None];m+=y*pk*.5
+for sz,w,v in(('wahl','ab.',.80),('karte','recht.',.60),('umkehr','Nacht.',.40)): a=wo(sz,w);m*=(1-v*np.clip(np.minimum((t-a+.16)/.14,(a+.50-t)/.22),0,1))[:,None]       # leise Satzenden frei halten
 speichern('melodie.wav',m)

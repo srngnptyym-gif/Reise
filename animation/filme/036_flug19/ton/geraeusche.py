@@ -33,7 +33,7 @@ moewe(a+.25,-25,-.6);moewe(a+1.9,-28,.5);[put(thump(100,.10,.9),a+.35*i+.1,-24) 
 wusch(s['weg']-.03,-16);wusch(wo('weg','Noch')-.26,-15,.38,.2);wusch(s['kamerad']-.03,-15,.34,.4);put(sweep(1.9,500,1700,.85),TU-.15,-15,-.3);knarren(TU+.1,-18,1.1);put(thump(50,.8,.4),TU+1.45,-9)
 x=strings([62,69,74],1.6,att=.5);put(x,TU+1.35,-27)       # Sonne: kurzer heller Schimmer
 # ---- 8: Umdrehen, Donner, Regen
-put(sweep(1.7,1700,380,.8),UM-.15,-14,.3);knarren(UM+.05,-16,1.2);put(sweep(1.0,1000,120,.8),RA-.35,-15);[donner(RA+d,g) for d,g in((.55,-10),(1.55,-11))];donner(GE+.38,-7)
+put(sweep(1.7,1700,380,.8),UM-.15,-14,.3);knarren(UM+.05,-16,1.2);put(sweep(1.0,1000,120,.8),RA-.35,-15);[donner(RA+d,g) for d,g in((.94,-10),(2.35,-12))];donner(GE+.62,-8)       # Donner kommt nach dem Blitz und fällt in die Sprechpausen
 def regen(a,b,g): d=b-a;x=np.stack([flt(nz(d),1700,9000,1) for _ in(0,1)],1);tr=np.zeros((int(d*SR),2));[tr.__setitem__((slice(j,j+220),c),tr[j:j+220,c]+rg.uniform(.3,1)*np.exp(-np.arange(220)/38.)*rg.standard_normal(220)) for c in(0,1) for j in rg.integers(0,int(d*SR)-230,int(75*d))];x=x/np.sqrt((x**2).mean())+1.6*tr;put(fade(x,.35,.35),a,g)
 regen(RA-.2,en['wahl']+.3,-37)
 # ---- 9: die Wellen kommen näher

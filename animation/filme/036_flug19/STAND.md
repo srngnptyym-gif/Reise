@@ -20,3 +20,7 @@
 - Durchsichtiges (Propeller, Regen, Schleier) als reiner Transparent-Stoff (`klar_`, `schein_`) statt mit Alpha, dazu `min_transparent_bounces` hoch, sonst schwarze Punkte.
 - Wasser in der Ferne nicht spiegeln lassen (rauscht), sondern Himmelsfarbe nach Blickwinkel beimischen (`glanz`).
 - Kompassbuchstaben bleiben aufrecht, obwohl die Scheibe sich dreht: so liest man das W immer.
+
+**Geprüft (02.01.2027):** 1214 Bilder, Sprünge nur an Schnitten, Kopfdrehungen und drei schwachen Blitzen, doppelte Bilder nur im Lichtaus, -14,0 LUFS mit und ohne Musik, Spitze unter -1 dB. Die Spracherkennung versteht in beiden Fassungen jeden Satz. Leiseste Stelle gegen die Musik: „ab.“ bei 38 s (1,5 dB). Nicht geprüft: gehört hat den Ton niemand. Fakten nur über Websuche.
+
+**Rechenzeit:** vier Rechner nebeneinander, 1184 Bilder in 75 Minuten.

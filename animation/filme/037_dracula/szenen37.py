@@ -56,9 +56,12 @@ def zaehne(b, p):       # der Schatten hat Fangzähne, sie fallen herunter
 def plan(b, p):       # er zieht das Schwert unter dem Umhang hervor, hinten das große Zelt
     s, k, L, so = abendlager(b, p, -.36, gasse=17.); D = DA['plan']; TH = w_('plan', 'Heute') - .1
     def h(t):
-        P = steht(t, -2.9, 0, 32, .15, tuple(mi((10, 6, 0), (-2, -34, 0), z_(t, TH - .2, TH + .5))), 6, 0); q, r = relativ(P); u = z_(t, .05, 1.35); am_stab(P, 'R', mi(q(-.6, 10.3, 2.4), q(-1.2, 13.6, 4.0), u), ein(mi(r(.72, -.62, -.1), r(.50, .86, .12), u)), ein(mi(r(.5, .6, .5), r(.85, -.5, .2), u)), r(-1, -.5, .1)); arm(P, 'L', q(1.9, 11.0, 2.2), r(-.55, .1, .8), r(-.8, 0, -.4), r(1, -.6, -.3), ZU37, (40, 10), 0.); return P
-    v = vlad(h, D, 'turban', auf=lambda t: 118.); e = schwert37(); V = Volk(KAFTAN[:2], ('steht', 'speer')); [V.stelle(a, h_, x, y, d) for a, h_, x, y, d in (('k_gruen', 'speer', 10, 74, 10), ('k_blau', 'steht', -12, 90, -20), ('k_gruen', 'steht', 12, 120, 30))]; li = spot((-16, -14, 26), (0, 0, 15), 15000, (1, .80, .55), 40, .5); dunst(ABEND['luft'], 130, 800, .7)
-    def g(t): v.zeit(t); schwert_setzen(e, v); u = t / D; kam(k, (1.9 - 1.2 * u, -14.5 + 1.4 * u, 11.0 + 2.2 * u), (.2, 4, 13.2 + .6 * u), 30, 15, .10)
+        P = steht(t, -2.9, 0, 32, .15, tuple(mi((10, 6, 0), (-2, -34, 0), z_(t, TH - .2, TH + .5))), 6, 0); q, r = relativ(P); u = z_(t, .05, 1.35); am_stab(P, 'R', mi(q(-.6, 10.3, 2.4), q(-1.75, 12.9, 3.9), u), ein(mi(r(.72, -.62, -.1), r(-.10, .98, .14), u)), ein(mi(r(.5, .6, .5), r(.75, .1, .65), u)), r(-1, -.5, .1)); return P
+    v = vlad(h, D, 'turban', auf=lambda t: 106.); e = schwert37(); V = Volk(KAFTAN[:2], ('steht', 'speer')); [V.stelle(a, h_, x, y, d) for a, h_, x, y, d in (('k_gruen', 'speer', 10, 74, 10), ('k_blau', 'steht', -12, 90, -20), ('k_gruen', 'steht', 12, 120, 30))]; li = spot((-16, -14, 26), (0, 0, 15), 15000, (1, .80, .55), 40, .5); dunst(ABEND['luft'], 130, 800, .7)
+    def g(t):
+        v.zeit(t); schwert_setzen(e, v)
+        if t < TH: kam(k, (1.9 - .8 * t, -14.8 + 1.5 * t, 11.2 + 1.0 * t), (.4, 4, 13.4), 30, 15, .10)
+        else: w = (t - TH) / (D - TH); kam(k, (.3 - .9 * w, -10.8 + 1.5 * w, 10.6 + .6 * w), (-2.6 - .2 * w, 2, 15.6 + .3 * w), 31, 10, .06)       # Schnitt: von unten auf Klinge und Gesicht
     return g
 def sultanzelt(b, p, bel=-.30): s, k = bau(b, p, bel); himmelsbild(amb=(1., .90, .78), ambst=.62); zeltraum(False, c1='creme', c2='tuerkis', oeffnung=False, teppich=False); kartentisch(); c = kleinstadt(STADT); d = kleinburg(BURG); h = spot((-14, -18, 30), (0, 2, 9), 46000, (1, .84, .6), 70, .9, .9); f = licht((16, 16, 24), (0, 6, 12), 5200, (1., .72, .42), 6); return s, k
 def am_stein(P, q, g, v):       # Hand hält eine Figur von oben, g = Kopf der Figur (Bühne)
@@ -224,7 +227,7 @@ def fuenfzig(b, p):       # zu Fuß, rennt auf uns zu, hinter ihm das Durcheinan
         v.zeit(t); schwert_setzen(e, v)
         for o, a, x, y, d, ph in O: w = math.radians(d); F_.setze(o, a, t, x + math.sin(w) * 17 * t, y - math.cos(w) * 17 * t, d, ph)
         for i, f in enumerate(Fl): f.setze(t, ((-15, 34, 8), (15, 48, 8), (-15, 70, 8))[i], i)
-        y = Y(t + .1); kam(k, np.array([1.6, y - 20 + 3 * t, 11.5]) + zittern(t, .14), (0, y + 2, 13.0), 29, 20, .10)
+        y = Y(t + .1); kam(k, np.array([1.6, y - 20 + 3 * t, 11.5]) + zittern(t, .14), (0, y + 2, 13.0), 28, 20, .04)
     return g
 @szene_
 def zehn(b, p):       # die Zeltwand füllt das Bild
@@ -266,7 +269,7 @@ def h_naht(t):
 @szene_
 def naht(b, p):       # das Schwert ist oben und beginnt zu fallen
     s, k, R, kl, d = zeltnacht(b, p, .12); D = DA['naht']; kl(1., 0.); d.setze(0); ge = Gestalt(BX + 4.4, BY); v = vlad(h_naht, D, 'kappe', arm_=5.4, wind=lambda t: (.5 * math.sin(t * 2), 0, -1.2 * z_(t, 2.8, 4.)), auf=lambda t: 138 - 34 * z_(t, 0, 1.), hang=lambda t: 1 - .6 * z_(t, 0, 1.)); e = schwert37(1.12); li = spot((18, -12, 10), (VX, VY, 16), 26000, (1., .78, .54), 30, .6, .6); fl = licht((-12, 4, 24), (VX, VY, 16), 2600, (.6, .78, 1.), 4)
-    def g(t): v.zeit(t); schwert_setzen(e, v); rolle(e, 78); ge.setze(1., t, .5 * z_(t, .2, 1.)); u = t / D; kam(k, (8.4 - .7 * u, -6.2 + 1.6 * u, 7.0), (2.3 - .2 * u, VY, 16.4 + 1.6 * z_(t, .1, 1.2)), 24, 20, .07)
+    def g(t): v.zeit(t); schwert_setzen(e, v); rolle(e, 78); ge.setze(1., t, .5 * z_(t, .2, 1.)); u = t / D; w = float(weich(z01_(t, -.3, 3.6))); kam(k, (9.2 - 2.6 * w, -8.2 + 5.4 * w, 8.4 - 2.2 * w), (2.7 - 1.0 * w, VY, 15.4 + 2.7 * w), 24 + 1.5 * w, 20, .03); k.rotation_euler.rotate_axis('Z', math.radians(4.5 * w - 1.5))
     return g
 # ================= TEIL 2 =================
 @szene_

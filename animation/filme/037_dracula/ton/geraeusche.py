@@ -27,7 +27,7 @@ raus=lambda a,b,g: put(crowd(b-a,12,220,1500),a,g)
 a=0.;luft(0,A['sultan'],-39);raus(0,A['sultan'],-37);stoff(.05,.5,-19);[schritt(x,-19) for x in(.12,.78,1.42)];put(thump(60,.5,.5),.0,-7)
 stoff(A['turban'],.35,-16);stoff(A['turban']+.35,.3,-19);wusch(A['lager']-.03,-15,.5);raus(A['lager'],A['zaehne'],-28);[schritt(A['lager']+.2+.5*i,-23) for i in range(3)]
 k=wo('zaehne','keine');wusch(A['zaehne']-.03,-17);put(pop(900,.05),k-.06,-16);put(sweep(.30,1800,500),k-.02,-19);put(ting(2900,30,.2),k+.30,-15);put(ting(3300,30,.2),k+.38,-17);put(stamp(),k+.10,-3)
-a=A['plan'];put(paper(.2),a+.12,-14);put(click(900,.05),a+.75,-18);ziehen(a+.25,.95,-20);stahl(a+1.22,-17,1.5);put(paper(.12),wo('plan','Heute')-.05,-18);put(paper(.12),wo('plan','Nacht')+.05,-18)
+a=A['plan'];put(paper(.2),a+.12,-14);ziehen(a+.25,.70,-20);stahl(a+1.0,-17,1.5);put(paper(.12),a+.45,-19);put(paper(.12),a+.66,-19);wusch(wo('plan','Heute')-.12,-16);put(click(900,.05),a+.42,-19)
 a=A['sultan'];k=wo('sultan','Konst')+.12;wusch(a-.02,-16);feuer(a,A['heer'],-40);put(room(thump(105,.28,.8),.4,.3),k,-2);put(ting(1500,7,1.),k,-15);put(thump(56,.6,.3),k,-6)
 a=A['land'];put(fade(flt(nz(1.2),300,1400,1)*(.5+.5*np.sin(2*np.pi*5*T(1.2))),.1,.2),a+.1,-30);[put(click(700+rg.uniform(-120,160),.04,.6),a+.1+.045*i+rg.uniform(0,.02),-25+4*i/26,rg.uniform(-.5,.5)) for i in range(26)]
 a=A['heer'];wusch(a-.04,-13,.8);donnern(a,E['heer'],-28,-20);rufe(a,E['heer'],-21);[put(thump(70,.2,.8),a+.1+.37*i,-12) for i in range(4)]
@@ -41,11 +41,11 @@ a=A['groesstes'];wusch(a-.04,-14,.5);raus(a,E['groesstes'],-31);put(stamp(),wo('
 # Nacht
 a=A['beben_'];luft(a,E['beben_'],-36);feuer(a,E['beben_'],-32,.4);eule(a-.28,-24)
 for i,d in enumerate((.10,.48,.86,1.16,1.38)): put(thump(38,.8,.25),a+d,-9+1.6*i);put(thump(76,.3,.4),a+d,-14+1.5*i);put(ting(1900,12,.5),a+d+.03,-25+i,.2);[put(click(2300+rg.uniform(-400,400),.03,.8),a+d+.20+rg.uniform(0,.05),-24+i,rg.uniform(-.5,.5)) for _ in range(4)]
-donnern(a+.5,E['reiter'],-40,-17);a=A['reiter'];galopp(a,E['vorneweg'],-15,7);rufe(a,E['vorneweg'],-20);feuer(a,E['vorneweg'],-30);wusch(a-.03,-13,.5)
+donnern(a+.5,E['reiter'],-40,-17);a=A['reiter'];galopp(a,E['vorneweg'],-18,7);rufe(a,E['vorneweg'],-24);feuer(a,E['vorneweg'],-30);wusch(a-.03,-13,.5)
 a=A['vorneweg'];donnern(a,E['vorneweg'],-18,-16);stahl(a+.18,-17,1.);stoff(a,.9,-17)
-a=A['ritt'];galopp(a,A['fuenfzig'],-9,2);donnern(a,A['fuenfzig'],-22,-20);rufe(a,A['schlitz'],-19);horn(a+.05,.9,-19);[wusch(a+d,-19,.25,(-.7,.7)[i%2]) for i,d in enumerate((.25,.6,.95,1.3))];feuer(a,A['schlitz'],-32)
+a=A['ritt'];galopp(a,A['fuenfzig'],-13,2);donnern(a,A['fuenfzig'],-22,-20);rufe(a,A['schlitz'],-22);horn(a+.05,.9,-23);[wusch(a+d,-19,.25,(-.7,.7)[i%2]) for i,d in enumerate((.25,.6,.95,1.3))];feuer(a,A['schlitz'],-32)
 a=A['hundert'];[wusch(a+.1+.24*i,-17,.26,(.6,-.6)[i%2]) for i in range(4)];stoff(a,1.,-17)
-a=A['fuenfzig'];[schritt(a+.06+.28*i,-9) for i in range(4)];horn(a+.1,.8,-21,164.8);stoff(a,1.,-18)
+a=A['fuenfzig'];[schritt(a+.06+.28*i,-9) for i in range(4)];horn(a+.1,.8,-24,164.8);stoff(a,1.,-18)
 a=A['zehn'];[schritt(a+d,-10) for d in(.02,.26)];stahl(a+.22,-17,.8)
 # im Zelt: draußen wird alles dumpf
 a=A['schlitz'];x=crowd(2.2,14,120,520);put(x,a,-27);put(room(thump(95,.14,1.),.3,.3),a+.16,-7)
@@ -55,13 +55,13 @@ a=A['bett'];[herz(a+d,g) for d,g in((.35,-11),(1.05,-10))];stoff(wo('bett','rich
 # ---- Naht: Herzschlag wird schneller und läuft über den Schnitt weiter
 a=A['naht'];q=a+.12;dt=.66
 while q<A['haelt']+.22: herz(q,-10+2.2*(q-a)/4);q+=dt;dt=max(.34,dt*.915)
-ziehen(a+.05,.45,-24);stahl(a+.55,-19,1.2);stoff(a+.1,.9,-18);a=A['haelt'];put(sweep(.62,2400,420,1.5),a-.34,-9,-.2);put(room(ting(2700,5,1.4),.7,.3),a+.30,-11);x=ting(3900,3.2,1.5)*(.5+.5*np.sin(2*np.pi*27*T(1.5)));put(x,a+.30,-17,.2);put(thump(70,.5,.6),a+.30,-4)
+ziehen(a+.05,.45,-24);stahl(a+.55,-19,1.2);stoff(a+.1,.9,-18);a=A['haelt'];put(sweep(.62,2400,420,1.5),a-.34,-12,-.2);put(room(ting(2700,5,1.4),.7,.3),a+.30,-11);x=ting(3900,3.2,1.5)*(.5+.5*np.sin(2*np.pi*27*T(1.5)));put(x,a+.30,-17,.2);put(thump(70,.5,.6),a+.30,-4)
 # ================= Teil 2
 a=A['licht_'];k=wo('licht_','Licht')-.1;put(sweep(.45,300,1500,1.3),k,-15);feuer(k,E['licht_'],-29);stoff(k+.05,.35,-17);put(pop(520,.06),wo('licht_','Grauer')+.05,-15);a=A['dreissig'];wusch(a-.02,-16);feuer(a,E['dreissig'],-40)
 a=A['falsch'];wusch(a-.05,-12,.9);put(stamp(),wo('falsch','Zelt')-.02,-1);luft(a,E['falsch'],-34);raus(a,E['falsch'],-31);put(pop(600,.06),a+.55,-18)
 a=A['minister'];stoff(a,.3,-18);feuer(a,E['minister'],-32)
-a=A['wach'];horn(a+.02,.7,-13);horn(a+.62,.9,-12,164.8);rufe(a,E['flucht'],-15);[put(thump(90,.12,.8),a+.12*i,-15+i*.25,rg.uniform(-.8,.8)) for i in range(13)];[put(click(2200,.04,1),a+d,-14) for d in(.15,.50,.80,wo('wach','alle')-a)];feuer(a,E['flucht'],-26)
-a=A['flucht'];galopp(a,E['flucht'],-9,2);stoff(a,1.4,-17);TG=wo('flucht','Gerade')-.12
+a=A['wach'];horn(a+.02,.7,-18);horn(a+.62,.9,-18,164.8);rufe(a,E['flucht'],-20);[put(thump(90,.12,.8),a+.12*i,-15+i*.25,rg.uniform(-.8,.8)) for i in range(13)];[put(click(2200,.04,1),a+d,-14) for d in(.15,.50,.80,wo('wach','alle')-a)];feuer(a,E['flucht'],-26)
+a=A['flucht'];galopp(a,E['flucht'],-13,2);stoff(a,1.4,-17);TG=wo('flucht','Gerade')-.12
 for t0,p in((.20,.4),(.55,-.5),(.80,.6),(TG-a+.06,.1),(TG-a+.30,-.2),(TG-a+.52,.5),(1.0,-.6)): put(sweep(.26,3200,900,2.2),a+t0-.25,-15,p);put(room(thump(130,.13,1.),.2,.2),a+t0,-5,p);x=np.sin(2*np.pi*62*T(.22))*np.exp(-T(.22)*13);put(fade(x,.002,.05),a+t0+.01,-16,p)
 a=A['zug'];luft(a,E['tor_'],-34);[schritt(a+.05+.265*i,-13,(-.3,.3)[i%2]) for i in range(int((wo('tor_','Keiner')-a)/.265))];[huf(a+.1+.33*i,-17) for i in range(4)]
 a=A['tor_'];x=flt(nz(.9),200,1300,1)*(.5+.5*np.sin(2*np.pi*np.cumsum(np.linspace(34,22,int(.9*SR)))/SR))**4;put(room(fade(x/np.abs(x).max(),.1,.2),.8,.4),a+.35,-14,.3);x=x[::-1];put(room(fade(x/np.abs(x).max(),.1,.2),.8,.4),wo('tor_','Keiner')+.25,-15,.3);put(wind(E['tor_']-a)[:int((E['tor_']-a)*SR)],a,-27);put(click(2200,.04,1),wo('tor_','Keiner')-.02,-16)

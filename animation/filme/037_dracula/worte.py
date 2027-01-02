@@ -15,4 +15,5 @@ assert i == len(W), (i, len(W))
 HOCH = {}
 for o in O: o['o'] = next((v for a, v in HOCH.items() if ' '.join(x[0] for x in o['w']).startswith(a)), 0)
 open(H + '/worte.js', 'w').write('// Untertitel beider Teile auf einer Zeitleiste: w = [Wort, Zeit, gross/neue Zeile]. Erzeugt von worte.py\nconst WORTE = ' + json.dumps(O, ensure_ascii=False) + ';\n' + '// Wortzeiten je Szene, Szenenanfänge, Naht zwischen den Teilen\nconst ZEIT = ' + json.dumps({x[0]: {w[1].strip('.,:?!…'): w[2] for w in reversed(WA) if x[1] - 1e-6 <= w[2] < x[2]} for x in P['schnitt']}, ensure_ascii=False) + ', ANF = ' + json.dumps({x[0]: x[1] for x in P['schnitt']}) + ', ENDE = ' + json.dumps({x[0]: x[2] for x in P['schnitt']}) + ', NAHT = ' + json.dumps(P['naht']) + ';\n')
-S = [[*x, 0, 0] for x in P['schnitt']]; st = sorted(x[1] for x in P['schnitt']); json.dump(dict(schnitt=S, teile=[[0, 0, 199]], dauer=P['dauer'], stoss=st, naht=P['naht']), open(H + '/film.json', 'w')); print(len(O), 'Untertitel')
+S = [[*x, 0, 0] for x in P['schnitt']]; st = sorted([x[1] for x in P['schnitt']] + [round((next(w[2] for w in WA if w[1] == 'Heute') - .1) * 24) / 24])       # dazu der Schnitt mitten in „plan“
+json.dump(dict(schnitt=S, teile=[[0, 0, 199]], dauer=P['dauer'], stoss=st, naht=P['naht']), open(H + '/film.json', 'w')); print(len(O), 'Untertitel')

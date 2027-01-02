@@ -31,7 +31,7 @@ window.AUFLAGE = (g, t, s, T, f) => { const n = s[0], A = s[1], E = s[2], p = (k
   const H = 330, V = E + 1;
   if (n === 'lager') SCHRITT(g, t, A + .18, V, '400 SCHRITTE');
   if (n === 'zaehne') { const k = Z(n, 'keine'); stempel(g, t, k + .10, V, [560, 800], 'KEINE', 150, -.10); }
-  if (n === 'plan') zettel(g, t, A + .12, E - .02, 86, 330, 'DER PLAN', [['1. REIN', A + .35, A + .75, 1], ['2. SULTAN WEG', Z(n, 'Heute') - .05, 99, 0], ['3. RAUS', Z(n, 'Nacht') + .05, 99, 1]]);
+  if (n === 'plan') zettel(g, t, A + .08, Z(n, 'Heute') - .10, 560, 330, 'DER PLAN', [['1. REIN', A + .22, A + .42, 1], ['2. SULTAN WEG', A + .45, 99, 0], ['3. RAUS', A + .66, 99, 1]]);
   if (n === 'sultan') etikett(g, t, A + .16, E - .03, 'SULTAN MEHMED', '30 JAHRE', H);
   if (n === 'land') { const q = p('burg'); pfeil(g, t, A + .18, E - .03, [Math.max(300, q[0]), Math.max(430, q[1])], 'DRACULA'); }
   if (n === 'heer') etikett(g, t, A + .30, E - .03, 'JUNI 1462', 'ALLE DA', H);

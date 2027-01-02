@@ -1,5 +1,7 @@
 # 037 Dracula: das falsche Zelt (Zweiteiler im Henker-Stil)
 
+**Teil 1 geliefert am 02.01.2027.** Teil 2 wird gerechnet.
+
 **Bestellt am 02.01.2027**, Auftrag: `AUFTRAG.md`. Drehbuch, Fakten und Quellen: `DREHBUCH.md`. Texte zum Posten: `texte/`. Teil 1: 41,7 s, 26 Einstellungen. Teil 2: 41,0 s, 20 Einstellungen und Lichtaus.
 
 **Stimme (nicht neu aufnehmen):** `ton/teil1.mp3` (692 Credits), `ton/teil2.mp3` (696), je eine Aufnahme.
